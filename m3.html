@@ -17,12 +17,20 @@
 <p>if, as \(x\) takes values closer and closer to \(a\) but not equal to \(a\), the values of \(f(x)\) get closer and closer (and possibly equal) to \(L\). If no such number \(L\) exists, the limit does not exist (abbreviated d.n.e.).</p></div>
 <p class="plain"><b>In plain words:</b> walk along the graph toward the vertical line \(x = a\) from both sides. If both walks end up at the same height, that height is the limit. What happens exactly on the line \(x = a\) does not matter.</p>
 
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>Why am I telling you this definition that I'm not going to test you on?</q><span class="src">Lecture 06, 0:20:43</span></p>
+<p>The formal epsilon-delta definition he showed in lecture is not tested, and neither are proofs about limits; you need the informal definition above and the ability to compute limits.</p></div>
+
 <p>On the number line, \(x\) can approach \(a\) from the left (through numbers smaller than \(a\)) or from the right (through numbers larger than \(a\)). These give the two <b>one-sided limits</b>:</p>
 \[\lim_{x \to a^-} f(x) \ \text{(from the left)} \qquad \text{and} \qquad \lim_{x \to a^+} f(x) \ \text{(from the right)}.\]
 
 <div class="rule"><div class="rt">When a two-sided limit exists</div>
 <p>\(\displaystyle\lim_{x \to a} f(x)\) exists exactly when both one-sided limits exist and are equal. Then the limit is that common value. The value \(f(a)\) plays no role: it can be different from the limit, or it can fail to exist.</p></div>
 <p class="plain"><b>In plain words:</b> the left walk and the right walk must arrive at the same height. A hole or a misplaced dot at \(x = a\) does not change the limit. A jump does destroy it.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>both of these have to exist, and they have to be the same. They have to equal each other, okay?</q><span class="src">Lecture 06, 0:12:41</span></p>
+<p>To justify that a limit exists at a break point, compute both one-sided limits and say they are equal; if they differ, write that the limit does not exist.</p></div>
 
 <div class="plot" data-f="x==3?1:(x==5?4:((Math.abs(x-3)&lt;0.03||Math.abs(x-5)&lt;0.03)?NaN:(x&lt;3?x+1:(x&lt;5?7-x:x-1))))" data-x="-1,7" data-y="-1,7" data-pts="1,2,(1, 2)|3,4,open circle (3, 4)|3,1,filled dot (3, 1)|5,2,open circle (5, 2)|5,4,filled dot (5, 4)" data-cap="Graph of g for Example 1. Small gaps in the curve stand for open circles. At x = 3 the curve has a hole at height 4 and the actual value is the separate dot at height 1. At x = 5 the curve jumps from height 2 (open) to height 4 (filled)."></div>
 
@@ -55,6 +63,10 @@
 \[\lim_{x \to 8} \ln\left(\sqrt[3]{x} - 1\right) = \ln\left(\sqrt[3]{8} - 1\right) = \ln(2 - 1) = \ln 1 = 0.\]
 <p>The same rules work for limits as \(x \to \infty\) and \(x \to -\infty\).</p>
 
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>that only works if you know a priori that the function that you're looking at is continuous</q><span class="src">Lecture 06, 0:51:44</span></p>
+<p>Plugging in is a valid way to find a limit only where the function is continuous, so when you plug in, add a few words such as "polynomials are continuous" as your reason.</p></div>
+
 <h3>The form 0/0: factor or rationalize, then plug in</h3>
 <p>Always try plugging in first. Three things can happen.</p>
 <table class="t">
@@ -64,6 +76,10 @@
 <tr><td>\(\tfrac{\text{nonzero}}{0}\), like \(\tfrac{6}{0}\)</td><td>The function blows up: a vertical asymptote</td><td>Find the sign from each side. The answer is \(\infty\), \(-\infty\), or "does not exist" if the sides differ</td></tr>
 </table>
 <p class="plain"><b>In plain words:</b> 0/0 is not an answer. It is a message that a common factor is hiding in the top and the bottom. Find it, cancel it, and try again.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>what you can always try to do is to manipulate these expressions algebraically in such a way that the problem goes away.</q><span class="src">Lecture 06, 0:54:26</span></p>
+<p>A \(\tfrac{0}{0}\) result is a signal to factor and cancel or to multiply by the conjugate, and it is never a final answer on its own.</p></div>
 
 <div class="recipe"><div class="rt">How to find a limit as x approaches a number</div><ol>
 <li>Plug in \(x = a\). If you get a number, that is the limit.</li>
@@ -105,10 +121,6 @@
 <p><q>now we don't need to do that nonsense. We have formulas for derivatives, and we're going to use them instead of suffering through the limit definition.</q><span class="src">Lecture 20, 0:27:35</span></p>
 <p>The conjugate trick is how the derivative of \(\sqrt{x}\) comes out of the limit definition; on the final, use derivative formulas unless a question says to use the definition, as Midterm 1 Question 5(b) did.</p></div>
 
-<div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>12.7 on L'Hospital's rule for find the limits of indeterminate forms.</q><span class="src">Lecture 19, 0:04:25</span></p>
-<p>On the final, a 0/0 limit can also be done with L'Hospital's rule from Section 12.7, but factoring and the conjugate still work and are often faster.</p></div>
-
 <h3>Limits at infinity and horizontal asymptotes</h3>
 <p>Now \(x\) does not approach a number. It grows without bound (\(x \to \infty\)) or becomes a huge negative number (\(x \to -\infty\)). If \(f(x)\) settles toward a number \(L\), the line \(y = L\) is a <b>horizontal asymptote</b>.</p>
 <div class="rule"><div class="rt">Basic limits at infinity</div>
@@ -125,12 +137,8 @@
 <p class="plain"><b>In plain words:</b> for huge \(x\), only the highest power on top and the highest power on the bottom matter. Everything else is too small to count.</p>
 
 <div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>see what the limit is for a rational function, as X goes to infinity or minus infinity by just looking at the degrees of the numerator and the denominator.</q><span class="src">Lecture 16, 0:38:18</span></p>
-<p>In curve sketching on the final, you may state the horizontal asymptote from the degrees, but be ready to show the division by the highest power if a question says "find the limit".</p></div>
-
-<div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>X to the fourth minus four X cubed is infinite, whether you go to infinity or minus infinity because X to the fourth wins out.</q><span class="src">Lecture 16, 0:15:46</span></p>
-<p>For a polynomial, the end behavior comes from the highest power alone, and a polynomial never has a horizontal asymptote unless it is a constant.</p></div>
+<p><q>if you're writing out an exam, you can say because of what we saw in class, you should justify it.</q><span class="src">Lecture 06, 1:08:17</span></p>
+<p>On the exam you may cite the degree rule from class, but you must give the reason, and if you have time he wants the division by the highest power of \(x\) in the denominator written out.</p></div>
 
 <div class="ex"><div class="et">Worked example 4</div><p class="p">Find (a) \(\displaystyle\lim_{x \to -\infty} \frac{4x^2 - x}{1 - 2x^2}\), (b) \(\displaystyle\lim_{x \to \infty} \frac{3x + 1}{x^2 + 5}\), (c) \(\displaystyle\lim_{x \to -\infty} \frac{x^3 + 2}{5x^2 - 1}\), (d) \(\displaystyle\lim_{x \to \infty} \left(\sqrt{x^2 + 6x} - x\right)\).</p>
 <p class="spot"><b>How to spot this type:</b> the arrow points to \(\infty\) or \(-\infty\). For a fraction, compare degrees. For a square root minus \(x\), you have "\(\infty - \infty\)", which needs the conjugate.</p>
@@ -150,10 +158,6 @@
 <h3>Infinite limits and vertical asymptotes</h3>
 <p>When \(f(x)\) becomes huge in size (positive or negative) as \(x\) approaches \(a\) from one side, the graph has a <b>vertical asymptote</b> at \(x = a\). We write \(\lim_{x \to a^+} f(x) = \infty\) or \(\lim_{x \to a^-} f(x) = -\infty\) to describe how it blows up. The professor stresses that these limits do not exist as numbers. The \(\infty\) symbol only describes the way they fail to exist.</p>
 <p class="plain"><b>In plain words:</b> at a vertical asymptote the graph shoots up or down along a vertical line. You report which way it goes on each side.</p>
-
-<div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>Then if you have zeros in the denominator, you may or may not have a vertical asymptote that you have to be careful about</q><span class="src">Lecture 16, 0:05:23</span></p>
-<p>A zero of the bottom gives a vertical asymptote only if the top is not also zero there; if both are zero, cancel first, and you may find a hole instead.</p></div>
 
 <div class="recipe"><div class="rt">How to find all asymptotes and holes of a rational function</div><ol>
 <li>Factor the top and the bottom completely.</li>
@@ -185,6 +189,10 @@
 <p>If any one fails, \(f\) is <b>discontinuous</b> at \(a\) (has a discontinuity there).</p></div>
 <p class="plain"><b>In plain words:</b> the point is really there, the graph heads to one height from both sides, and that height is where the point is. Then you can draw through it without lifting your pencil.</p>
 
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>What has to happen is that the limit has to exist and it has to equal F of A, okay?</q><span class="src">Lecture 07, 0:07:40</span></p>
+<p>When a question says to use the definition of continuity, compute \(f(a)\) and the limit separately, then state that the limit exists and equals \(f(a)\).</p></div>
+
 <p>The professor names three kinds of discontinuity.</p>
 <table class="t">
 <tr><th>Type</th><th>What the graph looks like</th><th>What the limits do</th></tr>
@@ -203,20 +211,16 @@
 <p>Polynomials are continuous everywhere. Rational functions are continuous wherever the bottom is not zero. Exponentials \(ka^x\) are continuous everywhere. Logarithms are continuous on \((0, \infty)\). Roots like \(\sqrt{ax + b}\) are continuous wherever \(ax + b \ge 0\). Sums, differences, products, quotients (away from a zero bottom), and compositions of continuous functions are continuous.</p></div>
 <p class="plain"><b>In plain words:</b> every formula you know is continuous except where it is undefined. For a piecewise function, the only other places to check are the points where the formula changes.</p>
 
-<div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>even if it has a number of discontinuities, this can still work as long as the discontinuities are just jump discontinuities</q><span class="src">Lecture 22, 0:53:04</span></p>
-<p>Here "this" is the definite integral as a limit of Riemann sums: a function with finitely many jump discontinuities can still be integrated, so the jump type matters again in Chapter 7.</p></div>
-
-<div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>It's really important that you check that the three conditions are met. The function has to be continuous</q><span class="src">Lecture 17, 0:08:51</span></p>
-<p>This was about the extreme value theorem and the closed interval method: before using it on the final, say that the function is continuous on the closed interval.</p></div>
-
 <div class="recipe"><div class="rt">How to decide where a piecewise function is continuous</div><ol>
 <li>Say why each piece is continuous on its own interval (polynomial, root defined there, and so on).</li>
 <li>At each point \(a\) where the formula changes, compute \(f(a)\) using the piece whose condition includes \(a\) (look for \(\le\) or \(\ge\)).</li>
 <li>Compute \(\lim_{x \to a^-} f(x)\) with the left piece and \(\lim_{x \to a^+} f(x)\) with the right piece.</li>
 <li>If all three numbers agree, \(f\) is continuous at \(a\). If not, name the condition that fails and the type of discontinuity.</li>
 </ol></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>That means that the only possible discontinuities are the places where the formula changes.</q><span class="src">Lecture 07, 0:35:25</span></p>
+<p>For a piecewise function, check only the break points (plus any point where a piece is undefined), and say why each piece is continuous on its own interval.</p></div>
 
 <div class="say"><b>What to write on the exam.</b> "\(f(1) = 2\). \(\lim_{x \to 1^-} f(x) = 2\) and \(\lim_{x \to 1^+} f(x) = 2\), so \(\lim_{x \to 1} f(x) = 2 = f(1)\). Therefore \(f\) is continuous at \(x = 1\)." For a discontinuity: "the one-sided limits are 3 and 4, so \(\lim_{x \to 6} f(x)\) does not exist and \(f\) is not continuous at \(x = 6\) (jump discontinuity)." Name all three conditions; a bare "yes" earns little.</div>
 
@@ -243,6 +247,10 @@
 <div class="rule"><div class="rt">Intermediate Value Theorem (IVT)</div>
 <p>Suppose \(f\) is continuous on the closed interval \([a, b]\) and \(d\) is a number strictly between \(f(a)\) and \(f(b)\). Then there is at least one number \(c\) in \((a, b)\) with \(f(c) = d\). In particular, if \(f(a)\) and \(f(b)\) have opposite signs, \(f\) has a zero somewhere in \((a, b)\).</p></div>
 <p class="plain"><b>In plain words:</b> a graph you draw without lifting your pencil cannot get from below the \(x\)-axis to above it without crossing it.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>So this only applies if the function is continuous, and the interval in question is closed.</q><span class="src">Lecture 07, 0:55:05</span></p>
+<p>When you use the IVT, write that \(f\) is continuous on the closed interval \([a, b]\) before you point to the sign change.</p></div>
 
 <div class="said"><div class="rt">What Professor Gomez said</div>
 <p><q>you have that the function is always positive or negative. As we have discussed because of the intermediate value theorem.</q><span class="src">Lecture 16, 0:04:58</span></p>

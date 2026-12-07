@@ -41,6 +41,10 @@
 
 <div class="trap"><b>Common mistake.</b> Plugging \(h = 0\) straight into \(\dfrac{f(a + h) - f(a)}{h}\). That always gives \(\dfrac{0}{0}\), which is not an answer. You must simplify until the \(h\) in the denominator cancels, and only then let \(h \to 0\).</div>
 
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>it is very often almost always the case that when you're looking at limits to find derivatives, you're going to have an expression that looks like 0/0.</q><span class="src">Lecture 08, 0:33:40</span></p>
+<p>Getting \(\tfrac{0}{0}\) at the start of a limit-definition problem is expected and earns nothing by itself; the points are for the algebra that cancels \(h\).</p></div>
+
 <h3>Section 3.4: The derivative</h3>
 <div class="rule"><div class="rt">The derivative at a point</div>
 <p>The derivative of \(f\) at \(x = a\) is</p>
@@ -58,10 +62,6 @@
 \[y - f(a) = f'(a)(x - a).\]</div>
 <p class="plain"><b>In plain words:</b> you need one point and one slope. The point is \((a, f(a))\). The slope is the derivative at \(a\).</p>
 <p>If you solve for \(y\) you get \(L(x) = f(a) + f'(a)(x - a)\). This is the <b>linear approximation</b> to \(f\) at \(a\). Near \(x = a\) the tangent line hugs the graph, so \(f(x) \approx L(x)\) for \(x\) close to \(a\). The approximation gets worse the farther \(x\) is from \(a\).</p>
-
-<div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>I'm never gonna give you something where the point is not really on the curve, which would be a bad problem.</q><span class="src">Lecture 26 (review), 1:07:04</span></p>
-<p>On his exams the point in a tangent line question is on the curve. Still, plugging it in takes five seconds and catches a misread number.</p></div>
 
 <div class="rule"><div class="rt">The derivative as a function</div>
 <p>Replace the fixed number \(a\) by the variable \(x\):</p>
@@ -146,6 +146,10 @@
 \[\lim_{h \to 0} \left[f(a + h) - f(a)\right] = \lim_{h \to 0} \left[\frac{f(a + h) - f(a)}{h} \cdot h\right] = f'(a) \cdot 0 = 0,\]
 <p>so \(f(a + h) \to f(a)\), which says \(\displaystyle\lim_{x \to a} f(x) = f(a)\). That is continuity.</p>
 
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>I'm not going to ask you for proofs in exams.</q><span class="src">Lecture 08, 0:58:37</span></p>
+<p>The proof above is for understanding only; what you must know is the theorem itself and that its reverse is false (continuous does not mean differentiable).</p></div>
+
 <div class="recipe"><div class="rt">How to decide if a piecewise function is differentiable at the break point \(a\)</div><ol>
 <li>Check continuity first: compute \(f(a)\), the left-hand limit, and the right-hand limit. If they are not all equal, stop: \(f\) is not continuous, so it is not differentiable.</li>
 <li>Compute the left-hand limit of the difference quotient, \(\displaystyle\lim_{h \to 0^-} \frac{f(a + h) - f(a)}{h}\). Here \(a + h \lt a\), so use the formula for the left piece in \(f(a + h)\).</li>
@@ -184,6 +188,10 @@
 </table>
 <p class="plain"><b>In plain words:</b> the height of \(f'\) is the steepness of \(f\). Uphill means positive, downhill means negative, flat means zero. The height of \(f\) itself does not matter.</p>
 
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>the slope of that tangent is the value of the derivative.</q><span class="src">Lecture 09, 0:41:26</span></p>
+<p>He opened the graphing lecture by saying he would repeat this "many, many times": every graph question in this section is answered by reading slopes of \(f\) as heights of \(f'\).</p></div>
+
 <div class="recipe"><div class="rt">How to sketch \(f'\) from the graph of \(f\)</div><ol>
 <li>Mark every \(x\) where \(f\) has a horizontal tangent. Put a point on the \(x\)-axis there for \(f'\).</li>
 <li>Mark every \(x\) where \(f\) has a corner, a break, or a vertical tangent. \(f'\) does not exist there; draw a dashed vertical line.</li>
@@ -191,6 +199,10 @@
 <li>Decide if the slopes are getting steeper or flatter as you move right. Make \(f'\) rise or fall to match. Where \(f\) is steepest, \(f'\) has its peak or valley.</li>
 <li>Straight pieces of \(f\) become flat pieces of \(f'\) at the height of their slope.</li>
 </ol></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>Those are the important features that you can and you should have in your graph.</q><span class="src">Lecture 09, 0:31:33</span></p>
+<p>A sketch of \(f'\) is graded on its features (where it is zero, positive, negative, rising, falling, or undefined), not on exact heights, so get every one of those right.</p></div>
 
 <div class="ex"><div class="et">Worked example 6 (from \(f\) to \(f'\))</div><p class="p">The graph of \(f\) is shown. It has a peak at \(x = -1\), a valley at \(x = 1\), and is steepest going down at \(x = 0\). Sketch the graph of \(f'\).</p>
 <div class="plot" data-f="x**3-3*x" data-x="-2.5,2.5" data-y="-5,5" data-cap="Graph of f"></div>
@@ -224,12 +236,8 @@
 <p>Expect one of the two directions on the final: graph of \(f\) to sketch of \(f'\), or graph of \(f'\) to sketch of \(f\). He said he would not hand you \(f''\).</p></div>
 
 <div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>You don't know exactly the values, but you should have the correct general shape.</q><span class="src">Lecture 26 (review), 0:50:34</span></p>
-<p>Points come from the right intervals of increase and decrease, the right bending, and the extrema and inflection points at the right \(x\)-values, not from exact heights.</p></div>
-
-<div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>F of 0 is negative 2. That means that your function goes through this point</q><span class="src">Lecture 26 (review), 0:50:40</span></p>
-<p>Start your sketch by plotting the given point. Everything else is shape.</p></div>
+<p><q>The first thing you have to do is just anchor that point.</q><span class="src">Lecture 09, 1:04:08</span></p>
+<p>Shifting \(f\) up or down does not change \(f'\), so the given value such as \(f(0)\) is the only thing that fixes the height of your sketch: plot it first.</p></div>
 
 <div class="recipe"><div class="rt">How to sketch \(f\) from the graph of \(f'\)</div><ol>
 <li>Mark the zeros of \(f'\) on the \(x\)-axis. Note whether \(f'\) crosses or only touches at each one.</li>
@@ -256,15 +264,6 @@
 <div class="said"><div class="rt">What Professor Gomez said</div>
 <p><q>tell me where the function F is increasing and tell me where it's concave up without giving me any graph.</q><span class="src">Lecture 26 (review), 0:56:43</span></p>
 <p>A short-answer version is fair game: from the graph of \(f'\), list the intervals in words, with no sketch at all.</p></div>
-
-<div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>it goes from positive to positive again</q><span class="src">Lecture 26 (review), 0:55:48</span></p>
-<p>On the Fall 2025 final, \(f'\) touched zero without changing sign. That gives a horizontal tangent but no local max or min. Check for this every time \(f'\) touches the axis.</p></div>
-
-<div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>Make sure that you can do this because if you understand this stuff, then you're in great shape</q><span class="src">Lecture 26 (review), 0:57:42</span></p>
-<p>He called this graphing question "not a very easy problem." Practice it until the two rows (sign and uphill or downhill) are automatic.</p></div>
-
 <div class="trap"><b>Common mistake.</b> Reading the graph of \(f'\) as if it were \(f\). When \(f'\) has a peak, \(f\) does not have a peak there; \(f\) has an inflection point. The peaks and valleys of \(f\) are where \(f'\) crosses zero.</div>
 <div class="trap"><b>Common mistake.</b> Thinking that "\(f\) is positive" means "\(f'\) is positive." The height of \(f\) has nothing to do with the sign of \(f'\). A function can be above the axis and falling.</div>
 <div class="trap"><b>Common mistake.</b> Forgetting to mark where \(f'\) does not exist. If \(f\) has a corner, draw an open gap or open circles in \(f'\) at that \(x\).</div>

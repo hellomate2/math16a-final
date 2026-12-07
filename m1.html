@@ -61,10 +61,6 @@ Check with the other point: \(-2(4) - 4 = -12\), which matches.</li>
      data-cap="The line y = -2x - 4 through the two given points, and the perpendicular line y = x/2 through (2, 1)."></div>
 <p class="final">Answer: (a) \(m = -2\), \(y = -2x - 4\). (b) \(x\)-intercept \(-2\), \(y\)-intercept \(-4\). (c) \(y = \tfrac{1}{2}x\). (d) \(y = -2x + 7\).</p></div>
 
-<div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>So you have two points on this linear function, so you know the linear function.</q><span class="src">Lecture 19, 0:48:20</span></p>
-<p>When a word problem says a demand or cost is linear and gives two data points, your first move is the slope formula and point-slope form, even inside a calculus problem.</p></div>
-
 <div class="trap"><b>Common mistake.</b> Subtracting in different orders on top and bottom, for example \(\dfrac{-12 - 2}{-3 - 4}\). That gives \(+2\) instead of \(-2\). Whatever point you start with on top, start with the same point on the bottom.</div>
 <div class="trap"><b>Common mistake.</b> Forgetting the sign when a coordinate is negative: \(x - (-3)\) is \(x + 3\), not \(x - 3\).</div>
 <div class="trap"><b>Common mistake.</b> For a perpendicular line, flipping the slope but keeping its sign. For slope \(-2\), the perpendicular slope is \(\tfrac{1}{2}\), not \(-\tfrac{1}{2}\). You need both moves: flip it and change its sign.</div>
@@ -80,6 +76,10 @@ Check with the other point: \(-2(4) - 4 = -12\), which matches.</li>
 <p>The <b>break-even quantity</b> is the \(x\) where revenue equals cost, which is the same as profit equal to zero: \(R(x) = C(x) \Longleftrightarrow P(x) = 0\).</p></div>
 <p class="plain"><b>In plain words:</b> each unit brings in the price and costs the marginal cost, so each unit earns you the difference. You start in a hole the size of the fixed cost, and you break even when the per-unit earnings have filled that hole.</p>
 <p>One fact the professor's exam question used: since \(P(x) = (p - m)x - b\), the profit when nothing is sold is \(P(0) = -b\). So <b>the profit line has \(y\)-intercept equal to minus the fixed cost</b>. If the marginal cost is bigger than the price, the profit line slopes down and the company should not make the product.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>if your marginal cost is larger than the unit price, then you shouldn't bother making this if your objective is to make money.</q><span class="src">Lecture 01, 0:58:06</span></p>
+<p>If a problem gives a marginal cost above the selling price, the marginal profit is negative and there is no break-even point, so say that instead of solving for one.</p></div>
 
 <div class="ex"><div class="et">Worked example 2</div><p class="p">A company sells phone cases for $9 each. Its cost function is linear, with a fixed cost of $240. The break-even quantity is 60 cases. (a) Find the marginal profit. (b) Find the marginal cost and the cost function. (c) Find the profit from selling 100 cases. (d) How many cases must be sold to make a profit of $400?</p>
 <p class="spot"><b>How to spot this type:</b> the problem gives a fixed cost and a break-even quantity and asks for "the marginal profit (the slope of the profit function)." Write the profit line with intercept \(-\)(fixed cost) and use \(P(\text{break-even}) = 0\).</p>
@@ -146,8 +146,8 @@ Producers offer 60 units but buyers want only 30. Supply exceeds demand by \(60 
 <p class="plain"><b>In plain words:</b> the domain is every \(x\) you are allowed to plug in. Throw out anything that divides by zero, anything that takes the square root of a negative, and anything that is silly in the story.</p>
 
 <div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>First of all, the domain is, the only thing that makes sense is to have positive dimensions here, so W has to be a positive number, okay?</q><span class="src">Lecture 26, 0:30:12</span></p>
-<p>In an optimization problem on the final, state the domain from the context (for example \(w \gt 0\)) before you differentiate.</p></div>
+<p><q>If it's a problem in context, then the inputs and the outputs actually have to have meaning.</q><span class="src">Lecture 02, 0:14:22</span></p>
+<p>In a word problem or an optimization problem on the final, state the domain the story allows (for example \(w \gt 0\) for a length or \(q \ge 0\) for a quantity) before you solve anything.</p></div>
 
 <div class="rule"><div class="rt">Vertical line test, even and odd</div>
 <p>A graph is the graph of a function exactly when every vertical line crosses it at most once (one input, one output).</p>
@@ -196,15 +196,15 @@ So \(x \neq 0\) and \(x \neq 4\).</li>
 \[\begin{aligned} f(x) &= 3\big(x^2 - 10x\big) + 76 \\ &= 3\big(x^2 - 10x + 25 - 25\big) + 76 \\ &= 3(x - 5)^2 - 75 + 76 \\ &= 3(x - 5)^2 + 1 \end{aligned}\]
 <p>The vertex is \((5, 1)\). Since \(a = 3 \gt 0\), the parabola opens up, and its lowest height is 1, so it never touches the \(x\)-axis: there are no zeros. The discriminant agrees: \((-30)^2 - 4(3)(76) = 900 - 912 = -12 \lt 0\).</p>
 
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>Nobody remembers these things because it's very easy to complete the square.</q><span class="src">Lecture 02, 1:03:02</span></p>
+<p>You do not need the general formula for the height \(k\) of the vertex: complete the square with the actual numbers, as above, or find \(x = -\tfrac{b}{2a}\) and plug it back in.</p></div>
+
 <div class="rule"><div class="rt">Moving graphs around</div>
 <p>\(f(x) + k\): shift up \(k\) (down if \(k \lt 0\)). \(\quad f(x - h)\): shift right \(h\) (left if \(h \lt 0\)).</p>
 <p>\(-f(x)\): reflect across the \(x\)-axis. \(\quad f(-x)\): reflect across the \(y\)-axis.</p>
 <p>\(a f(x)\) with \(a \gt 1\): vertical stretch. With \(0 \lt a \lt 1\): vertical compression.</p></div>
 <p class="plain"><b>In plain words:</b> changes outside the function move the graph up and down; changes inside move it left and right, in the direction opposite to the sign you see.</p>
-
-<div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>Now, at this point, you don't really need calculus because you know exactly what kind of function this is. This is a parabola</q><span class="src">Lecture 17, 0:39:41</span></p>
-<p>When an optimization problem reduces to a quadratic, the vertex formula \(-\tfrac{b}{2a}\) gives the answer at once, and it is a good check on your calculus.</p></div>
 
 <div class="ex"><div class="et">Worked example 5</div><p class="p">The demand for a gadget is \(p = 80 - 2q\) dollars, where \(q\) is the number sold, and the cost of making \(q\) gadgets is \(C(q) = 20q + 250\). (a) Find the revenue and profit functions. (b) Find the quantity and price that maximize revenue, and the maximum revenue. (c) Find the break-even quantities. (d) Find the quantity and price that maximize profit, and the maximum profit.</p>
 <p class="spot"><b>How to spot this type:</b> a linear demand times the quantity gives a revenue with a \(q^2\) term. "Maximum revenue" or "maximum profit" for a quadratic means the vertex. "Break-even" means set profit equal to 0 and factor.</p>
@@ -230,14 +230,6 @@ As a check, completing the square gives \(P(q) = -2(q - 15)^2 + 200\), whose ver
      data-pts="5,0,break-even (5, 0)|25,0,break-even (25, 0)|15,200,max profit (15, 200)"
      data-cap="Profit P(q) = -2q^2 + 60q - 250. It is positive between the break-even quantities 5 and 25 and peaks at q = 15."></div>
 <p class="final">Answer: (a) \(R(q) = 80q - 2q^2\), \(P(q) = -2q^2 + 60q - 250\). (b) 20 gadgets at $40, maximum revenue $800. (c) 5 and 25 gadgets. (d) 15 gadgets at $50, maximum profit $200.</p></div>
-
-<div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>You know, this is a frowny parabola because it has a negative coefficient</q><span class="src">Lecture 18, 0:44:31</span></p>
-<p>Say why the vertex is a maximum: the coefficient of the squared term is negative, so the parabola opens down.</p></div>
-
-<div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>I recommend trying to factor if you see an easy factorization because that's easier than the quadratic formula.</q><span class="src">Lecture 26, 0:59:59</span></p>
-<p>Look for two numbers with the right product and sum first, and keep the quadratic formula as the backup.</p></div>
 
 <div class="said"><div class="rt">What Professor Gomez said</div>
 <p><q>And so you either get Q equals -30, which makes absolutely zero sense. You're gonna have a negative quantity, right?</q><span class="src">Lecture 24, 0:56:10</span></p>
@@ -269,6 +261,10 @@ As a check, completing the square gives \(P(q) = -2(q - 15)^2 + 200\), whose ver
 <p>A rational function has at most one horizontal asymptote. Its graph can cross a horizontal asymptote, but it never crosses a vertical one.</p></div>
 <p class="plain"><b>In plain words:</b> a zero of the bottom is either a wall the graph shoots up or down along (vertical asymptote), or, if the same factor cancels with the top, a single missing point (hole). The horizontal asymptote is the height the graph settles to far left and far right.</p>
 
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>it doesn't follow that this is going to give you a vertical asymptote. There will be an asymptote if the numerator is not zero.</q><span class="src">Lecture 03, 0:35:41</span></p>
+<p>Before you call \(x = c\) a vertical asymptote, check that the numerator is not also zero there; if it is, factor and cancel, and you may find a hole instead.</p></div>
+
 <div class="ex"><div class="et">Worked example 6</div><p class="p">Let \(f(x) = \dfrac{2x^2 - 8}{x^2 - x - 2}\). Find the domain, any holes, the vertical and horizontal asymptotes, the intercepts, and the behavior of \(f\) on each side of the vertical asymptote. Sketch the graph.</p>
 <p class="spot"><b>How to spot this type:</b> a fraction of polynomials with the words "asymptotes," "holes," or "sketch." Factor everything before you decide anything.</p>
 <ol class="steps">
@@ -296,6 +292,10 @@ The domain is all real numbers except 2 and \(-1\).</li>
 <div class="trap"><b>Common mistake.</b> Calling every zero of the denominator a vertical asymptote. Above, \(x = 2\) makes the denominator 0 but is a hole, because the factor cancels.</div>
 <div class="trap"><b>Common mistake.</b> Finding the domain from the simplified formula. The simplified formula \(\tfrac{2(x + 2)}{x + 1}\) is defined at \(x = 2\), but the original function is not.</div>
 
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>you are never allowed to divide by zero. Even if the numerator is also zero, 0/0 is also a non number.</q><span class="src">Lecture 02, 0:34:26</span></p>
+<p>Take the domain from the original formula, before canceling: a value that gives \(\tfrac{0}{0}\) is still excluded, which is exactly why the graph has a hole there.</p></div>
+
 <h2>Section 2.4: Exponential functions</h2>
 <div class="rule"><div class="rt">Laws of exponents</div>
 <p>For \(a, b \gt 0\) and any real \(x, y\):</p>
@@ -304,6 +304,10 @@ The domain is all real numbers except 2 and \(-1\).</li>
 <p class="plain"><b>In plain words:</b> multiplying same bases adds exponents, dividing subtracts them, and a power of a power multiplies them. A negative exponent means "one over." A fractional exponent \(\tfrac{m}{n}\) means "take the \(n\)th root, then raise to the \(m\)th power."</p>
 <p>For example, \(\left(\tfrac{3}{5}\right)^{-2} = \left(\tfrac{5}{3}\right)^2 = \tfrac{25}{9}\), \(8^{1/3} = 2\), \(\left(\tfrac{1}{16}\right)^{1/4} = \tfrac{1}{2}\), and \(27^{2/3} = \left(27^{1/3}\right)^2 = 3^2 = 9\). On the final you use these laws constantly to rewrite things like \(\dfrac{1}{x\sqrt{x}}\) as \(x^{-3/2}\) before you differentiate or integrate.</p>
 
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>I'm never going to ask you about a negative base. That makes it easier.</q><span class="src">Lecture 03, 0:53:23</span></p>
+<p>Exponent and root questions use positive bases only, so you will not be asked about something like \((-8)^{2/3}\).</p></div>
+
 <div class="rule"><div class="rt">Exponential functions</div>
 <p>An <b>exponential function</b> is \(f(x) = k a^x\) with \(k \neq 0\), \(a \gt 0\), and \(a \neq 1\). For \(f(x) = a^x\): the domain is all real numbers, the range is \((0, \infty)\), and \(f(0) = 1\).</p>
 <ul><li>If \(a \gt 1\), \(a^x\) is increasing, \(\lim_{x \to \infty} a^x = \infty\), and \(\lim_{x \to -\infty} a^x = 0\).</li>
@@ -311,6 +315,10 @@ The domain is all real numbers except 2 and \(-1\).</li>
 <p>Since \(a^x\) is always increasing or always decreasing, it never repeats an output (it is <b>one-to-one</b>). So</p>
 \[a^{x_1} = a^{x_2} \quad \Longrightarrow \quad x_1 = x_2.\]</div>
 <p class="plain"><b>In plain words:</b> if you can write both sides of an equation as the same base raised to some power, the powers must be equal. That turns an exponential equation into an ordinary one.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>the deal is that you need to have the same base in order to make this conclusion.</q><span class="src">Lecture 03, 1:08:19</span></p>
+<p>Rewrite both sides as powers of one base before you set the exponents equal; with two different bases that step is not allowed.</p></div>
 
 <div class="rule"><div class="rt">Compound interest</div>
 <p>A principal \(P\) invested at yearly rate \(r\) (as a decimal), compounded \(m\) times per year, grows after \(t\) years to</p>
