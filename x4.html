@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock Final B | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Mock</p><h1>Mock Final B</h1><p class="sub">10 questions, 10 points each, two hours, no calculator.</p><div class="toc"><a href="#learn">Lesson</a><a href="#L1">The exam</a></div><section id="learn"><h2>How to take Mock Final B</h2>
+<p>Set a timer for two hours, put away your notes, phone, and calculator, and work all 10 questions on paper the way you will in Wheeler 150, doing the questions that feel easy first and coming back to the rest. When the timer ends, stop writing, then open each "Show full solution" and grade your work line by line against it. Each question is worth 10 points, and the "Partial credit" line under each solution shows how the 10 points would split, as an estimate built from how Professor Gomez described grading the Fall 2025 final in the December 3 review, so add up your score out of 100.</p>
+</section>
+<section id="L1"><div class="lvl"><h2>The exam</h2><span>Set a two hour timer. Closed book, no calculator.</span></div><div class="q" id="x4-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the derivative of the function \[F(x) = \int_1^{x^3}\frac{1}{1+t^4}\,dt + \cos^2(5x).\]</div>
+<details class="hint"><summary>Hint</summary><div>For the integral, use the Fundamental Theorem of Calculus Part 1: plug the upper limit into \(\tfrac{1}{1+t^4}\), then multiply by the derivative of the upper limit. For \(\cos^2(5x) = [\cos(5x)]^2\), use the chain rule twice.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Split the derivative into the two terms. \[F'(x) = \frac{d}{dx}\left[\int_1^{x^3}\frac{1}{1+t^4}\,dt\right] + \frac{d}{dx}\big[\cos^2(5x)\big].\]</li>
+<li>First term. Let \(G(u) = \int_1^{u}\frac{1}{1+t^4}\,dt\). By FTC 1, \(G'(u) = \dfrac{1}{1+u^4}\). Our term is \(G(x^3)\), so by the chain rule its derivative is \(G'(x^3)\cdot 3x^2\). \[\frac{d}{dx}\left[\int_1^{x^3}\frac{1}{1+t^4}\,dt\right] = \frac{1}{1+(x^3)^4}\cdot 3x^2 = \frac{3x^2}{1+x^{12}}.\]</li>
+<li>Second term. Write \(\cos^2(5x) = [\cos(5x)]^2\). The outer layer is a square, then a cosine, then \(5x\). \[\begin{aligned}\frac{d}{dx}\big[\cos(5x)\big]^2 &= 2\cos(5x)\cdot\frac{d}{dx}\big[\cos(5x)\big]\\ &= 2\cos(5x)\cdot\big(-\sin(5x)\big)\cdot 5\\ &= -10\sin(5x)\cos(5x).\end{aligned}\]</li>
+<li>Add the two results. \[F'(x) = \frac{3x^2}{1+x^{12}} - 10\sin(5x)\cos(5x).\]</li>
+</ol><p class="final">Answer: \(F'(x) = \dfrac{3x^2}{1+x^{12}} - 10\sin(5x)\cos(5x)\)</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(\dfrac{1}{1+x^{12}}\) without the factor \(3x^2\) from the upper limit, or trying to compute the integral first (it cannot be done with our methods, and it is not needed).</p>
+<p class="plain"><b>Partial credit:</b> About 6 points for the integral term (3 for using FTC 1, 3 for the chain-rule factor \(3x^2\)) and 4 for \(\cos^2(5x)\) (2 for each chain-rule layer).</p></div></details></div>
+
+<div class="q" id="x4-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the indefinite integral \[\int\left(e^{\tan x}\sec^2 x + \frac{x+1}{x^2+2x+5} + \frac{1}{x\ln x}\right)dx.\]</div>
+<details class="hint"><summary>Hint</summary><div>Split it into three integrals. Good choices for \(u\) are \(\tan x\), the denominator \(x^2+2x+5\), and \(\ln x\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Split the integral into three integrals. \[\int e^{\tan x}\sec^2 x\,dx + \int\frac{x+1}{x^2+2x+5}\,dx + \int\frac{1}{x\ln x}\,dx.\]</li>
+<li>First integral. Let \(u = \tan x\). Then \(du = \sec^2 x\,dx\). \[\int e^{\tan x}\sec^2 x\,dx = \int e^u\,du = e^u + C_1 = e^{\tan x} + C_1.\]</li>
+<li>Second integral. Let \(u = x^2 + 2x + 5\). Then \(du = (2x + 2)\,dx = 2(x+1)\,dx\), so \((x+1)\,dx = \tfrac12\,du\). \[\int\frac{x+1}{x^2+2x+5}\,dx = \int\frac1u\cdot\tfrac12\,du = \tfrac12\ln|u| + C_2 = \tfrac12\ln(x^2+2x+5) + C_2.\] The absolute value can be dropped because \(x^2 + 2x + 5 = (x+1)^2 + 4\) is always positive.</li>
+<li>Third integral. Rewrite it as \(\displaystyle\int\frac{1}{\ln x}\cdot\frac1x\,dx\). Let \(u = \ln x\). Then \(du = \tfrac1x\,dx\). \[\int\frac{1}{x\ln x}\,dx = \int\frac1u\,du = \ln|u| + C_3 = \ln|\ln x| + C_3.\] Keep the absolute value here, because \(\ln x\) is negative for \(0 \lt x \lt 1\).</li>
+<li>Add the three answers and combine the constants. \[e^{\tan x} + \tfrac12\ln(x^2+2x+5) + \ln|\ln x| + C.\]</li>
+<li>Check by differentiating. \(\tfrac{d}{dx}e^{\tan x} = e^{\tan x}\sec^2 x\). \(\tfrac{d}{dx}\tfrac12\ln(x^2+2x+5) = \tfrac12\cdot\tfrac{2x+2}{x^2+2x+5} = \tfrac{x+1}{x^2+2x+5}\). \(\tfrac{d}{dx}\ln|\ln x| = \tfrac{1}{\ln x}\cdot\tfrac1x\). All three match.</li>
+</ol><p class="final">Answer: \(e^{\tan x} + \tfrac12\ln(x^2+2x+5) + \ln|\ln x| + C\)</p>
+<p class="wrong"><b>Where students lose points:</b> Missing the \(\tfrac12\) in the middle piece, and on the third piece trying \(u = x\ln x\) (its derivative is \(\ln x + 1\), which is not in the integrand) instead of \(u = \ln x\).</p>
+<p class="plain"><b>Partial credit:</b> About 3 points for each of the three pieces (the substitution and \(du\) is most of each), and 1 point for an answer in terms of \(x\) with \(+C\).</p></div></details></div>
+
+<div class="q" id="x4-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the absolute maximum and absolute minimum values of \(f(x) = (x^2 - 3)e^x\) on the interval \([-4, 2]\).</div>
+<details class="hint"><summary>Hint</summary><div>Use the product rule, then factor out \(e^x\). Compare the values at the critical numbers and at both endpoints, using \(e \gt 2\) to compare without a calculator.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Differentiate with the product rule. Let \(u = x^2 - 3\), \(v = e^x\), \(u' = 2x\), \(v' = e^x\). \[\begin{aligned} f'(x) &= 2x\,e^x + (x^2 - 3)e^x\\ &= e^x(x^2 + 2x - 3)\\ &= e^x(x + 3)(x - 1).\end{aligned}\]</li>
+<li>Find the critical numbers. \(e^x\) is never 0, so \(f'(x) = 0\) only when \(x = -3\) or \(x = 1\). \(f'\) exists everywhere. Both \(-3\) and \(1\) lie in \([-4, 2]\), so we keep both.</li>
+<li>Evaluate \(f\) at the critical numbers and at the endpoints.
+<table class="t"><tr><th>\(x\)</th><th>\(f(x) = (x^2 - 3)e^x\)</th></tr>
+<tr><td>\(-4\) (endpoint)</td><td>\((16 - 3)e^{-4} = 13e^{-4}\)</td></tr>
+<tr><td>\(-3\) (critical)</td><td>\((9 - 3)e^{-3} = 6e^{-3}\)</td></tr>
+<tr><td>\(1\) (critical)</td><td>\((1 - 3)e^{1} = -2e\)</td></tr>
+<tr><td>\(2\) (endpoint)</td><td>\((4 - 3)e^{2} = e^2\)</td></tr></table></li>
+<li>Compare without a calculator. Only \(-2e\) is negative, so it is the smallest. For the largest: since \(e \gt 2\), we have \(e^4 \gt 16\) and \(e^3 \gt 8\), so \[13e^{-4} = \frac{13}{e^4} \lt \frac{13}{16} \lt 1, \qquad 6e^{-3} = \frac{6}{e^3} \lt \frac{6}{8} \lt 1,\] while \(e^2 \gt 4 \gt 1\). So \(e^2\) is the largest.</li>
+</ol><p class="final">Answer: The absolute maximum value is \(e^2\), at \(x = 2\). The absolute minimum value is \(-2e\), at \(x = 1\).</p>
+<p class="wrong"><b>Where students lose points:</b> Forgetting the endpoints (the maximum here is at an endpoint), and dropping \(e^x\) when it is factored out so the values in the table come out wrong.</p>
+<p class="plain"><b>Partial credit:</b> About 3 points for the derivative, 2 for the critical numbers, 3 for evaluating \(f\) at all four points, and 2 for correctly naming the maximum and minimum values.</p></div></details></div>
+
+<div class="q" id="x4-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \[\int_0^{\pi/4}\frac{\sec^2 x}{(1+\tan x)^3}\,dx.\]</div>
+<details class="hint"><summary>Hint</summary><div>Let \(u = 1 + \tan x\). Its derivative is sitting in the numerator. Remember \(\tan\tfrac{\pi}{4} = 1\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Choose the substitution. Let \(u = 1 + \tan x\). Then \(du = \sec^2 x\,dx\).</li>
+<li>Change the limits of integration. When \(x = 0\), \(u = 1 + \tan 0 = 1\). When \(x = \tfrac{\pi}{4}\), \(u = 1 + \tan\tfrac{\pi}{4} = 1 + 1 = 2\).</li>
+<li>Rewrite the integral in terms of \(u\). \[\int_0^{\pi/4}\frac{\sec^2 x}{(1+\tan x)^3}\,dx = \int_1^2\frac{du}{u^3} = \int_1^2 u^{-3}\,du.\]</li>
+<li>Find an antiderivative with the power rule. \[\int u^{-3}\,du = \frac{u^{-2}}{-2} = -\frac{1}{2u^2}.\]</li>
+<li>Evaluate with the Fundamental Theorem of Calculus. \[\begin{aligned}\Big[-\frac{1}{2u^2}\Big]_1^2 &= -\frac{1}{2(4)} - \Big(-\frac{1}{2(1)}\Big)\\ &= -\frac18 + \frac12 = -\frac18 + \frac48 = \frac38.\end{aligned}\]</li>
+</ol><p class="final">Answer: \(\tfrac38\)</p>
+<p class="wrong"><b>Where students lose points:</b> Integrating \(u^{-3}\) as \(\tfrac{u^{-4}}{-4}\) (going the wrong way with the power rule), and plugging the old limits \(0\) and \(\tfrac{\pi}{4}\) into a function of \(u\).</p>
+<p class="plain"><b>Partial credit:</b> In the review he said the substitution step is by far the most important thing on this type. Expect about 5 points for the substitution and \(du\), 2 for the new limits, 2 for the antiderivative and evaluation, and 1 for simplifying to \(\tfrac38\).</p></div></details></div>
+
+<div class="q" id="x4-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Sketch the graph of \(f(x) = \dfrac{4x}{x^2 + 4}\). Find the intervals where \(f\) is increasing or decreasing, the intervals where it is concave up or down, and any asymptotes, and label all local extrema and inflection points.</div>
+<details class="hint"><summary>Hint</summary><div>Use the quotient rule for \(f'\) and factor its numerator. For \(f''\), write \(f'\) as (numerator)\(\cdot(x^2+4)^{-2}\), use the product rule, and factor out \((x^2+4)^{-3}\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Domain and asymptotes. The denominator \(x^2 + 4\) is never 0, so the domain is all real numbers and there is no vertical asymptote. The degree of the top (1) is less than the degree of the bottom (2), so \(\lim_{x\to\pm\infty} f(x) = 0\), and \(y = 0\) is a horizontal asymptote. Also \(f(0) = 0\), so the graph passes through the origin.</li>
+<li>First derivative by the quotient rule, with top \(4x\) (derivative 4) and bottom \(x^2 + 4\) (derivative \(2x\)). \[\begin{aligned} f'(x) &= \frac{4(x^2+4) - 4x(2x)}{(x^2+4)^2}\\ &= \frac{4x^2 + 16 - 8x^2}{(x^2+4)^2}\\ &= \frac{16 - 4x^2}{(x^2+4)^2} = \frac{4(2 - x)(2 + x)}{(x^2+4)^2}.\end{aligned}\]</li>
+<li>Sign chart for \(f'\). The bottom is always positive, so the sign comes from \(4(2-x)(2+x)\), which is 0 at \(x = \pm 2\).
+<table class="t"><tr><th>Interval</th><th>\((-\infty,-2)\)</th><th>\((-2,2)\)</th><th>\((2,\infty)\)</th></tr>
+<tr><td>Test value</td><td>\(f'(-3) = \tfrac{-20}{169}\)</td><td>\(f'(0) = 1\)</td><td>\(f'(3) = \tfrac{-20}{169}\)</td></tr>
+<tr><td>\(f\) is</td><td>decreasing</td><td>increasing</td><td>decreasing</td></tr></table>
+So \(f\) has a local minimum at \(x = -2\) with \(f(-2) = \tfrac{-8}{8} = -1\), and a local maximum at \(x = 2\) with \(f(2) = \tfrac{8}{8} = 1\).</li>
+<li>Second derivative. Write \(f'(x) = (16 - 4x^2)(x^2+4)^{-2}\) and use the product rule with \(u = 16 - 4x^2\), \(v = (x^2+4)^{-2}\), \(u' = -8x\), \(v' = -2(x^2+4)^{-3}\cdot 2x = -4x(x^2+4)^{-3}\). \[\begin{aligned} f''(x) &= -8x(x^2+4)^{-2} + (16 - 4x^2)\big(-4x\big)(x^2+4)^{-3}\\ &= (x^2+4)^{-3}\Big[-8x(x^2+4) - 4x(16 - 4x^2)\Big]\\ &= (x^2+4)^{-3}\Big[-8x^3 - 32x - 64x + 16x^3\Big]\\ &= \frac{8x^3 - 96x}{(x^2+4)^3} = \frac{8x(x^2 - 12)}{(x^2+4)^3}.\end{aligned}\]</li>
+<li>Sign chart for \(f''\). It is 0 at \(x = 0\) and \(x = \pm\sqrt{12} = \pm 2\sqrt3\). The bottom is positive.
+<table class="t"><tr><th>Interval</th><th>\((-\infty,-2\sqrt3)\)</th><th>\((-2\sqrt3,0)\)</th><th>\((0,2\sqrt3)\)</th><th>\((2\sqrt3,\infty)\)</th></tr>
+<tr><td>Sign of \(8x\)</td><td>\(-\)</td><td>\(-\)</td><td>\(+\)</td><td>\(+\)</td></tr>
+<tr><td>Sign of \(x^2 - 12\)</td><td>\(+\)</td><td>\(-\)</td><td>\(-\)</td><td>\(+\)</td></tr>
+<tr><td>\(f\) is</td><td>concave down</td><td>concave up</td><td>concave down</td><td>concave up</td></tr></table></li>
+<li>Inflection points. The concavity changes at all three zeros of \(f''\). \[f(2\sqrt3) = \frac{8\sqrt3}{12 + 4} = \frac{\sqrt3}{2}, \qquad f(-2\sqrt3) = -\frac{\sqrt3}{2}, \qquad f(0) = 0.\]</li>
+<li>Sketch: the curve comes in from the left just below the asymptote \(y = 0\), falls to the minimum \((-2,-1)\), rises through the origin to the maximum \((2,1)\), then falls back toward \(y = 0\) from above.
+<div class="plot" data-f="4*x/(x**2+4)" data-x="-8,8" data-y="-1.5,1.5" data-h="0" data-pts="-2,-1,min (-2, -1)|2,1,max (2, 1)|0,0,infl (0, 0)|3.464101615138,0.866025403784,infl (2√3, √3/2)|-3.464101615138,-0.866025403784,infl (-2√3, -√3/2)" data-cap="Graph of f(x) = 4x/(x^2 + 4)"></div></li>
+</ol><p class="final">Answer: Decreasing on \((-\infty,-2)\) and \((2,\infty)\), increasing on \((-2,2)\). Local minimum \((-2,-1)\), local maximum \((2,1)\). Concave down on \((-\infty,-2\sqrt3)\) and \((0,2\sqrt3)\), concave up on \((-2\sqrt3,0)\) and \((2\sqrt3,\infty)\). Inflection points \((-2\sqrt3,-\tfrac{\sqrt3}{2})\), \((0,0)\), \((2\sqrt3,\tfrac{\sqrt3}{2})\). Horizontal asymptote \(y = 0\), no vertical asymptote.</p>
+<p class="wrong"><b>Where students lose points:</b> Algebra slips in \(f''\) (forgetting the chain-rule factor \(2x\) when differentiating \((x^2+4)^{-2}\)), and missing the inflection point at the origin because it looks like an ordinary point.</p>
+<p class="plain"><b>Partial credit:</b> About 3 points for \(f'\) and the increasing and decreasing intervals with extrema, 3 for \(f''\) and concavity with inflection points, 1 for the asymptote, and 3 for a sketch that matches all of it with labels.</p></div></details></div>
+
+<div class="q" id="x4-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region enclosed by the curve \(y = \dfrac{6}{x}\) and the line \(x + y = 7\).</div>
+<details class="hint"><summary>Hint</summary><div>Write the line as \(y = 7 - x\), set it equal to \(\tfrac6x\), and multiply through by \(x\). Test a point between the intersections to see which graph is on top.</div></details><details class="sol"><summary>Show full solution</summary><div>
+<div class="plot" data-f="6/x;;7-x" data-x="0,8" data-y="0,8" data-pts="1,6,(1, 6)|6,1,(6, 1)" data-cap="y = 6/x (blue) and y = 7 - x (green)"></div>
+<ol class="steps">
+<li>Find the intersection points. \[\begin{aligned}\frac6x &= 7 - x\\ 6 &= 7x - x^2\\ x^2 - 7x + 6 &= 0\\ (x - 1)(x - 6) &= 0.\end{aligned}\] So \(x = 1\) or \(x = 6\), giving the points \((1, 6)\) and \((6, 1)\).</li>
+<li>Decide which curve is on top. At \(x = 2\), the line gives \(7 - 2 = 5\) and the curve gives \(\tfrac62 = 3\). So the line is on top on \([1, 6]\).</li>
+<li>Set up the area as the integral of (top minus bottom). \[\text{Area} = \int_1^6\left(7 - x - \frac6x\right)dx.\]</li>
+<li>Find an antiderivative. \[\int\left(7 - x - \frac6x\right)dx = 7x - \frac{x^2}{2} - 6\ln|x|.\]</li>
+<li>Evaluate from 1 to 6 (both positive, so \(|x| = x\)). \[\begin{aligned}\Big[7x - \tfrac{x^2}{2} - 6\ln x\Big]_1^6 &= \big(42 - 18 - 6\ln 6\big) - \big(7 - \tfrac12 - 6\ln 1\big)\\ &= 24 - 6\ln 6 - \tfrac{13}{2}\\ &= \tfrac{35}{2} - 6\ln 6.\end{aligned}\]</li>
+<li>Check that the area is positive. Since \(e^2 \gt 7 \gt 6\), \(\ln 6 \lt 2\), so \(6\ln 6 \lt 12 \lt \tfrac{35}{2}\). The answer is positive.</li>
+</ol><p class="final">Answer: The area is \(\tfrac{35}{2} - 6\ln 6\).</p>
+<p class="wrong"><b>Where students lose points:</b> Putting the curve on top (which gives the negative of the answer), and evaluating \(\ln 1\) as 1 instead of 0.</p>
+<p class="plain"><b>Partial credit:</b> In the review he said the setup is the most important part and the rest carries fewer points. Expect about 2 points for the intersections, 4 for the correct integral with the line on top, and 4 for the antiderivative and evaluation.</p></div></details></div>
+
+<div class="q" id="x4-q07"><div class="qh"><span class="qn">Problem 7</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The demand for a product is \(q = 500e^{-p/20}\), where \(p\) is the price in dollars and \(q\) is the quantity demanded. Recall that the elasticity of demand is \(E = -\dfrac{p}{q}\cdot\dfrac{dq}{dp}\). (a) Find \(E\) as a function of \(p\). (b) At what price is demand of unit elasticity? (c) If the price is $25, should it be raised or lowered to increase revenue? Explain.</div>
+<details class="hint"><summary>Hint</summary><div>Differentiate \(q\) with the chain rule. When you form \(-\tfrac{p}{q}\cdot\tfrac{dq}{dp}\), the exponentials cancel.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Differentiate the demand with the chain rule. The derivative of \(e^{-p/20}\) is \(e^{-p/20}\cdot\left(-\tfrac{1}{20}\right)\). \[\frac{dq}{dp} = 500e^{-p/20}\cdot\left(-\frac{1}{20}\right) = -25e^{-p/20}.\]</li>
+<li>(a) Substitute into the elasticity formula. \[\begin{aligned} E &= -\frac{p}{500e^{-p/20}}\cdot\left(-25e^{-p/20}\right)\\ &= \frac{25p\,e^{-p/20}}{500e^{-p/20}}\\ &= \frac{25p}{500} = \frac{p}{20}.\end{aligned}\]</li>
+<li>(b) Unit elasticity means \(E = 1\). \[\frac{p}{20} = 1 \quad\Rightarrow\quad p = 20.\]</li>
+<li>(c) At \(p = 25\), \[E = \frac{25}{20} = \frac54 \gt 1,\] so demand is elastic. When demand is elastic, the percent drop in quantity is larger than the percent rise in price, so raising the price lowers revenue and lowering the price raises revenue.</li>
+<li>Confirm with the revenue function. \(R(p) = pq = 500p\,e^{-p/20}\). By the product rule, \[R'(p) = 500e^{-p/20} + 500p\,e^{-p/20}\left(-\tfrac{1}{20}\right) = 500e^{-p/20}\left(1 - \frac{p}{20}\right).\] At \(p = 25\), \(1 - \tfrac{25}{20} = -\tfrac14 \lt 0\), so \(R'(25) \lt 0\) and revenue is decreasing in price there. Lowering the price increases revenue.</li>
+</ol><p class="final">Answer: (a) \(E = \dfrac{p}{20}\). (b) \(p = \$20\). (c) Lower the price: at \(p = 25\), \(E = \tfrac54 \gt 1\), demand is elastic, so a price decrease increases revenue.</p>
+<p class="wrong"><b>Where students lose points:</b> Losing the minus sign from \(-\tfrac{1}{20}\) and getting a negative elasticity, and answering part (c) with no reason. The word "Explain" means the comparison \(E \gt 1\) (or the sign of \(R'\)) must be written.</p>
+<p class="plain"><b>Partial credit:</b> About 5 points for part (a) (3 for \(\tfrac{dq}{dp}\), 2 for simplifying \(E\)), 2 for part (b), and 3 for part (c) (1 for the decision, 2 for the explanation).</p></div></details></div>
+
+<div class="q" id="x4-q08"><div class="qh"><span class="qn">Problem 8</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The temperature in a city on a spring day is modeled by \(T(t) = 60 + 10\sin\!\left(\dfrac{\pi t}{12}\right)\) degrees Fahrenheit, where \(t\) is the number of hours after 6 AM. Recall that the average value of a function \(f\) on \([a, b]\) is \(\dfrac{1}{b-a}\displaystyle\int_a^b f(x)\,dx\). Find the average temperature between 6 AM and 6 PM.</div>
+<details class="hint"><summary>Hint</summary><div>6 AM to 6 PM is \(t = 0\) to \(t = 12\). For the sine part, substitute \(u = \tfrac{\pi t}{12}\), so \(dt = \tfrac{12}{\pi}\,du\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Identify the interval. 6 AM is \(t = 0\) and 6 PM is \(t = 12\), so \(a = 0\), \(b = 12\), and \(b - a = 12\). \[\text{Average} = \frac{1}{12}\int_0^{12}\left(60 + 10\sin\frac{\pi t}{12}\right)dt.\]</li>
+<li>Split the integral. The constant part is \[\int_0^{12}60\,dt = 60t\,\Big|_0^{12} = 720.\]</li>
+<li>For the sine part, let \(u = \tfrac{\pi t}{12}\). Then \(du = \tfrac{\pi}{12}\,dt\), so \(dt = \tfrac{12}{\pi}\,du\). New limits: \(t = 0\) gives \(u = 0\), and \(t = 12\) gives \(u = \pi\). \[\int_0^{12}10\sin\frac{\pi t}{12}\,dt = 10\cdot\frac{12}{\pi}\int_0^{\pi}\sin u\,du = \frac{120}{\pi}\int_0^{\pi}\sin u\,du.\]</li>
+<li>Evaluate. \[\begin{aligned}\frac{120}{\pi}\Big[-\cos u\Big]_0^{\pi} &= \frac{120}{\pi}\Big(-\cos\pi - (-\cos 0)\Big)\\ &= \frac{120}{\pi}\big(1 + 1\big) = \frac{240}{\pi}.\end{aligned}\]</li>
+<li>Add and divide by 12. \[\text{Average} = \frac{1}{12}\left(720 + \frac{240}{\pi}\right) = 60 + \frac{20}{\pi}.\]</li>
+<li>Sanity check. The temperature is between 60 and 70 on this whole interval (the sine is between 0 and 1 for \(0 \le u \le \pi\)), and \(\tfrac{20}{\pi}\) is about 6.4, so the average is between 60 and 70, as it should be.</li>
+</ol><p class="final">Answer: The average temperature is \(60 + \dfrac{20}{\pi}\) degrees Fahrenheit.</p>
+<p class="wrong"><b>Where students lose points:</b> Forgetting to divide by \(b - a = 12\) (that gives the integral, not the average), and dropping the factor \(\tfrac{12}{\pi}\) from \(dt = \tfrac{12}{\pi}\,du\).</p>
+<p class="plain"><b>Partial credit:</b> About 3 points for the correct average-value setup on \([0, 12]\), 4 for the substitution and the integral of the sine part, 2 for evaluating, and 1 for the final simplified answer.</p></div></details></div>
+
+<div class="q" id="x4-q09"><div class="qh"><span class="qn">Problem 9</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find each limit, or explain why it does not exist. (a) (6 points) \(\displaystyle\lim_{x\to 0}\frac{e^{2x} - 1 - 2x}{1 - \cos x}\) (b) (4 points) \(\displaystyle\lim_{x\to\infty}\frac{x^2}{e^{3x}}\)</div>
+<details class="hint"><summary>Hint</summary><div>Before each use of L'Hospital's rule, plug in to confirm the form is \(\tfrac00\) or \(\tfrac{\infty}{\infty}\). Both parts need the rule twice.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Check the form. At \(x = 0\) the top is \(e^0 - 1 - 0 = 0\) and the bottom is \(1 - \cos 0 = 0\). This is \(\tfrac00\), so L'Hospital's rule applies.</li>
+<li>Differentiate top and bottom separately (do not use the quotient rule). \[\lim_{x\to 0}\frac{e^{2x} - 1 - 2x}{1 - \cos x} = \lim_{x\to 0}\frac{2e^{2x} - 2}{\sin x}.\]</li>
+<li>Check the form again. At \(x = 0\) the top is \(2 - 2 = 0\) and the bottom is \(\sin 0 = 0\). Still \(\tfrac00\), so apply the rule again. \[\lim_{x\to 0}\frac{2e^{2x} - 2}{\sin x} = \lim_{x\to 0}\frac{4e^{2x}}{\cos x}.\]</li>
+<li>Now plug in. \(\dfrac{4e^0}{\cos 0} = \dfrac{4}{1} = 4\).</li>
+<li>(b) Check the form. As \(x \to \infty\), \(x^2 \to \infty\) and \(e^{3x} \to \infty\). This is \(\tfrac{\infty}{\infty}\), so the rule applies. \[\lim_{x\to\infty}\frac{x^2}{e^{3x}} = \lim_{x\to\infty}\frac{2x}{3e^{3x}}.\]</li>
+<li>Still \(\tfrac{\infty}{\infty}\), so apply it again. \[\lim_{x\to\infty}\frac{2x}{3e^{3x}} = \lim_{x\to\infty}\frac{2}{9e^{3x}}.\]</li>
+<li>Now the top is the constant 2 and the bottom grows without bound, so the fraction goes to 0.</li>
+</ol><p class="final">Answer: (a) 4. (b) 0.</p>
+<p class="wrong"><b>Where students lose points:</b> Applying the rule without checking the form each time (in a limit that is not \(\tfrac00\) or \(\tfrac{\infty}{\infty}\), it gives a wrong answer), and using the quotient rule on the whole fraction instead of differentiating top and bottom separately.</p>
+<p class="plain"><b>Partial credit:</b> Part (a): about 2 points for checking the form, 2 for each correct round of derivatives. Part (b): about 1 point for the form, 2 for the derivatives, 1 for the value 0.</p></div></details></div>
+
+<div class="q" id="x4-q10"><div class="qh"><span class="qn">Problem 10</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A rectangle has its base on the \(x\)-axis and its two upper corners on the parabola \(y = 12 - x^2\). What are the dimensions of the rectangle with the largest possible area? Explain why your answer gives the largest area.</div>
+<details class="hint"><summary>Hint</summary><div>Put the upper right corner at \((x, 12 - x^2)\) with \(x \gt 0\). By symmetry the width is \(2x\). The area is 0 at both ends of the allowed interval, which suggests the closed interval method.</div></details><details class="sol"><summary>Show full solution</summary><div>
+<div class="plot" data-f="12-x**2" data-x="-4,4" data-y="-2,13" data-pts="-2,8,(-2, 8)|2,8,(2, 8)" data-cap="y = 12 - x^2 with the best rectangle's upper corners"></div>
+<ol class="steps">
+<li>Name the variables. Let the upper right corner be \((x, 12 - x^2)\) with \(x \ge 0\). By symmetry the upper left corner is \((-x, 12 - x^2)\). The width is \(2x\) and the height is \(12 - x^2\).</li>
+<li>Write the area as a function of one variable. \[A(x) = 2x(12 - x^2) = 24x - 2x^3.\]</li>
+<li>State the domain. The height must not be negative, so \(12 - x^2 \ge 0\), which gives \(0 \le x \le \sqrt{12} = 2\sqrt3\). The domain is the closed interval \([0, 2\sqrt3]\).</li>
+<li>Differentiate and set the derivative equal to 0. \[\begin{aligned} A'(x) &= 24 - 6x^2 = 0\\ 6x^2 &= 24\\ x^2 &= 4\\ x &= 2.\end{aligned}\] We keep \(x = 2\), which lies in \([0, 2\sqrt3]\), and discard \(x = -2\).</li>
+<li>Closed interval method: compare \(A\) at the critical number and the endpoints. \[A(0) = 0, \qquad A(2\sqrt3) = 2(2\sqrt3)(12 - 12) = 0, \qquad A(2) = 2(2)(12 - 4) = 4\cdot 8 = 32.\] The largest of these is 32, so the absolute maximum of \(A\) on \([0, 2\sqrt3]\) is at \(x = 2\).</li>
+<li>Find the dimensions. Width \(= 2x = 4\). Height \(= 12 - 2^2 = 8\).</li>
+</ol><p class="final">Answer: The rectangle is 4 wide and 8 tall, with area 32. It is the largest because \(A\) is continuous on the closed interval \([0, 2\sqrt3]\), and comparing \(A(0) = 0\), \(A(2) = 32\), and \(A(2\sqrt3) = 0\) shows the maximum is at \(x = 2\).</p>
+<p class="wrong"><b>Where students lose points:</b> Using width \(x\) instead of \(2x\) (that finds half the rectangle and gives width 2), and giving the area or \(x\) instead of the dimensions that were asked for.</p>
+<p class="plain"><b>Partial credit:</b> About 4 points for the area function in one variable, 3 for the derivative and the critical number, 2 for the justification (closed interval method or second derivative test), and 1 for stating both dimensions.</p></div></details></div>
+</section><div class="pager"><a href="x3.html">Back: Mock Final A</a><a href="x5.html">Next: Mock Final C (harder)</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script></body></html>

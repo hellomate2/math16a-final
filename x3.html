@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock Final A | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Mock</p><h1>Mock Final A</h1><p class="sub">10 questions, 10 points each, two hours, no calculator.</p><div class="toc"><a href="#learn">Lesson</a><a href="#L1">The exam</a></div><section id="learn"><h2>How to take Mock Final A</h2>
+<p>Set a timer for two hours, put away your notes, phone, and calculator, and work all 10 questions on paper the way you will in Wheeler 150, doing the questions that feel easy first and coming back to the rest. When the timer ends, stop writing, then open each "Show full solution" and grade your work line by line against it. Each question is worth 10 points, and the "Partial credit" line under each solution shows how the 10 points would split, as an estimate built from how Professor Gomez described grading the Fall 2025 final in the December 3 review, so add up your score out of 100.</p>
+</section>
+<section id="L1"><div class="lvl"><h2>The exam</h2><span>Set a two hour timer. Closed book, no calculator.</span></div><div class="q" id="x3-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the derivative of the function \(f(x) = \sin^3\!\big(\ln(x^2+1)\big)\).</div>
+<details class="hint"><summary>Hint</summary><div>Write the function as \(\big[\sin(\ln(x^2+1))\big]^3\). There are four layers: a cube, a sine, a natural log, and \(x^2+1\). Peel them from the outside in with the chain rule.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Rewrite the power so the outermost layer is visible. The notation \(\sin^3(\text{stuff})\) means the whole sine is cubed. \[f(x) = \big[\sin(\ln(x^2+1))\big]^3.\]</li>
+<li>Outer layer: the cube. By the chain rule, the derivative of \([g(x)]^3\) is \(3[g(x)]^2 g'(x)\), with \(g(x) = \sin(\ln(x^2+1))\). \[f'(x) = 3\sin^2\!\big(\ln(x^2+1)\big)\cdot \frac{d}{dx}\Big[\sin\big(\ln(x^2+1)\big)\Big].\]</li>
+<li>Next layer: the sine. The derivative of \(\sin(h(x))\) is \(\cos(h(x))\,h'(x)\), with \(h(x) = \ln(x^2+1)\). \[\frac{d}{dx}\Big[\sin\big(\ln(x^2+1)\big)\Big] = \cos\big(\ln(x^2+1)\big)\cdot\frac{d}{dx}\big[\ln(x^2+1)\big].\]</li>
+<li>Next layer: the natural log. The derivative of \(\ln(k(x))\) is \(\dfrac{k'(x)}{k(x)}\), with \(k(x) = x^2+1\) and \(k'(x) = 2x\). \[\frac{d}{dx}\big[\ln(x^2+1)\big] = \frac{2x}{x^2+1}.\]</li>
+<li>Multiply the three pieces together and put the constants in front. \[\begin{aligned} f'(x) &= 3\sin^2\!\big(\ln(x^2+1)\big)\cdot\cos\big(\ln(x^2+1)\big)\cdot\frac{2x}{x^2+1}\\ &= \frac{6x\,\sin^2\!\big(\ln(x^2+1)\big)\cos\big(\ln(x^2+1)\big)}{x^2+1}.\end{aligned}\]</li>
+</ol><p class="final">Answer: \(f'(x) = \dfrac{6x\,\sin^2\!\big(\ln(x^2+1)\big)\cos\big(\ln(x^2+1)\big)}{x^2+1}\)</p>
+<p class="wrong"><b>Where students lose points:</b> Stopping one layer early (writing \(3\sin^2(\ldots)\cos(\ldots)\) and forgetting the factor \(\tfrac{2x}{x^2+1}\)), or treating \(\sin^3(u)\) as \(\sin(u^3)\) and differentiating the wrong thing.</p>
+<p class="plain"><b>Partial credit:</b> In the review he said a correct derivative needs no explanation and gets 10 out of 10. With a mistake, expect roughly 3 points for each chain-rule layer done correctly (cube, sine, log with its \(2x\)) plus 1 for putting it together, so one missing layer costs about 3 points.</p></div></details></div>
+
+<div class="q" id="x3-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the indefinite integral \[\int\left(x\cos(x^2) + \frac{(\ln x)^3}{x} + \frac{e^{2x}}{e^{2x}+1}\right)dx.\]</div>
+<details class="hint"><summary>Hint</summary><div>Split it into three integrals. In each one, look for a piece whose derivative is also sitting in the integrand (up to a constant): \(x^2\), \(\ln x\), and \(e^{2x}+1\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Split the integral into three integrals, since the integral of a sum is the sum of the integrals. \[\int x\cos(x^2)\,dx + \int\frac{(\ln x)^3}{x}\,dx + \int\frac{e^{2x}}{e^{2x}+1}\,dx.\]</li>
+<li>First integral. Let \(u = x^2\). Then \(du = 2x\,dx\), so \(x\,dx = \tfrac12\,du\). \[\int x\cos(x^2)\,dx = \int \cos u\cdot\tfrac12\,du = \tfrac12\sin u + C_1 = \tfrac12\sin(x^2) + C_1.\]</li>
+<li>Second integral. Let \(u = \ln x\). Then \(du = \tfrac1x\,dx\), and \(\tfrac1x\,dx\) is exactly what is left after taking out \((\ln x)^3\). \[\int\frac{(\ln x)^3}{x}\,dx = \int u^3\,du = \frac{u^4}{4} + C_2 = \frac{(\ln x)^4}{4} + C_2.\]</li>
+<li>Third integral. Let \(u = e^{2x}+1\). Then \(du = 2e^{2x}\,dx\), so \(e^{2x}\,dx = \tfrac12\,du\). \[\int\frac{e^{2x}}{e^{2x}+1}\,dx = \int\frac{1}{u}\cdot\tfrac12\,du = \tfrac12\ln|u| + C_3 = \tfrac12\ln(e^{2x}+1) + C_3.\] The absolute value can be dropped because \(e^{2x}+1\) is always positive.</li>
+<li>Add the three answers and combine the three constants into one constant \(C\). \[\tfrac12\sin(x^2) + \tfrac14(\ln x)^4 + \tfrac12\ln(e^{2x}+1) + C.\]</li>
+<li>Check by differentiating. \(\tfrac{d}{dx}\big[\tfrac12\sin(x^2)\big] = \tfrac12\cos(x^2)\cdot 2x = x\cos(x^2)\). \(\tfrac{d}{dx}\big[\tfrac14(\ln x)^4\big] = (\ln x)^3\cdot\tfrac1x\). \(\tfrac{d}{dx}\big[\tfrac12\ln(e^{2x}+1)\big] = \tfrac12\cdot\tfrac{2e^{2x}}{e^{2x}+1} = \tfrac{e^{2x}}{e^{2x}+1}\). All three match.</li>
+</ol><p class="final">Answer: \(\tfrac12\sin(x^2) + \tfrac14(\ln x)^4 + \tfrac12\ln(e^{2x}+1) + C\)</p>
+<p class="wrong"><b>Where students lose points:</b> Dropping the \(\tfrac12\) that comes from \(du = 2x\,dx\) or \(du = 2e^{2x}\,dx\), leaving a \(u\) in the final answer instead of going back to \(x\), and forgetting the \(+C\).</p>
+<p class="plain"><b>Partial credit:</b> About 3 points for each of the three pieces (the right substitution and \(du\) is most of each piece), and 1 point for writing the answer in terms of \(x\) with \(+C\).</p></div></details></div>
+
+<div class="q" id="x3-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A farmer wants to fence a rectangular pen with an area of 500 square meters and then divide it into two smaller pens with one more fence parallel to one pair of sides. The outside fence costs $10 per meter and the dividing fence costs $5 per meter. What dimensions of the pen minimize the total cost of the fencing? Explain why your answer gives the smallest possible cost.</div>
+<details class="hint"><summary>Hint</summary><div>Call \(x\) the length of the sides parallel to the divider and \(y\) the other side. The divider has length \(x\). Use the area to write \(y\) in terms of \(x\) before you differentiate.</div></details><details class="sol"><summary>Show full solution</summary><div>
+<svg class="dia" viewBox="0 0 320 200">
+<rect x="60" y="40" width="200" height="120" stroke="currentColor" fill="none"/>
+<line x1="160" y1="40" x2="160" y2="160" stroke="currentColor" fill="none" stroke-dasharray="6,4"/>
+<text x="40" y="104" fill="currentColor" stroke="none">x</text>
+<text x="166" y="104" fill="currentColor" stroke="none">x</text>
+<text x="268" y="104" fill="currentColor" stroke="none">x</text>
+<text x="155" y="32" fill="currentColor" stroke="none">y</text>
+<text x="155" y="178" fill="currentColor" stroke="none">y</text>
+<text x="96" y="196" fill="currentColor" stroke="none">divider (dashed) costs $5 per meter</text>
+</svg>
+<ol class="steps">
+<li>Name the variables with units. Let \(x\) be the length in meters of the two outside sides that are parallel to the divider, and let \(y\) be the length in meters of the other two outside sides. The divider also has length \(x\) meters. The cost \(C\) is in dollars.</li>
+<li>Write the cost. The outside fence is two sides of length \(x\) and two of length \(y\), at $10 per meter. The divider is one length \(x\) at $5 per meter. \[\begin{aligned} C &= 10(2x + 2y) + 5x\\ &= 20x + 20y + 5x\\ &= 25x + 20y.\end{aligned}\]</li>
+<li>Use the area to remove \(y\). The area is \(xy = 500\), so \(y = \dfrac{500}{x}\). Substitute. \[\begin{aligned} C(x) &= 25x + 20\cdot\frac{500}{x}\\ &= 25x + \frac{10000}{x}.\end{aligned}\]</li>
+<li>State the domain. Lengths must be positive, so the domain is \(x \gt 0\), that is, the interval \((0,\infty)\).</li>
+<li>Differentiate. Write \(\tfrac{10000}{x} = 10000x^{-1}\). \[C'(x) = 25 - 10000x^{-2} = 25 - \frac{10000}{x^2}.\]</li>
+<li>Set the derivative equal to 0 and solve. \[\begin{aligned} 25 - \frac{10000}{x^2} &= 0\\ 25 &= \frac{10000}{x^2}\\ 25x^2 &= 10000\\ x^2 &= 400\\ x &= 20.\end{aligned}\] We keep only \(x = 20\) because \(x = -20\) is not in the domain.</li>
+<li>Justify the minimum with the second derivative. \[C''(x) = 20000x^{-3} = \frac{20000}{x^3}.\] For every \(x \gt 0\) this is positive, so \(C\) is concave up on its whole domain. By the second derivative test, \(C\) has a local minimum at \(x = 20\). Since \(x = 20\) is the only critical number in \((0,\infty)\), this local minimum is the absolute minimum of the cost.</li>
+<li>Find the other side and the cost. \[y = \frac{500}{20} = 25, \qquad C(20) = 25(20) + \frac{10000}{20} = 500 + 500 = 1000.\]</li>
+</ol><p class="final">Answer: The pen should be 20 m (the sides parallel to the divider) by 25 m. This gives a minimum cost of $1000, and it is the minimum because \(C''(x) = 20000/x^3 \gt 0\) for all \(x \gt 0\) and \(x = 20\) is the only critical number.</p>
+<p class="wrong"><b>Where students lose points:</b> Forgetting the divider or charging it at $10, and skipping the explanation. The question says "Explain why", so the second derivative test plus "only critical number on \((0,\infty)\)" must be written.</p>
+<p class="plain"><b>Partial credit:</b> About 4 points for a correct cost function in one variable, 3 for the derivative and the critical number, 2 for the justification that it is the absolute minimum, and 1 for stating both dimensions.</p></div></details></div>
+
+<div class="q" id="x3-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \[\int_0^{\pi/2}\frac{\sin x}{1+\cos x}\,dx.\]</div>
+<details class="hint"><summary>Hint</summary><div>Let \(u\) be the denominator. Then \(du\) is \(-\sin x\,dx\). Change the limits of integration to \(u\)-values and do not be surprised if the new lower limit is bigger than the new upper limit.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Choose the substitution. Let \(u = 1 + \cos x\). Then \[du = -\sin x\,dx, \quad\text{so}\quad \sin x\,dx = -du.\]</li>
+<li>Change the limits of integration. When \(x = 0\), \(u = 1 + \cos 0 = 1 + 1 = 2\). When \(x = \tfrac{\pi}{2}\), \(u = 1 + \cos\tfrac{\pi}{2} = 1 + 0 = 1\).</li>
+<li>Rewrite the whole integral in terms of \(u\). \[\int_0^{\pi/2}\frac{\sin x}{1+\cos x}\,dx = \int_2^1\frac{-du}{u} = -\int_2^1\frac{1}{u}\,du.\]</li>
+<li>Flip the limits, which changes the sign. \[-\int_2^1\frac1u\,du = \int_1^2\frac1u\,du.\]</li>
+<li>Evaluate with the Fundamental Theorem of Calculus. An antiderivative of \(\tfrac1u\) is \(\ln|u|\). \[\int_1^2\frac1u\,du = \ln|u|\,\Big|_1^2 = \ln 2 - \ln 1 = \ln 2 - 0 = \ln 2.\]</li>
+<li>Sanity check. On \([0,\tfrac{\pi}{2}]\) the integrand is positive, so the answer should be positive. \(\ln 2\) is positive, which agrees.</li>
+</ol><p class="final">Answer: \(\ln 2\)</p>
+<p class="wrong"><b>Where students lose points:</b> Losing the minus sign from \(du = -\sin x\,dx\) and getting \(-\ln 2\), or changing to \(u\) but keeping the old limits \(0\) and \(\tfrac{\pi}{2}\).</p>
+<p class="plain"><b>Partial credit:</b> In the review he said the substitution step is by far the most important thing on this type. Expect about 5 points for the substitution and \(du\), 2 for the new limits (or going back to \(x\)), 2 for the antiderivative and evaluation, and 1 for simplifying to \(\ln 2\).</p></div></details></div>
+
+<div class="q" id="x3-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The function \(f(x)\) has continuous first and second derivatives, and \(f(0) = 1\). The graph of \(f'(x)\) (the derivative, not \(f\) itself) is shown below. It is a parabola that crosses the \(x\)-axis at \(x = -1\) and \(x = 3\) and has its lowest point at \((1, -4)\).
+<div class="plot" data-f="x**2-2*x-3" data-x="-3,5" data-y="-5,13" data-pts="-1,0,(-1, 0)|3,0,(3, 0)|1,-4,(1, -4)|0,-3,(0, -3)" data-cap="Graph of y = f'(x)"></div>
+(a) On what intervals is \(f\) increasing, and on what intervals is it decreasing? (b) On what intervals is \(f\) concave up, and on what intervals is it concave down? (c) Draw a reasonable sketch of \(f\), and label its relative extrema and inflection points.</div>
+<details class="hint"><summary>Hint</summary><div>The sign of \(f'\) (above or below the \(x\)-axis) tells you where \(f\) goes up or down. Whether \(f'\) is going up or going down tells you the concavity of \(f\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Read the sign of \(f'\) from the graph. The graph of \(f'\) is above the \(x\)-axis for \(x \lt -1\), below it for \(-1 \lt x \lt 3\), and above it for \(x \gt 3\).
+<table class="t"><tr><th>Interval</th><th>\((-\infty,-1)\)</th><th>\((-1,3)\)</th><th>\((3,\infty)\)</th></tr>
+<tr><td>Sign of \(f'\)</td><td>\(+\)</td><td>\(-\)</td><td>\(+\)</td></tr>
+<tr><td>\(f\) is</td><td>increasing</td><td>decreasing</td><td>increasing</td></tr></table></li>
+<li>Find the relative extrema. At \(x = -1\), \(f'\) changes from positive to negative, so \(f\) has a relative maximum there by the first derivative test. At \(x = 3\), \(f'\) changes from negative to positive, so \(f\) has a relative minimum there.</li>
+<li>Read the concavity. Concavity of \(f\) depends on \(f''\), which is the slope of the graph of \(f'\). The graph of \(f'\) is going down for \(x \lt 1\), so \(f'' \lt 0\) there. It is going up for \(x \gt 1\), so \(f'' \gt 0\) there.
+<table class="t"><tr><th>Interval</th><th>\((-\infty,1)\)</th><th>\((1,\infty)\)</th></tr>
+<tr><td>\(f'\) is</td><td>decreasing</td><td>increasing</td></tr>
+<tr><td>Sign of \(f''\)</td><td>\(-\)</td><td>\(+\)</td></tr>
+<tr><td>\(f\) is</td><td>concave down</td><td>concave up</td></tr></table></li>
+<li>Find the inflection point. The concavity changes at \(x = 1\) (the lowest point of the \(f'\) graph), so \(f\) has an inflection point at \(x = 1\). At \(x = 1\) the slope of \(f\) is \(f'(1) = -4\), so the graph of \(f\) is falling steeply there.</li>
+<li>Sketch from left to right. For \(x \lt -1\), \(f\) rises and is concave down, reaching a peak (horizontal tangent) at \(x = -1\). From \(x = -1\) to \(x = 3\), \(f\) falls. It passes through the given point \((0, 1)\), keeps bending down until \(x = 1\), and bends up after \(x = 1\). At \(x = 3\) it reaches a valley (horizontal tangent), and for \(x \gt 3\) it rises while concave up. Since \(f\) is falling on \((-1, 3)\) and \(0\) is in that interval, the peak at \(x = -1\) is higher than 1 and the valley at \(x = 3\) is lower than 1.</li>
+<li>For reference only (you do not need this on the exam): the parabola shown is \(f'(x) = x^2 - 2x - 3\), and the antiderivative with \(f(0) = 1\) is \(f(x) = \tfrac13x^3 - x^2 - 3x + 1\). It gives \(f(-1) = -\tfrac13 - 1 + 3 + 1 = \tfrac83\), \(f(1) = \tfrac13 - 1 - 3 + 1 = -\tfrac83\), and \(f(3) = 9 - 9 - 9 + 1 = -8\). Your sketch only needs the right shape at the right \(x\)-values.
+<div class="plot" data-f="x**3/3-x**2-3*x+1" data-x="-3,5" data-y="-10,6" data-pts="-1,2.666666666667,rel max at x = -1|1,-2.666666666667,inflection at x = 1|3,-8,rel min at x = 3|0,1,(0, 1)" data-cap="One correct sketch: f(x) = x^3/3 - x^2 - 3x + 1"></div></li>
+</ol><p class="final">Answer: (a) \(f\) is increasing on \((-\infty,-1)\) and \((3,\infty)\), decreasing on \((-1,3)\). (b) Concave down on \((-\infty,1)\), concave up on \((1,\infty)\). (c) Relative maximum at \(x = -1\), relative minimum at \(x = 3\), inflection point at \(x = 1\), graph through \((0,1)\).</p>
+<p class="wrong"><b>Where students lose points:</b> Reading the picture as if it were \(f\) (putting the extrema at the low point of the parabola), and placing the inflection point where \(f'\) crosses zero instead of where \(f'\) turns around.</p>
+<p class="plain"><b>Partial credit:</b> About 3 points for increasing and decreasing, 3 for concavity, 2 for the extrema and inflection point at the correct \(x\)-values, and 2 for a sketch through \((0,1)\) that matches all of it.</p></div></details></div>
+
+<div class="q" id="x3-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region enclosed by the curves \(y = x^3\) and \(y = 4x\).</div>
+<details class="hint"><summary>Hint</summary><div>Find all the intersection points first. There are three, which means two separate pieces of region, and the top curve is different on each piece.</div></details><details class="sol"><summary>Show full solution</summary><div>
+<div class="plot" data-f="x**3;;4*x" data-x="-3,3" data-y="-10,10" data-pts="-2,-8,(-2, -8)|0,0,(0, 0)|2,8,(2, 8)" data-cap="y = x^3 (blue) and y = 4x (green)"></div>
+<ol class="steps">
+<li>Find where the curves meet by setting them equal. \[\begin{aligned} x^3 &= 4x\\ x^3 - 4x &= 0\\ x(x^2 - 4) &= 0\\ x(x-2)(x+2) &= 0.\end{aligned}\] So \(x = -2\), \(x = 0\), or \(x = 2\).</li>
+<li>Decide which curve is on top on each piece by testing a point. On \((-2, 0)\) try \(x = -1\): \(x^3 = -1\) and \(4x = -4\), so \(x^3\) is on top. On \((0, 2)\) try \(x = 1\): \(x^3 = 1\) and \(4x = 4\), so \(4x\) is on top.</li>
+<li>Write the area as a sum of two integrals of (top minus bottom). \[\text{Area} = \int_{-2}^{0}\big(x^3 - 4x\big)\,dx + \int_{0}^{2}\big(4x - x^3\big)\,dx.\]</li>
+<li>First integral. An antiderivative of \(x^3 - 4x\) is \(\tfrac14x^4 - 2x^2\). \[\begin{aligned}\Big[\tfrac14x^4 - 2x^2\Big]_{-2}^{0} &= (0 - 0) - \Big(\tfrac14(16) - 2(4)\Big)\\ &= 0 - (4 - 8) = 4.\end{aligned}\]</li>
+<li>Second integral. An antiderivative of \(4x - x^3\) is \(2x^2 - \tfrac14x^4\). \[\begin{aligned}\Big[2x^2 - \tfrac14x^4\Big]_{0}^{2} &= \Big(2(4) - \tfrac14(16)\Big) - 0\\ &= 8 - 4 = 4.\end{aligned}\]</li>
+<li>Add the two pieces. \[\text{Area} = 4 + 4 = 8.\] The answer is positive, as an area must be.</li>
+</ol><p class="final">Answer: The area is 8.</p>
+<p class="wrong"><b>Where students lose points:</b> Writing one integral \(\int_{-2}^{2}(4x - x^3)\,dx\), which equals 0 because the two pieces cancel, and missing the intersection at \(x = 0\).</p>
+<p class="plain"><b>Partial credit:</b> In the review he said reaching the correct integral setup is the most important part and the arithmetic after it carries fewer points. Expect about 2 points for the intersection points, 4 for the correct setup with the right top curve on each piece, and 4 for the antiderivatives and evaluation.</p></div></details></div>
+
+<div class="q" id="x3-q07"><div class="qh"><span class="qn">Problem 7</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find an equation for the tangent line to the curve \(x^3 + xy^2 - 4y = 8\) at the point \((2, 2)\).</div>
+<details class="hint"><summary>Hint</summary><div>Differentiate both sides with respect to \(x\), treating \(y\) as a function of \(x\). The term \(xy^2\) needs the product rule, and \(y^2\) inside it needs the chain rule.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Check the point (optional, since a given point is on the curve). \(2^3 + 2(2)^2 - 4(2) = 8 + 8 - 8 = 8\). It checks.</li>
+<li>Differentiate each term with respect to \(x\). For \(xy^2\) use the product rule with \(u = x\), \(v = y^2\), \(u' = 1\), \(v' = 2y\,y'\) (chain rule). \[\begin{aligned}\frac{d}{dx}[x^3] &= 3x^2,\\ \frac{d}{dx}[xy^2] &= 1\cdot y^2 + x\cdot 2y\,y' = y^2 + 2xy\,y',\\ \frac{d}{dx}[-4y] &= -4y',\\ \frac{d}{dx}[8] &= 0.\end{aligned}\]</li>
+<li>Put the pieces together. \[3x^2 + y^2 + 2xy\,y' - 4y' = 0.\]</li>
+<li>Move the terms without \(y'\) to the right side, factor out \(y'\), and solve. \[\begin{aligned} 2xy\,y' - 4y' &= -3x^2 - y^2\\ y'(2xy - 4) &= -(3x^2 + y^2)\\ y' &= -\frac{3x^2 + y^2}{2xy - 4}.\end{aligned}\]</li>
+<li>Substitute the point \((2, 2)\) to get the slope. \[y' = -\frac{3(4) + 4}{2(2)(2) - 4} = -\frac{16}{4} = -4.\]</li>
+<li>Write the tangent line with point-slope form \(y - y_1 = m(x - x_1)\). \[\begin{aligned} y - 2 &= -4(x - 2)\\ y - 2 &= -4x + 8\\ y &= -4x + 10.\end{aligned}\]</li>
+</ol><p class="final">Answer: \(y = -4x + 10\)</p>
+<p class="wrong"><b>Where students lose points:</b> Differentiating \(xy^2\) as \(2xy\,y'\) only (no product rule, so the \(y^2\) term is lost), and writing \(-4\) instead of \(-4y'\) for the derivative of \(-4y\).</p>
+<p class="plain"><b>Partial credit:</b> About 5 points for differentiating every term correctly, 2 for solving for \(y'\), 2 for the slope at \((2,2)\), and 1 for the equation of the line.</p></div></details></div>
+
+<div class="q" id="x3-q08"><div class="qh"><span class="qn">Problem 8</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The demand for a product is \(p = D(q) = 100 - q^2\) and the supply is \(p = S(q) = q^2 + 2q + 40\), where \(p\) is the price in dollars and \(q\) is the quantity. Recall that the consumers' surplus is \(\displaystyle\int_0^{q_0}\big[D(q) - p_0\big]\,dq\) and the producers' surplus is \(\displaystyle\int_0^{q_0}\big[p_0 - S(q)\big]\,dq\), where \((q_0, p_0)\) is the equilibrium point. Find (a) the equilibrium point, (b) the consumers' surplus, and (c) the producers' surplus.</div>
+<details class="hint"><summary>Hint</summary><div>Set demand equal to supply to get a quadratic in \(q\). Keep only the positive root, then find \(p_0\) by plugging it into either function.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Set demand equal to supply and move everything to one side. \[\begin{aligned} 100 - q^2 &= q^2 + 2q + 40\\ 0 &= 2q^2 + 2q - 60\\ 0 &= q^2 + q - 30.\end{aligned}\]</li>
+<li>Factor. We need two numbers with product \(-30\) and sum \(1\): they are \(6\) and \(-5\). \[(q + 6)(q - 5) = 0, \quad\text{so } q = -6 \text{ or } q = 5.\] A quantity cannot be negative, so \(q_0 = 5\).</li>
+<li>Find the equilibrium price from either function. \[p_0 = D(5) = 100 - 25 = 75.\] Check with supply: \(S(5) = 25 + 10 + 40 = 75\). They agree, so the equilibrium point is \((5, 75)\).</li>
+<li>(b) Set up the consumers' surplus with \(q_0 = 5\) and \(p_0 = 75\). \[\int_0^5\big[(100 - q^2) - 75\big]\,dq = \int_0^5\big(25 - q^2\big)\,dq.\]</li>
+<li>Evaluate. \[\begin{aligned}\Big[25q - \tfrac13q^3\Big]_0^5 &= \Big(125 - \tfrac{125}{3}\Big) - 0\\ &= \tfrac{375}{3} - \tfrac{125}{3} = \tfrac{250}{3}.\end{aligned}\]</li>
+<li>(c) Set up the producers' surplus. \[\int_0^5\big[75 - (q^2 + 2q + 40)\big]\,dq = \int_0^5\big(35 - 2q - q^2\big)\,dq.\]</li>
+<li>Evaluate. \[\begin{aligned}\Big[35q - q^2 - \tfrac13q^3\Big]_0^5 &= \Big(175 - 25 - \tfrac{125}{3}\Big) - 0\\ &= 150 - \tfrac{125}{3} = \tfrac{450}{3} - \tfrac{125}{3} = \tfrac{325}{3}.\end{aligned}\]</li>
+</ol><p class="final">Answer: (a) \((q_0, p_0) = (5, 75)\). (b) Consumers' surplus \(= \tfrac{250}{3}\) dollars. (c) Producers' surplus \(= \tfrac{325}{3}\) dollars.</p>
+<p class="wrong"><b>Where students lose points:</b> Integrating \(D(q) - S(q)\) instead of using the constant \(p_0\), and distributing the minus sign in \(75 - (q^2 + 2q + 40)\) incorrectly.</p>
+<p class="plain"><b>Partial credit:</b> About 3 points for the equilibrium point, then about 3.5 for each surplus (2 for the correct integral, 1.5 for evaluating it). The equilibrium point is the key step: without it neither integral can be set up.</p></div></details></div>
+
+<div class="q" id="x3-q09"><div class="qh"><span class="qn">Problem 9</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A 13-foot ladder leans against a vertical wall. The bottom of the ladder slides away from the wall at a rate of 2 feet per second. How fast is the top of the ladder sliding down the wall at the moment when the bottom of the ladder is 5 feet from the wall?</div>
+<details class="hint"><summary>Hint</summary><div>The ladder, the wall, and the ground make a right triangle with hypotenuse 13 that never changes. Find the height at the moment in question from the Pythagorean theorem before you substitute.</div></details><details class="sol"><summary>Show full solution</summary><div>
+<svg class="dia" viewBox="0 0 320 200">
+<line x1="60" y1="20" x2="60" y2="180" stroke="currentColor" fill="none"/>
+<line x1="60" y1="180" x2="300" y2="180" stroke="currentColor" fill="none"/>
+<line x1="60" y1="40" x2="200" y2="180" stroke="currentColor" fill="none" stroke-width="3"/>
+<text x="40" y="115" fill="currentColor" stroke="none">y</text>
+<text x="125" y="196" fill="currentColor" stroke="none">x</text>
+<text x="140" y="100" fill="currentColor" stroke="none">13</text>
+<text x="210" y="172" fill="currentColor" stroke="none">dx/dt = 2</text>
+</svg>
+<ol class="steps">
+<li>Name the variables with units. Let \(t\) be the time in seconds, \(x\) the distance in feet from the wall to the bottom of the ladder, and \(y\) the height in feet of the top of the ladder on the wall.</li>
+<li>Write what is given and what is wanted. Given: \(\dfrac{dx}{dt} = 2\) ft/s. Wanted: \(\dfrac{dy}{dt}\) at the instant \(x = 5\).</li>
+<li>Write the equation that holds at every time (Pythagorean theorem). \[x^2 + y^2 = 13^2 = 169.\]</li>
+<li>Find \(y\) at this instant. \[\begin{aligned} 5^2 + y^2 &= 169\\ y^2 &= 144\\ y &= 12.\end{aligned}\]</li>
+<li>Differentiate both sides with respect to \(t\), using the chain rule on \(x^2\) and \(y^2\). \[2x\frac{dx}{dt} + 2y\frac{dy}{dt} = 0.\]</li>
+<li>Substitute \(x = 5\), \(y = 12\), \(\dfrac{dx}{dt} = 2\), then solve. \[\begin{aligned} 2(5)(2) + 2(12)\frac{dy}{dt} &= 0\\ 20 + 24\frac{dy}{dt} &= 0\\ \frac{dy}{dt} &= -\frac{20}{24} = -\frac56.\end{aligned}\] The rate is negative, so the height is decreasing, which means the top is sliding down.</li>
+</ol><p class="final">Answer: The top of the ladder is sliding down the wall at \(\tfrac56\) feet per second.</p>
+<p class="wrong"><b>Where students lose points:</b> Plugging \(x = 5\) into the equation before differentiating (then everything becomes a constant), and forgetting to find \(y = 12\) first.</p>
+<p class="plain"><b>Partial credit:</b> About 3 points for the equation \(x^2 + y^2 = 169\) with labeled variables, 3 for differentiating with respect to \(t\), 2 for finding \(y = 12\), and 2 for the final rate with units and direction.</p></div></details></div>
+
+<div class="q" id="x3-q10"><div class="qh"><span class="qn">Problem 10</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A bacteria culture grows according to \(P(t) = P_0e^{kt}\), where \(t\) is in hours. At time \(t = 0\) there are 1000 bacteria, and 2 hours later there are 3000. (a) Find \(k\) exactly. (b) How many hours after \(t = 0\) will there be 27000 bacteria? Simplify your answer as much as possible.</div>
+<details class="hint"><summary>Hint</summary><div>Use the two data points to get \(P_0\) and then \(e^{2k} = 3\). For part (b), notice that \(27 = 3^3\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find \(P_0\). At \(t = 0\), \(P(0) = P_0e^{0} = P_0\), so \(P_0 = 1000\).</li>
+<li>(a) Use \(P(2) = 3000\). \[\begin{aligned} 1000e^{2k} &= 3000\\ e^{2k} &= 3\\ 2k &= \ln 3\\ k &= \frac{\ln 3}{2}.\end{aligned}\]</li>
+<li>(b) Set \(P(t) = 27000\) and divide by 1000. \[\begin{aligned} 1000e^{kt} &= 27000\\ e^{kt} &= 27.\end{aligned}\]</li>
+<li>Take the natural log of both sides. \[kt = \ln 27.\]</li>
+<li>Write \(\ln 27 = \ln(3^3) = 3\ln 3\) and substitute \(k = \tfrac{\ln 3}{2}\). \[\begin{aligned}\frac{\ln 3}{2}\,t &= 3\ln 3\\ t &= 3\ln 3\cdot\frac{2}{\ln 3} = 6.\end{aligned}\]</li>
+<li>Check the answer another way. The population triples every 2 hours: 1000 at \(t = 0\), 3000 at \(t = 2\), 9000 at \(t = 4\), and 27000 at \(t = 6\). This agrees.</li>
+</ol><p class="final">Answer: (a) \(k = \tfrac{\ln 3}{2}\). (b) After 6 hours.</p>
+<p class="wrong"><b>Where students lose points:</b> Leaving the answer as \(\dfrac{2\ln 27}{\ln 3}\) when the question says to simplify, and writing \(\ln 27 = 27\ln 1\) or other wrong log rules.</p>
+<p class="plain"><b>Partial credit:</b> About 4 points for part (a) (finding \(P_0\) and solving \(e^{2k} = 3\)), 4 for setting up and solving part (b) with logs, and 2 for simplifying to 6.</p></div></details></div>
+</section><div class="pager"><a href="x2.html">Back: Past Berkeley final exam problems</a><a href="x4.html">Next: Mock Final B</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script></body></html>

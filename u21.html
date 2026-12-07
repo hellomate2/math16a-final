@@ -1,0 +1,575 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Antiderivatives | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Section 7.1</p><h1>Antiderivatives</h1><p class="sub">Indefinite integrals, the power rule, e^x and 1/x, and finding a function from its derivative.</p><div class="toc"><a href="#learn">Lesson</a><a href="#vars">Every way it is asked</a><a href="#L1">Level 1</a><a href="#L2">Level 2</a><a href="#L3">Level 3</a><a href="#L4">Level 4</a><a href="#L5">Level 5</a></div><section id="learn"><h2>Section 7.1: Antiderivatives</h2>
+
+<div class="big"><div class="rt">The big idea</div><p>Up to now you were given a function and asked for its derivative. This section runs the movie backwards: you are given the derivative and you find a function that has it. Every rule is a derivative rule read in reverse, so you can always check an answer by differentiating it. The one thing to remember: the answer is a whole family of functions, so every indefinite integral ends with \(+\,C\).</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>Because the final exam is gonna, it's gonna be heavy on integration, so I wanna make sure that we review that chapter</q><span class="src">Lecture 25, 0:48:49</span></p>
+<p>Chapter 7 is about four of the ten final questions, and every one of them starts with the antiderivative rules on this page.</p></div>
+
+<h3>What an antiderivative is</h3>
+<p>Calculus has two big branches. Differential calculus takes derivatives: rates of change, optimization, related rates. Integral calculus goes the other way. It starts with a rate and recovers the quantity that has that rate. Its applications are about accumulation: areas, lengths, total cost from marginal cost, position from velocity.</p>
+
+<div class="rule"><div class="rt">Definition of an antiderivative</div>
+<p>If \(F'(x) = f(x)\), then \(F(x)\) is called <b>an antiderivative</b> of \(f(x)\). The professor writes the given function with a lowercase \(f\) and the antiderivative with a capital \(F\) ("big F"). Finding antiderivatives is called <b>antidifferentiation</b> or, more commonly, <b>integration</b>.</p>
+</div>
+<p class="plain"><b>In plain words:</b> an antiderivative of \(f\) is any function whose derivative is \(f\). You find it by asking "what did I differentiate to get this?"</p>
+<p>For example, \(x^3\) is an antiderivative of \(3x^2\) because \(\tfrac{d}{dx}x^3 = 3x^2\). The function \(e^x\) is an antiderivative of itself. And \(5x + 3\) is an antiderivative of \(5\) because its derivative is \(5\).</p>
+
+<h3>Why the answer is a family: the constant of integration</h3>
+<p>A function has only one derivative. But it has many antiderivatives. Both \(5x + 3\) and \(5x + 20\) have derivative \(5\), because the derivative of any constant is \(0\). That is why you say "the derivative of \(F\)" but "<i>an</i> antiderivative of \(f\)".</p>
+<p>The good news is that all the antiderivatives of one function differ only by a constant. Here is why. Suppose \(F'(x) = f(x)\) and \(G'(x) = f(x)\). Then the difference \(F - G\) has derivative</p>
+\[\big(F(x) - G(x)\big)' = F'(x) - G'(x) = f(x) - f(x) = 0.\]
+<p>A function whose derivative is zero everywhere on an interval is constant there (this came from the Mean Value Theorem). So \(F(x) - G(x) = C\), which means \(F(x) = G(x) + C\). Going the other way, if \(F = G + C\) then \(F' = G' + 0 = G'\).</p>
+<p>In a picture: adding a constant shifts a graph straight up or down, and shifting does not change any slope. The graph below shows three antiderivatives of \(f(x) = 2x\). At \(x = 1\) all three have the same slope, \(2\).</p>
+
+<div class="plot" data-f="x**2+2;;x**2;;x**2-2" data-x="-3,3" data-y="-3,9" data-pts="1,3,(1, 3)|1,1,(1, 1)|1,-1,(1, -1)" data-v="1" data-cap="Three antiderivatives of f(x) = 2x: x^2 + 2, x^2, and x^2 - 2. Along the dashed line x = 1 the three curves are vertical shifts of each other, and all three have slope 2 there."></div>
+
+<div class="rule"><div class="rt">The indefinite integral</div>
+<p>The family of all antiderivatives of \(f\) is called the <b>indefinite integral</b> of \(f\), written \(\displaystyle\int f(x)\,dx\). If \(F'(x) = f(x)\), then</p>
+\[\int f(x)\,dx = F(x) + C,\]
+<p>where \(C\) is an arbitrary constant, called the <b>constant of integration</b>. The symbol \(\int\) is the <b>integral sign</b> (a stretched S, for "sum"), \(f(x)\) is the <b>integrand</b>, and \(dx\) tells you the variable is \(x\).</p>
+</div>
+<p class="plain"><b>In plain words:</b> the integral sign with no numbers on it asks for every function whose derivative is the thing inside. Write one of them and add "+ C" to stand for all the others.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>when you see the symbol, your answer should always be some function whose derivative is F plus an arbitrary constant of integration</q><span class="src">Lecture 21, 0:10:10</span></p>
+<p>An indefinite integral answer without \(+\,C\) is an incomplete answer, and on a written exam that can cost points.</p></div>
+
+<h3>The basic rules</h3>
+<p>Every derivative rule has a matching integration rule. The first two let you split a long integrand into pieces.</p>
+
+<div class="rule"><div class="rt">Constant multiple rule and sum or difference rule</div>
+\[\int k\,f(x)\,dx = k\int f(x)\,dx, \qquad \int \big[f(x) \pm g(x)\big]\,dx = \int f(x)\,dx \pm \int g(x)\,dx.\]
+</div>
+<p class="plain"><b>In plain words:</b> a number multiplying the function can be pulled out front, and a sum or difference can be integrated one term at a time. This works for any number of terms.</p>
+<p>For example, \(\int 5x\,dx = 5\int x\,dx = 5\cdot\tfrac{1}{2}x^2 + C = \tfrac{5}{2}x^2 + C\). Technically the constant should be \(5C\), and splitting \(\int(e^x + 2x)\,dx\) gives two constants \(C_1 + C_2\). But an arbitrary constant times 5, or plus another arbitrary constant, is still just an arbitrary constant. So you write one \(+\,C\) at the very end.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>you don't have to worry too much. Just add a plus C at the end. Whenever you have an indefinite integral.</q><span class="src">Lecture 21, 0:15:06</span></p>
+<p>Do not carry \(C_1, C_2, 5C\) through your work; one \(+\,C\) on the final line is what he expects.</p></div>
+
+<p><b>There is no product rule and no quotient rule for integrals.</b> The integral of a product is not the product of the integrals, and the same goes for quotients. (The integral version of the product rule is called integration by parts. It is in Math 16B and Math 52, not this course.) When you see a product or a quotient, you rewrite it first: expand, or divide each term of the top by the bottom.</p>
+
+<h3>Power rule</h3>
+<p>The derivative power rule says \(\tfrac{d}{dx}x^{r} = r x^{r-1}\). Read backwards: to undo it, add 1 to the exponent, then divide by the new exponent. Differentiating \(\tfrac{x^{r+1}}{r+1}\) gives \(\tfrac{(r+1)x^{r}}{r+1} = x^{r}\), which is exactly what you want.</p>
+
+<div class="rule"><div class="rt">Power rule for integrals</div>
+\[\int x^{r}\,dx = \frac{x^{r+1}}{r+1} + C \qquad \text{for any real number } r \neq -1.\]
+</div>
+<p class="plain"><b>In plain words:</b> raise the power by one and divide by the new power. It works for fractional and negative powers too, as long as the power is not \(-1\).</p>
+<p>Examples: \(\int x^3\,dx = \tfrac{x^4}{4} + C\). Also \(\int \sqrt{x}\,dx = \int x^{1/2}\,dx = \tfrac{x^{3/2}}{3/2} + C = \tfrac{2}{3}x^{3/2} + C\), because dividing by \(\tfrac{3}{2}\) is the same as multiplying by \(\tfrac{2}{3}\). And \(\int dx = \int 1\,dx = \int x^0\,dx = \tfrac{x^1}{1} + C = x + C\).</p>
+
+<p>To use the power rule, every term must look like a number times \(x^{r}\). Rewrite roots and fractions first:</p>
+<table class="t">
+<tr><th>You see</th><th>Rewrite as</th><th>Integral</th></tr>
+<tr><td>\(\sqrt{x}\)</td><td>\(x^{1/2}\)</td><td>\(\tfrac{2}{3}x^{3/2} + C\)</td></tr>
+<tr><td>\(\sqrt[3]{x^2}\)</td><td>\(x^{2/3}\)</td><td>\(\tfrac{3}{5}x^{5/3} + C\)</td></tr>
+<tr><td>\(\dfrac{1}{x^2}\)</td><td>\(x^{-2}\)</td><td>\(\dfrac{x^{-1}}{-1} + C = -\dfrac{1}{x} + C\)</td></tr>
+<tr><td>\(\dfrac{1}{\sqrt{x}}\)</td><td>\(x^{-1/2}\)</td><td>\(\dfrac{x^{1/2}}{1/2} + C = 2\sqrt{x} + C\)</td></tr>
+<tr><td>\(\dfrac{3}{x^4}\)</td><td>\(3x^{-4}\)</td><td>\(3\cdot\dfrac{x^{-3}}{-3} + C = -\dfrac{1}{x^3} + C\)</td></tr>
+</table>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>you have to make sure that you don't use that rule when R equals negative one.</q><span class="src">Lecture 21, 0:17:49</span></p>
+<p>With \(r = -1\) the power rule would divide by \(r + 1 = 0\), which is not allowed; \(\tfrac{1}{x}\) has its own rule below.</p></div>
+
+<h3>The exception: \(\tfrac{1}{x}\)</h3>
+<p>You know \(\tfrac{d}{dx}\ln x = \tfrac{1}{x}\) for \(x \gt 0\). More generally, \(\tfrac{d}{dx}\ln|x| = \tfrac{1}{x}\) for every \(x \neq 0\), positive or negative. So the missing case of the power rule is a logarithm.</p>
+<div class="rule"><div class="rt">Integral of \(x^{-1}\)</div>
+\[\int x^{-1}\,dx = \int \frac{1}{x}\,dx = \ln|x| + C.\]
+</div>
+<p class="plain"><b>In plain words:</b> one over \(x\) integrates to the natural log of the absolute value of \(x\). Keep the absolute value bars, because \(\tfrac{1}{x}\) is defined for negative \(x\) too.</p>
+<p>The same idea gives \(\int \tfrac{1}{x - a}\,dx = \ln|x - a| + C\), because by the chain rule \(\tfrac{d}{dx}\ln|x - a| = \tfrac{1}{x - a}\cdot 1\). The professor used this in his "challenge" example (Worked example 4).</p>
+
+<h3>Exponential functions</h3>
+<p>Recall \(\tfrac{d}{dx}e^{x} = e^{x}\), \(\tfrac{d}{dx}e^{kx} = ke^{kx}\), \(\tfrac{d}{dx}a^{x} = (\ln a)\,a^{x}\), and \(\tfrac{d}{dx}a^{kx} = k(\ln a)\,a^{kx}\). Each derivative produces an extra constant in front. To undo it, divide by that constant.</p>
+<div class="rule"><div class="rt">Integrals of exponentials (\(a \gt 0\), \(a \neq 1\), \(k \neq 0\))</div>
+\[\int e^{x}\,dx = e^{x} + C, \qquad \int e^{kx}\,dx = \frac{e^{kx}}{k} + C,\]
+\[\int a^{x}\,dx = \frac{a^{x}}{\ln a} + C, \qquad \int a^{kx}\,dx = \frac{a^{kx}}{k\ln a} + C.\]
+</div>
+<p class="plain"><b>In plain words:</b> an exponential integrates to itself, divided by whatever number its derivative would have pulled out front. For \(e^{kx}\) that number is \(k\); for \(a^{x}\) it is \(\ln a\).</p>
+<p>The power rule and the exponential rule look different on purpose. In \(x^{3}\) the variable is in the base, so you use the power rule. In \(3^{x}\) the variable is in the exponent, so you use the exponential rule: \(\int 3^x\,dx = \tfrac{3^x}{\ln 3} + C\), not \(\tfrac{3^{x+1}}{x+1}\).</p>
+<p>You cannot yet integrate \(\ln x\). That also needs integration by parts, which is in Math 16B. You can still <i>check</i> a given antiderivative of \(\ln x\) by differentiating it (Level 1 has one).</p>
+
+<table class="t">
+<tr><th>Derivative fact</th><th>Integral fact it gives</th></tr>
+<tr><td>\(\tfrac{d}{dx}x^{r+1} = (r+1)x^{r}\)</td><td>\(\int x^{r}\,dx = \tfrac{x^{r+1}}{r+1} + C\), \(r \neq -1\)</td></tr>
+<tr><td>\(\tfrac{d}{dx}\ln|x| = \tfrac{1}{x}\)</td><td>\(\int \tfrac{1}{x}\,dx = \ln|x| + C\)</td></tr>
+<tr><td>\(\tfrac{d}{dx}e^{kx} = ke^{kx}\)</td><td>\(\int e^{kx}\,dx = \tfrac{1}{k}e^{kx} + C\)</td></tr>
+<tr><td>\(\tfrac{d}{dx}a^{kx} = k(\ln a)a^{kx}\)</td><td>\(\int a^{kx}\,dx = \tfrac{a^{kx}}{k\ln a} + C\)</td></tr>
+<tr><td>\(\tfrac{d}{dx}(kx) = k\)</td><td>\(\int k\,dx = kx + C\)</td></tr>
+</table>
+
+<div class="recipe"><div class="rt">How to find an indefinite integral (Section 7.1 type)</div><ol>
+<li>If the integrand is a product or a quotient, rewrite it as a sum first. Expand products and powers of binomials. For a quotient with a single-term bottom, divide every term of the top by the bottom.</li>
+<li>Rewrite every root as a fractional power and every \(\tfrac{1}{x^{n}}\) as \(x^{-n}\). Leave \(\tfrac{1}{x}\) alone; it has its own rule.</li>
+<li>Pull constant factors out and integrate term by term: power rule, \(\ln|x|\), or the exponential rules.</li>
+<li>Clean up. Turn "divide by \(\tfrac{7}{2}\)" into "times \(\tfrac{2}{7}\)" and simplify signs.</li>
+<li>Write one \(+\,C\) at the end.</li>
+<li>Check: differentiate your answer. You must get back the original integrand exactly.</li>
+</ol></div>
+
+<div class="ex"><div class="et">Worked example 1</div><p class="p">Find \(\displaystyle\int \left(6x^2 - 4\sqrt{x} + \frac{3}{x^2}\right)dx\).</p>
+<p class="spot"><b>How to spot this type:</b> a sum of powers of \(x\), some hidden as a root or as one over a power. Rewrite each as \(x^{r}\) and use the power rule on each term.</p>
+<ol class="steps">
+<li>Rewrite the root and the fraction as powers of \(x\). \[\int \left(6x^2 - 4\sqrt{x} + \frac{3}{x^2}\right)dx = \int \left(6x^2 - 4x^{1/2} + 3x^{-2}\right)dx.\]</li>
+<li>Split the integral and pull out the constants. \[= 6\int x^2\,dx - 4\int x^{1/2}\,dx + 3\int x^{-2}\,dx.\]</li>
+<li>Apply the power rule to each piece: add 1 to the exponent and divide by the new exponent. \[\begin{aligned} &= 6\cdot\frac{x^3}{3} - 4\cdot\frac{x^{3/2}}{3/2} + 3\cdot\frac{x^{-1}}{-1} + C \\ &= 2x^3 - 4\cdot\frac{2}{3}x^{3/2} - 3x^{-1} + C \\ &= 2x^3 - \frac{8}{3}x^{3/2} - \frac{3}{x} + C. \end{aligned}\]</li>
+<li>Check by differentiating each term. \[\begin{aligned} \frac{d}{dx}\left(2x^3 - \frac{8}{3}x^{3/2} - 3x^{-1}\right) &= 6x^2 - \frac{8}{3}\cdot\frac{3}{2}x^{1/2} + 3x^{-2} \\ &= 6x^2 - 4\sqrt{x} + \frac{3}{x^2}. \end{aligned}\] This matches the integrand.</li>
+</ol><p class="final">Answer: \(2x^3 - \dfrac{8}{3}x^{3/2} - \dfrac{3}{x} + C\).</p></div>
+
+<div class="ex"><div class="et">Worked example 2 (from lecture)</div><p class="p">Find \(\displaystyle\int \left(2^{x} + \frac{1}{x} + x^{5/2}\right)dx\).</p>
+<p class="spot"><b>How to spot this type:</b> three different kinds of terms in one integral: a number raised to the variable (exponential rule), \(\tfrac{1}{x}\) (logarithm), and \(x\) raised to a number (power rule). Sort them before you start.</p>
+<ol class="steps">
+<li>Split into three integrals using the sum rule. \[\int \left(2^{x} + \frac{1}{x} + x^{5/2}\right)dx = \int 2^{x}\,dx + \int \frac{1}{x}\,dx + \int x^{5/2}\,dx.\]</li>
+<li>The first term has the variable in the exponent, so use \(\int a^{x}\,dx = \tfrac{a^{x}}{\ln a}\) with \(a = 2\). \[\int 2^{x}\,dx = \frac{2^{x}}{\ln 2}.\]</li>
+<li>The second term is the exception to the power rule. \[\int \frac{1}{x}\,dx = \ln|x|.\]</li>
+<li>The third term uses the power rule. The new exponent is \(\tfrac{5}{2} + 1 = \tfrac{5}{2} + \tfrac{2}{2} = \tfrac{7}{2}\). \[\int x^{5/2}\,dx = \frac{x^{7/2}}{7/2} = \frac{2}{7}x^{7/2}.\]</li>
+<li>Combine and add one constant. \[\int \left(2^{x} + \frac{1}{x} + x^{5/2}\right)dx = \frac{2^{x}}{\ln 2} + \ln|x| + \frac{2}{7}x^{7/2} + C.\]</li>
+<li>Check: \(\tfrac{d}{dx}\tfrac{2^x}{\ln 2} = \tfrac{(\ln 2)2^x}{\ln 2} = 2^x\), \(\tfrac{d}{dx}\ln|x| = \tfrac{1}{x}\), and \(\tfrac{d}{dx}\tfrac{2}{7}x^{7/2} = \tfrac{2}{7}\cdot\tfrac{7}{2}x^{5/2} = x^{5/2}\).</li>
+</ol><p class="final">Answer: \(\dfrac{2^{x}}{\ln 2} + \ln|x| + \dfrac{2}{7}x^{7/2} + C\).</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>you shouldn't leave the last term as dividing by seven halves because that's kind of ugly.</q><span class="src">Lecture 21, 0:23:09</span></p>
+<p>Simplify \(\tfrac{x^{7/2}}{7/2}\) to \(\tfrac{2}{7}x^{7/2}\) and \(\tfrac{e^{-x}}{-1}\) to \(-e^{-x}\) on your final line.</p></div>
+
+<div class="ex"><div class="et">Worked example 3</div><p class="p">Find (a) \(\displaystyle\int \frac{e^{3x} + 5}{e^{x}}\,dx\) and (b) \(\displaystyle\int (2x - 3)^2\,dx\).</p>
+<p class="spot"><b>How to spot this type:</b> a quotient or a squared binomial. There is no quotient rule or "power of a binomial" rule in Section 7.1, so you must rewrite the integrand as a sum before integrating.</p>
+<ol class="steps">
+<li>(a) Divide each term of the top by the bottom, using \(\tfrac{A + B}{D} = \tfrac{A}{D} + \tfrac{B}{D}\) and the exponent law \(\tfrac{e^{m}}{e^{n}} = e^{m-n}\). \[\frac{e^{3x} + 5}{e^{x}} = \frac{e^{3x}}{e^{x}} + \frac{5}{e^{x}} = e^{2x} + 5e^{-x}.\]</li>
+<li>Integrate each exponential with \(\int e^{kx}\,dx = \tfrac{e^{kx}}{k}\), using \(k = 2\) and then \(k = -1\). \[\begin{aligned} \int \left(e^{2x} + 5e^{-x}\right)dx &= \frac{e^{2x}}{2} + 5\cdot\frac{e^{-x}}{-1} + C \\ &= \frac{1}{2}e^{2x} - 5e^{-x} + C. \end{aligned}\]</li>
+<li>Check (a): \(\tfrac{d}{dx}\left(\tfrac{1}{2}e^{2x} - 5e^{-x}\right) = \tfrac{1}{2}\cdot 2e^{2x} - 5\cdot(-1)e^{-x} = e^{2x} + 5e^{-x}\), which equals the rewritten integrand.</li>
+<li>(b) Expand with \((a - b)^2 = a^2 - 2ab + b^2\), where \(a = 2x\) and \(b = 3\). \[(2x - 3)^2 = (2x)^2 - 2(2x)(3) + 3^2 = 4x^2 - 12x + 9.\]</li>
+<li>Integrate term by term with the power rule. \[\begin{aligned} \int (4x^2 - 12x + 9)\,dx &= 4\cdot\frac{x^3}{3} - 12\cdot\frac{x^2}{2} + 9x + C \\ &= \frac{4}{3}x^3 - 6x^2 + 9x + C. \end{aligned}\]</li>
+<li>Check (b): \(\tfrac{d}{dx}\left(\tfrac{4}{3}x^3 - 6x^2 + 9x\right) = 4x^2 - 12x + 9 = (2x - 3)^2\).</li>
+</ol><p class="final">Answer: (a) \(\tfrac{1}{2}e^{2x} - 5e^{-x} + C\). (b) \(\tfrac{4}{3}x^3 - 6x^2 + 9x + C\).</p></div>
+<p>The professor told the class to remember example (b). In Section 7.2 the same integral is done faster by substitution: \(\int (2x - 3)^2\,dx = \tfrac{1}{6}(2x - 3)^3 + C\). The two answers look different but differ only by a constant, so both are correct.</p>
+
+<div class="ex"><div class="et">Worked example 4 (the professor's "challenge")</div><p class="p">Find \(\displaystyle\int \frac{x - 1}{x - 2}\,dx\).</p>
+<p class="spot"><b>How to spot this type:</b> a quotient whose top and bottom are both linear with the same \(x\) coefficient. You cannot just split it, because the bottom has two terms. Rewrite the top so that it contains the bottom.</p>
+<ol class="steps">
+<li>Write the top as the bottom plus a leftover number: \(x - 1 = (x - 2) + 1\). \[\frac{x - 1}{x - 2} = \frac{(x - 2) + 1}{x - 2}.\]</li>
+<li>Now split, using \(\tfrac{A + B}{D} = \tfrac{A}{D} + \tfrac{B}{D}\). \[\frac{(x - 2) + 1}{x - 2} = \frac{x - 2}{x - 2} + \frac{1}{x - 2} = 1 + \frac{1}{x - 2}.\]</li>
+<li>Integrate each piece. The first is \(\int 1\,dx = x\). For the second, \(\tfrac{d}{dx}\ln|x - 2| = \tfrac{1}{x - 2}\cdot 1\) by the chain rule, so \(\int \tfrac{1}{x - 2}\,dx = \ln|x - 2|\). \[\int \left(1 + \frac{1}{x - 2}\right)dx = x + \ln|x - 2| + C.\]</li>
+<li>Check: \(\tfrac{d}{dx}\big(x + \ln|x - 2|\big) = 1 + \tfrac{1}{x - 2} = \tfrac{x - 2}{x - 2} + \tfrac{1}{x - 2} = \tfrac{x - 1}{x - 2}\).</li>
+</ol><p class="final">Answer: \(x + \ln|x - 2| + C\).</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>If you take the derivative of this, you should end up with this. Otherwise you made a mistake.</q><span class="src">Lecture 21, 0:57:24</span></p>
+<p>On the exam, differentiate your answer in the margin; it takes thirty seconds and catches most sign and coefficient errors.</p></div>
+
+<h3>Picking one antiderivative: initial conditions</h3>
+<p>Sometimes you want one particular member of the family: the one whose graph passes through a given point, or whose value at a given input is known. That extra fact is called an <b>initial condition</b>. It pins down the value of \(C\).</p>
+
+<div class="recipe"><div class="rt">How to find \(f\) from \(f'\) and one value of \(f\)</div><ol>
+<li>Integrate \(f'(x)\) to get \(f(x) = F(x) + C\). Keep the \(C\).</li>
+<li>Substitute the given point \((a, b)\): write \(F(a) + C = b\).</li>
+<li>Solve for \(C\). Then write \(f(x)\) with the number in place of \(C\).</li>
+<li>Check both facts: \(f'\) is the given derivative, and \(f(a) = b\).</li>
+<li>If you are given \(f''\) instead, do this twice. Integrate \(f''\) to get \(f'\) with constant \(C_1\), use the condition on \(f'\) to find \(C_1\), then integrate again to get \(f\) with \(C_2\) and use the condition on \(f\). Find each constant before integrating again.</li>
+</ol></div>
+
+<div class="ex"><div class="et">Worked example 5</div><p class="p">Find the function \(f\) such that \(f'(x) = 4x^3 - \dfrac{2}{x}\) and the graph of \(f\) passes through the point \((1, 6)\).</p>
+<p class="spot"><b>How to spot this type:</b> you are given a derivative (or "the slope of the tangent line at each point") and one point on the graph. Integrate, then use the point to find \(C\).</p>
+<ol class="steps">
+<li>Integrate term by term. The power rule handles \(4x^3\), and \(\tfrac{2}{x} = 2\cdot\tfrac{1}{x}\) integrates to \(2\ln|x|\). \[\begin{aligned} f(x) &= \int \left(4x^3 - \frac{2}{x}\right)dx \\ &= 4\cdot\frac{x^4}{4} - 2\ln|x| + C \\ &= x^4 - 2\ln|x| + C. \end{aligned}\]</li>
+<li>The graph passes through \((1, 6)\), so \(f(1) = 6\). Substitute \(x = 1\), using \(\ln 1 = 0\). \[\begin{aligned} 1^4 - 2\ln 1 + C &= 6 \\ 1 - 0 + C &= 6 \\ C &= 5. \end{aligned}\]</li>
+<li>Write the particular function. \[f(x) = x^4 - 2\ln|x| + 5.\]</li>
+<li>Check: \(f'(x) = 4x^3 - \tfrac{2}{x}\), and \(f(1) = 1 - 0 + 5 = 6\).</li>
+</ol><p class="final">Answer: \(f(x) = x^4 - 2\ln|x| + 5\).</p></div>
+
+<h3>Marginal cost to cost</h3>
+<p>Marginal cost is the derivative of cost: \(C'(x)\). So the cost function is an antiderivative of the marginal cost. The <b>fixed cost</b> is the setup cost you pay before making anything, so the fixed cost is \(C(0)\). The same holds for revenue (\(R(0) = 0\), since selling nothing brings in nothing) and profit (\(P(0)\) is usually negative, a loss equal to the fixed cost).</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>which I'm not calling C because C, in this case has a different meaning, is a cost function. So I'm calling it K.</q><span class="src">Lecture 21, 0:38:46</span></p>
+<p>When the function is already called \(C(x)\), name the constant of integration \(K\) so you do not mix up the two.</p></div>
+
+<div class="ex"><div class="et">Worked example 6</div><p class="p">The marginal cost of producing \(x\) items is \(C'(x) = 3x^2 - 12x + 20\) dollars per item, and the fixed cost is \$150. Find the cost function, and find the cost of producing 10 items.</p>
+<p class="spot"><b>How to spot this type:</b> the words "marginal cost" (that is \(C'\)) together with "fixed cost" (that is \(C(0)\)).</p>
+<ol class="steps">
+<li>The cost is an antiderivative of the marginal cost. Integrate with the power rule and name the constant \(K\). \[\begin{aligned} C(x) &= \int (3x^2 - 12x + 20)\,dx \\ &= 3\cdot\frac{x^3}{3} - 12\cdot\frac{x^2}{2} + 20x + K \\ &= x^3 - 6x^2 + 20x + K. \end{aligned}\]</li>
+<li>The fixed cost is the cost of producing 0 items, so \(C(0) = 150\). Substitute \(x = 0\). \[0 - 0 + 0 + K = 150, \qquad K = 150.\]</li>
+<li>Write the cost function. \[C(x) = x^3 - 6x^2 + 20x + 150.\]</li>
+<li>Evaluate at \(x = 10\). \[\begin{aligned} C(10) &= 10^3 - 6(10)^2 + 20(10) + 150 \\ &= 1000 - 600 + 200 + 150 \\ &= 750. \end{aligned}\]</li>
+</ol><p class="final">Answer: \(C(x) = x^3 - 6x^2 + 20x + 150\) dollars, and producing 10 items costs \$750.</p></div>
+
+<h3>Acceleration to velocity to position</h3>
+<p>Velocity is the derivative of position, and acceleration is the derivative of velocity: \(s'(t) = v(t)\) and \(v'(t) = a(t)\). Read backwards, velocity is an antiderivative of acceleration, and position is an antiderivative of velocity. Each integration brings its own constant, and you need one initial condition for each.</p>
+
+<p><b>Free fall.</b> If you throw an object and ignore air resistance, the only force on it is gravity. Gravity gives a constant acceleration of \(g = -32\) ft/sec<sup>2</sup> (about \(-9.8\) m/sec<sup>2</sup>). The minus sign means the pull is toward the ground. Say the object starts at height \(h_0\) with vertical velocity \(v_0\) (positive if thrown up, negative if thrown down, zero if dropped).</p>
+<ol>
+<li>Velocity: \(v(t) = \int (-32)\,dt = -32t + C\). At \(t = 0\), \(v(0) = v_0\) gives \(C = v_0\). So \(v(t) = -32t + v_0\).</li>
+<li>Height: \(h(t) = \int (-32t + v_0)\,dt = -16t^2 + v_0 t + K\). At \(t = 0\), \(h(0) = h_0\) gives \(K = h_0\).</li>
+</ol>
+<div class="rule"><div class="rt">Height of a falling object (feet, seconds)</div>
+\[v(t) = -32t + v_0, \qquad h(t) = -16t^2 + v_0 t + h_0 = \tfrac{1}{2}g t^2 + v_0 t + h_0 \quad (g = -32).\]
+</div>
+<p class="plain"><b>In plain words:</b> the height is a downward parabola. Its constant term is the starting height, its \(t\) coefficient is the starting velocity, and the \(-16\) is half of gravity. On another planet only the value of \(g\) changes.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>Whether you're going up or down, it's always falling. It's in free fall</q><span class="src">Lecture 21, 0:40:28</span></p>
+<p>The acceleration is \(-32\) for the whole flight, on the way up too; only the velocity changes sign.</p></div>
+
+<div class="ex"><div class="et">Worked example 7</div><p class="p">A ball is thrown straight up from the top of an 80-foot building with an initial velocity of 64 ft/sec. Its acceleration is \(a(t) = -32\) ft/sec<sup>2</sup>. Find its velocity \(v(t)\) and height \(h(t)\). Find its maximum height, when it hits the ground, and its velocity at impact.</p>
+<p class="spot"><b>How to spot this type:</b> "thrown", "dropped", or "acceleration \(-32\)" with a starting height and starting velocity. Integrate twice, using \(v(0)\) and then \(h(0)\).</p>
+<ol class="steps">
+<li>List the initial conditions. At \(t = 0\) the ball is at the top of the building, so \(h(0) = 80\). It is thrown up at 64 ft/sec, so \(v(0) = 64\).</li>
+<li>Integrate the acceleration to get the velocity. \[v(t) = \int (-32)\,dt = -32t + C.\] Use \(v(0) = 64\): \(-32(0) + C = 64\), so \(C = 64\) and \(v(t) = -32t + 64\).</li>
+<li>Integrate the velocity to get the height. \[h(t) = \int (-32t + 64)\,dt = -32\cdot\frac{t^2}{2} + 64t + K = -16t^2 + 64t + K.\] Use \(h(0) = 80\): \(0 + 0 + K = 80\), so \(K = 80\) and \(h(t) = -16t^2 + 64t + 80\).</li>
+<li>The maximum height happens when the ball stops rising, that is when \(v(t) = 0\). \[-32t + 64 = 0 \quad\Longrightarrow\quad t = 2.\] Since \(v\) changes from positive to negative at \(t = 2\), this is a maximum. The height there is \[h(2) = -16(4) + 64(2) + 80 = -64 + 128 + 80 = 144 \text{ ft}.\]</li>
+<li>The ball hits the ground when \(h(t) = 0\). Divide by \(-16\) and factor. \[\begin{aligned} -16t^2 + 64t + 80 &= 0 \\ t^2 - 4t - 5 &= 0 \\ (t - 5)(t + 1) &= 0. \end{aligned}\] So \(t = 5\) or \(t = -1\). Time cannot be negative here, so \(t = 5\) seconds.</li>
+<li>Velocity at impact: \(v(5) = -32(5) + 64 = -160 + 64 = -96\) ft/sec. The minus sign means the ball is moving down.</li>
+</ol>
+<div class="plot" data-f="80+64*x-16*x**2" data-x="0,5.5" data-y="0,160" data-pts="0,80,thrown from (0, 80)|2,144,top (2, 144)|5,0,lands (5, 0)" data-cap="Height h(t) = -16t^2 + 64t + 80 of the ball. It starts at 80 ft, peaks at 144 ft when t = 2, and lands at t = 5."></div>
+<p class="final">Answer: \(v(t) = -32t + 64\) ft/sec and \(h(t) = -16t^2 + 64t + 80\) ft. The maximum height is 144 ft at \(t = 2\) sec. The ball hits the ground at \(t = 5\) sec with velocity \(-96\) ft/sec (speed 96 ft/sec).</p></div>
+
+<h3>Common mistakes</h3>
+<div class="trap"><b>Common mistake.</b> Forgetting \(+\,C\) on an indefinite integral. The answer is a family of functions, and leaving off \(C\) gives only one of them.</div>
+<div class="trap"><b>Common mistake.</b> Using the power rule on \(\tfrac{1}{x}\): \(\tfrac{x^{0}}{0}\) is meaningless. Use \(\ln|x|\). The reverse mistake also happens: \(\int \tfrac{1}{x^2}\,dx\) is \(-\tfrac{1}{x} + C\), not \(\ln(x^2)\). Only the exact power \(-1\) gives a logarithm.</div>
+<div class="trap"><b>Common mistake.</b> Multiplying by \(k\) instead of dividing: \(\int e^{4x}\,dx = \tfrac{1}{4}e^{4x} + C\), not \(4e^{4x}\). Multiplying is what the derivative does; the integral undoes it.</div>
+<div class="trap"><b>Common mistake.</b> Integrating a product or a quotient piece by piece. \(\int (x^2 + 1)(x - 2)\,dx\) is not \(\left(\tfrac{x^3}{3} + x\right)\left(\tfrac{x^2}{2} - 2x\right)\), and \(\int (2x - 3)^2\,dx\) is not \(\tfrac{(2x - 3)^3}{3}\). Expand first, or (for the second) use substitution and divide by the inside derivative 2 as well.</div>
+<div class="trap"><b>Common mistake.</b> Treating a constant like a variable. \(e^2\), \(\pi\), and \(\ln 5\) are numbers, so \(\int e^2\,dx = e^2 x + C\). And \(\int 3^x\,dx\) is \(\tfrac{3^x}{\ln 3} + C\), not \(\tfrac{3^{x+1}}{x+1}\): the power rule needs the variable in the base.</div>
+<div class="trap"><b>Common mistake.</b> Dividing by a fraction the wrong way. \(\int x^{-1/2}\,dx = \tfrac{x^{1/2}}{1/2} = 2x^{1/2}\), not \(\tfrac{1}{2}x^{1/2}\).</div>
+<div class="trap"><b>Common mistake.</b> With two integrations (acceleration to position, or \(f''\) to \(f\)), using the same letter for both constants, or integrating twice before finding the first constant. Find \(C_1\) from the velocity condition, then integrate.</div>
+<div class="trap"><b>Common mistake.</b> In free fall, using \(+32\) for gravity, or writing \(h(t) = -32t^2 + \dots\). The integral of \(-32t\) is \(-16t^2\).</div>
+
+<div class="say"><b>What to write on the exam.</b> For an indefinite integral, show the rewriting step (powers, divided-out fractions, expanded products), then the integral of each term, then one final line ending in \(+\,C\). For an initial value problem, write the general antiderivative with \(C\), then a line such as "Since \(f(1) = 6\): \(1 - 0 + C = 6\), so \(C = 5\)", then the final function. For a motion problem, state the initial conditions in symbols (\(v(0) = 64\), \(h(0) = 80\)) before using them, and answer the question in a sentence with units.</div>
+
+<div class="stuck"><div class="rt">If you get stuck</div><ul>
+<li>Ask "what function has this as its derivative?" and guess. Then differentiate your guess and fix the constant in front.</li>
+<li>Rewrite every term as a number times \(x^{r}\), a number over \(x\), or a number times \(e^{kx}\) or \(a^{kx}\). If a term does not fit one of these, you need algebra first.</li>
+<li>A fraction with one term on the bottom: divide each term of the top by it. A fraction like \(\tfrac{x + 3}{x + 1}\): write the top as \((x + 1) + 2\).</li>
+<li>A product or a power of a binomial: multiply it out.</li>
+<li>For a word problem, write which function is the derivative of which (\(C' \to C\), \(R' \to R\), \(a \to v \to s\)) and translate every phrase like "fixed cost" or "starts at rest" into an equation at \(t = 0\) or \(x = 0\).</li>
+<li>Stuck on the constant? Substitute the given point into the formula that still has \(C\) in it, not into the derivative.</li>
+</ul></div>
+
+<div class="qc"><div class="rt">Quick check</div>
+<details class="qa"><summary>Is \(\int \tfrac{1}{x}\,dx = \tfrac{x^{0}}{0} + C\)? Why or why not?</summary><p>No. The power rule needs \(r \neq -1\), since it divides by \(r + 1 = 0\). The answer is \(\ln|x| + C\).</p></details>
+<details class="qa"><summary>\(F(x) = x^2 + 7\) and \(G(x) = x^2 - 3\). Are both antiderivatives of \(2x\)? What is \(F - G\)?</summary><p>Yes, both have derivative \(2x\). They differ by the constant \(F - G = 10\), as every pair of antiderivatives of one function must.</p></details>
+<details class="qa"><summary>What is \(\int e^{-3x}\,dx\)?</summary><p>\(-\tfrac{1}{3}e^{-3x} + C\), since dividing by \(k = -3\) cancels the \(-3\) the chain rule produces.</p></details>
+<details class="qa"><summary>If \(f'(x) = \tfrac{1}{x}\) for \(x \lt 0\) and \(f(-1) = 3\), what is \(f\)?</summary><p>\(f(x) = \ln|x| + C\) and \(f(-1) = \ln 1 + C = C = 3\), so \(f(x) = \ln|x| + 3\). The absolute value is what makes this work for negative \(x\).</p></details>
+<details class="qa"><summary>A rock is dropped (not thrown) from a height of 64 ft. What is \(h(t)\), and when does it land?</summary><p>Dropped means \(v_0 = 0\), so \(h(t) = -16t^2 + 64\). It lands when \(16t^2 = 64\), so \(t = 2\) seconds.</p></details>
+</div>
+
+<div class="mem"><div class="rt">What to have memorized</div><ul>
+<li>\(F\) is an antiderivative of \(f\) when \(F' = f\). All antiderivatives of \(f\) are \(F(x) + C\).</li>
+<li>\(\int k f\,dx = k\int f\,dx\) and \(\int (f \pm g)\,dx = \int f\,dx \pm \int g\,dx\). There is no product or quotient rule.</li>
+<li>\(\int x^{r}\,dx = \tfrac{x^{r+1}}{r+1} + C\) for \(r \neq -1\), and \(\int \tfrac{1}{x}\,dx = \ln|x| + C\).</li>
+<li>\(\int e^{kx}\,dx = \tfrac{1}{k}e^{kx} + C\), \(\int a^{x}\,dx = \tfrac{a^{x}}{\ln a} + C\), \(\int a^{kx}\,dx = \tfrac{a^{kx}}{k\ln a} + C\).</li>
+<li>Initial condition: integrate with \(C\), substitute the point, solve for \(C\).</li>
+<li>Marginal cost \(C'(x)\) integrates to cost; fixed cost is \(C(0)\). Revenue has \(R(0) = 0\).</li>
+<li>\(a(t) \to v(t) \to s(t)\) by integrating; free fall: \(v = -32t + v_0\), \(h = -16t^2 + v_0 t + h_0\).</li>
+<li>Always check by differentiating your answer.</li>
+</ul></div>
+</section>
+<section id="vars"><h2>Every way this can be asked</h2>
+<p>These are the forms of Section 7.1 questions found in the textbook exercises (Homework 12), the lecture notes, the GSI worksheets, the professor's practice and real finals, and past Berkeley finals, with the problem on this page that practices each one.</p>
+<table class="t">
+<tr><th>How the question is worded</th><th>What it is really asking</th><th>First move</th></tr>
+<tr><td>"Find \(\int (5x^4 - 3)\,dx\)", a sum of powers (Example 1, L1 #1)</td><td>The power rule on each term, plus \(C\)</td><td>Split the sum, add 1 to each exponent, divide by the new exponent</td></tr>
+<tr><td>Roots and fractions such as \(\sqrt{x}\), \(\tfrac{3}{x^2}\), \(\tfrac{1}{\sqrt[3]{x}}\) (Example 1, L1 #2, L2 #1)</td><td>Hidden powers of \(x\)</td><td>Rewrite as \(x^{1/2}\), \(3x^{-2}\), \(x^{-1/3}\) before integrating</td></tr>
+<tr><td>A term \(\tfrac{1}{x}\) or \(\tfrac{k}{x}\), or "note that \(\tfrac{1}{x}\) has domain \(x \neq 0\)" (Example 2, L1 #4)</td><td>The one exception to the power rule</td><td>Write \(k\ln|x|\), with the absolute value</td></tr>
+<tr><td>\(\int e^{kx}\,dx\), including \(e^{-x}\) and \(e^{x/2}\) (L1 #3, L2 #2, Quick check)</td><td>Exponential rule with a coefficient in the exponent</td><td>Divide by \(k\), keeping its sign</td></tr>
+<tr><td>\(\int 2^x\,dx\), \(\int 3^{2x}\,dx\), a base other than \(e\) (Example 2, L1 #5, L2 #2)</td><td>\(\int a^{kx}\,dx = \tfrac{a^{kx}}{k\ln a}\)</td><td>Check whether the variable is in the exponent, then divide by \(k\ln a\)</td></tr>
+<tr><td>A quotient with a single-term bottom, such as \(\tfrac{x^3 - 4x + 5}{x}\) or \(\tfrac{(x + 1)^2}{\sqrt{x}}\) (L2 #4, L3 #1)</td><td>A sum in disguise</td><td>Divide every term of the top by the bottom</td></tr>
+<tr><td>An exponential quotient such as \(\tfrac{e^{3x} + 5}{e^x}\) or \(\tfrac{e^{2x} - 3}{e^x}\) (Example 3, L4 #1)</td><td>Exponent laws, then the \(e^{kx}\) rule</td><td>Use \(\tfrac{e^m}{e^n} = e^{m - n}\) on each term</td></tr>
+<tr><td>A product or a power of a binomial, such as \((2x - 3)^2\), \((x^2 + 1)(x - 2)\), \((\sqrt{x} - 1)^2\) (Example 3, L2 #3, L4 #1)</td><td>No product rule exists for integrals</td><td>Multiply out, then use the power rule</td></tr>
+<tr><td>"Challenge": \(\int \tfrac{x - 1}{x - 2}\,dx\) or \(\int \tfrac{x + 3}{x + 1}\,dx\) (Example 4, L3 #3)</td><td>A linear top over a linear bottom</td><td>Write the top as (bottom) + number, split, use \(\ln|x - a|\)</td></tr>
+<tr><td>Constants that look like variables: \(\int (e^2 + x^e + \pi^x)\,dx\), \(\int \pi^{1/4}\,dt\) (L5 #3)</td><td>Tell a constant, a power, and an exponential apart</td><td>\(e^2\) is a number; \(x^e\) uses the power rule; \(\pi^x\) uses the \(a^x\) rule</td></tr>
+<tr><td>"Verify that \(F\) is an antiderivative of \(f\)" (L1 #6)</td><td>Differentiate \(F\) and compare with \(f\)</td><td>Compute \(F'(x)\) and simplify</td></tr>
+<tr><td>"A student wrote ... Is this correct? Explain." (L5 #8)</td><td>Find the error by differentiating the claimed answer</td><td>Differentiate the student's answer; if it does not give the integrand, redo it correctly</td></tr>
+<tr><td>"Find the constant \(k\) so that \(F(x) = kx^{4/3}\) is an antiderivative of \(\sqrt[3]{x}\)" (L5 #1)</td><td>A reverse question: set \(F' = f\)</td><td>Differentiate \(F\) and match coefficients</td></tr>
+<tr><td>"What must be true of \(F\) and \(G\) if both are antiderivatives of \(f\)?" or "explain why both work" (L5 #2, Quick check)</td><td>They differ by a constant</td><td>Show \((F - G)' = 0\), then find the constant</td></tr>
+<tr><td>"Find \(f\) if \(f'(x) = \dots\) and \(f(1) = \dots\)" or "the slope of the tangent line is \(\dots\) and the curve passes through \((a, b)\)" (Example 5, L2 #5)</td><td>An initial value problem</td><td>Integrate with \(C\), substitute the point, solve for \(C\)</td></tr>
+<tr><td>"Find \(f\) if \(f''(x) = \dots\), \(f'(1) = \dots\), \(f(0) = \dots\)" or "the tangent line at \((1, 2)\) is \(y = 7x - 5\)" (L3 #2, L4 #3)</td><td>Two integrations, two constants</td><td>Integrate once, find \(C_1\) from the slope fact, then integrate again and find \(C_2\)</td></tr>
+<tr><td>"The graph of \(f'\) is shown; \(f(0) = 1\). Find \(f\)." (L5 #4)</td><td>Read a formula for \(f'\) off the graph, then integrate</td><td>Find the equation of the line from two points on it</td></tr>
+<tr><td>"The marginal cost is \(\dots\) and the fixed cost is \(\dots\). Find the cost function." (Example 6, L4 #4)</td><td>\(C(x) = \int C'(x)\,dx\) with \(C(0)\) = fixed cost</td><td>Integrate, name the constant \(K\), set \(C(0)\) equal to the fixed cost</td></tr>
+<tr><td>"Find the demand function for the marginal revenue \(R'(x) = \dots\)" (L2 #6)</td><td>Revenue from marginal revenue, then price \(= \tfrac{R}{x}\)</td><td>Integrate, use \(R(0) = 0\), then divide by \(x\)</td></tr>
+<tr><td>"The marginal profit is \(\dots\); the profit is \(-\$1600\) when nothing is sold. Find the profit and the break-even points." (L3 #5)</td><td>Profit from marginal profit with a negative starting value</td><td>Integrate, use \(P(0)\), then solve \(P(x) = 0\)</td></tr>
+<tr><td>"The population grows at a rate \(N'(t) = Ae^{kt}\); \(N(0) = \dots\). Find \(N(t)\) and when it reaches \(\dots\)" (L5 #7)</td><td>An \(e^{kt}\) antiderivative with an initial value, then a log equation</td><td>Integrate dividing by \(k\), find \(C\), solve with \(\ln\)</td></tr>
+<tr><td>"Given \(a(t)\), \(v(0)\), \(s(0)\), find \(s(t)\)" (L3 #4)</td><td>Acceleration to velocity to position</td><td>Integrate \(a\), use \(v(0)\); integrate \(v\), use \(s(0)\)</td></tr>
+<tr><td>"A ball is thrown up from a building ... find \(h(t)\), the maximum height, when it hits the ground" (Example 7, L4 #2)</td><td>Free fall with \(g = -32\)</td><td>\(h(t) = -16t^2 + v_0 t + h_0\); max where \(v = 0\); landing where \(h = 0\)</td></tr>
+<tr><td>"With what initial velocity must it be thrown to reach a maximum height of \(\dots\)?" (L4 #2)</td><td>A reverse free fall question with unknown \(v_0\)</td><td>Peak time \(t = \tfrac{v_0}{32}\); set \(h\) there equal to the given height</td></tr>
+<tr><td>"Thrown downward", "dropped", or "on a planet where \(g = -12\)" (L5 #5, L5 #6, Quick check)</td><td>Same formula with \(v_0 \lt 0\), \(v_0 = 0\), or a different \(g\)</td><td>Write \(h(t) = \tfrac{1}{2}gt^2 + v_0 t + h_0\) with the right signs</td></tr>
+</table>
+
+<div class="say"><b>Words that change the method.</b> "Indefinite integral" or a bare \(\int\) with no limits means a family of functions: end with \(+\,C\). "Find the function" or "the antiderivative whose graph passes through" means one function: find the number \(C\). "Marginal" means derivative, so you integrate to get the total. "Fixed cost" means \(C(0)\); "no items sold" means \(R(0) = 0\); "at rest" or "dropped" means \(v_0 = 0\); "thrown down" means \(v_0\) is negative. "Maximum height" means set \(v(t) = 0\); "hits the ground" means set \(h(t) = 0\). "Speed" is the size of the velocity, so report a positive number. "Verify" or "is this correct" means differentiate the given answer.</div>
+</section>
+<section id="L1"><div class="lvl"><h2>Level 1: Warm-ups</h2><span>One idea at a time.</span></div><div class="q" id="u21-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int (5x^4 - 3)\,dx\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Split the integral with the difference rule and pull out the constant 5. \[\int (5x^4 - 3)\,dx = 5\int x^4\,dx - \int 3\,dx.\]</li>
+<li>Use the power rule on \(x^4\): add 1 to get exponent 5, then divide by 5. \[5\int x^4\,dx = 5\cdot\frac{x^5}{5} = x^5.\]</li>
+<li>The integral of a constant is that constant times \(x\). \[\int 3\,dx = 3x.\]</li>
+<li>Combine and add one constant of integration. \[\int (5x^4 - 3)\,dx = x^5 - 3x + C.\]</li>
+<li>Check: \(\tfrac{d}{dx}(x^5 - 3x) = 5x^4 - 3\).</li>
+</ol><p class="final">Answer: \(x^5 - 3x + C\).</p></div></details></div>
+
+<div class="q" id="u21-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int \frac{1}{x^3}\,dx\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Rewrite the fraction as a power of \(x\). \[\frac{1}{x^3} = x^{-3}.\]</li>
+<li>Use the power rule with \(r = -3\). The new exponent is \(-3 + 1 = -2\). \[\int x^{-3}\,dx = \frac{x^{-2}}{-2} + C.\]</li>
+<li>Rewrite without a negative exponent. \[\frac{x^{-2}}{-2} = -\frac{1}{2}\cdot\frac{1}{x^2} = -\frac{1}{2x^2}.\]</li>
+<li>Check: \(\tfrac{d}{dx}\left(-\tfrac{1}{2}x^{-2}\right) = -\tfrac{1}{2}\cdot(-2)x^{-3} = x^{-3} = \tfrac{1}{x^3}\).</li>
+</ol><p class="final">Answer: \(-\dfrac{1}{2x^2} + C\).</p></div></details></div>
+
+<div class="q" id="u21-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int e^{4x}\,dx\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>This is \(e^{kx}\) with \(k = 4\). Use \(\int e^{kx}\,dx = \tfrac{e^{kx}}{k} + C\). \[\int e^{4x}\,dx = \frac{e^{4x}}{4} + C.\]</li>
+<li>Check with the chain rule: \(\tfrac{d}{dx}\tfrac{1}{4}e^{4x} = \tfrac{1}{4}\cdot 4e^{4x} = e^{4x}\).</li>
+</ol><p class="final">Answer: \(\tfrac{1}{4}e^{4x} + C\).</p></div></details></div>
+
+<div class="q" id="u21-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int \frac{7}{x}\,dx\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Pull out the constant 7. \[\int \frac{7}{x}\,dx = 7\int \frac{1}{x}\,dx.\]</li>
+<li>The power rule does not apply to \(x^{-1}\). Use \(\int \tfrac{1}{x}\,dx = \ln|x| + C\). \[7\int \frac{1}{x}\,dx = 7\ln|x| + C.\]</li>
+<li>Check: \(\tfrac{d}{dx}\,7\ln|x| = \tfrac{7}{x}\).</li>
+</ol><p class="final">Answer: \(7\ln|x| + C\).</p></div></details></div>
+
+<div class="q" id="u21-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int 3^{x}\,dx\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The variable is in the exponent, so this is an exponential with base \(a = 3\), not a power. Use \(\int a^{x}\,dx = \tfrac{a^{x}}{\ln a} + C\). \[\int 3^{x}\,dx = \frac{3^{x}}{\ln 3} + C.\]</li>
+<li>Check: \(\tfrac{d}{dx}\tfrac{3^x}{\ln 3} = \tfrac{(\ln 3)3^x}{\ln 3} = 3^x\).</li>
+</ol><p class="final">Answer: \(\dfrac{3^{x}}{\ln 3} + C\).</p></div></details></div>
+
+<div class="q" id="u21-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Verify that \(F(x) = x\ln x - x\) is an antiderivative of \(f(x) = \ln x\) for \(x \gt 0\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>To verify, differentiate \(F\) and see whether you get \(f\). The first term needs the product rule with \(u = x\), \(v = \ln x\), \(u' = 1\), \(v' = \tfrac{1}{x}\). \[\frac{d}{dx}(x\ln x) = u'v + uv' = 1\cdot\ln x + x\cdot\frac{1}{x} = \ln x + 1.\]</li>
+<li>The derivative of \(-x\) is \(-1\). Combine. \[F'(x) = (\ln x + 1) - 1 = \ln x.\]</li>
+<li>Since \(F'(x) = \ln x = f(x)\), \(F\) is an antiderivative of \(f\). So \(\int \ln x\,dx = x\ln x - x + C\). (You are not expected to find this yourself in Math 16A; it needs integration by parts. But you can always check it.)</li>
+</ol><p class="final">Answer: \(F'(x) = \ln x\), so \(F\) is an antiderivative of \(\ln x\).</p></div></details></div>
+</section>
+<section id="L2"><div class="lvl"><h2>Level 2: Standard</h2><span>Homework level.</span></div><div class="q" id="u21-q07"><div class="qh"><span class="qn">Problem 7</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int \left(4\sqrt{x} - \frac{6}{x^2} + 2\right)dx\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Rewrite the root and the fraction as powers of \(x\). \[\int \left(4x^{1/2} - 6x^{-2} + 2\right)dx.\]</li>
+<li>Split and pull out the constants. \[= 4\int x^{1/2}\,dx - 6\int x^{-2}\,dx + \int 2\,dx.\]</li>
+<li>Apply the power rule. For \(x^{1/2}\) the new exponent is \(\tfrac{3}{2}\); for \(x^{-2}\) it is \(-1\). \[\begin{aligned} &= 4\cdot\frac{x^{3/2}}{3/2} - 6\cdot\frac{x^{-1}}{-1} + 2x + C \\ &= 4\cdot\frac{2}{3}x^{3/2} + 6x^{-1} + 2x + C \\ &= \frac{8}{3}x^{3/2} + \frac{6}{x} + 2x + C. \end{aligned}\]</li>
+<li>Check: \(\tfrac{d}{dx}\left(\tfrac{8}{3}x^{3/2} + 6x^{-1} + 2x\right) = \tfrac{8}{3}\cdot\tfrac{3}{2}x^{1/2} - 6x^{-2} + 2 = 4\sqrt{x} - \tfrac{6}{x^2} + 2\).</li>
+</ol><p class="final">Answer: \(\dfrac{8}{3}x^{3/2} + \dfrac{6}{x} + 2x + C\).</p></div></details></div>
+
+<div class="q" id="u21-q08"><div class="qh"><span class="qn">Problem 8</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int \left(3e^{-2x} + 2^{3x}\right)dx\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Split the integral. \[\int 3e^{-2x}\,dx + \int 2^{3x}\,dx.\]</li>
+<li>First term: \(e^{kx}\) with \(k = -2\). Divide by \(-2\). \[3\int e^{-2x}\,dx = 3\cdot\frac{e^{-2x}}{-2} = -\frac{3}{2}e^{-2x}.\]</li>
+<li>Second term: \(a^{kx}\) with \(a = 2\) and \(k = 3\). Use \(\int a^{kx}\,dx = \tfrac{a^{kx}}{k\ln a}\). \[\int 2^{3x}\,dx = \frac{2^{3x}}{3\ln 2}.\]</li>
+<li>Combine with one constant. \[-\frac{3}{2}e^{-2x} + \frac{2^{3x}}{3\ln 2} + C.\]</li>
+<li>Check: \(\tfrac{d}{dx}\left(-\tfrac{3}{2}e^{-2x}\right) = -\tfrac{3}{2}(-2)e^{-2x} = 3e^{-2x}\), and \(\tfrac{d}{dx}\tfrac{2^{3x}}{3\ln 2} = \tfrac{3(\ln 2)2^{3x}}{3\ln 2} = 2^{3x}\).</li>
+</ol><p class="final">Answer: \(-\dfrac{3}{2}e^{-2x} + \dfrac{2^{3x}}{3\ln 2} + C\).</p></div></details></div>
+
+<div class="q" id="u21-q09"><div class="qh"><span class="qn">Problem 9</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int (x^2 + 1)(x - 2)\,dx\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>There is no product rule for integrals, so multiply out first. \[\begin{aligned} (x^2 + 1)(x - 2) &= x^2\cdot x - 2x^2 + 1\cdot x - 2 \\ &= x^3 - 2x^2 + x - 2. \end{aligned}\]</li>
+<li>Integrate term by term with the power rule. \[\begin{aligned} \int (x^3 - 2x^2 + x - 2)\,dx &= \frac{x^4}{4} - 2\cdot\frac{x^3}{3} + \frac{x^2}{2} - 2x + C \\ &= \frac{1}{4}x^4 - \frac{2}{3}x^3 + \frac{1}{2}x^2 - 2x + C. \end{aligned}\]</li>
+<li>Check: the derivative is \(x^3 - 2x^2 + x - 2\), which is the expanded integrand.</li>
+</ol><p class="final">Answer: \(\tfrac{1}{4}x^4 - \tfrac{2}{3}x^3 + \tfrac{1}{2}x^2 - 2x + C\).</p></div></details></div>
+
+<div class="q" id="u21-q10"><div class="qh"><span class="qn">Problem 10</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int \frac{x^3 - 4x + 5}{x}\,dx\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The bottom is a single term, so divide each term of the top by \(x\). \[\frac{x^3 - 4x + 5}{x} = \frac{x^3}{x} - \frac{4x}{x} + \frac{5}{x} = x^2 - 4 + \frac{5}{x}.\]</li>
+<li>Integrate each term. The last one is \(5\cdot\tfrac{1}{x}\), which gives a logarithm. \[\begin{aligned} \int \left(x^2 - 4 + \frac{5}{x}\right)dx &= \frac{x^3}{3} - 4x + 5\ln|x| + C. \end{aligned}\]</li>
+<li>Check: \(\tfrac{d}{dx}\left(\tfrac{x^3}{3} - 4x + 5\ln|x|\right) = x^2 - 4 + \tfrac{5}{x}\).</li>
+</ol><p class="final">Answer: \(\tfrac{1}{3}x^3 - 4x + 5\ln|x| + C\).</p></div></details></div>
+
+<div class="q" id="u21-q11"><div class="qh"><span class="qn">Problem 11</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The slope of the tangent line to the curve \(y = f(x)\) at each point is \(f'(x) = 6x^2 - 2x + 1\), and the curve passes through \((1, 4)\). Find \(f(x)\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The slope of the tangent line is \(f'\), so \(f\) is an antiderivative of it. \[\begin{aligned} f(x) &= \int (6x^2 - 2x + 1)\,dx \\ &= 6\cdot\frac{x^3}{3} - 2\cdot\frac{x^2}{2} + x + C \\ &= 2x^3 - x^2 + x + C. \end{aligned}\]</li>
+<li>The point \((1, 4)\) is on the curve, so \(f(1) = 4\). \[\begin{aligned} 2(1)^3 - (1)^2 + 1 + C &= 4 \\ 2 - 1 + 1 + C &= 4 \\ 2 + C &= 4 \\ C &= 2. \end{aligned}\]</li>
+<li>Write the function and check: \(f(x) = 2x^3 - x^2 + x + 2\) has \(f'(x) = 6x^2 - 2x + 1\) and \(f(1) = 2 - 1 + 1 + 2 = 4\).</li>
+</ol><p class="final">Answer: \(f(x) = 2x^3 - x^2 + x + 2\).</p></div></details></div>
+
+<div class="q" id="u21-q12"><div class="qh"><span class="qn">Problem 12</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A company's marginal revenue is \(R'(x) = 120 - \tfrac{3}{5}x\) dollars per item, where \(x\) is the number of items sold. Find the revenue function and the demand function. (If no items are sold, the revenue is 0.)</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Revenue is an antiderivative of marginal revenue. Integrate with the power rule. \[\begin{aligned} R(x) &= \int \left(120 - \frac{3}{5}x\right)dx \\ &= 120x - \frac{3}{5}\cdot\frac{x^2}{2} + C \\ &= 120x - \frac{3}{10}x^2 + C. \end{aligned}\]</li>
+<li>No items sold means no revenue, so \(R(0) = 0\). \[120(0) - \tfrac{3}{10}(0)^2 + C = 0, \qquad C = 0.\] So \(R(x) = 120x - \tfrac{3}{10}x^2\).</li>
+<li>Revenue is price times quantity, \(R = px\), so the demand (price) function is \(p = \tfrac{R(x)}{x}\). \[p = \frac{120x - \tfrac{3}{10}x^2}{x} = 120 - \frac{3}{10}x.\]</li>
+<li>Check: \(R'(x) = 120 - \tfrac{3}{10}\cdot 2x = 120 - \tfrac{3}{5}x\).</li>
+</ol><p class="final">Answer: \(R(x) = 120x - \tfrac{3}{10}x^2\) dollars, and the demand function is \(p = 120 - \tfrac{3}{10}x\) dollars per item.</p></div></details></div>
+</section>
+<section id="L3"><div class="lvl"><h2>Level 3: Harder</h2><span>Several ideas at once.</span></div><div class="q" id="u21-q13"><div class="qh"><span class="qn">Problem 13</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int \frac{(x + 1)^2}{\sqrt{x}}\,dx\).</div>
+<details class="hint"><summary>Hint</summary><div>Expand the top, then divide each of the three terms by \(x^{1/2}\) using \(\tfrac{x^m}{x^n} = x^{m - n}\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Expand the square with \((a + b)^2 = a^2 + 2ab + b^2\). \[(x + 1)^2 = x^2 + 2x + 1.\]</li>
+<li>Write \(\sqrt{x} = x^{1/2}\) and divide each term by it, subtracting exponents. \[\begin{aligned} \frac{x^2 + 2x + 1}{x^{1/2}} &= \frac{x^2}{x^{1/2}} + \frac{2x}{x^{1/2}} + \frac{1}{x^{1/2}} \\ &= x^{2 - 1/2} + 2x^{1 - 1/2} + x^{-1/2} \\ &= x^{3/2} + 2x^{1/2} + x^{-1/2}. \end{aligned}\]</li>
+<li>Apply the power rule to each term. The new exponents are \(\tfrac{5}{2}\), \(\tfrac{3}{2}\), and \(\tfrac{1}{2}\). \[\begin{aligned} \int \left(x^{3/2} + 2x^{1/2} + x^{-1/2}\right)dx &= \frac{x^{5/2}}{5/2} + 2\cdot\frac{x^{3/2}}{3/2} + \frac{x^{1/2}}{1/2} + C \\ &= \frac{2}{5}x^{5/2} + \frac{4}{3}x^{3/2} + 2x^{1/2} + C. \end{aligned}\]</li>
+<li>Check: \(\tfrac{d}{dx}\left(\tfrac{2}{5}x^{5/2} + \tfrac{4}{3}x^{3/2} + 2x^{1/2}\right) = x^{3/2} + 2x^{1/2} + x^{-1/2}\), which is the rewritten integrand.</li>
+</ol><p class="final">Answer: \(\dfrac{2}{5}x^{5/2} + \dfrac{4}{3}x^{3/2} + 2\sqrt{x} + C\).</p>
+<p class="wrong"><b>Where students lose points:</b> Integrating the top and bottom separately, or dividing only the first term by \(\sqrt{x}\). Writing \(\tfrac{x^{-1/2}}{-1/2}\) because the exponent was not raised by 1 (the new exponent of \(x^{-1/2}\) is \(+\tfrac{1}{2}\)).</p></div></details></div>
+
+<div class="q" id="u21-q14"><div class="qh"><span class="qn">Problem 14</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(f(x)\) if \(f''(x) = 12x - 6\), \(f'(1) = 2\), and \(f(0) = -1\).</div>
+<details class="hint"><summary>Hint</summary><div>Integrate once to get \(f'\) with a constant \(C_1\) and use \(f'(1) = 2\) right away. Only then integrate again.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>\(f'\) is an antiderivative of \(f''\). \[f'(x) = \int (12x - 6)\,dx = 12\cdot\frac{x^2}{2} - 6x + C_1 = 6x^2 - 6x + C_1.\]</li>
+<li>Use \(f'(1) = 2\). \[6(1)^2 - 6(1) + C_1 = 2, \qquad 0 + C_1 = 2, \qquad C_1 = 2.\] So \(f'(x) = 6x^2 - 6x + 2\).</li>
+<li>\(f\) is an antiderivative of \(f'\). Use a new letter for the new constant. \[f(x) = \int (6x^2 - 6x + 2)\,dx = 2x^3 - 3x^2 + 2x + C_2.\]</li>
+<li>Use \(f(0) = -1\). \[0 - 0 + 0 + C_2 = -1, \qquad C_2 = -1.\]</li>
+<li>Check: \(f(x) = 2x^3 - 3x^2 + 2x - 1\) gives \(f'(x) = 6x^2 - 6x + 2\), so \(f'(1) = 2\); \(f''(x) = 12x - 6\); and \(f(0) = -1\).</li>
+</ol><p class="final">Answer: \(f(x) = 2x^3 - 3x^2 + 2x - 1\).</p>
+<p class="wrong"><b>Where students lose points:</b> Integrating twice first and writing a single \(+\,C\), which loses the \(C_1 x\) term. Plugging the condition \(f'(1) = 2\) into \(f\) instead of \(f'\).</p></div></details></div>
+
+<div class="q" id="u21-q15"><div class="qh"><span class="qn">Problem 15</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int \frac{x + 3}{x + 1}\,dx\).</div>
+<details class="hint"><summary>Hint</summary><div>You cannot split over a two-term bottom. Write the top as \((x + 1) + 2\) first.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Rewrite the top so it contains the bottom: \(x + 3 = (x + 1) + 2\). \[\frac{x + 3}{x + 1} = \frac{(x + 1) + 2}{x + 1}.\]</li>
+<li>Split the fraction. \[\frac{(x + 1) + 2}{x + 1} = \frac{x + 1}{x + 1} + \frac{2}{x + 1} = 1 + \frac{2}{x + 1}.\]</li>
+<li>Integrate. Since \(\tfrac{d}{dx}\ln|x + 1| = \tfrac{1}{x + 1}\), the second piece is \(2\ln|x + 1|\). \[\int \left(1 + \frac{2}{x + 1}\right)dx = x + 2\ln|x + 1| + C.\]</li>
+<li>Check: \(\tfrac{d}{dx}\big(x + 2\ln|x + 1|\big) = 1 + \tfrac{2}{x + 1} = \tfrac{x + 1 + 2}{x + 1} = \tfrac{x + 3}{x + 1}\).</li>
+</ol><p class="final">Answer: \(x + 2\ln|x + 1| + C\).</p>
+<p class="wrong"><b>Where students lose points:</b> Splitting \(\tfrac{x + 3}{x + 1}\) as \(\tfrac{x}{x} + \tfrac{3}{1}\), which is not valid algebra. Writing \(\ln|x + 1|\) without the coefficient 2.</p></div></details></div>
+
+<div class="q" id="u21-q16"><div class="qh"><span class="qn">Problem 16</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A particle moves along a line with acceleration \(a(t) = 18\sqrt{t} - 4e^{-2t}\) (in m/sec<sup>2</sup>), for \(t \ge 0\). Its initial velocity is \(v(0) = 3\) m/sec and its initial position is \(s(0) = 1\) m. Find its position \(s(t)\).</div>
+<details class="hint"><summary>Hint</summary><div>Velocity is an antiderivative of acceleration, and position is an antiderivative of velocity. Remember \(e^0 = 1\) when you use the conditions at \(t = 0\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Integrate the acceleration. Write \(\sqrt{t} = t^{1/2}\), and divide \(e^{-2t}\) by \(k = -2\). \[\begin{aligned} v(t) &= \int \left(18t^{1/2} - 4e^{-2t}\right)dt \\ &= 18\cdot\frac{t^{3/2}}{3/2} - 4\cdot\frac{e^{-2t}}{-2} + C_1 \\ &= 12t^{3/2} + 2e^{-2t} + C_1. \end{aligned}\]</li>
+<li>Use \(v(0) = 3\), with \(e^{0} = 1\). \[12(0) + 2(1) + C_1 = 3, \qquad C_1 = 1.\] So \(v(t) = 12t^{3/2} + 2e^{-2t} + 1\).</li>
+<li>Integrate the velocity. \[\begin{aligned} s(t) &= \int \left(12t^{3/2} + 2e^{-2t} + 1\right)dt \\ &= 12\cdot\frac{t^{5/2}}{5/2} + 2\cdot\frac{e^{-2t}}{-2} + t + C_2 \\ &= \frac{24}{5}t^{5/2} - e^{-2t} + t + C_2. \end{aligned}\]</li>
+<li>Use \(s(0) = 1\). \[0 - 1 + 0 + C_2 = 1, \qquad C_2 = 2.\]</li>
+<li>Check: \(s'(t) = \tfrac{24}{5}\cdot\tfrac{5}{2}t^{3/2} + 2e^{-2t} + 1 = 12t^{3/2} + 2e^{-2t} + 1 = v(t)\), and \(v'(t) = 18t^{1/2} - 4e^{-2t} = a(t)\). Also \(s(0) = -1 + 2 = 1\).</li>
+</ol><p class="final">Answer: \(s(t) = \dfrac{24}{5}t^{5/2} - e^{-2t} + t + 2\) meters.</p>
+<p class="wrong"><b>Where students lose points:</b> Treating \(e^{0}\) as 0, which gives \(C_1 = 3\) and \(C_2 = 1\). Sign errors from dividing by \(k = -2\) twice: \(\int -4e^{-2t}\,dt = +2e^{-2t}\), then \(\int 2e^{-2t}\,dt = -e^{-2t}\).</p></div></details></div>
+
+<div class="q" id="u21-q17"><div class="qh"><span class="qn">Problem 17</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The marginal profit of a food truck is \(P'(x) = 50 - \tfrac{1}{2}x\) dollars per meal, where \(x\) is the number of meals sold in a day. When no meals are sold, the daily profit is \(-\$1600\). (a) Find the profit function. (b) Find the break-even points. (c) How many meals maximize the daily profit, and what is the maximum profit?</div>
+<details class="hint"><summary>Hint</summary><div>Integrate and use \(P(0) = -1600\). Break-even means \(P(x) = 0\); multiply that equation by \(-4\) to clear the fraction before factoring.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Profit is an antiderivative of marginal profit. \[P(x) = \int \left(50 - \frac{1}{2}x\right)dx = 50x - \frac{1}{2}\cdot\frac{x^2}{2} + K = 50x - \frac{1}{4}x^2 + K.\]</li>
+<li>Use \(P(0) = -1600\). \[0 - 0 + K = -1600, \qquad K = -1600.\] So \(P(x) = 50x - \tfrac{1}{4}x^2 - 1600\).</li>
+<li>(b) Break-even points are where the profit is zero. Multiply by \(-4\) and factor. \[\begin{aligned} 50x - \tfrac{1}{4}x^2 - 1600 &= 0 \\ x^2 - 200x + 6400 &= 0 \\ (x - 40)(x - 160) &= 0. \end{aligned}\] So \(x = 40\) or \(x = 160\). Check the factoring: \(40 + 160 = 200\) and \(40 \cdot 160 = 6400\).</li>
+<li>(c) The profit is largest where the marginal profit is zero. \[50 - \tfrac{1}{2}x = 0 \quad\Longrightarrow\quad x = 100.\] Since \(P''(x) = -\tfrac{1}{2} \lt 0\), the graph is concave down everywhere, so \(x = 100\) gives the absolute maximum.</li>
+<li>Compute the maximum profit. \[\begin{aligned} P(100) &= 50(100) - \tfrac{1}{4}(100)^2 - 1600 \\ &= 5000 - 2500 - 1600 = 900. \end{aligned}\]</li>
+</ol><p class="final">Answer: (a) \(P(x) = 50x - \tfrac{1}{4}x^2 - 1600\) dollars. (b) The truck breaks even at 40 meals and at 160 meals. (c) Selling 100 meals gives the maximum daily profit of \$900.</p>
+<p class="wrong"><b>Where students lose points:</b> Setting \(K = 0\) or \(K = 1600\) instead of \(-1600\). Integrating \(\tfrac{1}{2}x\) as \(\tfrac{1}{2}x^2\) (forgetting to divide by 2), which moves every later answer.</p></div></details></div>
+</section>
+<section id="L4"><div class="lvl"><h2>Level 4: Exam level</h2><span>Same style as the professor's exam questions.</span></div><div class="q" id="u21-q18"><div class="qh"><span class="qn">Problem 18</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the indefinite integral \[\int \left(\frac{e^{2x} - 3}{e^{x}} + \frac{2}{5x} + \left(\sqrt{x} - 1\right)^2\right)dx.\]</div>
+<details class="hint"><summary>Hint</summary><div>Handle the three pieces separately. Divide the first by \(e^x\) with exponent laws, pull \(\tfrac{2}{5}\) out of the second, and expand the third.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Rewrite the first piece by dividing each term of the top by \(e^{x}\). \[\frac{e^{2x} - 3}{e^{x}} = \frac{e^{2x}}{e^{x}} - \frac{3}{e^{x}} = e^{x} - 3e^{-x}.\]</li>
+<li>Rewrite the second piece as a constant times \(\tfrac{1}{x}\). \[\frac{2}{5x} = \frac{2}{5}\cdot\frac{1}{x}.\]</li>
+<li>Expand the third piece with \((a - b)^2 = a^2 - 2ab + b^2\), using \((\sqrt{x})^2 = x\). \[\left(\sqrt{x} - 1\right)^2 = x - 2\sqrt{x} + 1 = x - 2x^{1/2} + 1.\]</li>
+<li>The integral is now a sum of basic terms. \[\int \left(e^{x} - 3e^{-x} + \frac{2}{5}\cdot\frac{1}{x} + x - 2x^{1/2} + 1\right)dx.\]</li>
+<li>Integrate the exponentials. For \(e^{-x}\), \(k = -1\). \[\int e^{x}\,dx = e^{x}, \qquad \int -3e^{-x}\,dx = -3\cdot\frac{e^{-x}}{-1} = 3e^{-x}.\]</li>
+<li>Integrate the logarithm term. \[\int \frac{2}{5}\cdot\frac{1}{x}\,dx = \frac{2}{5}\ln|x|.\]</li>
+<li>Integrate the powers. \[\int x\,dx = \frac{x^2}{2}, \qquad \int -2x^{1/2}\,dx = -2\cdot\frac{x^{3/2}}{3/2} = -\frac{4}{3}x^{3/2}, \qquad \int 1\,dx = x.\]</li>
+<li>Combine everything with one constant. \[e^{x} + 3e^{-x} + \frac{2}{5}\ln|x| + \frac{1}{2}x^2 - \frac{4}{3}x^{3/2} + x + C.\]</li>
+<li>Check by differentiating: \(e^{x} - 3e^{-x} + \tfrac{2}{5x} + x - 2x^{1/2} + 1\), which is the rewritten integrand.</li>
+</ol><p class="final">Answer: \(e^{x} + 3e^{-x} + \dfrac{2}{5}\ln|x| + \dfrac{1}{2}x^2 - \dfrac{4}{3}x^{3/2} + x + C\).</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(\int \tfrac{2}{5x}\,dx = 2\ln|5x|\), which loses the factor \(\tfrac{1}{5}\) (its derivative is \(\tfrac{2}{x}\), not \(\tfrac{2}{5x}\)). Expanding \((\sqrt{x} - 1)^2\) as \(x - 1\), and losing the sign when integrating \(-3e^{-x}\).</p></div></details></div>
+
+<div class="q" id="u21-q19"><div class="qh"><span class="qn">Problem 19</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A ball is thrown straight up from the top of a building 112 feet tall. It reaches a maximum height of 256 feet above the ground. Use \(a(t) = -32\) ft/sec<sup>2</sup>. (a) Find the initial velocity \(v_0\). (b) When does the ball hit the ground, and how fast is it moving then?</div>
+<details class="hint"><summary>Hint</summary><div>Derive \(h(t) = -16t^2 + v_0 t + 112\) with \(v_0\) still unknown. The top happens when \(v(t) = 0\), at \(t = \tfrac{v_0}{32}\); set the height there equal to 256.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Name the variables. Let \(t\) be the time in seconds after the throw, \(v(t)\) the velocity in ft/sec (up is positive), and \(h(t)\) the height in feet. We know \(h(0) = 112\) and \(v(0) = v_0\), which is unknown.</li>
+<li>Integrate the acceleration. \[v(t) = \int (-32)\,dt = -32t + C, \qquad v(0) = C = v_0, \qquad v(t) = -32t + v_0.\]</li>
+<li>Integrate the velocity. \[h(t) = \int (-32t + v_0)\,dt = -16t^2 + v_0 t + K, \qquad h(0) = K = 112.\] So \(h(t) = -16t^2 + v_0 t + 112\).</li>
+<li>(a) The maximum height is reached when the ball stops rising, \(v(t) = 0\). \[-32t + v_0 = 0 \quad\Longrightarrow\quad t = \frac{v_0}{32}.\]</li>
+<li>Substitute this time into \(h\) and set it equal to 256. \[\begin{aligned} -16\left(\frac{v_0}{32}\right)^2 + v_0\cdot\frac{v_0}{32} + 112 &= 256 \\ -\frac{16v_0^2}{1024} + \frac{v_0^2}{32} &= 144 \\ -\frac{v_0^2}{64} + \frac{2v_0^2}{64} &= 144 \\ \frac{v_0^2}{64} &= 144 \\ v_0^2 &= 9216. \end{aligned}\]</li>
+<li>Take the square root. The ball is thrown upward, so \(v_0 \gt 0\). Since \(96^2 = 9216\), \(v_0 = 96\) ft/sec. Check: the top is at \(t = \tfrac{96}{32} = 3\), and \(h(3) = -16(9) + 96(3) + 112 = -144 + 288 + 112 = 256\).</li>
+<li>(b) Now \(h(t) = -16t^2 + 96t + 112\). The ball hits the ground when \(h(t) = 0\). Divide by \(-16\) and factor. \[\begin{aligned} -16t^2 + 96t + 112 &= 0 \\ t^2 - 6t - 7 &= 0 \\ (t - 7)(t + 1) &= 0. \end{aligned}\] Since \(t \ge 0\), \(t = 7\) seconds.</li>
+<li>Find the velocity at \(t = 7\). \[v(7) = -32(7) + 96 = -224 + 96 = -128 \text{ ft/sec}.\] The minus sign means downward, so the speed is 128 ft/sec.</li>
+</ol>
+<div class="plot" data-f="112+96*x-16*x**2" data-x="0,7.5" data-y="0,280" data-h="256" data-pts="0,112,thrown from (0, 112)|3,256,top (3, 256)|7,0,lands (7, 0)" data-cap="h(t) = -16t^2 + 96t + 112. The dashed line is the given maximum height 256 ft, which the parabola touches at t = 3."></div>
+<p class="final">Answer: (a) \(v_0 = 96\) ft/sec. (b) The ball hits the ground after 7 seconds, moving downward at 128 ft/sec (velocity \(-128\) ft/sec).</p>
+<p class="wrong"><b>Where students lose points:</b> Setting \(v_0^2/64\) equal to 256 instead of \(256 - 112 = 144\) (forgetting the building's height). Reporting the impact speed as \(-128\) when the question asks how fast, or using \(h(t) = -32t^2 + \dots\).</p></div></details></div>
+
+<div class="q" id="u21-q20"><div class="qh"><span class="qn">Problem 20</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The function \(f\) satisfies \(f''(x) = 6x + 2\). The tangent line to the graph of \(f\) at the point \((1, 2)\) is \(y = 7x - 5\). Find \(f(x)\).</div>
+<details class="hint"><summary>Hint</summary><div>The tangent line gives two facts: its slope is \(f'(1)\), and the point gives \(f(1)\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Translate the tangent line into conditions. Its slope is 7, so \(f'(1) = 7\). The point of tangency is \((1, 2)\), so \(f(1) = 2\). (Check that the point is on the line: \(7(1) - 5 = 2\).)</li>
+<li>Integrate \(f''\) to get \(f'\). \[f'(x) = \int (6x + 2)\,dx = 3x^2 + 2x + C_1.\]</li>
+<li>Use \(f'(1) = 7\). \[3 + 2 + C_1 = 7, \qquad C_1 = 2.\] So \(f'(x) = 3x^2 + 2x + 2\).</li>
+<li>Integrate \(f'\) to get \(f\). \[f(x) = \int (3x^2 + 2x + 2)\,dx = x^3 + x^2 + 2x + C_2.\]</li>
+<li>Use \(f(1) = 2\). \[1 + 1 + 2 + C_2 = 2, \qquad 4 + C_2 = 2, \qquad C_2 = -2.\]</li>
+<li>Check: \(f(x) = x^3 + x^2 + 2x - 2\) has \(f(1) = 2\), \(f'(1) = 3 + 2 + 2 = 7\), and \(f''(x) = 6x + 2\).</li>
+</ol><p class="final">Answer: \(f(x) = x^3 + x^2 + 2x - 2\).</p>
+<p class="wrong"><b>Where students lose points:</b> Using the line's \(y\)-intercept \(-5\) as \(f(0)\) or as a constant of integration. Using the slope condition on \(f\) instead of \(f'\).</p></div></details></div>
+
+<div class="q" id="u21-q21"><div class="qh"><span class="qn">Problem 21</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The marginal cost of producing \(x\) units of a product is \[C'(x) = 3\sqrt{x} + \frac{20}{x + 1}\] dollars per unit, and the fixed cost is \$500. (a) Find the cost function \(C(x)\). (b) Find the cost of producing 100 units. Leave your answer exact.</div>
+<details class="hint"><summary>Hint</summary><div>\(\tfrac{d}{dx}\ln(x + 1) = \tfrac{1}{x + 1}\). Name the constant of integration \(K\), and use \(C(0) = 500\) with \(\ln 1 = 0\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) The cost is an antiderivative of the marginal cost. Write \(\sqrt{x} = x^{1/2}\). \[C(x) = \int \left(3x^{1/2} + \frac{20}{x + 1}\right)dx.\]</li>
+<li>Integrate the power term. \[\int 3x^{1/2}\,dx = 3\cdot\frac{x^{3/2}}{3/2} = 2x^{3/2}.\]</li>
+<li>Integrate the fraction. By the chain rule \(\tfrac{d}{dx}\ln|x + 1| = \tfrac{1}{x + 1}\), and \(x + 1 \gt 0\) for \(x \ge 0\), so no absolute value is needed. \[\int \frac{20}{x + 1}\,dx = 20\ln(x + 1).\]</li>
+<li>Combine with the constant \(K\). \[C(x) = 2x^{3/2} + 20\ln(x + 1) + K.\]</li>
+<li>The fixed cost is \(C(0) = 500\). Use \(0^{3/2} = 0\) and \(\ln 1 = 0\). \[2(0) + 20\ln 1 + K = 500, \qquad K = 500.\] So \(C(x) = 2x^{3/2} + 20\ln(x + 1) + 500\).</li>
+<li>(b) Evaluate at \(x = 100\). Since \(100^{3/2} = (\sqrt{100})^3 = 10^3 = 1000\), \[\begin{aligned} C(100) &= 2(1000) + 20\ln(101) + 500 \\ &= 2500 + 20\ln 101. \end{aligned}\]</li>
+<li>Check: \(C'(x) = 2\cdot\tfrac{3}{2}x^{1/2} + \tfrac{20}{x + 1} = 3\sqrt{x} + \tfrac{20}{x + 1}\).</li>
+</ol><p class="final">Answer: (a) \(C(x) = 2x^{3/2} + 20\ln(x + 1) + 500\) dollars. (b) \(C(100) = 2500 + 20\ln 101\) dollars.</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(\int \tfrac{20}{x + 1}\,dx = 20\ln x\) (the inside must stay \(x + 1\)). Setting \(K = 500\) without checking that the other terms vanish at \(x = 0\); here they do because \(\ln 1 = 0\), but with \(\ln(x + 2)\) they would not.</p></div></details></div>
+</section>
+<section id="L5"><div class="lvl"><h2>Level 5: More variations</h2><span>Every other way this section can be asked.</span></div><div class="q" id="u21-q22"><div class="qh"><span class="qn">Problem 22</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the constant \(k\) so that \(F(x) = kx^{4/3}\) is an antiderivative of \(f(x) = \sqrt[3]{x}\).</div>
+<details class="hint"><summary>Hint</summary><div>"Antiderivative" means \(F'(x) = f(x)\). Differentiate \(F\) and match it with \(x^{1/3}\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Write the root as a power: \(\sqrt[3]{x} = x^{1/3}\). We need \(F'(x) = x^{1/3}\).</li>
+<li>Differentiate \(F\) with the power rule. \[F'(x) = k\cdot\frac{4}{3}x^{4/3 - 1} = \frac{4k}{3}x^{1/3}.\]</li>
+<li>Match coefficients. \[\frac{4k}{3} = 1 \quad\Longrightarrow\quad k = \frac{3}{4}.\]</li>
+<li>Check with the power rule for integrals: \(\int x^{1/3}\,dx = \tfrac{x^{4/3}}{4/3} + C = \tfrac{3}{4}x^{4/3} + C\).</li>
+</ol><p class="final">Answer: \(k = \dfrac{3}{4}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Answering \(k = \tfrac{4}{3}\), which is the number you divide by, not the coefficient that results.</p></div></details></div>
+
+<div class="q" id="u21-q23"><div class="qh"><span class="qn">Problem 23</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">For \(x \gt 0\), explain why both \(F(x) = \ln(5x)\) and \(G(x) = \ln x\) are antiderivatives of \(f(x) = \dfrac{1}{x}\). Then find the constant \(F(x) - G(x)\).</div>
+<details class="hint"><summary>Hint</summary><div>Differentiate each one. For the difference, use the log law \(\ln(ab) = \ln a + \ln b\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Differentiate \(F\) with the chain rule: the outside is \(\ln u\), the inside is \(u = 5x\) with \(u' = 5\). \[F'(x) = \frac{1}{5x}\cdot 5 = \frac{1}{x}.\]</li>
+<li>Differentiate \(G\). \[G'(x) = \frac{1}{x}.\] Both derivatives equal \(f(x)\), so both are antiderivatives of \(\tfrac{1}{x}\).</li>
+<li>Two antiderivatives of the same function must differ by a constant, because \((F - G)' = \tfrac{1}{x} - \tfrac{1}{x} = 0\). Find it with the log law. \[F(x) - G(x) = \ln(5x) - \ln x = (\ln 5 + \ln x) - \ln x = \ln 5.\]</li>
+</ol><p class="final">Answer: \(F'(x) = G'(x) = \tfrac{1}{x}\), so both are antiderivatives, and \(F(x) - G(x) = \ln 5\), a constant.</p>
+<p class="wrong"><b>Where students lose points:</b> Differentiating \(\ln(5x)\) as \(\tfrac{1}{5x}\) (forgetting the chain rule factor 5) and concluding that \(F\) is not an antiderivative.</p></div></details></div>
+
+<div class="q" id="u21-q24"><div class="qh"><span class="qn">Problem 24</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int \left(e^{2} + x^{e} + \pi^{x}\right)dx\).</div>
+<details class="hint"><summary>Hint</summary><div>Decide for each term where the variable is: nowhere (a constant), in the base (power rule), or in the exponent (exponential rule).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The first term \(e^{2}\) has no \(x\). It is a constant (about 7.39), so its integral is that constant times \(x\). \[\int e^{2}\,dx = e^{2}x.\]</li>
+<li>The second term \(x^{e}\) has \(x\) in the base and the constant \(e\) as the power. Since \(e \neq -1\), use the power rule. \[\int x^{e}\,dx = \frac{x^{e + 1}}{e + 1}.\]</li>
+<li>The third term \(\pi^{x}\) has \(x\) in the exponent and the constant base \(\pi\). Use \(\int a^{x}\,dx = \tfrac{a^{x}}{\ln a}\) with \(a = \pi\). \[\int \pi^{x}\,dx = \frac{\pi^{x}}{\ln \pi}.\]</li>
+<li>Combine with one constant. \[e^{2}x + \frac{x^{e + 1}}{e + 1} + \frac{\pi^{x}}{\ln \pi} + C.\]</li>
+<li>Check: \(\tfrac{d}{dx}e^2 x = e^2\), \(\tfrac{d}{dx}\tfrac{x^{e+1}}{e+1} = x^{e}\), and \(\tfrac{d}{dx}\tfrac{\pi^x}{\ln\pi} = \pi^x\).</li>
+</ol><p class="final">Answer: \(e^{2}x + \dfrac{x^{e + 1}}{e + 1} + \dfrac{\pi^{x}}{\ln \pi} + C\).</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(\int e^{2}\,dx = \tfrac{e^{3}}{3}\) or \(\tfrac{e^{2}}{2}\), treating the constant as if it contained the variable. Using the power rule on \(\pi^{x}\).</p></div></details></div>
+
+<div class="q" id="u21-q25"><div class="qh"><span class="qn">Problem 25</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The graph of \(f'\) is the straight line shown below, passing through \((0, -2)\) and \((2, 2)\). Also \(f(0) = 1\). Find \(f(x)\) and \(f(4)\). At what \(x\) does \(f\) have a local minimum?
+<div class="plot" data-f="2*x-2" data-x="-1,4" data-y="-4,6" data-pts="0,-2,(0, -2)|2,2,(2, 2)|1,0,(1, 0)" data-cap="Graph of y = f'(x), a straight line."></div></div>
+<details class="hint"><summary>Hint</summary><div>First find the equation of the line from the two points: slope, then intercept. That equation is \(f'(x)\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the slope of the line through \((0, -2)\) and \((2, 2)\). \[m = \frac{2 - (-2)}{2 - 0} = \frac{4}{2} = 2.\] The \(y\)-intercept is \(-2\), so \(f'(x) = 2x - 2\).</li>
+<li>Integrate. \[f(x) = \int (2x - 2)\,dx = x^2 - 2x + C.\]</li>
+<li>Use \(f(0) = 1\): \(0 - 0 + C = 1\), so \(C = 1\) and \(f(x) = x^2 - 2x + 1 = (x - 1)^2\).</li>
+<li>Evaluate at 4. \[f(4) = 16 - 8 + 1 = 9.\]</li>
+<li>From the graph, \(f'\) changes from negative to positive at \(x = 1\) (where the line crosses the axis), so \(f\) has a local minimum at \(x = 1\), with \(f(1) = 0\).</li>
+</ol>
+<div class="plot" data-f="(x-1)**2" data-x="-1,4" data-y="-1,10" data-pts="0,1,(0, 1)|1,0,local min (1, 0)|4,9,(4, 9)" data-cap="The function f(x) = (x - 1)^2 found from the graph of f' and f(0) = 1."></div>
+<p class="final">Answer: \(f(x) = x^2 - 2x + 1\), \(f(4) = 9\), and \(f\) has a local minimum at \(x = 1\).</p>
+<p class="wrong"><b>Where students lose points:</b> Reading the line's value \(-2\) at \(x = 0\) as \(f(0)\) instead of \(f'(0)\). Forgetting \(C\) and getting \(f(4) = 8\).</p></div></details></div>
+
+<div class="q" id="u21-q26"><div class="qh"><span class="qn">Problem 26</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">On a certain planet the acceleration due to gravity is \(-12\) ft/sec<sup>2</sup>. An astronaut drops a rock (initial velocity 0) from a cliff 150 feet high. Find the rock's height \(h(t)\), the time it takes to reach the ground, and its speed when it lands.</div>
+<details class="hint"><summary>Hint</summary><div>Same derivation as on Earth with \(-12\) in place of \(-32\). "Dropped" means \(v(0) = 0\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Write the conditions: \(a(t) = -12\), \(v(0) = 0\), \(h(0) = 150\).</li>
+<li>Integrate the acceleration. \[v(t) = \int (-12)\,dt = -12t + C, \qquad v(0) = C = 0, \qquad v(t) = -12t.\]</li>
+<li>Integrate the velocity. \[h(t) = \int (-12t)\,dt = -6t^2 + K, \qquad h(0) = K = 150, \qquad h(t) = -6t^2 + 150.\]</li>
+<li>Set the height to zero. \[-6t^2 + 150 = 0 \quad\Longrightarrow\quad t^2 = 25 \quad\Longrightarrow\quad t = 5 \quad (t \ge 0).\]</li>
+<li>Velocity at landing: \(v(5) = -12(5) = -60\) ft/sec, so the speed is 60 ft/sec.</li>
+</ol><p class="final">Answer: \(h(t) = -6t^2 + 150\) ft; the rock lands after 5 seconds at a speed of 60 ft/sec.</p>
+<p class="wrong"><b>Where students lose points:</b> Using \(-16t^2\) out of habit (that is half of Earth's \(-32\), not of \(-12\)). Giving the speed as \(-60\).</p></div></details></div>
+
+<div class="q" id="u21-q27"><div class="qh"><span class="qn">Problem 27</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A ball is thrown straight down from a ledge 96 feet above the ground with an initial speed of 16 ft/sec. Use \(a(t) = -32\) ft/sec<sup>2</sup>. When does it hit the ground, and what is its velocity then?</div>
+<details class="hint"><summary>Hint</summary><div>"Thrown down" makes the initial velocity negative: \(v(0) = -16\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Write the conditions with signs (up is positive): \(v(0) = -16\), \(h(0) = 96\).</li>
+<li>Integrate the acceleration and use \(v(0) = -16\). \[v(t) = -32t + C, \quad C = -16, \quad v(t) = -32t - 16.\]</li>
+<li>Integrate the velocity and use \(h(0) = 96\). \[h(t) = -16t^2 - 16t + K, \quad K = 96, \quad h(t) = -16t^2 - 16t + 96.\]</li>
+<li>Set \(h(t) = 0\), divide by \(-16\), and factor. \[\begin{aligned} -16t^2 - 16t + 96 &= 0 \\ t^2 + t - 6 &= 0 \\ (t + 3)(t - 2) &= 0. \end{aligned}\] Since \(t \ge 0\), \(t = 2\) seconds.</li>
+<li>Velocity at impact: \(v(2) = -32(2) - 16 = -64 - 16 = -80\) ft/sec.</li>
+</ol><p class="final">Answer: The ball hits the ground after 2 seconds with velocity \(-80\) ft/sec (speed 80 ft/sec, moving down).</p>
+<p class="wrong"><b>Where students lose points:</b> Using \(v(0) = +16\), which gives \(t^2 - t - 6 = 0\) and the wrong time \(t = 3\).</p></div></details></div>
+
+<div class="q" id="u21-q28"><div class="qh"><span class="qn">Problem 28</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A bacteria population grows at a rate of \(N'(t) = 40e^{t/2}\) bacteria per hour, where \(t\) is in hours. At \(t = 0\) there are 100 bacteria. Find \(N(t)\), and find the exact time when the population reaches 340.</div>
+<details class="hint"><summary>Hint</summary><div>\(e^{t/2} = e^{kt}\) with \(k = \tfrac{1}{2}\), so dividing by \(k\) means multiplying by 2. Then solve an exponential equation with \(\ln\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Integrate the rate, dividing by \(k = \tfrac{1}{2}\). \[N(t) = \int 40e^{t/2}\,dt = 40\cdot\frac{e^{t/2}}{1/2} + C = 80e^{t/2} + C.\]</li>
+<li>Use \(N(0) = 100\) with \(e^0 = 1\). \[80 + C = 100, \qquad C = 20.\] So \(N(t) = 80e^{t/2} + 20\).</li>
+<li>Set \(N(t) = 340\) and isolate the exponential. \[\begin{aligned} 80e^{t/2} + 20 &= 340 \\ 80e^{t/2} &= 320 \\ e^{t/2} &= 4. \end{aligned}\]</li>
+<li>Take the natural log of both sides. \[\frac{t}{2} = \ln 4, \qquad t = 2\ln 4 = 4\ln 2 \text{ hours}.\]</li>
+</ol><p class="final">Answer: \(N(t) = 80e^{t/2} + 20\); the population reaches 340 at \(t = 2\ln 4 = 4\ln 2\) hours (about 2.8 hours).</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(20e^{t/2}\) (multiplying by \(\tfrac{1}{2}\) instead of dividing). Taking \(C = 100\) without noticing that \(80e^{0} = 80\) is already part of \(N(0)\).</p></div></details></div>
+
+<div class="q" id="u21-q29"><div class="qh"><span class="qn">Problem 29</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A student wrote \[\int (x^2 + 1)^2\,dx = \frac{(x^2 + 1)^3}{3} + C.\] Show that this is wrong by differentiating, then find the correct answer.</div>
+<details class="hint"><summary>Hint</summary><div>Differentiate the student's answer with the chain rule. Then expand \((x^2 + 1)^2\) and integrate term by term.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Differentiate the student's answer with the chain rule (outside \(\tfrac{u^3}{3}\), inside \(u = x^2 + 1\), \(u' = 2x\)). \[\frac{d}{dx}\frac{(x^2 + 1)^3}{3} = \frac{3(x^2 + 1)^2}{3}\cdot 2x = 2x(x^2 + 1)^2.\]</li>
+<li>This is not \((x^2 + 1)^2\); there is an extra factor \(2x\). So the answer is wrong. The power rule works on \(x^{r}\), not on (something)\(^{r}\) unless the derivative of the something is also there.</li>
+<li>Expand the integrand. \[(x^2 + 1)^2 = x^4 + 2x^2 + 1.\]</li>
+<li>Integrate term by term. \[\int (x^4 + 2x^2 + 1)\,dx = \frac{x^5}{5} + \frac{2x^3}{3} + x + C.\]</li>
+<li>Check: \(\tfrac{d}{dx}\left(\tfrac{x^5}{5} + \tfrac{2x^3}{3} + x\right) = x^4 + 2x^2 + 1 = (x^2 + 1)^2\).</li>
+</ol><p class="final">Answer: The student's answer has derivative \(2x(x^2 + 1)^2\), so it is wrong. The correct answer is \(\dfrac{1}{5}x^5 + \dfrac{2}{3}x^3 + x + C\).</p>
+<p class="wrong"><b>Where students lose points:</b> Saying "wrong" without showing the derivative, when the question asks you to show it. Expanding \((x^2 + 1)^2\) as \(x^4 + 1\).</p></div></details></div>
+</section><div class="pager"><a href="x1.html">Back: The professor&#x27;s two finals, fully solved</a><a href="u22.html">Next: Substitution</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script></body></html>

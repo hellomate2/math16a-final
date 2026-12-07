@@ -1,0 +1,553 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Limits and continuity | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Section 3.1, 3.2</p><h1>Limits and continuity</h1><p class="sub">Limits from graphs and algebra, limits at infinity, and continuity.</p><div class="toc"><a href="#learn">Lesson</a><a href="#vars">Every way it is asked</a><a href="#L1">Level 1</a><a href="#L2">Level 2</a><a href="#L3">Level 3</a><a href="#L4">Level 4</a><a href="#L5">Level 5</a></div><section id="learn"><h2>Sections 3.1 and 3.2: Limits and continuity</h2>
+
+<div class="big"><div class="rt">The big idea</div><p>A limit asks one question: as \(x\) gets closer and closer to some number, what height is the graph heading toward? It does not care what happens exactly at that number. A function is continuous at a point when the height it is heading toward and the height it actually has there are the same number, so you can draw through the point without lifting your pencil.</p></div>
+
+<p>These two sections came before Midterm 1. On the final they rarely appear as a question by themselves. They come back inside other questions: the derivative is defined as a limit, L'Hospital's rule finds limits, curve sketching asks for asymptotes and end behavior, and the closed interval method needs a continuous function. Midterm 1 Question 5 asked whether a piecewise function was continuous at the point where its formula changes, "using the definition of continuity". That is the most likely way this unit shows up again.</p>
+
+<h3>What a limit is</h3>
+<div class="rule"><div class="rt">Limit of a function (the professor's definition)</div>
+<p>Let \(f\) be a function and \(a\), \(L\) real numbers. We say that \(L\) is the limit of \(f(x)\) as \(x\) approaches \(a\), and write</p>
+\[\lim_{x \to a} f(x) = L,\]
+<p>if, as \(x\) takes values closer and closer to \(a\) but not equal to \(a\), the values of \(f(x)\) get closer and closer (and possibly equal) to \(L\). If no such number \(L\) exists, the limit does not exist (abbreviated d.n.e.).</p></div>
+<p class="plain"><b>In plain words:</b> walk along the graph toward the vertical line \(x = a\) from both sides. If both walks end up at the same height, that height is the limit. What happens exactly on the line \(x = a\) does not matter.</p>
+
+<p>On the number line, \(x\) can approach \(a\) from the left (through numbers smaller than \(a\)) or from the right (through numbers larger than \(a\)). These give the two <b>one-sided limits</b>:</p>
+\[\lim_{x \to a^-} f(x) \ \text{(from the left)} \qquad \text{and} \qquad \lim_{x \to a^+} f(x) \ \text{(from the right)}.\]
+
+<div class="rule"><div class="rt">When a two-sided limit exists</div>
+<p>\(\displaystyle\lim_{x \to a} f(x)\) exists exactly when both one-sided limits exist and are equal. Then the limit is that common value. The value \(f(a)\) plays no role: it can be different from the limit, or it can fail to exist.</p></div>
+<p class="plain"><b>In plain words:</b> the left walk and the right walk must arrive at the same height. A hole or a misplaced dot at \(x = a\) does not change the limit. A jump does destroy it.</p>
+
+<div class="plot" data-f="x==3?1:(x==5?4:((Math.abs(x-3)&lt;0.03||Math.abs(x-5)&lt;0.03)?NaN:(x&lt;3?x+1:(x&lt;5?7-x:x-1))))" data-x="-1,7" data-y="-1,7" data-pts="1,2,(1, 2)|3,4,open circle (3, 4)|3,1,filled dot (3, 1)|5,2,open circle (5, 2)|5,4,filled dot (5, 4)" data-cap="Graph of g for Example 1. Small gaps in the curve stand for open circles. At x = 3 the curve has a hole at height 4 and the actual value is the separate dot at height 1. At x = 5 the curve jumps from height 2 (open) to height 4 (filled)."></div>
+
+<div class="ex"><div class="et">Worked example 1</div><p class="p">The graph of \(g\) is shown above. For \(g(x) = x + 1\) when \(x \lt 3\), \(g(3) = 1\), \(g(x) = 7 - x\) when \(3 \lt x \lt 5\), and \(g(x) = x - 1\) when \(x \ge 5\). Find (a) \(\displaystyle\lim_{x \to 1} g(x)\) and \(g(1)\), (b) \(\displaystyle\lim_{x \to 3} g(x)\) and \(g(3)\), (c) the two one-sided limits at 5, \(\displaystyle\lim_{x \to 5} g(x)\), and \(g(5)\).</p>
+<p class="spot"><b>How to spot this type:</b> a picture with open circles, filled dots, or jumps, and the question asks for limits and function values at the special \(x\)-values.</p>
+<ol class="steps">
+<li>(a) Near \(x = 1\) the graph is one unbroken piece, \(y = x + 1\). From both sides the heights approach \(1 + 1 = 2\), and the point \((1, 2)\) is on the graph. \[\lim_{x \to 1} g(x) = 2, \qquad g(1) = 2.\]</li>
+<li>(b) From the left of 3, the graph is \(y = x + 1\), heading to \(3 + 1 = 4\). From the right of 3, the graph is \(y = 7 - x\), heading to \(7 - 3 = 4\). \[\lim_{x \to 3^-} g(x) = 4, \qquad \lim_{x \to 3^+} g(x) = 4.\]</li>
+<li>The one-sided limits agree, so the two-sided limit is 4. The open circle at \((3, 4)\) means the curve itself skips that point, and the filled dot shows the actual value. \[\lim_{x \to 3} g(x) = 4, \qquad g(3) = 1.\]</li>
+<li>(c) From the left of 5, the graph is \(y = 7 - x\), heading to \(7 - 5 = 2\). From the right of 5, the graph is \(y = x - 1\), heading to \(5 - 1 = 4\). \[\lim_{x \to 5^-} g(x) = 2, \qquad \lim_{x \to 5^+} g(x) = 4.\]</li>
+<li>The one-sided limits are different numbers (\(2 \ne 4\)), so the two-sided limit does not exist. The filled dot is on the right piece, so \(g(5) = 5 - 1 = 4\).</li>
+</ol><p class="final">Answer: (a) limit 2, \(g(1) = 2\). (b) limit 4, \(g(3) = 1\). (c) left limit 2, right limit 4, \(\lim_{x \to 5} g(x)\) does not exist, \(g(5) = 4\).</p></div>
+
+<div class="trap"><b>Common mistake.</b> Answering \(\lim_{x \to 3} g(x) = 1\) because the dot is at height 1. The limit is about where the curve is heading, which is 4. The dot only tells you \(g(3)\).</div>
+
+<h3>Properties of limits, and when you can just plug in</h3>
+<p>Suppose \(\lim_{x \to a} f(x)\) and \(\lim_{x \to a} g(x)\) both exist. Then limits pass through every arithmetic operation:</p>
+<div class="rule"><div class="rt">Properties of limits</div><ul>
+<li>\(\lim_{x \to a} k = k\) and \(\lim_{x \to a} [k f(x)] = k \lim_{x \to a} f(x)\) for any constant \(k\).</li>
+<li>\(\lim_{x \to a} [f(x) \pm g(x)] = \lim_{x \to a} f(x) \pm \lim_{x \to a} g(x)\).</li>
+<li>\(\lim_{x \to a} [f(x) g(x)] = \lim_{x \to a} f(x) \cdot \lim_{x \to a} g(x)\).</li>
+<li>\(\lim_{x \to a} \dfrac{f(x)}{g(x)} = \dfrac{\lim_{x \to a} f(x)}{\lim_{x \to a} g(x)}\) provided the bottom limit is not 0.</li>
+<li>\(\lim_{x \to a} [f(x)]^k = \left[\lim_{x \to a} f(x)\right]^k\) provided the right side exists.</li>
+<li>\(\lim_{x \to a} b^{f(x)} = b^{\lim_{x \to a} f(x)}\) for \(b \gt 0\), and \(\lim_{x \to a} \log_b f(x) = \log_b\left(\lim_{x \to a} f(x)\right)\).</li>
+<li>If \(p\) is a polynomial, \(\lim_{x \to a} p(x) = p(a)\).</li>
+<li>If \(f(x) = g(x)\) for all \(x \ne a\) near \(a\), then \(\lim_{x \to a} f(x) = \lim_{x \to a} g(x)\). (This is the rule that lets you cancel.)</li>
+</ul></div>
+<p class="plain"><b>In plain words:</b> you may take the limit of each piece and then combine the answers, as long as you never divide by zero. For polynomials, and for any formula built from polynomials, roots, exponentials, and logarithms at a point where the formula is defined, the limit is just the value: plug the number in.</p>
+<p>The professor's example: \(\ln(\sqrt[3]{x} - 1)\) is built from continuous pieces and is defined at \(x = 8\), so</p>
+\[\lim_{x \to 8} \ln\left(\sqrt[3]{x} - 1\right) = \ln\left(\sqrt[3]{8} - 1\right) = \ln(2 - 1) = \ln 1 = 0.\]
+<p>The same rules work for limits as \(x \to \infty\) and \(x \to -\infty\).</p>
+
+<h3>The form 0/0: factor or rationalize, then plug in</h3>
+<p>Always try plugging in first. Three things can happen.</p>
+<table class="t">
+<tr><th>What plugging in gives</th><th>What it means</th><th>What to do</th></tr>
+<tr><td>A number, like \(\tfrac{5}{6}\) or \(\ln 1\)</td><td>The function is continuous there</td><td>That number is the limit. Done.</td></tr>
+<tr><td>\(\tfrac{0}{0}\)</td><td>An <b>indeterminate form</b>: the limit could be anything, and you cannot tell yet</td><td>Change the expression with algebra (factor and cancel, or multiply by the conjugate), then plug in again</td></tr>
+<tr><td>\(\tfrac{\text{nonzero}}{0}\), like \(\tfrac{6}{0}\)</td><td>The function blows up: a vertical asymptote</td><td>Find the sign from each side. The answer is \(\infty\), \(-\infty\), or "does not exist" if the sides differ</td></tr>
+</table>
+<p class="plain"><b>In plain words:</b> 0/0 is not an answer. It is a message that a common factor is hiding in the top and the bottom. Find it, cancel it, and try again.</p>
+
+<div class="recipe"><div class="rt">How to find a limit as x approaches a number</div><ol>
+<li>Plug in \(x = a\). If you get a number, that is the limit.</li>
+<li>If you get \(\tfrac{0}{0}\) and there are polynomials, factor top and bottom. The factor \((x - a)\) is always one of the factors, because both are 0 at \(x = a\). Cancel it.</li>
+<li>If you get \(\tfrac{0}{0}\) and there is a square root in a difference like \(\sqrt{\ \ } - 3\), multiply top and bottom by the conjugate \(\sqrt{\ \ } + 3\). Do not multiply out the bottom. Cancel the common factor.</li>
+<li>Plug in again in the simplified expression.</li>
+<li>If you get \(\tfrac{\text{nonzero}}{0}\), look at the sign of the top and of the bottom just to the left and just to the right of \(a\).</li>
+</ol></div>
+
+<div class="ex"><div class="et">Worked example 2</div><p class="p">Find (a) \(\displaystyle\lim_{x \to 3} \frac{x^2 - x - 6}{x^2 - 9}\) and (b) \(\displaystyle\lim_{x \to -3} \frac{x^2 - x - 6}{x^2 - 9}\).</p>
+<p class="spot"><b>How to spot this type:</b> a fraction of polynomials and \(x\) approaches a specific number. Plug in first, and the result tells you which case you are in.</p>
+<ol class="steps">
+<li>(a) Plug in \(x = 3\). \[\frac{3^2 - 3 - 6}{3^2 - 9} = \frac{9 - 3 - 6}{9 - 9} = \frac{0}{0}.\] This is indeterminate, so simplify first.</li>
+<li>Factor the top: two numbers that multiply to \(-6\) and add to \(-1\) are \(-3\) and \(2\). Factor the bottom as a difference of squares. \[x^2 - x - 6 = (x - 3)(x + 2), \qquad x^2 - 9 = (x - 3)(x + 3).\]</li>
+<li>Cancel the common factor \(x - 3\). This is allowed because the limit only looks at \(x \ne 3\). \[\frac{x^2 - x - 6}{x^2 - 9} = \frac{(x - 3)(x + 2)}{(x - 3)(x + 3)} = \frac{x + 2}{x + 3} \quad (x \ne 3).\]</li>
+<li>Plug in \(x = 3\) in the simplified form. \[\lim_{x \to 3} \frac{x + 2}{x + 3} = \frac{3 + 2}{3 + 3} = \frac{5}{6}.\]</li>
+<li>(b) Plug in \(x = -3\). \[\frac{(-3)^2 - (-3) - 6}{(-3)^2 - 9} = \frac{9 + 3 - 6}{0} = \frac{6}{0}.\] A nonzero number over 0 means the function blows up, so check each side. Near \(-3\) the function equals \(\dfrac{x + 2}{x + 3}\), and the top is near \(-3 + 2 = -1\).</li>
+<li>From the right of \(-3\) (for example \(x = -2.9\)), \(x + 3\) is a small positive number. Negative over small positive is a large negative number. \[\lim_{x \to -3^+} \frac{x + 2}{x + 3} = -\infty.\]</li>
+<li>From the left of \(-3\) (for example \(x = -3.1\)), \(x + 3\) is a small negative number. Negative over small negative is a large positive number. \[\lim_{x \to -3^-} \frac{x + 2}{x + 3} = +\infty.\]</li>
+<li>The two sides go in different directions, so the two-sided limit does not exist, and the line \(x = -3\) is a vertical asymptote.</li>
+</ol><p class="final">Answer: (a) \(\tfrac{5}{6}\). (b) The limit does not exist: the left-hand limit is \(+\infty\) and the right-hand limit is \(-\infty\).</p></div>
+
+<div class="trap"><b>Common mistake.</b> Writing "\(= \tfrac{0}{0}\), so the limit does not exist." The form 0/0 tells you nothing yet. In part (a) the limit is \(\tfrac{5}{6}\).</div>
+<div class="trap"><b>Common mistake.</b> Writing the limit sign on one line and then dropping it: "\(\lim \frac{x^2 - x - 6}{x^2 - 9} = \frac{x + 2}{x + 3} = \frac{5}{6}\)". Keep writing \(\lim_{x \to 3}\) in front of every expression until the step where you actually plug in.</div>
+
+<div class="ex"><div class="et">Worked example 3</div><p class="p">Find \(\displaystyle\lim_{x \to 4} \frac{\sqrt{x + 5} - 3}{x - 4}\).</p>
+<p class="spot"><b>How to spot this type:</b> plugging in gives 0/0, and the expression has a square root minus a number (or plus or minus another root). That calls for the conjugate.</p>
+<ol class="steps">
+<li>Plug in \(x = 4\). \[\frac{\sqrt{9} - 3}{4 - 4} = \frac{3 - 3}{0} = \frac{0}{0}.\]</li>
+<li>Multiply the top and bottom by the conjugate \(\sqrt{x + 5} + 3\). This uses \((A - B)(A + B) = A^2 - B^2\) to get rid of the root on top. \[\frac{\sqrt{x + 5} - 3}{x - 4} \cdot \frac{\sqrt{x + 5} + 3}{\sqrt{x + 5} + 3} = \frac{(\sqrt{x + 5})^2 - 3^2}{(x - 4)(\sqrt{x + 5} + 3)}.\]</li>
+<li>Simplify the top. Leave the bottom factored. \[\frac{(x + 5) - 9}{(x - 4)(\sqrt{x + 5} + 3)} = \frac{x - 4}{(x - 4)(\sqrt{x + 5} + 3)}.\]</li>
+<li>Cancel \(x - 4\) (allowed because \(x \ne 4\)). \[= \frac{1}{\sqrt{x + 5} + 3}.\]</li>
+<li>Plug in \(x = 4\). \[\lim_{x \to 4} \frac{1}{\sqrt{x + 5} + 3} = \frac{1}{\sqrt{9} + 3} = \frac{1}{6}.\]</li>
+</ol><p class="final">Answer: \(\tfrac{1}{6}\).</p></div>
+
+<div class="trap"><b>Common mistake.</b> Multiplying out the bottom into \(x\sqrt{x + 5} + 3x - 4\sqrt{x + 5} - 12\). Then the factor \(x - 4\) is hidden and you cannot cancel it. Keep \((x - 4)\) as a factor.</div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>now we don't need to do that nonsense. We have formulas for derivatives, and we're going to use them instead of suffering through the limit definition.</q><span class="src">Lecture 20, 0:27:35</span></p>
+<p>The conjugate trick is how the derivative of \(\sqrt{x}\) comes out of the limit definition; on the final, use derivative formulas unless a question says to use the definition, as Midterm 1 Question 5(b) did.</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>12.7 on L'Hospital's rule for find the limits of indeterminate forms.</q><span class="src">Lecture 19, 0:04:25</span></p>
+<p>On the final, a 0/0 limit can also be done with L'Hospital's rule from Section 12.7, but factoring and the conjugate still work and are often faster.</p></div>
+
+<h3>Limits at infinity and horizontal asymptotes</h3>
+<p>Now \(x\) does not approach a number. It grows without bound (\(x \to \infty\)) or becomes a huge negative number (\(x \to -\infty\)). If \(f(x)\) settles toward a number \(L\), the line \(y = L\) is a <b>horizontal asymptote</b>.</p>
+<div class="rule"><div class="rt">Basic limits at infinity</div>
+<p>If \(r \gt 0\), then \(\displaystyle\lim_{x \to \infty} \frac{1}{x^r} = 0\) and \(\displaystyle\lim_{x \to -\infty} \frac{1}{x^r} = 0\). Also \(\displaystyle\lim_{x \to \infty} e^{-x} = 0\), \(\displaystyle\lim_{x \to -\infty} e^{x} = 0\), and \(\displaystyle\lim_{x \to \infty} e^{x} = \infty\).</p></div>
+<p class="plain"><b>In plain words:</b> a fixed number divided by something enormous is almost zero.</p>
+
+<div class="rule"><div class="rt">Rational functions as x goes to plus or minus infinity</div>
+<p>For \(f(x) = \dfrac{p(x)}{q(x)}\) with polynomials \(p\) and \(q\), divide top and bottom by the highest power of \(x\) in the bottom. The result follows the degrees:</p>
+<ul>
+<li>If \(\deg p \lt \deg q\) (top degree smaller), the limit is 0. Horizontal asymptote \(y = 0\).</li>
+<li>If \(\deg p = \deg q\), the limit is the ratio of the leading coefficients. Horizontal asymptote \(y = \) that ratio.</li>
+<li>If \(\deg p \gt \deg q\) (top degree bigger), the limit is \(\infty\) or \(-\infty\). No horizontal asymptote. Find the sign from the leading terms.</li>
+</ul></div>
+<p class="plain"><b>In plain words:</b> for huge \(x\), only the highest power on top and the highest power on the bottom matter. Everything else is too small to count.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>see what the limit is for a rational function, as X goes to infinity or minus infinity by just looking at the degrees of the numerator and the denominator.</q><span class="src">Lecture 16, 0:38:18</span></p>
+<p>In curve sketching on the final, you may state the horizontal asymptote from the degrees, but be ready to show the division by the highest power if a question says "find the limit".</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>X to the fourth minus four X cubed is infinite, whether you go to infinity or minus infinity because X to the fourth wins out.</q><span class="src">Lecture 16, 0:15:46</span></p>
+<p>For a polynomial, the end behavior comes from the highest power alone, and a polynomial never has a horizontal asymptote unless it is a constant.</p></div>
+
+<div class="ex"><div class="et">Worked example 4</div><p class="p">Find (a) \(\displaystyle\lim_{x \to -\infty} \frac{4x^2 - x}{1 - 2x^2}\), (b) \(\displaystyle\lim_{x \to \infty} \frac{3x + 1}{x^2 + 5}\), (c) \(\displaystyle\lim_{x \to -\infty} \frac{x^3 + 2}{5x^2 - 1}\), (d) \(\displaystyle\lim_{x \to \infty} \left(\sqrt{x^2 + 6x} - x\right)\).</p>
+<p class="spot"><b>How to spot this type:</b> the arrow points to \(\infty\) or \(-\infty\). For a fraction, compare degrees. For a square root minus \(x\), you have "\(\infty - \infty\)", which needs the conjugate.</p>
+<ol class="steps">
+<li>(a) The highest power in the bottom is \(x^2\). Divide every term by \(x^2\). \[\frac{4x^2 - x}{1 - 2x^2} = \frac{\frac{4x^2}{x^2} - \frac{x}{x^2}}{\frac{1}{x^2} - \frac{2x^2}{x^2}} = \frac{4 - \frac{1}{x}}{\frac{1}{x^2} - 2}.\]</li>
+<li>As \(x \to -\infty\), \(\tfrac{1}{x} \to 0\) and \(\tfrac{1}{x^2} \to 0\). \[\lim_{x \to -\infty} \frac{4 - \frac{1}{x}}{\frac{1}{x^2} - 2} = \frac{4 - 0}{0 - 2} = -2.\] The degrees are equal, and the answer is the ratio of leading coefficients \(\tfrac{4}{-2}\), as the rule says.</li>
+<li>(b) The highest power in the bottom is \(x^2\). Divide by \(x^2\). \[\frac{3x + 1}{x^2 + 5} = \frac{\frac{3}{x} + \frac{1}{x^2}}{1 + \frac{5}{x^2}} \to \frac{0 + 0}{1 + 0} = 0.\]</li>
+<li>(c) The highest power in the bottom is \(x^2\). Divide by \(x^2\). \[\frac{x^3 + 2}{5x^2 - 1} = \frac{x + \frac{2}{x^2}}{5 - \frac{1}{x^2}}.\] The bottom approaches 5. The top behaves like \(x\), which goes to \(-\infty\). A huge negative number divided by about 5 is a huge negative number. \[\lim_{x \to -\infty} \frac{x^3 + 2}{5x^2 - 1} = -\infty.\]</li>
+<li>(d) Plugging in "\(\infty\)" gives \(\infty - \infty\), which is indeterminate. Multiply and divide by the conjugate. \[\left(\sqrt{x^2 + 6x} - x\right) \cdot \frac{\sqrt{x^2 + 6x} + x}{\sqrt{x^2 + 6x} + x} = \frac{(x^2 + 6x) - x^2}{\sqrt{x^2 + 6x} + x} = \frac{6x}{\sqrt{x^2 + 6x} + x}.\]</li>
+<li>Divide top and bottom by \(x\). For \(x \gt 0\), \(x = \sqrt{x^2}\), so dividing the root by \(x\) means dividing what is inside by \(x^2\). \[\frac{\sqrt{x^2 + 6x}}{x} = \sqrt{\frac{x^2 + 6x}{x^2}} = \sqrt{1 + \frac{6}{x}}.\]</li>
+<li>So the expression becomes \[\frac{6}{\sqrt{1 + \frac{6}{x}} + 1} \to \frac{6}{\sqrt{1 + 0} + 1} = \frac{6}{2} = 3.\]</li>
+</ol><p class="final">Answer: (a) \(-2\). (b) \(0\). (c) \(-\infty\). (d) \(3\).</p></div>
+
+<div class="trap"><b>Common mistake.</b> In (c), writing \(+\infty\) by habit. The top behaves like \(x^3\), and \(x^3\) is negative when \(x\) is negative. Always check signs when \(x \to -\infty\).</div>
+<div class="trap"><b>Common mistake.</b> In (d), saying "\(\sqrt{x^2 + 6x}\) is about \(x\), so the answer is 0." The small difference matters. The conjugate shows the difference approaches 3.</div>
+
+<h3>Infinite limits and vertical asymptotes</h3>
+<p>When \(f(x)\) becomes huge in size (positive or negative) as \(x\) approaches \(a\) from one side, the graph has a <b>vertical asymptote</b> at \(x = a\). We write \(\lim_{x \to a^+} f(x) = \infty\) or \(\lim_{x \to a^-} f(x) = -\infty\) to describe how it blows up. The professor stresses that these limits do not exist as numbers. The \(\infty\) symbol only describes the way they fail to exist.</p>
+<p class="plain"><b>In plain words:</b> at a vertical asymptote the graph shoots up or down along a vertical line. You report which way it goes on each side.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>Then if you have zeros in the denominator, you may or may not have a vertical asymptote that you have to be careful about</q><span class="src">Lecture 16, 0:05:23</span></p>
+<p>A zero of the bottom gives a vertical asymptote only if the top is not also zero there; if both are zero, cancel first, and you may find a hole instead.</p></div>
+
+<div class="recipe"><div class="rt">How to find all asymptotes and holes of a rational function</div><ol>
+<li>Factor the top and the bottom completely.</li>
+<li>Cancel any common factor \((x - a)\). Each canceled factor marks a <b>hole</b> at \(x = a\). Its height is the simplified formula at \(a\).</li>
+<li>Each remaining zero of the bottom is a <b>vertical asymptote</b>. Find the sign on each side.</li>
+<li>Compare degrees to find the <b>horizontal asymptote</b> (or the \(\pm\infty\) end behavior).</li>
+</ol></div>
+
+<div class="ex"><div class="et">Worked example 5</div><p class="p">Let \(f(x) = \dfrac{x^2 - 4}{x^2 - x - 2}\). Find every hole, every vertical asymptote with both one-sided limits, and the horizontal asymptote.</p>
+<p class="spot"><b>How to spot this type:</b> the words "asymptotes", "holes", or "end behavior" with a fraction of polynomials. Always factor before deciding anything.</p>
+<ol class="steps">
+<li>Factor the top (difference of squares) and the bottom (two numbers that multiply to \(-2\) and add to \(-1\) are \(-2\) and \(1\)). \[f(x) = \frac{(x - 2)(x + 2)}{(x - 2)(x + 1)}.\]</li>
+<li>The bottom is zero at \(x = 2\) and \(x = -1\), so those are the only trouble spots. Cancel the common factor \(x - 2\). \[f(x) = \frac{x + 2}{x + 1} \quad \text{for } x \ne 2.\]</li>
+<li>Hole at \(x = 2\). The factor canceled, so the limit exists there. \[\lim_{x \to 2} f(x) = \frac{2 + 2}{2 + 1} = \frac{4}{3}.\] But \(f(2)\) is undefined (the original bottom is \(0\)), so the graph has a hole at \(\left(2, \tfrac{4}{3}\right)\).</li>
+<li>Vertical asymptote at \(x = -1\). Near \(-1\) the top \(x + 2\) is near \(1\), which is positive. From the right, \(x + 1\) is a small positive number. From the left, \(x + 1\) is a small negative number. \[\lim_{x \to -1^+} f(x) = \frac{\text{about } 1}{\text{small} \gt 0} = +\infty, \qquad \lim_{x \to -1^-} f(x) = \frac{\text{about } 1}{\text{small} \lt 0} = -\infty.\]</li>
+<li>Horizontal asymptote. Top and bottom of the original \(f\) both have degree 2 with leading coefficients 1 and 1. Dividing by \(x^2\): \[\lim_{x \to \pm\infty} \frac{1 - \frac{4}{x^2}}{1 - \frac{1}{x} - \frac{2}{x^2}} = \frac{1}{1} = 1.\] So \(y = 1\) is the horizontal asymptote on both ends.</li>
+</ol>
+<div class="plot" data-f="Math.abs(x-2)&lt;0.04?NaN:(x+2)/(x+1)" data-x="-5,5" data-y="-6,6" data-v="-1" data-h="1" data-pts="2,1.3333333333,hole at (2, 4/3)|0,2,(0, 2)" data-cap="f(x) = (x^2 - 4)/(x^2 - x - 2). Dashed lines: vertical asymptote x = -1 and horizontal asymptote y = 1. The small gap at x = 2 is the hole."></div>
+<p class="final">Answer: hole at \(\left(2, \tfrac{4}{3}\right)\); vertical asymptote \(x = -1\) with \(\lim_{x \to -1^-} f(x) = -\infty\) and \(\lim_{x \to -1^+} f(x) = +\infty\); horizontal asymptote \(y = 1\).</p></div>
+
+<div class="trap"><b>Common mistake.</b> Listing \(x = 2\) as a vertical asymptote because the original bottom is zero there. Check the top too: it is also zero, the factor cancels, and the result is a hole.</div>
+
+<h3>Continuity (Section 3.2)</h3>
+<div class="rule"><div class="rt">Definition of continuity at a point</div>
+<p>A function \(f\) is <b>continuous at</b> \(x = a\) if \(\displaystyle\lim_{x \to a} f(x) = f(a)\). This packs in three conditions:</p>
+<ol><li>\(a\) is in the domain of \(f\), so \(f(a)\) is defined;</li>
+<li>\(\displaystyle\lim_{x \to a} f(x)\) exists;</li>
+<li>\(\displaystyle\lim_{x \to a} f(x) = f(a)\).</li></ol>
+<p>If any one fails, \(f\) is <b>discontinuous</b> at \(a\) (has a discontinuity there).</p></div>
+<p class="plain"><b>In plain words:</b> the point is really there, the graph heads to one height from both sides, and that height is where the point is. Then you can draw through it without lifting your pencil.</p>
+
+<p>The professor names three kinds of discontinuity.</p>
+<table class="t">
+<tr><th>Type</th><th>What the graph looks like</th><th>What the limits do</th></tr>
+<tr><td><b>Removable</b></td><td>A hole, possibly with a dot somewhere else</td><td>\(\lim_{x \to a} f(x)\) exists, but \(f(a)\) is undefined or is a different number. Defining or redefining \(f(a)\) as the limit fixes it.</td></tr>
+<tr><td><b>Jump</b></td><td>The graph breaks and continues at another height</td><td>Both one-sided limits exist (finite) but are different</td></tr>
+<tr><td><b>Infinite</b></td><td>A vertical asymptote</td><td>At least one one-sided limit is \(\infty\) or \(-\infty\)</td></tr>
+</table>
+
+<div class="rule"><div class="rt">One-sided continuity and continuity on an interval</div>
+<p>\(f\) is <b>continuous from the right</b> at \(a\) if \(\lim_{x \to a^+} f(x) = f(a)\), and <b>continuous from the left</b> at \(a\) if \(\lim_{x \to a^-} f(x) = f(a)\). A function is continuous on an open interval if it is continuous at every point of it. It is continuous on a closed interval \([a, b]\) if it is continuous on \((a, b)\), continuous from the right at \(a\), and continuous from the left at \(b\).</p></div>
+<p class="plain"><b>In plain words:</b> at an endpoint of an interval you only look at the side that is inside the interval. For example \(\sqrt{x}\) is continuous on \([0, \infty)\) because at 0 it only needs to behave from the right.</p>
+
+<p>Back to the graph of Example 1. The function \(g\) is discontinuous at \(x = 3\) and at \(x = 5\). At 3 the limit exists (it is 4) but \(g(3) = 1 \ne 4\): a removable discontinuity, which would be fixed by redefining \(g(3) = 4\). At 5 the one-sided limits are 2 and 4: a jump discontinuity. Since \(\lim_{x \to 5^+} g(x) = 4 = g(5)\), the function is continuous from the right at 5, but not from the left.</p>
+
+<div class="rule"><div class="rt">Which functions are continuous</div>
+<p>Polynomials are continuous everywhere. Rational functions are continuous wherever the bottom is not zero. Exponentials \(ka^x\) are continuous everywhere. Logarithms are continuous on \((0, \infty)\). Roots like \(\sqrt{ax + b}\) are continuous wherever \(ax + b \ge 0\). Sums, differences, products, quotients (away from a zero bottom), and compositions of continuous functions are continuous.</p></div>
+<p class="plain"><b>In plain words:</b> every formula you know is continuous except where it is undefined. For a piecewise function, the only other places to check are the points where the formula changes.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>even if it has a number of discontinuities, this can still work as long as the discontinuities are just jump discontinuities</q><span class="src">Lecture 22, 0:53:04</span></p>
+<p>Here "this" is the definite integral as a limit of Riemann sums: a function with finitely many jump discontinuities can still be integrated, so the jump type matters again in Chapter 7.</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>It's really important that you check that the three conditions are met. The function has to be continuous</q><span class="src">Lecture 17, 0:08:51</span></p>
+<p>This was about the extreme value theorem and the closed interval method: before using it on the final, say that the function is continuous on the closed interval.</p></div>
+
+<div class="recipe"><div class="rt">How to decide where a piecewise function is continuous</div><ol>
+<li>Say why each piece is continuous on its own interval (polynomial, root defined there, and so on).</li>
+<li>At each point \(a\) where the formula changes, compute \(f(a)\) using the piece whose condition includes \(a\) (look for \(\le\) or \(\ge\)).</li>
+<li>Compute \(\lim_{x \to a^-} f(x)\) with the left piece and \(\lim_{x \to a^+} f(x)\) with the right piece.</li>
+<li>If all three numbers agree, \(f\) is continuous at \(a\). If not, name the condition that fails and the type of discontinuity.</li>
+</ol></div>
+
+<div class="say"><b>What to write on the exam.</b> "\(f(1) = 2\). \(\lim_{x \to 1^-} f(x) = 2\) and \(\lim_{x \to 1^+} f(x) = 2\), so \(\lim_{x \to 1} f(x) = 2 = f(1)\). Therefore \(f\) is continuous at \(x = 1\)." For a discontinuity: "the one-sided limits are 3 and 4, so \(\lim_{x \to 6} f(x)\) does not exist and \(f\) is not continuous at \(x = 6\) (jump discontinuity)." Name all three conditions; a bare "yes" earns little.</div>
+
+<div class="ex"><div class="et">Worked example 6</div><p class="p">(a) Where is \(f(x) = \begin{cases} x + 1 & \text{if } x \lt 1 \\ \sqrt{x + 3} & \text{if } 1 \le x \lt 6 \\ 10 - x & \text{if } x \ge 6 \end{cases}\) discontinuous? (b) Find the constant \(k\) that makes \(g(x) = \begin{cases} x^2 + k & \text{if } x \le 2 \\ kx - 4 & \text{if } x \gt 2 \end{cases}\) continuous everywhere.</p>
+<p class="spot"><b>How to spot this type:</b> a function defined in pieces. Continuity can only fail at the points where the formula changes (and anywhere a piece itself is undefined).</p>
+<ol class="steps">
+<li>(a) The pieces \(x + 1\) and \(10 - x\) are polynomials, so they are continuous. The piece \(\sqrt{x + 3}\) is continuous wherever \(x + 3 \ge 0\), which includes all of \([1, 6)\). So the only possible discontinuities are at \(x = 1\) and \(x = 6\).</li>
+<li>At \(x = 1\): the middle piece includes 1 (it says \(1 \le x\)). \[f(1) = \sqrt{1 + 3} = 2, \qquad \lim_{x \to 1^-} (x + 1) = 2, \qquad \lim_{x \to 1^+} \sqrt{x + 3} = \sqrt{4} = 2.\] All three are 2, so \(\lim_{x \to 1} f(x) = 2 = f(1)\) and \(f\) is continuous at 1.</li>
+<li>At \(x = 6\): the last piece includes 6. \[f(6) = 10 - 6 = 4, \qquad \lim_{x \to 6^-} \sqrt{x + 3} = \sqrt{9} = 3, \qquad \lim_{x \to 6^+} (10 - x) = 4.\] The one-sided limits differ (\(3 \ne 4\)), so \(\lim_{x \to 6} f(x)\) does not exist. This is a jump discontinuity. (Since the right-hand limit equals \(f(6)\), \(f\) is continuous from the right at 6.)</li>
+<li>(b) Each piece of \(g\) is a polynomial, so the only possible problem is \(x = 2\). The first piece includes 2. \[g(2) = 2^2 + k = 4 + k = \lim_{x \to 2^-} g(x), \qquad \lim_{x \to 2^+} g(x) = k(2) - 4 = 2k - 4.\]</li>
+<li>For continuity at 2, the right-hand limit must equal the left-hand limit and \(g(2)\). \[\begin{aligned} 4 + k &= 2k - 4 \\ 8 &= k. \end{aligned}\]</li>
+<li>Check with \(k = 8\): left piece at 2 gives \(4 + 8 = 12\); right piece gives \(8(2) - 4 = 12\). They match.</li>
+</ol>
+<div class="plot" data-f="x==6?4:(Math.abs(x-6)&lt;0.03?NaN:(x&lt;1?x+1:(x&lt;6?Math.sqrt(x+3):10-x)))" data-x="-2,9" data-y="-1,6" data-pts="1,2,(1, 2)|6,3,open circle (6, 3)|6,4,filled dot (6, 4)" data-cap="The function f in part (a). The pieces meet at (1, 2), so f is continuous there. At x = 6 the graph jumps from height 3 to height 4."></div>
+<p class="final">Answer: (a) \(f\) is discontinuous only at \(x = 6\) (jump discontinuity); it is continuous at \(x = 1\). (b) \(k = 8\).</p></div>
+
+<div class="trap"><b>Common mistake.</b> Using the wrong piece for \(f(a)\). Read the inequality signs: at \(x = 6\) the condition \(x \ge 6\) belongs to the last piece, so \(f(6) = 4\), not 3.</div>
+<div class="trap"><b>Common mistake.</b> In a "find \(k\)" problem, substituting \(x = 2\) into only one piece, or forgetting that \(k\) appears in both pieces. Write both one-sided limits in terms of \(k\), then set them equal.</div>
+
+<h3>Step functions</h3>
+<p>The <b>floor function</b> \(\lfloor x \rfloor\) is the largest integer less than or equal to \(x\), and the <b>ceiling function</b> \(\lceil x \rceil\) is the smallest integer greater than or equal to \(x\). For example \(\lfloor \pi \rfloor = 3\) and \(\lceil \pi \rceil = 4\), while \(\lfloor 5 \rfloor = \lceil 5 \rceil = 5\). Both jump at every integer, so they have jump discontinuities at every integer. They model charges "per minute or part of a minute": the professor's phone plan with a \$10 monthly fee and 50 cents per minute or part of a minute costs \(C(x) = 10 + 0.5\lceil x \rceil\) dollars for \(x\) minutes.</p>
+
+<h3>The Intermediate Value Theorem</h3>
+<div class="rule"><div class="rt">Intermediate Value Theorem (IVT)</div>
+<p>Suppose \(f\) is continuous on the closed interval \([a, b]\) and \(d\) is a number strictly between \(f(a)\) and \(f(b)\). Then there is at least one number \(c\) in \((a, b)\) with \(f(c) = d\). In particular, if \(f(a)\) and \(f(b)\) have opposite signs, \(f\) has a zero somewhere in \((a, b)\).</p></div>
+<p class="plain"><b>In plain words:</b> a graph you draw without lifting your pencil cannot get from below the \(x\)-axis to above it without crossing it.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>you have that the function is always positive or negative. As we have discussed because of the intermediate value theorem.</q><span class="src">Lecture 16, 0:04:58</span></p>
+<p>This is why a sign chart works: between consecutive zeros, a continuous function (or derivative) keeps one sign, so one test point per interval is enough.</p></div>
+
+<div class="ex"><div class="et">Worked example 7</div><p class="p">Show that the equation \(x^3 - 4x + 1 = 0\) has three distinct real solutions.</p>
+<p class="spot"><b>How to spot this type:</b> "show that the equation has a solution" (or "has a root between ...") with an equation you cannot solve by hand. Evaluate at easy integers and look for sign changes.</p>
+<ol class="steps">
+<li>Let \(f(x) = x^3 - 4x + 1\). It is a polynomial, so it is continuous on every closed interval.</li>
+<li>Evaluate \(f\) at some easy integers. \[\begin{aligned} f(-3) &= -27 + 12 + 1 = -14, & f(-2) &= -8 + 8 + 1 = 1, \\ f(0) &= 0 - 0 + 1 = 1, & f(1) &= 1 - 4 + 1 = -2, \\ f(2) &= 8 - 8 + 1 = 1. \end{aligned}\]</li>
+<li>Find sign changes. \(f(-3) \lt 0 \lt f(-2)\), \(f(0) \gt 0 \gt f(1)\), and \(f(1) \lt 0 \lt f(2)\).</li>
+<li>Apply the IVT with \(d = 0\) on each of \([-3, -2]\), \([0, 1]\), and \([1, 2]\). Each interval contains a solution of \(f(x) = 0\). The open intervals \((-3, -2)\), \((0, 1)\), \((1, 2)\) do not overlap, so the three solutions are different.</li>
+<li>A cubic equation has at most three real solutions, so there are exactly three.</li>
+</ol><p class="final">Answer: \(f\) is continuous and changes sign on \([-3, -2]\), \([0, 1]\), and \([1, 2]\), so by the Intermediate Value Theorem \(x^3 - 4x + 1 = 0\) has a solution in each of the three disjoint intervals: three distinct real solutions.</p></div>
+
+<div class="trap"><b>Common mistake.</b> Forgetting to say that \(f\) is continuous on the closed interval. The IVT needs it, and the grader looks for it.</div>
+
+<div class="stuck"><div class="rt">If you get stuck</div><ul>
+<li>Plug the number in first and write down exactly what you get: a number, \(\tfrac{0}{0}\), or \(\tfrac{\text{nonzero}}{0}\). That decides the method.</li>
+<li>With \(\tfrac{0}{0}\) and polynomials, \((x - a)\) is a factor of both top and bottom. Divide it out or factor until you see it.</li>
+<li>With a square root in a \(\tfrac{0}{0}\) or \(\infty - \infty\) form, multiply by the conjugate and leave the other part factored.</li>
+<li>For \(x \to \pm\infty\), circle the highest power in the bottom and divide every term by it.</li>
+<li>For \(\tfrac{\text{nonzero}}{0}\), plug in a number very close on each side (like \(a + 0.1\) and \(a - 0.1\)) to get the signs.</li>
+<li>For a piecewise function, make a three-row table at each break point: \(f(a)\), left limit, right limit.</li>
+</ul></div>
+
+<div class="qc"><div class="rt">Quick check</div>
+<details class="qa"><summary>If \(f(2) = 7\), must \(\lim_{x \to 2} f(x)\) equal 7?</summary><p>No. The limit ignores the value at 2. It equals 7 only if \(f\) is continuous at 2.</p></details>
+<details class="qa"><summary>Plugging in gives \(\tfrac{0}{0}\). Does the limit exist?</summary><p>You cannot tell yet. For example \(\lim_{x \to 3} \frac{x^2 - x - 6}{x^2 - 9} = \frac{5}{6}\) even though plugging in gives \(\tfrac{0}{0}\).</p></details>
+<details class="qa"><summary>What is \(\lim_{x \to \infty} \dfrac{7x^3 - x}{2x^3 + 4}\)?</summary><p>\(\tfrac{7}{2}\), because the degrees are equal and the leading coefficients are 7 and 2.</p></details>
+<details class="qa"><summary>Can a function have a limit at \(a\) and still be discontinuous at \(a\)?</summary><p>Yes: a removable discontinuity. Example: \(\frac{x^2 - 1}{x - 1}\) has limit 2 at \(x = 1\) but is undefined there.</p></details>
+<details class="qa"><summary>A function has \(\lim_{x \to 4^-} f(x) = 1\), \(\lim_{x \to 4^+} f(x) = 5\), and \(f(4) = 1\). Which kind of discontinuity, and from which side is it continuous?</summary><p>A jump discontinuity. It is continuous from the left, because the left-hand limit 1 equals \(f(4)\).</p></details>
+</div>
+
+<div class="mem"><div class="rt">What to have memorized</div><ul>
+<li>\(\lim_{x \to a} f(x)\) exists exactly when both one-sided limits exist and are equal; \(f(a)\) does not matter.</li>
+<li>Plug in first. A number is the answer. \(\tfrac{0}{0}\) means factor or use the conjugate. \(\tfrac{\text{nonzero}}{0}\) means \(\pm\infty\): check signs on each side.</li>
+<li>Conjugate: \((\sqrt{A} - B)(\sqrt{A} + B) = A - B^2\).</li>
+<li>Degree rule for \(x \to \pm\infty\): smaller top degree gives 0, equal degrees give the ratio of leading coefficients, bigger top degree gives \(\pm\infty\).</li>
+<li>For \(x \gt 0\), \(\sqrt{x^2} = x\), so \(\frac{\sqrt{x^2 + bx}}{x} = \sqrt{1 + \frac{b}{x}}\).</li>
+<li>Continuous at \(a\) means: \(f(a)\) defined, \(\lim_{x \to a} f(x)\) exists, and they are equal.</li>
+<li>Discontinuity types: removable (limit exists), jump (one-sided limits differ), infinite (vertical asymptote).</li>
+<li>Canceled factor gives a hole; remaining zero of the bottom gives a vertical asymptote.</li>
+<li>IVT: continuous on \([a, b]\) and a sign change means a zero in \((a, b)\).</li>
+</ul></div>
+</section>
+<section id="vars"><h2>Every way this can be asked</h2>
+<p>These are the forms of Section 3.1 and 3.2 questions found in the homework (HW04), the lecture notes, the GSI worksheets, the professor's Midterm 1, and past Berkeley exams, with the place on this page that practices each one.</p>
+<table class="t">
+<tr><th>How the question is worded</th><th>What it is really asking</th><th>First move</th></tr>
+<tr><td>"Use the graph to find \(\lim_{x \to a^-} f(x)\), \(\lim_{x \to a^+} f(x)\), \(\lim_{x \to a} f(x)\), and \(f(a)\)" (Example 1, L1 #2)</td><td>Where each side of the curve is heading, and where the filled dot is</td><td>Cover the dot with your finger and trace each side toward \(x = a\)</td></tr>
+<tr><td>"From the graph, where is \(f\) discontinuous, and why? Is it continuous from the left or right?" (lesson after Example 6, L1 #2)</td><td>Which of the three continuity conditions fails at each break</td><td>At each break, list \(f(a)\), the left limit, and the right limit</td></tr>
+<tr><td>"Find \(\lim_{x \to a}\)" of a polynomial or a formula defined at \(a\) (L1 #1)</td><td>Plug in</td><td>Substitute \(x = a\) and simplify</td></tr>
+<tr><td>Limit of a log, exponential, or root of something, like \(\lim_{x \to 8} \ln(\sqrt[3]{x} - 1)\) (lesson, L5 #5)</td><td>Continuity lets the limit move inside</td><td>Find the limit of the inside, then apply the outer function</td></tr>
+<tr><td>"Find the limit" where plugging in gives \(\tfrac{0}{0}\) with polynomials (Example 2, L1 #3, L2 #1, L3 #1)</td><td>A hidden common factor \((x - a)\)</td><td>Factor top and bottom, cancel, plug in</td></tr>
+<tr><td>\(\tfrac{0}{0}\) with a square root, like \(\frac{\sqrt{x} - 6}{x - 36}\) (Example 3, L2 #2)</td><td>Remove the root difference</td><td>Multiply top and bottom by the conjugate, keep the bottom factored</td></tr>
+<tr><td>A limit where plugging in gives a nonzero number over 0 (Example 2(b), L2 #3, L5 #5)</td><td>A vertical asymptote: \(\pm\infty\) or "does not exist"</td><td>Find the sign of top and bottom just left and just right of \(a\)</td></tr>
+<tr><td>"Find \(\lim_{x \to \pm\infty}\)" of a rational function (Example 4, L1 #4, L5 #3)</td><td>The degree rule</td><td>Divide every term by the highest power in the bottom</td></tr>
+<tr><td>\(\lim_{x \to \infty} (\sqrt{x^2 + bx} - x)\) or similar "\(\infty - \infty\)" (Example 4(d), L3 #2)</td><td>A small difference of two huge numbers</td><td>Multiply by the conjugate over itself, then divide by \(x\)</td></tr>
+<tr><td>"Find and interpret \(\lim_{t \to \infty}\)" in a word problem (productivity, sales) (L5 #3)</td><td>The long-run level, a horizontal asymptote with units</td><td>Divide by the highest power of \(t\); state the meaning in a sentence</td></tr>
+<tr><td>"Find all vertical and horizontal asymptotes" or "describe the end behavior" (Example 5, L2 #3, L4 #2)</td><td>Zeros of the bottom that do not cancel, and limits at \(\pm\infty\)</td><td>Factor and cancel first, then compare degrees</td></tr>
+<tr><td>"Find all \(x\) where \(f\) is discontinuous and give the limit there" for a rational function (L3 #3, L4 #2)</td><td>Zeros of the bottom; hole or asymptote at each</td><td>Factor; canceled factor gives a removable discontinuity</td></tr>
+<tr><td>"How should \(f(a)\) be defined to make \(f\) continuous?" (L1 #5, L3 #3)</td><td>The limit at \(a\)</td><td>Compute \(\lim_{x \to a} f(x)\) and set \(f(a)\) equal to it</td></tr>
+<tr><td>"Is \(f\) continuous at \(x = a\)? Explain using the definition of continuity" (Midterm 1 Q5(a); L1 #5, L4 #1)</td><td>Check all three conditions in writing</td><td>Compute \(f(a)\), both one-sided limits, compare</td></tr>
+<tr><td>"Where is this piecewise function discontinuous?" (Example 6(a), L2 #4)</td><td>Check each break point</td><td>Use the piece whose inequality includes \(a\) for \(f(a)\)</td></tr>
+<tr><td>"Find the value of \(k\) that makes \(f\) continuous" (Example 6(b), L2 #5)</td><td>Left limit = right limit at the break</td><td>Write both one-sided limits in terms of \(k\), set equal, solve</td></tr>
+<tr><td>"Find \(a\) and \(b\) so that \(f\) is continuous everywhere" (L3 #4)</td><td>Two break points give two equations</td><td>One equation per break point, then solve the system</td></tr>
+<tr><td>Trick: no constant works (L5 #2)</td><td>The equation for \(k\) has no solution</td><td>Solve honestly; if \(k\) cancels and leaves a false statement, answer "no such \(k\)"</td></tr>
+<tr><td>"Does a value of \(k\) exist so that \(\lim_{x \to a}\) exists? Find \(k\) and the limit" (L4 #3)</td><td>The top must also be 0 at \(a\) when the bottom is</td><td>Set the top equal to 0 at \(x = a\), solve for \(k\), then factor</td></tr>
+<tr><td>Step-function word problem: charges "per minute or part of a minute" (L5 #1)</td><td>A ceiling function, with jumps at integers</td><td>Write \(C(x) = \text{fee} + \text{rate} \cdot \lceil x \rceil\)</td></tr>
+<tr><td>"Where is \(f\) continuous?" with a root or log, or "is \(f\) continuous on \([a, b]\)?" (L5 #4)</td><td>Domain plus one-sided continuity at endpoints</td><td>Find the domain, then check endpoints from the inside only</td></tr>
+<tr><td>"Show the equation has a solution in \((a, b)\)" or "has three real solutions" (Example 7, L4 #4)</td><td>Intermediate Value Theorem</td><td>State continuity, evaluate at integers, find sign changes</td></tr>
+<tr><td>"Is \(f\) continuous at \(a\)? Is it differentiable at \(a\)? Use the definition of the derivative" (Midterm 1 Q5; L4 #1)</td><td>Continuity, then one-sided limits of the difference quotient</td><td>Compute \(\lim_{h \to 0^\pm} \frac{f(a + h) - f(a)}{h}\) with the correct piece on each side</td></tr>
+</table>
+<div class="say"><b>Words that change the method.</b> "\(x \to a\)" means plug in first; "\(x \to \pm\infty\)" means compare degrees or divide by the highest power. "\(x \to a^-\)" or "\(a^+\)" means use only one side (and, for a piecewise function, only that side's formula). "Does the limit exist" allows the answer "no", with a reason (sides differ, or \(\pm\infty\)). "Explain using the definition" means write \(f(a)\), the limit, and the comparison explicitly. "Continuous on \([a, b]\)" includes one-sided checks at the endpoints. "Interpret" means a sentence with units. "Show that a solution exists" means the IVT, not solving.</div>
+</section>
+<section id="L1"><div class="lvl"><h2>Level 1: Warm-ups</h2><span>One idea at a time.</span></div><div class="q" id="m3-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\lim_{x \to 2} \left(x^3 - 3x + 4\right)\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The function is a polynomial, so it is continuous everywhere, and the limit is the value at \(x = 2\).</li>
+<li>Substitute \(x = 2\). \[\begin{aligned} 2^3 - 3(2) + 4 &= 8 - 6 + 4 \\ &= 6. \end{aligned}\]</li>
+</ol><p class="final">Answer: \(6\).</p></div></details></div>
+
+<div class="q" id="m3-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The graph of \(h\) is shown. For \(h(x) = 3 - x\) when \(x \lt 1\), \(h(1) = 4\), \(h(x) = x + 1\) when \(1 \lt x \lt 4\), and \(h(x) = 2\) when \(x \ge 4\). Find (a) \(\displaystyle\lim_{x \to 1} h(x)\) and \(h(1)\); (b) \(\displaystyle\lim_{x \to 4^-} h(x)\), \(\displaystyle\lim_{x \to 4^+} h(x)\), \(\displaystyle\lim_{x \to 4} h(x)\), and \(h(4)\). (c) Is \(h\) continuous at 1? At 4? For each discontinuity, name its type, and say whether \(h\) is continuous from the left or from the right there.
+<div class="plot" data-f="x==1?4:(x==4?2:((Math.abs(x-1)&lt;0.03||Math.abs(x-4)&lt;0.03)?NaN:(x&lt;1?3-x:(x&lt;4?x+1:2))))" data-x="-2,7" data-y="-1,6" data-pts="1,2,open circle (1, 2)|1,4,filled dot (1, 4)|4,5,open circle (4, 5)|4,2,filled dot (4, 2)" data-cap="Graph of h. Small gaps in the curve stand for open circles."></div></div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) From the left of 1 the graph is \(y = 3 - x\), heading to \(3 - 1 = 2\). From the right it is \(y = x + 1\), heading to \(1 + 1 = 2\). Both sides agree. \[\lim_{x \to 1} h(x) = 2.\] The filled dot at height 4 gives \(h(1) = 4\).</li>
+<li>(b) From the left of 4 the graph is \(y = x + 1\), heading to \(5\). From the right it is the horizontal line \(y = 2\). \[\lim_{x \to 4^-} h(x) = 5, \qquad \lim_{x \to 4^+} h(x) = 2.\] Since \(5 \ne 2\), \(\lim_{x \to 4} h(x)\) does not exist. The filled dot is on the right piece, so \(h(4) = 2\).</li>
+<li>(c) At 1: the limit exists (it is 2) but \(h(1) = 4 \ne 2\). The third condition fails, so \(h\) is discontinuous at 1. This is a removable discontinuity. Neither one-sided limit equals \(h(1)\), so \(h\) is not continuous from either side at 1.</li>
+<li>At 4: the limit does not exist because the sides differ, so \(h\) is discontinuous at 4. This is a jump discontinuity. The right-hand limit 2 equals \(h(4) = 2\), so \(h\) is continuous from the right at 4 (not from the left).</li>
+</ol><p class="final">Answer: (a) \(\lim_{x \to 1} h(x) = 2\), \(h(1) = 4\). (b) 5, 2, does not exist, \(h(4) = 2\). (c) Not continuous at 1 (removable); not continuous at 4 (jump), continuous from the right at 4.</p></div></details></div>
+
+<div class="q" id="m3-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\lim_{x \to -2} \frac{x^2 + 5x + 6}{x + 2}\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Plug in \(x = -2\). \[\frac{(-2)^2 + 5(-2) + 6}{-2 + 2} = \frac{4 - 10 + 6}{0} = \frac{0}{0}.\] This is indeterminate, so simplify.</li>
+<li>Factor the top: two numbers that multiply to 6 and add to 5 are 2 and 3. \[x^2 + 5x + 6 = (x + 2)(x + 3).\]</li>
+<li>Cancel \(x + 2\), allowed because \(x \ne -2\). \[\frac{(x + 2)(x + 3)}{x + 2} = x + 3.\]</li>
+<li>Plug in. \[\lim_{x \to -2} (x + 3) = -2 + 3 = 1.\]</li>
+</ol><p class="final">Answer: \(1\).</p></div></details></div>
+
+<div class="q" id="m3-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\lim_{x \to \infty} \frac{6x^2 - 1}{3x^2 + 2x}\), and state the horizontal asymptote of the graph.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The highest power in the bottom is \(x^2\). Divide every term by \(x^2\). \[\frac{6x^2 - 1}{3x^2 + 2x} = \frac{6 - \frac{1}{x^2}}{3 + \frac{2}{x}}.\]</li>
+<li>As \(x \to \infty\), \(\tfrac{1}{x^2} \to 0\) and \(\tfrac{2}{x} \to 0\). \[\lim_{x \to \infty} \frac{6 - \frac{1}{x^2}}{3 + \frac{2}{x}} = \frac{6 - 0}{3 + 0} = 2.\]</li>
+<li>The graph approaches height 2 for large \(x\), so \(y = 2\) is a horizontal asymptote. (This matches the degree rule: equal degrees, ratio \(\tfrac{6}{3}\).)</li>
+</ol><p class="final">Answer: the limit is \(2\); horizontal asymptote \(y = 2\).</p></div></details></div>
+
+<div class="q" id="m3-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = \dfrac{x^2 - 1}{x - 1}\). Is \(f\) continuous at \(x = 1\)? If not, what value should \(f(1)\) be given to make it continuous there?</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Check the first condition. At \(x = 1\) the bottom is \(1 - 1 = 0\), so \(f(1)\) is undefined. The first condition fails, so \(f\) is not continuous at 1.</li>
+<li>Find the limit to see what kind of discontinuity it is. Factor the top as a difference of squares and cancel \(x - 1\) (allowed since \(x \ne 1\)). \[\frac{x^2 - 1}{x - 1} = \frac{(x - 1)(x + 1)}{x - 1} = x + 1.\]</li>
+<li>Plug in. \[\lim_{x \to 1} (x + 1) = 2.\]</li>
+<li>The limit exists, so the discontinuity is removable. Defining \(f(1) = 2\) makes \(\lim_{x \to 1} f(x) = 2 = f(1)\).</li>
+</ol><p class="final">Answer: No, \(f(1)\) is undefined. Defining \(f(1) = 2\) makes \(f\) continuous at 1 (removable discontinuity).</p></div></details></div>
+</section>
+<section id="L2"><div class="lvl"><h2>Level 2: Standard</h2><span>Homework level.</span></div><div class="q" id="m3-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\lim_{x \to 5} \frac{x^2 - 3x - 10}{x^2 - 25}\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Plug in \(x = 5\). \[\frac{25 - 15 - 10}{25 - 25} = \frac{0}{0}.\] This is indeterminate, so factor.</li>
+<li>Factor the top: two numbers that multiply to \(-10\) and add to \(-3\) are \(-5\) and \(2\). Factor the bottom as a difference of squares. \[\frac{x^2 - 3x - 10}{x^2 - 25} = \frac{(x - 5)(x + 2)}{(x - 5)(x + 5)}.\]</li>
+<li>Cancel \(x - 5\) (allowed since \(x \ne 5\)). \[= \frac{x + 2}{x + 5}.\]</li>
+<li>Plug in \(x = 5\). \[\lim_{x \to 5} \frac{x + 2}{x + 5} = \frac{5 + 2}{5 + 5} = \frac{7}{10}.\]</li>
+</ol><p class="final">Answer: \(\tfrac{7}{10}\).</p></div></details></div>
+
+<div class="q" id="m3-q07"><div class="qh"><span class="qn">Problem 7</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\lim_{x \to 0} \frac{\sqrt{9 + x} - 3}{x}\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Plug in \(x = 0\). \[\frac{\sqrt{9} - 3}{0} = \frac{0}{0}.\] There is a root minus a number, so use the conjugate.</li>
+<li>Multiply top and bottom by \(\sqrt{9 + x} + 3\). \[\frac{\sqrt{9 + x} - 3}{x} \cdot \frac{\sqrt{9 + x} + 3}{\sqrt{9 + x} + 3} = \frac{(9 + x) - 9}{x\left(\sqrt{9 + x} + 3\right)}.\]</li>
+<li>Simplify the top and cancel \(x\) (allowed since \(x \ne 0\)). \[\frac{x}{x\left(\sqrt{9 + x} + 3\right)} = \frac{1}{\sqrt{9 + x} + 3}.\]</li>
+<li>Plug in \(x = 0\). \[\lim_{x \to 0} \frac{1}{\sqrt{9 + x} + 3} = \frac{1}{3 + 3} = \frac{1}{6}.\]</li>
+</ol><p class="final">Answer: \(\tfrac{1}{6}\).</p></div></details></div>
+
+<div class="q" id="m3-q08"><div class="qh"><span class="qn">Problem 8</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = \dfrac{2x}{x - 3}\). Find \(\displaystyle\lim_{x \to 3^-} f(x)\), \(\displaystyle\lim_{x \to 3^+} f(x)\), \(\displaystyle\lim_{x \to \infty} f(x)\), and \(\displaystyle\lim_{x \to -\infty} f(x)\). Then give all vertical and horizontal asymptotes.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Plug in \(x = 3\). \[\frac{2(3)}{3 - 3} = \frac{6}{0}.\] A nonzero number over 0, so the function blows up at 3. Find the sign on each side. The top is near 6, which is positive.</li>
+<li>From the left of 3 (for example \(x = 2.9\)), \(x - 3\) is a small negative number. Positive over small negative is a large negative number. \[\lim_{x \to 3^-} \frac{2x}{x - 3} = -\infty.\]</li>
+<li>From the right of 3 (for example \(x = 3.1\)), \(x - 3\) is a small positive number. \[\lim_{x \to 3^+} \frac{2x}{x - 3} = +\infty.\]</li>
+<li>Limits at infinity. Divide top and bottom by \(x\). \[\frac{2x}{x - 3} = \frac{2}{1 - \frac{3}{x}} \to \frac{2}{1 - 0} = 2 \quad \text{as } x \to \infty \text{ and as } x \to -\infty.\]</li>
+<li>Read off the asymptotes. The function blows up at \(x = 3\), so \(x = 3\) is a vertical asymptote. The function approaches 2 at both ends, so \(y = 2\) is a horizontal asymptote.</li>
+</ol>
+<div class="plot" data-f="2*x/(x-3)" data-x="-6,10" data-y="-10,14" data-v="3" data-h="2" data-pts="0,0,(0, 0)|5,5,(5, 5)" data-cap="f(x) = 2x/(x - 3) with its asymptotes x = 3 and y = 2 (dashed)."></div>
+<p class="final">Answer: \(\lim_{x \to 3^-} f(x) = -\infty\), \(\lim_{x \to 3^+} f(x) = +\infty\), and both limits at \(\pm\infty\) equal 2. Vertical asymptote \(x = 3\), horizontal asymptote \(y = 2\).</p></div></details></div>
+
+<div class="q" id="m3-q09"><div class="qh"><span class="qn">Problem 9</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = \begin{cases} 2x + 1 & \text{if } x \lt 2 \\ 7 - x & \text{if } 2 \le x \le 4 \\ x^2 - 12 & \text{if } x \gt 4 \end{cases}\). Where is \(f\) discontinuous? For each discontinuity, say which condition fails, name the type, and say whether \(f\) is continuous from one side.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Each piece is a polynomial, so it is continuous on its own interval. The only possible discontinuities are where the formula changes: \(x = 2\) and \(x = 4\).</li>
+<li>At \(x = 2\): the middle piece includes 2. \[f(2) = 7 - 2 = 5, \qquad \lim_{x \to 2^-} (2x + 1) = 5, \qquad \lim_{x \to 2^+} (7 - x) = 5.\] All three are 5, so \(f\) is continuous at 2.</li>
+<li>At \(x = 4\): the middle piece includes 4. \[f(4) = 7 - 4 = 3, \qquad \lim_{x \to 4^-} (7 - x) = 3, \qquad \lim_{x \to 4^+} (x^2 - 12) = 16 - 12 = 4.\]</li>
+<li>The one-sided limits are 3 and 4, which differ, so \(\lim_{x \to 4} f(x)\) does not exist. The second condition fails. This is a jump discontinuity. The left-hand limit 3 equals \(f(4)\), so \(f\) is continuous from the left at 4.</li>
+</ol>
+<div class="plot" data-f="x==4?3:(Math.abs(x-4)&lt;0.03?NaN:(x&lt;2?2*x+1:(x&lt;=4?7-x:x**2-12)))" data-x="-1,6" data-y="-2,12" data-pts="2,5,(2, 5)|4,3,filled dot (4, 3)|4,4,open circle (4, 4)" data-cap="The pieces meet at (2, 5). At x = 4 the graph jumps from height 3 (filled) to height 4 (open)."></div>
+<p class="final">Answer: \(f\) is discontinuous only at \(x = 4\): the limit does not exist (left 3, right 4), a jump discontinuity; \(f\) is continuous from the left at 4.</p></div></details></div>
+
+<div class="q" id="m3-q10"><div class="qh"><span class="qn">Problem 10</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the value of \(k\) that makes \(f(x) = \begin{cases} x^2 - kx & \text{if } x \lt 2 \\ 3x + k & \text{if } x \ge 2 \end{cases}\) continuous for all \(x\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Both pieces are polynomials, so the only possible discontinuity is at \(x = 2\).</li>
+<li>The second piece includes 2. Compute \(f(2)\) and both one-sided limits in terms of \(k\). \[\begin{aligned} f(2) &= 3(2) + k = 6 + k = \lim_{x \to 2^+} f(x), \\ \lim_{x \to 2^-} f(x) &= 2^2 - k(2) = 4 - 2k. \end{aligned}\]</li>
+<li>Set the left-hand limit equal to the right-hand limit and solve. \[\begin{aligned} 4 - 2k &= 6 + k \\ -2 &= 3k \\ k &= -\tfrac{2}{3}. \end{aligned}\]</li>
+<li>Check. Left: \(4 - 2\left(-\tfrac{2}{3}\right) = 4 + \tfrac{4}{3} = \tfrac{16}{3}\). Right: \(6 - \tfrac{2}{3} = \tfrac{16}{3}\). They match.</li>
+</ol><p class="final">Answer: \(k = -\tfrac{2}{3}\) (both pieces meet at height \(\tfrac{16}{3}\)).</p></div></details></div>
+</section>
+<section id="L3"><div class="lvl"><h2>Level 3: Harder</h2><span>Several ideas at once.</span></div><div class="q" id="m3-q11"><div class="qh"><span class="qn">Problem 11</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\lim_{x \to 1} \frac{x^3 - 1}{x^2 + 2x - 3}\).</div>
+<details class="hint"><summary>Hint</summary><div>Plugging in gives \(\tfrac{0}{0}\), so \(x - 1\) is a factor of the top too. Use the difference of cubes \(a^3 - b^3 = (a - b)(a^2 + ab + b^2)\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Plug in \(x = 1\). \[\frac{1 - 1}{1 + 2 - 3} = \frac{0}{0}.\] This is indeterminate, so factor.</li>
+<li>Factor the top as a difference of cubes with \(a = x\), \(b = 1\). \[x^3 - 1 = (x - 1)(x^2 + x + 1).\] Check by expanding: \(x^3 + x^2 + x - x^2 - x - 1 = x^3 - 1\).</li>
+<li>Factor the bottom: two numbers that multiply to \(-3\) and add to 2 are 3 and \(-1\). \[x^2 + 2x - 3 = (x - 1)(x + 3).\]</li>
+<li>Cancel \(x - 1\) (allowed since \(x \ne 1\)). \[\frac{(x - 1)(x^2 + x + 1)}{(x - 1)(x + 3)} = \frac{x^2 + x + 1}{x + 3}.\]</li>
+<li>Plug in \(x = 1\). \[\lim_{x \to 1} \frac{x^2 + x + 1}{x + 3} = \frac{1 + 1 + 1}{1 + 3} = \frac{3}{4}.\]</li>
+</ol><p class="final">Answer: \(\tfrac{3}{4}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Factoring \(x^3 - 1\) as \((x - 1)^3\) or as \((x - 1)(x^2 + 1)\). Use the difference of cubes and check by expanding.</p></div></details></div>
+
+<div class="q" id="m3-q12"><div class="qh"><span class="qn">Problem 12</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\lim_{x \to \infty} \left(\sqrt{4x^2 + 3x} - 2x\right)\).</div>
+<details class="hint"><summary>Hint</summary><div>This is \(\infty - \infty\). Multiply and divide by \(\sqrt{4x^2 + 3x} + 2x\), then divide top and bottom by \(x\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>As \(x \to \infty\), both \(\sqrt{4x^2 + 3x}\) and \(2x\) become huge, so the form is \(\infty - \infty\), which is indeterminate. Multiply by the conjugate over itself. \[\left(\sqrt{4x^2 + 3x} - 2x\right) \cdot \frac{\sqrt{4x^2 + 3x} + 2x}{\sqrt{4x^2 + 3x} + 2x} = \frac{(4x^2 + 3x) - (2x)^2}{\sqrt{4x^2 + 3x} + 2x}.\]</li>
+<li>Simplify the top. \[\frac{4x^2 + 3x - 4x^2}{\sqrt{4x^2 + 3x} + 2x} = \frac{3x}{\sqrt{4x^2 + 3x} + 2x}.\]</li>
+<li>Divide top and bottom by \(x\). For \(x \gt 0\), \(x = \sqrt{x^2}\), so \[\frac{\sqrt{4x^2 + 3x}}{x} = \sqrt{\frac{4x^2 + 3x}{x^2}} = \sqrt{4 + \frac{3}{x}}.\] The expression becomes \[\frac{3}{\sqrt{4 + \frac{3}{x}} + 2}.\]</li>
+<li>Let \(x \to \infty\), so \(\tfrac{3}{x} \to 0\). \[\lim_{x \to \infty} \frac{3}{\sqrt{4 + \frac{3}{x}} + 2} = \frac{3}{\sqrt{4} + 2} = \frac{3}{4}.\]</li>
+</ol><p class="final">Answer: \(\tfrac{3}{4}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Saying "\(\sqrt{4x^2 + 3x} \approx 2x\), so the limit is 0." Also: after dividing by \(x\), writing \(\sqrt{4x^2 + 3x}/x = \sqrt{4x + 3}\) (dividing the inside by \(x\) instead of \(x^2\)).</p></div></details></div>
+
+<div class="q" id="m3-q13"><div class="qh"><span class="qn">Problem 13</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = \dfrac{x^2 - x - 6}{x^2 - 4x + 3}\). (a) Find every \(x\) where \(f\) is discontinuous, give the limit (or one-sided limits) there, and classify each discontinuity. (b) For each removable discontinuity, say how to define \(f\) there to make it continuous. (c) Give the horizontal asymptote.</div>
+<details class="hint"><summary>Hint</summary><div>Factor top and bottom. A factor that cancels gives a removable discontinuity; a zero of the bottom that does not cancel gives a vertical asymptote.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Factor. The top: numbers multiplying to \(-6\) and adding to \(-1\) are \(-3\) and 2. The bottom: numbers multiplying to 3 and adding to \(-4\) are \(-3\) and \(-1\). \[f(x) = \frac{(x - 3)(x + 2)}{(x - 3)(x - 1)}.\]</li>
+<li>A rational function is continuous wherever its bottom is not zero. The bottom is zero at \(x = 3\) and \(x = 1\), so those are the discontinuities. For \(x \ne 3\), cancel. \[f(x) = \frac{x + 2}{x - 1} \quad (x \ne 3).\]</li>
+<li>At \(x = 3\): \(f(3)\) is undefined, but the limit exists. \[\lim_{x \to 3} f(x) = \frac{3 + 2}{3 - 1} = \frac{5}{2}.\] This is a removable discontinuity (a hole at \((3, \tfrac{5}{2})\)).</li>
+<li>At \(x = 1\): the top \(x + 2\) is near 3 (positive) and the bottom \(x - 1\) is near 0. From the right, \(x - 1 \gt 0\); from the left, \(x - 1 \lt 0\). \[\lim_{x \to 1^+} f(x) = +\infty, \qquad \lim_{x \to 1^-} f(x) = -\infty.\] The limit does not exist. This is an infinite discontinuity (vertical asymptote \(x = 1\)).</li>
+<li>(b) Define \(f(3) = \tfrac{5}{2}\). Then \(\lim_{x \to 3} f(x) = \tfrac{5}{2} = f(3)\), so the new function is continuous at 3. Nothing can fix \(x = 1\).</li>
+<li>(c) Top and bottom have degree 2 with leading coefficients 1 and 1. Divide by \(x^2\). \[\lim_{x \to \pm\infty} \frac{1 - \frac{1}{x} - \frac{6}{x^2}}{1 - \frac{4}{x} + \frac{3}{x^2}} = \frac{1}{1} = 1.\] The horizontal asymptote is \(y = 1\).</li>
+</ol>
+<div class="plot" data-f="Math.abs(x-3)&lt;0.04?NaN:(x+2)/(x-1)" data-x="-5,7" data-y="-8,10" data-v="1" data-h="1" data-pts="3,2.5,hole (3, 5/2)|-2,0,(-2, 0)|0,-2,(0, -2)" data-cap="f(x) = (x^2 - x - 6)/(x^2 - 4x + 3): vertical asymptote x = 1, horizontal asymptote y = 1, and a hole at (3, 5/2)."></div>
+<p class="final">Answer: (a) At \(x = 3\): \(\lim_{x \to 3} f(x) = \tfrac{5}{2}\), removable. At \(x = 1\): \(\lim_{x \to 1^-} f(x) = -\infty\), \(\lim_{x \to 1^+} f(x) = +\infty\), infinite discontinuity. (b) Define \(f(3) = \tfrac{5}{2}\). (c) \(y = 1\).</p>
+<p class="wrong"><b>Where students lose points:</b> Calling \(x = 3\) a vertical asymptote without checking the top. Also: getting the sides backward at \(x = 1\); test a number like 1.1 and 0.9.</p></div></details></div>
+
+<div class="q" id="m3-q14"><div class="qh"><span class="qn">Problem 14</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the constants \(a\) and \(b\) that make \(f(x) = \begin{cases} x^2 & \text{if } x \lt 1 \\ ax + b & \text{if } 1 \le x \lt 3 \\ 12 - x & \text{if } x \ge 3 \end{cases}\) continuous everywhere.</div>
+<details class="hint"><summary>Hint</summary><div>There are two break points, \(x = 1\) and \(x = 3\). Each gives one equation in \(a\) and \(b\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>All three pieces are polynomials, so the only possible discontinuities are at \(x = 1\) and \(x = 3\). We need the pieces to meet at both points.</li>
+<li>At \(x = 1\): the middle piece includes 1. \[f(1) = a + b = \lim_{x \to 1^+} f(x), \qquad \lim_{x \to 1^-} x^2 = 1.\] Continuity at 1 requires \[a + b = 1.\]</li>
+<li>At \(x = 3\): the last piece includes 3. \[f(3) = 12 - 3 = 9 = \lim_{x \to 3^+} f(x), \qquad \lim_{x \to 3^-} (ax + b) = 3a + b.\] Continuity at 3 requires \[3a + b = 9.\]</li>
+<li>Subtract the first equation from the second to eliminate \(b\). \[\begin{aligned} (3a + b) - (a + b) &= 9 - 1 \\ 2a &= 8 \\ a &= 4. \end{aligned}\]</li>
+<li>Substitute into \(a + b = 1\). \[4 + b = 1 \quad \Rightarrow \quad b = -3.\]</li>
+<li>Check. At 1: \(4(1) - 3 = 1 = 1^2\). At 3: \(4(3) - 3 = 9 = 12 - 3\). Both match.</li>
+</ol><p class="final">Answer: \(a = 4\), \(b = -3\).</p>
+<p class="wrong"><b>Where students lose points:</b> Writing only one equation and trying to solve for two unknowns. Also: using the middle piece's formula at \(x = 3\) for \(f(3)\); the \(\ge\) puts 3 in the last piece (here both give 9 once the answer is right, but the setup must use the correct sides).</p></div></details></div>
+</section>
+<section id="L4"><div class="lvl"><h2>Level 4: Exam level</h2><span>Same style as the professor's exam questions.</span></div><div class="q" id="m3-q15"><div class="qh"><span class="qn">Problem 15</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = \begin{cases} x^2 + 1 & \text{if } x \le 1 \\ 2x & \text{if } x \gt 1 \end{cases}\). (a) (4 points) Is \(f\) continuous at \(x = 1\)? Explain using the definition of continuity. (b) (6 points) Is \(f\) differentiable at \(x = 1\)? Explain using the definition of the derivative (do not use the power rule).</div>
+<details class="hint"><summary>Hint</summary><div>(a) Compute \(f(1)\) and both one-sided limits. (b) The derivative at 1 is \(\lim_{h \to 0} \frac{f(1 + h) - f(1)}{h}\). For \(h \lt 0\), the point \(1 + h\) is left of 1, so use \(x^2 + 1\); for \(h \gt 0\), use \(2x\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) The first piece includes 1, so \[f(1) = 1^2 + 1 = 2.\] The first condition holds.</li>
+<li>Compute the one-sided limits with the correct piece on each side. \[\lim_{x \to 1^-} (x^2 + 1) = 1 + 1 = 2, \qquad \lim_{x \to 1^+} 2x = 2(1) = 2.\]</li>
+<li>Both one-sided limits are 2, so \(\lim_{x \to 1} f(x) = 2\) exists. And \(\lim_{x \to 1} f(x) = 2 = f(1)\). All three conditions hold, so \(f\) is continuous at \(x = 1\).</li>
+<li>(b) By definition, \(f'(1) = \lim_{h \to 0} \dfrac{f(1 + h) - f(1)}{h}\), with \(f(1) = 2\). Because \(f\) changes formula at 1, compute the two one-sided limits separately.</li>
+<li>Left side, \(h \lt 0\): then \(1 + h \lt 1\), so \(f(1 + h) = (1 + h)^2 + 1\). Expand. \[(1 + h)^2 + 1 = 1 + 2h + h^2 + 1 = 2 + 2h + h^2.\] So \[\lim_{h \to 0^-} \frac{(2 + 2h + h^2) - 2}{h} = \lim_{h \to 0^-} \frac{2h + h^2}{h} = \lim_{h \to 0^-} \frac{h(2 + h)}{h} = \lim_{h \to 0^-} (2 + h) = 2.\]</li>
+<li>Right side, \(h \gt 0\): then \(1 + h \gt 1\), so \(f(1 + h) = 2(1 + h) = 2 + 2h\). \[\lim_{h \to 0^+} \frac{(2 + 2h) - 2}{h} = \lim_{h \to 0^+} \frac{2h}{h} = \lim_{h \to 0^+} 2 = 2.\]</li>
+<li>The two one-sided limits of the difference quotient are equal (both 2), so the limit exists and \(f'(1) = 2\). Therefore \(f\) is differentiable at \(x = 1\).</li>
+</ol>
+<div class="plot" data-f="x&lt;=1?x**2+1:2*x" data-x="-2,3" data-y="-1,7" data-pts="1,2,(1, 2)" data-cap="The parabola y = x^2 + 1 meets the line y = 2x at (1, 2) with the same slope 2, so the graph has no break and no corner there."></div>
+<p class="final">Answer: (a) Yes: \(f(1) = 2\) and both one-sided limits are 2, so \(\lim_{x \to 1} f(x) = f(1)\). (b) Yes: both one-sided limits of \(\frac{f(1 + h) - f(1)}{h}\) equal 2, so \(f'(1) = 2\).</p>
+<p class="wrong"><b>Where students lose points:</b> Using \(f(1 + h) = 2(1 + h)\) on both sides, or using \(f(1) = 2(1)\) from the wrong piece. In (a), writing only "the pieces match" without naming \(f(1)\), the limit, and their equality, which the question asks for.</p></div></details></div>
+
+<div class="q" id="m3-q16"><div class="qh"><span class="qn">Problem 16</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = \dfrac{2x^2 - 8}{x^2 + x - 6}\). (a) Find the intervals on which \(f\) is continuous. (b) At each discontinuity, find the limit or the one-sided limits and classify it. (c) Find \(\displaystyle\lim_{x \to \infty} f(x)\) and \(\displaystyle\lim_{x \to -\infty} f(x)\), and list all asymptotes. (d) Sketch the graph.</div>
+<details class="hint"><summary>Hint</summary><div>Factor out the 2 on top first: \(2x^2 - 8 = 2(x^2 - 4)\). Then factor both completely and look for a common factor.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Factor the top: take out 2, then use the difference of squares. Factor the bottom: numbers multiplying to \(-6\) and adding to 1 are 3 and \(-2\). \[f(x) = \frac{2(x - 2)(x + 2)}{(x + 3)(x - 2)}.\]</li>
+<li>(a) A rational function is continuous wherever its bottom is not zero. The bottom is zero at \(x = -3\) and \(x = 2\). So \(f\) is continuous on \((-\infty, -3)\), \((-3, 2)\), and \((2, \infty)\).</li>
+<li>(b) For \(x \ne 2\), cancel \(x - 2\). \[f(x) = \frac{2(x + 2)}{x + 3}.\]</li>
+<li>At \(x = 2\): the factor canceled, so the limit exists. \[\lim_{x \to 2} f(x) = \frac{2(2 + 2)}{2 + 3} = \frac{8}{5}.\] Since \(f(2)\) is undefined, this is a removable discontinuity (a hole at \((2, \tfrac{8}{5})\)).</li>
+<li>At \(x = -3\): the top \(2(x + 2)\) is near \(2(-1) = -2\), which is negative. From the right, \(x + 3\) is a small positive number; from the left, a small negative number. \[\lim_{x \to -3^+} f(x) = \frac{\text{about } -2}{\text{small} \gt 0} = -\infty, \qquad \lim_{x \to -3^-} f(x) = \frac{\text{about } -2}{\text{small} \lt 0} = +\infty.\] This is an infinite discontinuity.</li>
+<li>(c) In the original form, top and bottom have degree 2, with leading coefficients 2 and 1. Divide by \(x^2\). \[\frac{2x^2 - 8}{x^2 + x - 6} = \frac{2 - \frac{8}{x^2}}{1 + \frac{1}{x} - \frac{6}{x^2}} \to \frac{2 - 0}{1 + 0 - 0} = 2 \quad \text{as } x \to \pm\infty.\]</li>
+<li>Asymptotes: vertical \(x = -3\) (the zero of the bottom that did not cancel), horizontal \(y = 2\). The line \(x = 2\) is not an asymptote.</li>
+<li>(d) For the sketch, find intercepts from the simplified form. The \(x\)-intercept: \(2(x + 2) = 0\) gives \(x = -2\). The \(y\)-intercept: \(f(0) = \tfrac{2(2)}{3} = \tfrac{4}{3}\). Draw the two branches along the asymptotes and leave an open circle at \((2, \tfrac{8}{5})\).</li>
+</ol>
+<div class="plot" data-f="Math.abs(x-2)&lt;0.04?NaN:2*(x+2)/(x+3)" data-x="-9,6" data-y="-8,12" data-v="-3" data-h="2" data-pts="2,1.6,hole (2, 8/5)|-2,0,(-2, 0)|0,1.3333333333,(0, 4/3)" data-cap="f(x) = (2x^2 - 8)/(x^2 + x - 6): vertical asymptote x = -3, horizontal asymptote y = 2, hole at (2, 8/5)."></div>
+<p class="final">Answer: (a) Continuous on \((-\infty, -3)\), \((-3, 2)\), \((2, \infty)\). (b) At \(x = 2\): limit \(\tfrac{8}{5}\), removable. At \(x = -3\): \(\lim_{x \to -3^-} f(x) = +\infty\), \(\lim_{x \to -3^+} f(x) = -\infty\), infinite. (c) Both limits are 2; asymptotes \(x = -3\) and \(y = 2\). (d) Graph above.</p>
+<p class="wrong"><b>Where students lose points:</b> Listing \(x = 2\) as a vertical asymptote. Also: the signs at \(x = -3\); the top is negative there, which flips the usual pattern.</p></div></details></div>
+
+<div class="q" id="m3-q17"><div class="qh"><span class="qn">Problem 17</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Does a value of \(k\) exist so that \(\displaystyle\lim_{x \to 2} \frac{x^2 + kx - 10}{x - 2}\) exists? If so, find \(k\) and the value of the limit. Explain why no other \(k\) works.</div>
+<details class="hint"><summary>Hint</summary><div>The bottom goes to 0. If the top went to a nonzero number, the quotient would blow up. So the top must be 0 at \(x = 2\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>As \(x \to 2\) the bottom \(x - 2 \to 0\). If the top approached a nonzero number, the quotient would be of the form \(\tfrac{\text{nonzero}}{0}\) and the limit would not exist (it would blow up). So the top must approach 0 too.</li>
+<li>The top is a polynomial, so its limit is its value at 2. Set it equal to 0. \[\begin{aligned} 2^2 + 2k - 10 &= 0 \\ 2k - 6 &= 0 \\ k &= 3. \end{aligned}\]</li>
+<li>With \(k = 3\), factor the top: numbers multiplying to \(-10\) and adding to 3 are 5 and \(-2\). \[x^2 + 3x - 10 = (x + 5)(x - 2).\]</li>
+<li>Cancel \(x - 2\) (allowed since \(x \ne 2\)) and plug in. \[\lim_{x \to 2} \frac{(x + 5)(x - 2)}{x - 2} = \lim_{x \to 2} (x + 5) = 7.\]</li>
+<li>For any \(k \ne 3\), the top approaches \(2k - 6 \ne 0\) while the bottom approaches 0, so the limit does not exist.</li>
+</ol><p class="final">Answer: Yes, \(k = 3\), and then the limit is 7. For every other \(k\) the top tends to a nonzero number over 0, so the limit does not exist.</p>
+<p class="wrong"><b>Where students lose points:</b> Setting the whole fraction equal to 0, or setting the top equal to the bottom. The condition is that the top is 0 at \(x = 2\). Also: forgetting to compute the limit after finding \(k\).</p></div></details></div>
+
+<div class="q" id="m3-q18"><div class="qh"><span class="qn">Problem 18</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = x^3 - 3x + 1\). (a) Explain why \(f\) is continuous on \([-2, 2]\). (b) Show that the equation \(x^3 - 3x + 1 = 0\) has three distinct real solutions in the interval \((-2, 2)\).</div>
+<details class="hint"><summary>Hint</summary><div>Evaluate \(f\) at \(-2, -1, 0, 1, 2\) and look for the places where the sign changes.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) \(f\) is a polynomial, and polynomials are continuous at every real number. So \(f\) is continuous on \((-2, 2)\), and at the endpoints its one-sided limits equal its values. Therefore \(f\) is continuous on the closed interval \([-2, 2]\) and on every closed interval inside it.</li>
+<li>(b) Evaluate \(f\) at the integers from \(-2\) to 2. \[\begin{aligned} f(-2) &= -8 + 6 + 1 = -1, \\ f(-1) &= -1 + 3 + 1 = 3, \\ f(0) &= 0 - 0 + 1 = 1, \\ f(1) &= 1 - 3 + 1 = -1, \\ f(2) &= 8 - 6 + 1 = 3. \end{aligned}\]</li>
+<li>Find sign changes: \(f(-2) = -1 \lt 0 \lt 3 = f(-1)\), then \(f(0) = 1 \gt 0 \gt -1 = f(1)\), then \(f(1) = -1 \lt 0 \lt 3 = f(2)\).</li>
+<li>Apply the Intermediate Value Theorem with \(d = 0\). Since \(f\) is continuous on \([-2, -1]\) and 0 is between \(f(-2)\) and \(f(-1)\), there is a \(c_1\) in \((-2, -1)\) with \(f(c_1) = 0\). In the same way there is a \(c_2\) in \((0, 1)\) and a \(c_3\) in \((1, 2)\) with \(f(c_2) = f(c_3) = 0\).</li>
+<li>The intervals \((-2, -1)\), \((0, 1)\), \((1, 2)\) do not overlap, so \(c_1\), \(c_2\), \(c_3\) are three different numbers, all in \((-2, 2)\).</li>
+</ol>
+<div class="plot" data-f="x**3-3*x+1" data-x="-2.5,2.5" data-y="-4,5" data-pts="-2,-1,(-2, -1)|-1,3,(-1, 3)|0,1,(0, 1)|1,-1,(1, -1)|2,3,(2, 3)" data-cap="y = x^3 - 3x + 1 crosses the x-axis once in each of (-2, -1), (0, 1), and (1, 2)."></div>
+<p class="final">Answer: (a) \(f\) is a polynomial, so it is continuous everywhere, in particular on \([-2, 2]\). (b) \(f\) changes sign on \([-2, -1]\), \([0, 1]\), and \([1, 2]\), so by the IVT the equation has a solution in each of these three non-overlapping intervals: three distinct real solutions in \((-2, 2)\).</p>
+<p class="wrong"><b>Where students lose points:</b> Not stating continuity before using the IVT. Also: finding only the sign change on \([-2, -1]\) and \([1, 2]\) and missing the one in \([0, 1]\); test every integer.</p></div></details></div>
+</section>
+<section id="L5"><div class="lvl"><h2>Level 5: More variations</h2><span>Every other way this section can be asked.</span></div><div class="q" id="m3-q19"><div class="qh"><span class="qn">Problem 19</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A parking garage charges \$4 to enter plus \$3 for each hour or part of an hour, and the garage closes after 8 hours. (a) Write a formula for the cost \(C(x)\), in dollars, of parking for \(x\) hours, \(0 \lt x \le 8\). (b) Find \(C(2)\), \(C(2.5)\), \(\displaystyle\lim_{x \to 2^-} C(x)\), and \(\displaystyle\lim_{x \to 2^+} C(x)\). Does \(\displaystyle\lim_{x \to 2} C(x)\) exist? (c) Where on \((0, 8]\) is \(C\) discontinuous, and from which side is it continuous there?</div>
+<details class="hint"><summary>Hint</summary><div>"Each hour or part of an hour" means you round the hours up to the next whole number. That is the ceiling function \(\lceil x \rceil\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Any part of an hour is charged as a full hour, so the number of hours charged is \(x\) rounded up, which is \(\lceil x \rceil\). \[C(x) = 4 + 3\lceil x \rceil, \qquad 0 \lt x \le 8.\]</li>
+<li>(b) Since 2 is a whole number, \(\lceil 2 \rceil = 2\). And 2.5 rounds up to 3. \[C(2) = 4 + 3(2) = 10, \qquad C(2.5) = 4 + 3(3) = 13.\]</li>
+<li>Just left of 2 (for example \(x = 1.9\)), \(\lceil x \rceil = 2\). Just right of 2 (for example \(x = 2.1\)), \(\lceil x \rceil = 3\). \[\lim_{x \to 2^-} C(x) = 4 + 3(2) = 10, \qquad \lim_{x \to 2^+} C(x) = 4 + 3(3) = 13.\]</li>
+<li>The one-sided limits differ (\(10 \ne 13\)), so \(\lim_{x \to 2} C(x)\) does not exist.</li>
+<li>(c) Between consecutive whole numbers \(C\) is constant, so it is continuous there. At each whole number \(n = 1, 2, \ldots, 7\), the same reasoning gives a left-hand limit \(4 + 3n\) and a right-hand limit \(4 + 3(n + 1)\), which differ by 3. So \(C\) has a jump discontinuity at \(x = 1, 2, 3, 4, 5, 6, 7\). Since \(C(n) = 4 + 3n\) equals the left-hand limit, \(C\) is continuous from the left at each of them. At \(x = 8\), the right end of the domain, only the left side counts, and \(C(8) = 28\) equals the left-hand limit, so there is no discontinuity there.</li>
+</ol>
+<div class="plot" data-f="(x&lt;=0||x&gt;8)?NaN:((x-Math.floor(x)&gt;0&amp;&amp;x-Math.floor(x)&lt;0.03)?NaN:4+3*Math.ceil(x))" data-x="0,8.5" data-y="0,30" data-pts="2,10,C(2) = 10|2.5,13,C(2.5) = 13|8,28,C(8) = 28" data-cap="The step graph of C(x) = 4 + 3 ceil(x). Each step includes its right end (filled) and not its left end (open)."></div>
+<p class="final">Answer: (a) \(C(x) = 4 + 3\lceil x \rceil\). (b) \(C(2) = 10\), \(C(2.5) = 13\), left limit 10, right limit 13; the limit at 2 does not exist. (c) Jump discontinuities at \(x = 1, 2, \ldots, 7\); \(C\) is continuous from the left at each.</p>
+<p class="wrong"><b>Where students lose points:</b> Using the floor function (rounding down), which would charge nothing for the first 59 minutes. Also: saying \(C(2) = 13\); exactly 2 hours is charged as 2 hours.</p></div></details></div>
+
+<div class="q" id="m3-q20"><div class="qh"><span class="qn">Problem 20</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find all values of \(k\) that make \(g(x) = \begin{cases} kx - 3 & \text{if } x \le 1 \\ x^2 + k & \text{if } x \gt 1 \end{cases}\) continuous at \(x = 1\).</div>
+<details class="hint"><summary>Hint</summary><div>Set up the usual equation (left-hand limit equals right-hand limit) and solve it honestly. Watch what happens to \(k\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Both pieces are polynomials, so the only question is \(x = 1\). The first piece includes 1. \[g(1) = k(1) - 3 = k - 3 = \lim_{x \to 1^-} g(x), \qquad \lim_{x \to 1^+} g(x) = 1^2 + k = 1 + k.\]</li>
+<li>Continuity needs the one-sided limits to be equal. \[k - 3 = 1 + k.\]</li>
+<li>Subtract \(k\) from both sides. \[-3 = 1.\] This is false no matter what \(k\) is.</li>
+<li>So the two pieces never meet at \(x = 1\): the right-hand limit is always 4 more than the left-hand limit. For every \(k\), \(g\) has a jump discontinuity at 1.</li>
+</ol><p class="final">Answer: No value of \(k\) works. For every \(k\), \(\lim_{x \to 1^+} g(x) - \lim_{x \to 1^-} g(x) = 4\), so \(g\) has a jump at \(x = 1\).</p>
+<p class="wrong"><b>Where students lose points:</b> Making an algebra slip to force an answer (for example writing \(-3 = 1 + 2k\)). If \(k\) cancels and leaves a false statement, the correct answer is "no such \(k\)".</p></div></details></div>
+
+<div class="q" id="m3-q21"><div class="qh"><span class="qn">Problem 21</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) Find \(\displaystyle\lim_{x \to -\infty} \frac{x^3 - 2x}{4x^2 + 1}\). (b) Find \(\displaystyle\lim_{x \to -\infty} \frac{5 - 2x^2}{x^2 + 3x}\). (c) After \(s\) days of training, a new employee produces about \(P(s) = \dfrac{50s}{s + 10}\) items per day. Find \(\displaystyle\lim_{s \to \infty} P(s)\) and interpret it.</div>
+<details class="hint"><summary>Hint</summary><div>In each part, divide every term by the highest power of the variable in the bottom. In (a), watch the sign of \(x\) when \(x\) is very negative.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) The highest power in the bottom is \(x^2\). Divide by \(x^2\). \[\frac{x^3 - 2x}{4x^2 + 1} = \frac{x - \frac{2}{x}}{4 + \frac{1}{x^2}}.\]</li>
+<li>As \(x \to -\infty\), the bottom approaches 4 and the top behaves like \(x\), which goes to \(-\infty\). A huge negative number divided by about 4 is a huge negative number. \[\lim_{x \to -\infty} \frac{x^3 - 2x}{4x^2 + 1} = -\infty.\]</li>
+<li>(b) The highest power in the bottom is \(x^2\). Divide by \(x^2\). \[\frac{5 - 2x^2}{x^2 + 3x} = \frac{\frac{5}{x^2} - 2}{1 + \frac{3}{x}} \to \frac{0 - 2}{1 + 0} = -2.\]</li>
+<li>(c) Divide top and bottom by \(s\). \[P(s) = \frac{50s}{s + 10} = \frac{50}{1 + \frac{10}{s}}.\] As \(s \to \infty\), \(\tfrac{10}{s} \to 0\). \[\lim_{s \to \infty} P(s) = \frac{50}{1 + 0} = 50.\]</li>
+<li>Interpret. With more and more days of training, the employee's daily output gets closer and closer to 50 items per day. For example \(P(10) = \tfrac{500}{20} = 25\) and \(P(90) = \tfrac{4500}{100} = 45\). The line \(P = 50\) is a horizontal asymptote.</li>
+</ol><p class="final">Answer: (a) \(-\infty\). (b) \(-2\). (c) \(\lim_{s \to \infty} P(s) = 50\): in the long run, a trained employee produces close to 50 items per day.</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(+\infty\) in (a) by habit. In (c), giving the number with no sentence and no units, when the question says "interpret".</p></div></details></div>
+
+<div class="q" id="m3-q22"><div class="qh"><span class="qn">Problem 22</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = \dfrac{\sqrt{x - 1}}{x - 5}\). (a) Find the domain of \(f\) and the intervals on which \(f\) is continuous. (b) Is \(f\) continuous from the right at \(x = 1\)? (c) Find \(\displaystyle\lim_{x \to 5^-} f(x)\) and \(\displaystyle\lim_{x \to 5^+} f(x)\), and classify the discontinuity at 5. (d) Find \(\displaystyle\lim_{x \to \infty} f(x)\).</div>
+<details class="hint"><summary>Hint</summary><div>A square root needs a nonnegative inside, and a fraction needs a nonzero bottom. At the left end of the domain, only the right side counts.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) The root \(\sqrt{x - 1}\) needs \(x - 1 \ge 0\), so \(x \ge 1\). The bottom needs \(x - 5 \ne 0\), so \(x \ne 5\). The domain is \([1, 5) \cup (5, \infty)\).</li>
+<li>The top is a root function, continuous where \(x \ge 1\), and the bottom is a polynomial. A quotient of continuous functions is continuous wherever the bottom is not zero. So \(f\) is continuous on \([1, 5)\) and on \((5, \infty)\), with continuity at \(x = 1\) understood from the right (checked next).</li>
+<li>(b) Compute \(f(1)\) and the right-hand limit. \[f(1) = \frac{\sqrt{0}}{1 - 5} = \frac{0}{-4} = 0, \qquad \lim_{x \to 1^+} \frac{\sqrt{x - 1}}{x - 5} = \frac{0}{-4} = 0.\] They are equal, so \(f\) is continuous from the right at 1. (There is no left side: \(f\) is undefined for \(x \lt 1\).)</li>
+<li>(c) Near \(x = 5\) the top is near \(\sqrt{4} = 2\), which is positive. From the left, \(x - 5\) is a small negative number; from the right, a small positive number. \[\lim_{x \to 5^-} f(x) = -\infty, \qquad \lim_{x \to 5^+} f(x) = +\infty.\] This is an infinite discontinuity (vertical asymptote \(x = 5\)).</li>
+<li>(d) Divide top and bottom by \(x\). For \(x \gt 0\), \(\tfrac{\sqrt{x - 1}}{x} = \sqrt{\tfrac{x - 1}{x^2}} = \sqrt{\tfrac{1}{x} - \tfrac{1}{x^2}}\). \[\frac{\sqrt{x - 1}}{x - 5} = \frac{\sqrt{\frac{1}{x} - \frac{1}{x^2}}}{1 - \frac{5}{x}} \to \frac{\sqrt{0 - 0}}{1 - 0} = 0.\]</li>
+</ol>
+<div class="plot" data-f="x&lt;1?NaN:Math.sqrt(x-1)/(x-5)" data-x="0,12" data-y="-6,6" data-v="5" data-pts="1,0,(1, 0)|10,0.6,(10, 3/5)" data-cap="f(x) = sqrt(x - 1)/(x - 5) starts at (1, 0), has a vertical asymptote at x = 5, and approaches 0 as x grows."></div>
+<p class="final">Answer: (a) Domain \([1, 5) \cup (5, \infty)\); continuous on \([1, 5)\) and \((5, \infty)\). (b) Yes, \(\lim_{x \to 1^+} f(x) = 0 = f(1)\). (c) \(-\infty\) and \(+\infty\); infinite discontinuity. (d) \(0\).</p>
+<p class="wrong"><b>Where students lose points:</b> Saying \(f\) is discontinuous at 1 because "the left-hand limit does not exist". At an endpoint of the domain only the inside side matters. Also: forgetting to exclude \(x = 5\) from the domain.</p></div></details></div>
+
+<div class="q" id="m3-q23"><div class="qh"><span class="qn">Problem 23</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find each limit, or explain why it does not exist. (a) \(\displaystyle\lim_{x \to 4} \ln\left(x^2 - 15\right)\). (b) \(\displaystyle\lim_{x \to 0} e^{(x^2 + 2x)/x}\). (c) \(\displaystyle\lim_{x \to 1} \frac{x + 1}{(x - 1)^2}\).</div>
+<details class="hint"><summary>Hint</summary><div>(a) and (b): find the limit of the inside first, then apply \(\ln\) or the exponential. (c): plugging in gives a nonzero number over 0, so check the sign on each side.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) The inside \(x^2 - 15\) is a polynomial, and at \(x = 4\) it equals \(16 - 15 = 1 \gt 0\), where \(\ln\) is continuous. So the limit moves inside. \[\lim_{x \to 4} \ln(x^2 - 15) = \ln\left(\lim_{x \to 4} (x^2 - 15)\right) = \ln 1 = 0.\]</li>
+<li>(b) The exponent at \(x = 0\) is \(\tfrac{0}{0}\), so first find the limit of the exponent. Factor \(x\) out of the top and cancel (allowed since \(x \ne 0\)). \[\frac{x^2 + 2x}{x} = \frac{x(x + 2)}{x} = x + 2 \to 0 + 2 = 2.\]</li>
+<li>The exponential function is continuous, so \[\lim_{x \to 0} e^{(x^2 + 2x)/x} = e^{\lim_{x \to 0} (x^2 + 2x)/x} = e^2.\]</li>
+<li>(c) Plug in \(x = 1\): \(\tfrac{1 + 1}{0} = \tfrac{2}{0}\), a nonzero number over 0, so the function blows up. The top is near 2 (positive). The bottom \((x - 1)^2\) is a square, so it is positive on both sides of 1.</li>
+<li>Positive over small positive is a large positive number, from both sides. \[\lim_{x \to 1^-} \frac{x + 1}{(x - 1)^2} = +\infty, \qquad \lim_{x \to 1^+} \frac{x + 1}{(x - 1)^2} = +\infty.\] Both sides go to \(+\infty\), so we write \(\lim_{x \to 1} \frac{x + 1}{(x - 1)^2} = \infty\). The limit does not exist as a number; the graph has a vertical asymptote \(x = 1\) and rises on both sides.</li>
+</ol><p class="final">Answer: (a) \(0\). (b) \(e^2\). (c) \(\infty\) (no finite limit; the function grows without bound on both sides of \(x = 1\)).</p>
+<p class="wrong"><b>Where students lose points:</b> In (b), plugging \(x = 0\) into the exponent and writing \(e^{0/0}\), "undefined". In (c), writing "\(-\infty\) from the left" out of habit; the square makes the bottom positive on both sides.</p></div></details></div>
+</section><div class="pager"><a href="m2.html">Back: Exponentials, logarithms, and trig functions</a><a href="m4.html">Next: The derivative from the definition and from graphs</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script></body></html>

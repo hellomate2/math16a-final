@@ -1,0 +1,818 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lines, functions, quadratics, rational functions | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Section 1.1 to 2.4</p><h1>Lines, functions, quadratics, rational functions</h1><p class="sub">Slopes and linear models, break-even, domains, vertices, and asymptotes.</p><div class="toc"><a href="#learn">Lesson</a><a href="#vars">Every way it is asked</a><a href="#L1">Level 1</a><a href="#L2">Level 2</a><a href="#L3">Level 3</a><a href="#L4">Level 4</a><a href="#L5">Level 5</a></div><section id="learn"><div class="big"><div class="rt">The big idea</div><p>This unit is the algebra toolkit that every later calculus problem runs on. Lines give you tangent lines, quadratics give you break-even points and intersection points, domains and asymptotes tell you where a function lives, and exponent laws let you rewrite anything as a power before you differentiate or integrate.</p><p>On the final these ideas rarely appear alone. They show up as steps inside bigger problems: "find the equilibrium point" inside a consumer surplus question, "write the equation of the line" at the end of a tangent line question, "factor the quadratic" to find where two curves meet. Each step has to be clean and fast.</p></div>
+
+<h2>Section 1.1: Slopes and equations of lines</h2>
+
+<h3>Slope</h3>
+<p>The <b>slope</b> of a line measures how steep it is. Pick any two different points on the line. The slope is the change in height divided by the change in horizontal position.</p>
+<div class="rule"><div class="rt">Slope of a line</div>
+<p>If a non-vertical line passes through \((x_1, y_1)\) and \((x_2, y_2)\), its slope is</p>
+\[m = \frac{y_2 - y_1}{x_2 - x_1} = \frac{\Delta y}{\Delta x}.\]
+<p>The order of the points does not matter, as long as you subtract in the same order on top and bottom. A horizontal line has slope 0. A vertical line has no slope (its slope is undefined, because \(\Delta x = 0\) and you cannot divide by 0).</p></div>
+<p class="plain"><b>In plain words:</b> slope is "how much the line goes up for every one step to the right." A positive slope rises from left to right, a negative slope falls, and slope 0 is flat.</p>
+
+<h3>Equations of lines</h3>
+<p>A line is completely decided by one point on it plus its slope, or by two points on it. So once you know either of those, you can write its equation.</p>
+<div class="rule"><div class="rt">The forms of a line</div>
+<p><b>Point-slope form.</b> The line through \((x_1, y_1)\) with slope \(m\) is \(\; y - y_1 = m(x - x_1).\)</p>
+<p><b>Slope-intercept form.</b> \(y = mx + b\), where \(m\) is the slope and \(b\) is the \(y\)-intercept (the height where the line crosses the \(y\)-axis).</p>
+<p><b>Horizontal and vertical lines.</b> \(y = b\) is horizontal. \(x = c\) is vertical.</p>
+<p><b>General form.</b> \(ax + by = c\), with \(a\) and \(b\) not both zero. If \(b \neq 0\), solving for \(y\) gives slope \(-\tfrac{a}{b}\).</p></div>
+<p class="plain"><b>In plain words:</b> to write a line, get one point and the slope, plug them into \(y - y_1 = m(x - x_1)\), and then solve for \(y\) if they want the \(y = mx + b\) form.</p>
+<p>To find intercepts: the <b>\(y\)-intercept</b> comes from setting \(x = 0\), and the <b>\(x\)-intercept</b> comes from setting \(y = 0\).</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>So an equation for the tangent line is Y minus the given Y coordinate equals slope times X minus the given X coordinate, okay?</q><span class="src">Lecture 26, 1:11:54</span></p>
+<p>Every tangent line question on the final ends with point-slope form, so this formula has to be automatic.</p></div>
+
+<h3>Parallel and perpendicular lines</h3>
+<div class="rule"><div class="rt">Parallel and perpendicular</div>
+<p>Two different non-vertical lines are <b>parallel</b> (never meet) exactly when they have the same slope. Two non-vertical lines are <b>perpendicular</b> (meet at a right angle) exactly when the product of their slopes is \(-1\):</p>
+\[m_1 m_2 = -1 \qquad \Longleftrightarrow \qquad m_2 = -\frac{1}{m_1}.\]
+<p>A horizontal line and a vertical line are also perpendicular.</p></div>
+<p class="plain"><b>In plain words:</b> parallel means "same slope." Perpendicular means "flip the slope upside down and change its sign," so slope 2 becomes \(-\tfrac{1}{2}\).</p>
+<p>The <b>distance</b> between \((x_1, y_1)\) and \((x_2, y_2)\) comes from the Pythagorean theorem:</p>
+\[d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}.\]
+
+<div class="ex"><div class="et">Worked example 1</div><p class="p">Let \(L\) be the line through \((-3, 2)\) and \((4, -12)\). (a) Find the slope of \(L\) and an equation for \(L\) in slope-intercept form. (b) Find the \(x\)- and \(y\)-intercepts of \(L\). (c) Find the line through \((2, 1)\) perpendicular to \(L\). (d) Find the line through \((1, 5)\) parallel to \(L\).</p>
+<p class="spot"><b>How to spot this type:</b> the problem gives two points, or a point and a related line, and asks for "an equation of the line." The move is always: get the slope, then use point-slope form.</p>
+<ol class="steps">
+<li>(a) Use the slope formula with \((x_1, y_1) = (-3, 2)\) and \((x_2, y_2) = (4, -12)\).
+\[m = \frac{-12 - 2}{4 - (-3)} = \frac{-14}{7} = -2\]</li>
+<li>(a) Put the slope and the point \((-3, 2)\) into point-slope form, then solve for \(y\).
+\[\begin{aligned} y - 2 &= -2\big(x - (-3)\big) \\ y - 2 &= -2x - 6 \\ y &= -2x - 4 \end{aligned}\]
+Check with the other point: \(-2(4) - 4 = -12\), which matches.</li>
+<li>(b) The \(y\)-intercept is the value of \(y\) when \(x = 0\): \(y = -2(0) - 4 = -4\). The \(x\)-intercept is the value of \(x\) when \(y = 0\).
+\[0 = -2x - 4 \quad \Longrightarrow \quad 2x = -4 \quad \Longrightarrow \quad x = -2\]</li>
+<li>(c) A perpendicular line has slope equal to the negative reciprocal of \(-2\).
+\[m_\perp = -\frac{1}{-2} = \frac{1}{2}\]</li>
+<li>(c) Use point-slope form with \((2, 1)\).
+\[\begin{aligned} y - 1 &= \tfrac{1}{2}(x - 2) \\ y - 1 &= \tfrac{1}{2}x - 1 \\ y &= \tfrac{1}{2}x \end{aligned}\]</li>
+<li>(d) A parallel line has the same slope, \(-2\). Use point-slope form with \((1, 5)\).
+\[\begin{aligned} y - 5 &= -2(x - 1) \\ y - 5 &= -2x + 2 \\ y &= -2x + 7 \end{aligned}\]</li>
+</ol>
+<div class="plot" data-f="0-2*x-4;;x/2" data-x="-5,5" data-y="-13,6"
+     data-pts="-3,2,(-3, 2)|4,-12,(4, -12)|2,1,(2, 1)|-1.6,-0.8,right angle (-8/5, -4/5)"
+     data-cap="The line y = -2x - 4 through the two given points, and the perpendicular line y = x/2 through (2, 1)."></div>
+<p class="final">Answer: (a) \(m = -2\), \(y = -2x - 4\). (b) \(x\)-intercept \(-2\), \(y\)-intercept \(-4\). (c) \(y = \tfrac{1}{2}x\). (d) \(y = -2x + 7\).</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>So you have two points on this linear function, so you know the linear function.</q><span class="src">Lecture 19, 0:48:20</span></p>
+<p>When a word problem says a demand or cost is linear and gives two data points, your first move is the slope formula and point-slope form, even inside a calculus problem.</p></div>
+
+<div class="trap"><b>Common mistake.</b> Subtracting in different orders on top and bottom, for example \(\dfrac{-12 - 2}{-3 - 4}\). That gives \(+2\) instead of \(-2\). Whatever point you start with on top, start with the same point on the bottom.</div>
+<div class="trap"><b>Common mistake.</b> Forgetting the sign when a coordinate is negative: \(x - (-3)\) is \(x + 3\), not \(x - 3\).</div>
+<div class="trap"><b>Common mistake.</b> For a perpendicular line, flipping the slope but keeping its sign. For slope \(-2\), the perpendicular slope is \(\tfrac{1}{2}\), not \(-\tfrac{1}{2}\). You need both moves: flip it and change its sign.</div>
+
+<h2>Section 1.2: Linear functions and applications</h2>
+<p>A <b>linear function</b> is a function of the form \(f(x) = mx + b\). Its graph is a line with slope \(m\) and \(y\)-intercept \(b\). In business problems, three linear functions show up together.</p>
+<div class="rule"><div class="rt">Cost, revenue, profit</div>
+<p>Let \(x\) be the number of units made and sold.</p>
+<p><b>Cost:</b> \(C(x) = mx + b\). The constant \(b\) is the <b>fixed cost</b> (start-up cost, paid even if you make nothing). The slope \(m\) is the <b>marginal cost</b> (the cost of making one more unit).</p>
+<p><b>Revenue:</b> \(R(x) = px\), where \(p\) is the price per unit.</p>
+<p><b>Profit:</b> \(P(x) = R(x) - C(x) = px - (mx + b) = (p - m)x - b.\)</p>
+<p>The slope \(p - m\) of the profit function is the <b>marginal profit</b>: the profit from each additional unit.</p>
+<p>The <b>break-even quantity</b> is the \(x\) where revenue equals cost, which is the same as profit equal to zero: \(R(x) = C(x) \Longleftrightarrow P(x) = 0\).</p></div>
+<p class="plain"><b>In plain words:</b> each unit brings in the price and costs the marginal cost, so each unit earns you the difference. You start in a hole the size of the fixed cost, and you break even when the per-unit earnings have filled that hole.</p>
+<p>One fact the professor's exam question used: since \(P(x) = (p - m)x - b\), the profit when nothing is sold is \(P(0) = -b\). So <b>the profit line has \(y\)-intercept equal to minus the fixed cost</b>. If the marginal cost is bigger than the price, the profit line slopes down and the company should not make the product.</p>
+
+<div class="ex"><div class="et">Worked example 2</div><p class="p">A company sells phone cases for $9 each. Its cost function is linear, with a fixed cost of $240. The break-even quantity is 60 cases. (a) Find the marginal profit. (b) Find the marginal cost and the cost function. (c) Find the profit from selling 100 cases. (d) How many cases must be sold to make a profit of $400?</p>
+<p class="spot"><b>How to spot this type:</b> the problem gives a fixed cost and a break-even quantity and asks for "the marginal profit (the slope of the profit function)." Write the profit line with intercept \(-\)(fixed cost) and use \(P(\text{break-even}) = 0\).</p>
+<ol class="steps">
+<li>(a) The profit function is linear. Call its slope \(M\) (the marginal profit). Its \(y\)-intercept is minus the fixed cost, because when 0 cases are sold the company has paid $240 and earned nothing.
+\[P(x) = Mx - 240\]</li>
+<li>(a) Breaking even at 60 cases means the profit at \(x = 60\) is zero. Solve for \(M\).
+\[\begin{aligned} P(60) &= 0 \\ 60M - 240 &= 0 \\ 60M &= 240 \\ M &= 4 \end{aligned}\]</li>
+<li>(b) Marginal profit is price minus marginal cost, \(M = p - m\). Solve for \(m\).
+\[4 = 9 - m \quad \Longrightarrow \quad m = 5, \qquad C(x) = 5x + 240\]
+Check: \(R(60) = 9(60) = 540\) and \(C(60) = 5(60) + 240 = 540\). Revenue equals cost, so 60 really is the break-even quantity.</li>
+<li>(c) Evaluate the profit function at 100.
+\[P(100) = 4(100) - 240 = 400 - 240 = 160\]</li>
+<li>(d) Set the profit equal to 400 and solve.
+\[\begin{aligned} 4x - 240 &= 400 \\ 4x &= 640 \\ x &= 160 \end{aligned}\]</li>
+</ol>
+<p class="final">Answer: (a) Marginal profit $4 per case. (b) Marginal cost $5 per case, \(C(x) = 5x + 240\). (c) $160. (d) 160 cases.</p></div>
+
+<h3>Supply, demand, and equilibrium</h3>
+<p>The <b>demand</b> is how many units buyers want at a given price. The <b>supply</b> is how many units producers are willing to make at a given price. As the price rises, demand falls (the law of demand) and supply rises (the law of supply). Economists put the price \(p\) on the vertical axis and the quantity \(q\) on the horizontal axis, so we write the price as a function of quantity: \(p = D(q)\) and \(p = S(q)\).</p>
+<div class="rule"><div class="rt">Equilibrium</div>
+<p>The <b>equilibrium point</b> \((q_0, p_0)\) is where the supply and demand curves cross:</p>
+\[D(q_0) = S(q_0) = p_0.\]
+<p>If the price is above \(p_0\), supply is larger than demand (a <b>surplus</b>), and the price falls. If the price is below \(p_0\), demand is larger than supply (a <b>shortage</b>), and the price rises.</p></div>
+<p class="plain"><b>In plain words:</b> set the two price formulas equal and solve for the quantity. Then plug that quantity into either formula to get the price.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>The equilibrium point is where the demand and supply intersect, but where they equal each other, okay?</q><span class="src">Lecture 26, 1:14:02</span></p>
+<p>On the final, consumer and producer surplus questions start with this exact step: set \(D(q) = S(q)\).</p></div>
+
+<div class="ex"><div class="et">Worked example 3</div><p class="p">The demand for a product is linear. At a price of $50 nobody buys it, and at a price of $40 buyers want 20 units. The supply is \(p = S(q) = \tfrac{1}{4}q + 20\). (a) Find the demand function \(p = D(q)\). (b) Find the equilibrium quantity and price. (c) If the price is set at $35, is there a surplus or a shortage, and of how many units?</p>
+<p class="spot"><b>How to spot this type:</b> the words "linear demand" with two price and quantity pairs, followed by "equilibrium." Turn the pairs into points \((q, p)\), write the line, then set demand equal to supply.</p>
+<ol class="steps">
+<li>(a) Write the data as points \((q, p)\). "Nobody buys at $50" is \((0, 50)\). "20 units at $40" is \((20, 40)\). Find the slope.
+\[m = \frac{40 - 50}{20 - 0} = \frac{-10}{20} = -\frac{1}{2}\]</li>
+<li>(a) The point \((0, 50)\) is the vertical intercept, so the line is
+\[D(q) = 50 - \tfrac{1}{2}q.\]</li>
+<li>(b) At equilibrium, demand price equals supply price.
+\[\begin{aligned} 50 - \tfrac{1}{2}q &= \tfrac{1}{4}q + 20 \\ 30 &= \tfrac{1}{4}q + \tfrac{1}{2}q \\ 30 &= \tfrac{3}{4}q \\ q &= 40 \end{aligned}\]</li>
+<li>(b) Plug \(q = 40\) into either function.
+\[S(40) = \tfrac{1}{4}(40) + 20 = 10 + 20 = 30, \qquad D(40) = 50 - 20 = 30\]
+Both give 30, which confirms the answer.</li>
+<li>(c) At \(p = 35\), find the quantity demanded by solving \(D(q) = 35\).
+\[50 - \tfrac{1}{2}q = 35 \quad \Longrightarrow \quad \tfrac{1}{2}q = 15 \quad \Longrightarrow \quad q = 30\]</li>
+<li>(c) Find the quantity supplied by solving \(S(q) = 35\).
+\[\tfrac{1}{4}q + 20 = 35 \quad \Longrightarrow \quad \tfrac{1}{4}q = 15 \quad \Longrightarrow \quad q = 60\]
+Producers offer 60 units but buyers want only 30. Supply exceeds demand by \(60 - 30 = 30\) units, so there is a surplus and the price will fall toward $30.</li>
+</ol>
+<div class="plot" data-f="50-x/2;;x/4+20" data-x="0,100" data-y="0,60"
+     data-pts="40,30,equilibrium (40, 30)|0,50,(0, 50)|20,40,(20, 40)"
+     data-cap="Demand p = 50 - q/2 (falling) and supply p = q/4 + 20 (rising). Horizontal axis is quantity q, vertical axis is price p."></div>
+<p class="final">Answer: (a) \(D(q) = 50 - \tfrac{1}{2}q\). (b) Equilibrium quantity 40 units, equilibrium price $30. (c) A surplus of 30 units.</p></div>
+
+<div class="trap"><b>Common mistake.</b> Writing the data points as \((p, q)\) instead of \((q, p)\). In this course quantity is the input (horizontal) and price is the output (vertical). Mixing them up gives a slope that is upside down.</div>
+<div class="trap"><b>Common mistake.</b> Stopping after finding \(q_0\). "The equilibrium point" means both numbers, \((q_0, p_0)\).</div>
+
+<h2>Section 2.1: Properties of functions</h2>
+<p>A <b>function</b> \(f\) from a set \(A\) to a set \(B\) is a rule that assigns to each input in \(A\) exactly one output in \(B\). The set of allowed inputs is the <b>domain</b>. The set of outputs that actually occur is the <b>range</b>. In \(y = f(x)\), \(x\) is the <b>independent variable</b> (input) and \(y\) is the <b>dependent variable</b> (output).</p>
+<div class="rule"><div class="rt">Finding the domain</div>
+<p>If a function is given by a formula and no domain is stated, the domain is the largest set of real numbers for which the formula makes sense. In this course that means:</p>
+<ul><li>A denominator cannot be 0.</li>
+<li>The inside of an even root (square root, fourth root) must be \(\geq 0\).</li>
+<li>In a word problem, inputs must make sense (lengths positive, quantities not negative).</li></ul></div>
+<p class="plain"><b>In plain words:</b> the domain is every \(x\) you are allowed to plug in. Throw out anything that divides by zero, anything that takes the square root of a negative, and anything that is silly in the story.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>First of all, the domain is, the only thing that makes sense is to have positive dimensions here, so W has to be a positive number, okay?</q><span class="src">Lecture 26, 0:30:12</span></p>
+<p>In an optimization problem on the final, state the domain from the context (for example \(w \gt 0\)) before you differentiate.</p></div>
+
+<div class="rule"><div class="rt">Vertical line test, even and odd</div>
+<p>A graph is the graph of a function exactly when every vertical line crosses it at most once (one input, one output).</p>
+<p>\(f\) is <b>even</b> if \(f(-x) = f(x)\) for every \(x\) in the domain (graph symmetric about the \(y\)-axis). \(f\) is <b>odd</b> if \(f(-x) = -f(x)\) (graph symmetric about the origin). Most functions are neither.</p></div>
+<p class="plain"><b>In plain words:</b> to test even or odd, replace \(x\) by \(-x\) everywhere and simplify. If you get the original back, it is even. If you get the original with every sign flipped, it is odd.</p>
+
+<h3>Plugging expressions into a function</h3>
+<p>The notation \(f(a + h)\) means "replace every \(x\) in the formula by \((a + h)\)." Always use parentheses. This skill is the first step of the limit definition of the derivative, \(f'(x) = \lim_{h \to 0} \dfrac{f(x + h) - f(x)}{h}\), which is on the final. The expression \(\dfrac{f(a + h) - f(a)}{h}\) is called the <b>difference quotient</b>. It is the slope of the line through the two points \((a, f(a))\) and \((a + h, f(a + h))\).</p>
+
+<div class="ex"><div class="et">Worked example 4</div><p class="p">(a) Find the domain of \(f(x) = \dfrac{\sqrt{x + 3}}{x^2 - 4x}\). (b) For \(g(x) = x^2 - 3x + 1\), find \(g(-2)\), \(g(a + h)\), and the difference quotient \(\dfrac{g(a + h) - g(a)}{h}\) for \(h \neq 0\).</p>
+<p class="spot"><b>How to spot this type:</b> "find the domain" with a root and a fraction means list every restriction separately and combine them. "Find \(f(a + h)\)" means substitute with parentheses and expand slowly.</p>
+<ol class="steps">
+<li>(a) The square root needs a nonnegative inside.
+\[x + 3 \geq 0 \quad \Longrightarrow \quad x \geq -3\]</li>
+<li>(a) The denominator cannot be 0. Factor it to see where it is 0.
+\[x^2 - 4x = x(x - 4) = 0 \quad \Longrightarrow \quad x = 0 \ \text{ or } \ x = 4\]
+So \(x \neq 0\) and \(x \neq 4\).</li>
+<li>(a) Combine: all \(x \geq -3\) except 0 and 4. In interval notation,
+\[[-3, 0) \cup (0, 4) \cup (4, \infty).\]</li>
+<li>(b) Evaluate at \(-2\), with parentheses around the \(-2\).
+\[g(-2) = (-2)^2 - 3(-2) + 1 = 4 + 6 + 1 = 11\]</li>
+<li>(b) Substitute \(a + h\) for every \(x\), then expand \((a + h)^2 = a^2 + 2ah + h^2\).
+\[\begin{aligned} g(a + h) &= (a + h)^2 - 3(a + h) + 1 \\ &= a^2 + 2ah + h^2 - 3a - 3h + 1 \end{aligned}\]</li>
+<li>(b) Subtract \(g(a) = a^2 - 3a + 1\). The terms \(a^2\), \(-3a\), and \(1\) cancel.
+\[\begin{aligned} g(a + h) - g(a) &= \big(a^2 + 2ah + h^2 - 3a - 3h + 1\big) - \big(a^2 - 3a + 1\big) \\ &= 2ah + h^2 - 3h \end{aligned}\]</li>
+<li>(b) Every remaining term has a factor of \(h\). Factor it out and cancel it with the \(h\) in the denominator (allowed because \(h \neq 0\)).
+\[\frac{g(a + h) - g(a)}{h} = \frac{h(2a + h - 3)}{h} = 2a + h - 3\]</li>
+</ol>
+<p class="final">Answer: (a) \([-3, 0) \cup (0, 4) \cup (4, \infty)\). (b) \(g(-2) = 11\), \(g(a + h) = a^2 + 2ah + h^2 - 3a - 3h + 1\), difference quotient \(2a + h - 3\).</p></div>
+
+<div class="trap"><b>Common mistake.</b> Writing \(g(a + h) = a^2 + h^2 - 3a + h + 1\). Two errors live here: \((a + h)^2\) is not \(a^2 + h^2\) (you lose \(2ah\)), and \(g(a + h)\) is not \(g(a) + h\). Substitute with parentheses every time.</div>
+<div class="trap"><b>Common mistake.</b> In a domain problem, solving only the root condition or only the denominator condition. Write each restriction on its own line, then combine.</div>
+
+<h2>Section 2.2: Quadratic functions; translation and reflection</h2>
+<p>A <b>quadratic function</b> is \(f(x) = ax^2 + bx + c\) with \(a \neq 0\). Its graph is a <b>parabola</b>. It opens upward if \(a \gt 0\) and downward if \(a \lt 0\). The <b>vertex</b> is the lowest point (opening up) or the highest point (opening down). The parabola is symmetric about the vertical line through the vertex, called the <b>axis of symmetry</b>.</p>
+<div class="rule"><div class="rt">Vertex, zeros, and vertex form</div>
+<p>The vertex of \(f(x) = ax^2 + bx + c\) is at</p>
+\[x = h = -\frac{b}{2a}, \qquad y = k = f(h).\]
+<p>Completing the square rewrites \(f\) in <b>vertex form</b> \(f(x) = a(x - h)^2 + k\), with vertex \((h, k)\).</p>
+<p>The zeros (the \(x\)-intercepts) solve \(ax^2 + bx + c = 0\). Factor if you can. Otherwise use the quadratic formula</p>
+\[x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}.\]
+<p>The <b>discriminant</b> \(b^2 - 4ac\) tells you how many: positive means two zeros, zero means one (double) zero, negative means none.</p></div>
+<p class="plain"><b>In plain words:</b> the top or bottom of the parabola is at \(x = -\tfrac{b}{2a}\). Plug that back in to get the height. A negative number in front of \(x^2\) means the parabola frowns, so the vertex is a maximum.</p>
+
+<p>Here is completing the square on the professor's lecture example \(f(x) = 3x^2 - 30x + 76\). Factor the 3 out of the \(x\) terms. Half of \(-10\) is \(-5\), and \((-5)^2 = 25\), so add and subtract 25 inside the parentheses.</p>
+\[\begin{aligned} f(x) &= 3\big(x^2 - 10x\big) + 76 \\ &= 3\big(x^2 - 10x + 25 - 25\big) + 76 \\ &= 3(x - 5)^2 - 75 + 76 \\ &= 3(x - 5)^2 + 1 \end{aligned}\]
+<p>The vertex is \((5, 1)\). Since \(a = 3 \gt 0\), the parabola opens up, and its lowest height is 1, so it never touches the \(x\)-axis: there are no zeros. The discriminant agrees: \((-30)^2 - 4(3)(76) = 900 - 912 = -12 \lt 0\).</p>
+
+<div class="rule"><div class="rt">Moving graphs around</div>
+<p>\(f(x) + k\): shift up \(k\) (down if \(k \lt 0\)). \(\quad f(x - h)\): shift right \(h\) (left if \(h \lt 0\)).</p>
+<p>\(-f(x)\): reflect across the \(x\)-axis. \(\quad f(-x)\): reflect across the \(y\)-axis.</p>
+<p>\(a f(x)\) with \(a \gt 1\): vertical stretch. With \(0 \lt a \lt 1\): vertical compression.</p></div>
+<p class="plain"><b>In plain words:</b> changes outside the function move the graph up and down; changes inside move it left and right, in the direction opposite to the sign you see.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>Now, at this point, you don't really need calculus because you know exactly what kind of function this is. This is a parabola</q><span class="src">Lecture 17, 0:39:41</span></p>
+<p>When an optimization problem reduces to a quadratic, the vertex formula \(-\tfrac{b}{2a}\) gives the answer at once, and it is a good check on your calculus.</p></div>
+
+<div class="ex"><div class="et">Worked example 5</div><p class="p">The demand for a gadget is \(p = 80 - 2q\) dollars, where \(q\) is the number sold, and the cost of making \(q\) gadgets is \(C(q) = 20q + 250\). (a) Find the revenue and profit functions. (b) Find the quantity and price that maximize revenue, and the maximum revenue. (c) Find the break-even quantities. (d) Find the quantity and price that maximize profit, and the maximum profit.</p>
+<p class="spot"><b>How to spot this type:</b> a linear demand times the quantity gives a revenue with a \(q^2\) term. "Maximum revenue" or "maximum profit" for a quadratic means the vertex. "Break-even" means set profit equal to 0 and factor.</p>
+<ol class="steps">
+<li>(a) Revenue is price times quantity.
+\[R(q) = q \cdot p = q(80 - 2q) = 80q - 2q^2\]</li>
+<li>(a) Profit is revenue minus cost. Distribute the minus sign over both terms of the cost.
+\[\begin{aligned} P(q) &= \big(80q - 2q^2\big) - \big(20q + 250\big) \\ &= -2q^2 + 60q - 250 \end{aligned}\]</li>
+<li>(b) \(R(q) = -2q^2 + 80q\) has \(a = -2 \lt 0\), so it opens down and its vertex is the maximum. Use \(q = -\tfrac{b}{2a}\).
+\[q = -\frac{80}{2(-2)} = \frac{-80}{-4} = 20\]</li>
+<li>(b) Find the maximum revenue and the price at \(q = 20\).
+\[R(20) = 80(20) - 2(20)^2 = 1600 - 800 = 800, \qquad p = 80 - 2(20) = 40\]</li>
+<li>(c) Break-even means \(P(q) = 0\). Divide by \(-2\) to make the numbers smaller, then factor. Two numbers that multiply to 125 and add to \(-30\) are \(-5\) and \(-25\).
+\[\begin{aligned} -2q^2 + 60q - 250 &= 0 \\ q^2 - 30q + 125 &= 0 \\ (q - 5)(q - 25) &= 0 \end{aligned}\]
+So \(q = 5\) or \(q = 25\).</li>
+<li>(d) \(P(q)\) has \(a = -2 \lt 0\), so its vertex is the maximum.
+\[q = -\frac{60}{2(-2)} = \frac{-60}{-4} = 15\]</li>
+<li>(d) Evaluate the profit and the price at \(q = 15\).
+\[\begin{aligned} P(15) &= -2(225) + 60(15) - 250 \\ &= -450 + 900 - 250 = 200 \end{aligned} \qquad p = 80 - 2(15) = 50\]
+As a check, completing the square gives \(P(q) = -2(q - 15)^2 + 200\), whose vertex is \((15, 200)\).</li>
+</ol>
+<div class="plot" data-f="0-2*x**2+60*x-250" data-x="0,32" data-y="-300,260"
+     data-pts="5,0,break-even (5, 0)|25,0,break-even (25, 0)|15,200,max profit (15, 200)"
+     data-cap="Profit P(q) = -2q^2 + 60q - 250. It is positive between the break-even quantities 5 and 25 and peaks at q = 15."></div>
+<p class="final">Answer: (a) \(R(q) = 80q - 2q^2\), \(P(q) = -2q^2 + 60q - 250\). (b) 20 gadgets at $40, maximum revenue $800. (c) 5 and 25 gadgets. (d) 15 gadgets at $50, maximum profit $200.</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>You know, this is a frowny parabola because it has a negative coefficient</q><span class="src">Lecture 18, 0:44:31</span></p>
+<p>Say why the vertex is a maximum: the coefficient of the squared term is negative, so the parabola opens down.</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>I recommend trying to factor if you see an easy factorization because that's easier than the quadratic formula.</q><span class="src">Lecture 26, 0:59:59</span></p>
+<p>Look for two numbers with the right product and sum first, and keep the quadratic formula as the backup.</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>And so you either get Q equals -30, which makes absolutely zero sense. You're gonna have a negative quantity, right?</q><span class="src">Lecture 24, 0:56:10</span></p>
+<p>When a quadratic gives a negative quantity, price, or length, write one sentence rejecting it and keep the other root.</p></div>
+
+<div class="trap"><b>Common mistake.</b> Answering "the maximum revenue is at \(q = 20\)" when the question asks for the maximum revenue. The question may want the \(q\), the price, or the dollar amount. Reread the last sentence and give exactly what it asks.</div>
+<div class="trap"><b>Common mistake.</b> Assuming that maximum revenue and maximum profit happen at the same quantity. Above, revenue peaks at 20 and profit peaks at 15.</div>
+<div class="trap"><b>Common mistake.</b> Forgetting to distribute the minus sign: \(R - C = 80q - 2q^2 - 20q + 250\) is wrong. The fixed cost must be subtracted.</div>
+
+<h2>Section 2.3: Polynomial and rational functions</h2>
+<p>A <b>polynomial</b> is \(f(x) = a_n x^n + a_{n-1}x^{n-1} + \cdots + a_1 x + a_0\) with whole-number powers. If \(a_n \neq 0\), the <b>degree</b> is \(n\) and \(a_n\) is the <b>leading coefficient</b>. The domain of every polynomial is all real numbers.</p>
+<div class="rule"><div class="rt">End behavior of a polynomial</div>
+<p>For large \(|x|\), the leading term \(a_n x^n\) dominates.</p>
+<ul><li>Even degree, \(a_n \gt 0\): both ends go up, \(\lim_{x \to \infty} f(x) = \infty\) and \(\lim_{x \to -\infty} f(x) = \infty\).</li>
+<li>Even degree, \(a_n \lt 0\): both ends go down.</li>
+<li>Odd degree, \(a_n \gt 0\): down on the left, up on the right.</li>
+<li>Odd degree, \(a_n \lt 0\): up on the left, down on the right.</li></ul>
+<p>A polynomial of degree \(n\) has at most \(n - 1\) turning points. A polynomial of odd degree has at least one zero.</p></div>
+<p class="plain"><b>In plain words:</b> to know what the graph does far left and far right, look only at the highest-power term and ask what it does to huge positive and huge negative numbers.</p>
+
+<p>A <b>rational function</b> is a fraction of two polynomials, \(f(x) = \dfrac{p(x)}{q(x)}\). Its domain is every \(x\) with \(q(x) \neq 0\).</p>
+<div class="rule"><div class="rt">Asymptotes and holes of a rational function</div>
+<p><b>Holes.</b> Factor top and bottom. If a factor \((x - c)\) cancels, the graph has a hole at \(x = c\). Its height is the simplified function evaluated at \(c\).</p>
+<p><b>Vertical asymptotes.</b> After canceling, each zero of the remaining denominator is a vertical asymptote \(x = c\): the function goes to \(\infty\) or \(-\infty\) as \(x\) approaches \(c\).</p>
+<p><b>Horizontal asymptote.</b> Compare the degree \(n\) of the top with the degree \(m\) of the bottom.</p>
+<ul><li>\(n \lt m\): the horizontal asymptote is \(y = 0\).</li>
+<li>\(n = m\): the horizontal asymptote is \(y = \dfrac{\text{leading coefficient of top}}{\text{leading coefficient of bottom}}\).</li>
+<li>\(n \gt m\): there is no horizontal asymptote; \(f(x)\) goes to \(\infty\) or \(-\infty\) at the ends.</li></ul>
+<p>A rational function has at most one horizontal asymptote. Its graph can cross a horizontal asymptote, but it never crosses a vertical one.</p></div>
+<p class="plain"><b>In plain words:</b> a zero of the bottom is either a wall the graph shoots up or down along (vertical asymptote), or, if the same factor cancels with the top, a single missing point (hole). The horizontal asymptote is the height the graph settles to far left and far right.</p>
+
+<div class="ex"><div class="et">Worked example 6</div><p class="p">Let \(f(x) = \dfrac{2x^2 - 8}{x^2 - x - 2}\). Find the domain, any holes, the vertical and horizontal asymptotes, the intercepts, and the behavior of \(f\) on each side of the vertical asymptote. Sketch the graph.</p>
+<p class="spot"><b>How to spot this type:</b> a fraction of polynomials with the words "asymptotes," "holes," or "sketch." Factor everything before you decide anything.</p>
+<ol class="steps">
+<li>Find the domain from the original denominator, before canceling anything.
+\[x^2 - x - 2 = (x - 2)(x + 1) = 0 \quad \Longrightarrow \quad x = 2 \ \text{ or } \ x = -1\]
+The domain is all real numbers except 2 and \(-1\).</li>
+<li>Factor the top: take out the 2, then use the difference of squares.
+\[2x^2 - 8 = 2(x^2 - 4) = 2(x - 2)(x + 2)\]</li>
+<li>Cancel the common factor \((x - 2)\), remembering that \(x \neq 2\).
+\[f(x) = \frac{2(x - 2)(x + 2)}{(x - 2)(x + 1)} = \frac{2(x + 2)}{x + 1} \qquad (x \neq 2)\]</li>
+<li>The canceled factor gives a hole at \(x = 2\). Its height is the simplified formula at 2.
+\[\frac{2(2 + 2)}{2 + 1} = \frac{8}{3}, \qquad \text{hole at } \left(2, \tfrac{8}{3}\right)\]</li>
+<li>The remaining denominator \(x + 1\) is 0 at \(x = -1\), and the top there is \(2(-1 + 2) = 2 \neq 0\). So \(x = -1\) is a vertical asymptote.</li>
+<li>The original top and bottom both have degree 2, so the horizontal asymptote is the ratio of leading coefficients.
+\[y = \frac{2}{1} = 2\]</li>
+<li>Intercepts. The \(x\)-intercept is where the simplified top is 0: \(x + 2 = 0\), so \(x = -2\) (which is in the domain). The \(y\)-intercept is \(f(0)\).
+\[f(0) = \frac{2(0) - 8}{0 - 0 - 2} = \frac{-8}{-2} = 4\]</li>
+<li>Behavior near \(x = -1\). Just to the right (say \(x = -0.9\)) the top is about \(2(1.1) \gt 0\) and the bottom \(x + 1\) is a tiny positive number, so \(f(x) \to \infty\). Just to the left (say \(x = -1.1\)) the top is still positive and the bottom is a tiny negative number, so \(f(x) \to -\infty\).</li>
+</ol>
+<div class="plot" data-f="2*(x+2)/(x+1)" data-x="-6,6" data-y="-10,12" data-v="-1" data-h="2"
+     data-pts="-2,0,x-intercept (-2, 0)|0,4,y-intercept (0, 4)|2,2.6666666667,hole (2, 8/3)"
+     data-cap="Graph of f(x) = (2x^2 - 8)/(x^2 - x - 2). Dashed lines: vertical asymptote x = -1 and horizontal asymptote y = 2. The point (2, 8/3) is NOT on the graph: draw it as an open circle."></div>
+<p class="final">Answer: Domain: all \(x \neq 2, -1\). Hole at \(\left(2, \tfrac{8}{3}\right)\). Vertical asymptote \(x = -1\) (\(f \to -\infty\) from the left, \(f \to \infty\) from the right). Horizontal asymptote \(y = 2\). \(x\)-intercept \(-2\), \(y\)-intercept 4.</p></div>
+
+<div class="trap"><b>Common mistake.</b> Calling every zero of the denominator a vertical asymptote. Above, \(x = 2\) makes the denominator 0 but is a hole, because the factor cancels.</div>
+<div class="trap"><b>Common mistake.</b> Finding the domain from the simplified formula. The simplified formula \(\tfrac{2(x + 2)}{x + 1}\) is defined at \(x = 2\), but the original function is not.</div>
+
+<h2>Section 2.4: Exponential functions</h2>
+<div class="rule"><div class="rt">Laws of exponents</div>
+<p>For \(a, b \gt 0\) and any real \(x, y\):</p>
+\[a^x a^y = a^{x+y}, \qquad \frac{a^x}{a^y} = a^{x-y}, \qquad (a^x)^y = a^{xy}, \qquad (ab)^x = a^x b^x, \qquad \left(\frac{a}{b}\right)^x = \frac{a^x}{b^x},\]
+\[a^0 = 1, \qquad a^{-x} = \frac{1}{a^x}, \qquad a^{1/n} = \sqrt[n]{a}, \qquad a^{m/n} = \left(a^{1/n}\right)^m = \sqrt[n]{a^m}.\]</div>
+<p class="plain"><b>In plain words:</b> multiplying same bases adds exponents, dividing subtracts them, and a power of a power multiplies them. A negative exponent means "one over." A fractional exponent \(\tfrac{m}{n}\) means "take the \(n\)th root, then raise to the \(m\)th power."</p>
+<p>For example, \(\left(\tfrac{3}{5}\right)^{-2} = \left(\tfrac{5}{3}\right)^2 = \tfrac{25}{9}\), \(8^{1/3} = 2\), \(\left(\tfrac{1}{16}\right)^{1/4} = \tfrac{1}{2}\), and \(27^{2/3} = \left(27^{1/3}\right)^2 = 3^2 = 9\). On the final you use these laws constantly to rewrite things like \(\dfrac{1}{x\sqrt{x}}\) as \(x^{-3/2}\) before you differentiate or integrate.</p>
+
+<div class="rule"><div class="rt">Exponential functions</div>
+<p>An <b>exponential function</b> is \(f(x) = k a^x\) with \(k \neq 0\), \(a \gt 0\), and \(a \neq 1\). For \(f(x) = a^x\): the domain is all real numbers, the range is \((0, \infty)\), and \(f(0) = 1\).</p>
+<ul><li>If \(a \gt 1\), \(a^x\) is increasing, \(\lim_{x \to \infty} a^x = \infty\), and \(\lim_{x \to -\infty} a^x = 0\).</li>
+<li>If \(0 \lt a \lt 1\), \(a^x\) is decreasing, \(\lim_{x \to \infty} a^x = 0\), and \(\lim_{x \to -\infty} a^x = \infty\).</li></ul>
+<p>Since \(a^x\) is always increasing or always decreasing, it never repeats an output (it is <b>one-to-one</b>). So</p>
+\[a^{x_1} = a^{x_2} \quad \Longrightarrow \quad x_1 = x_2.\]</div>
+<p class="plain"><b>In plain words:</b> if you can write both sides of an equation as the same base raised to some power, the powers must be equal. That turns an exponential equation into an ordinary one.</p>
+
+<div class="rule"><div class="rt">Compound interest</div>
+<p>A principal \(P\) invested at yearly rate \(r\) (as a decimal), compounded \(m\) times per year, grows after \(t\) years to</p>
+\[A = P\left(1 + \frac{r}{m}\right)^{mt}.\]
+<p>Compounded continuously, it grows to \(A = Pe^{rt}\), where \(e = \lim_{n \to \infty}\left(1 + \tfrac{1}{n}\right)^n \approx 2.71828\).</p></div>
+<p class="plain"><b>In plain words:</b> each compounding period you earn \(\tfrac{r}{m}\) of what you have, and there are \(mt\) periods. Compounding more often helps, but only up to the limit \(Pe^{rt}\).</p>
+
+<div class="ex"><div class="et">Worked example 7</div><p class="p">(a) Solve \(\dfrac{1}{4^x} = 8^{x - 3}\). (b) Solve \(3^{x^2} = 9^{x + 4}\). (c) You invest $2000 at 6% per year for 5 years. Write the amount if interest is compounded monthly, and if it is compounded continuously. Leave the answers exact.</p>
+<p class="spot"><b>How to spot this type:</b> the bases are powers of one number (4 and 8 are powers of 2; 9 is a power of 3). Rewrite both sides with that base. For interest, the word "monthly" means \(m = 12\) and "continuously" means \(Pe^{rt}\).</p>
+<ol class="steps">
+<li>(a) Write both bases as powers of 2: \(4 = 2^2\) and \(8 = 2^3\). Then use \(\tfrac{1}{a^x} = a^{-x}\) and \((a^x)^y = a^{xy}\).
+\[\frac{1}{4^x} = \frac{1}{(2^2)^x} = \frac{1}{2^{2x}} = 2^{-2x}, \qquad 8^{x - 3} = (2^3)^{x - 3} = 2^{3x - 9}\]</li>
+<li>(a) Same base, so the exponents are equal.
+\[\begin{aligned} -2x &= 3x - 9 \\ 9 &= 5x \\ x &= \tfrac{9}{5} \end{aligned}\]</li>
+<li>(b) Write \(9 = 3^2\), so the right side is \((3^2)^{x + 4} = 3^{2x + 8}\). Set the exponents equal.
+\[x^2 = 2x + 8 \quad \Longrightarrow \quad x^2 - 2x - 8 = 0\]</li>
+<li>(b) Factor. Two numbers that multiply to \(-8\) and add to \(-2\) are \(-4\) and \(2\).
+\[(x - 4)(x + 2) = 0 \quad \Longrightarrow \quad x = 4 \ \text{ or } \ x = -2\]
+Check \(x = 4\): \(3^{16}\) and \(9^{8} = 3^{16}\). Check \(x = -2\): \(3^{4}\) and \(9^{2} = 3^4\). Both work.</li>
+<li>(c) Monthly means \(m = 12\). Here \(P = 2000\), \(r = 0.06\), \(t = 5\), so \(\tfrac{r}{m} = \tfrac{0.06}{12} = 0.005\) and \(mt = 60\).
+\[A = 2000\left(1 + \frac{0.06}{12}\right)^{12 \cdot 5} = 2000(1.005)^{60}\]</li>
+<li>(c) Continuously: \(rt = 0.06 \cdot 5 = 0.3\).
+\[A = 2000e^{0.3}\]
+(With a calculator these are about $2697.70 and $2699.72. Continuous compounding gives slightly more.)</li>
+</ol>
+<p class="final">Answer: (a) \(x = \tfrac{9}{5}\). (b) \(x = 4\) or \(x = -2\). (c) \(2000(1.005)^{60}\) dollars monthly, \(2000e^{0.3}\) dollars continuously.</p></div>
+
+<div class="trap"><b>Common mistake.</b> Writing \((2^2)^x = 2^{2+x}\). A power of a power multiplies: \((2^2)^x = 2^{2x}\).</div>
+<div class="trap"><b>Common mistake.</b> Using the percent instead of the decimal, as in \(\left(1 + \tfrac{6}{12}\right)\). The rate 6% is \(r = 0.06\).</div>
+<div class="trap"><b>Common mistake.</b> Thinking \(a^x\) can be zero or negative. The range of \(a^x\) is \((0, \infty)\), so an equation like \(2^x = -4\) has no solution.</div>
+
+<div class="say"><b>What to write on the exam.</b> For a line: "slope \(m = \dots\), point \((x_1, y_1)\), so \(y - y_1 = m(x - x_1)\)." For break-even: "break-even means \(P(x) = 0\)." For equilibrium: "at equilibrium \(D(q) = S(q)\)," and when you reject a root: "\(q = -20\) is rejected because a quantity cannot be negative." For a vertex: "the coefficient of \(q^2\) is negative, so the parabola opens down and the vertex is the maximum." For an asymptote: "\(x = -1\) is a vertical asymptote because the denominator is 0 there and the numerator is not."</div>
+
+<div class="stuck"><div class="rt">If you get stuck</div><ul>
+<li>For any line, write down a point and a slope on one line of your paper before anything else. If you have two points, the slope formula gives you the slope.</li>
+<li>For a business problem, write the three formulas \(R = px\), \(C = mx + b\), \(P = R - C\) and fill in whatever numbers the problem gives. The unknown is whatever is left.</li>
+<li>For a quadratic set equal to zero, first divide by any common factor, then look for two numbers with product \(c\) and sum \(b\) (when \(a = 1\)). If you cannot find them in 30 seconds, use the quadratic formula.</li>
+<li>For a rational function, factor the top and the bottom completely before you say anything about domain, holes, or asymptotes.</li>
+<li>For an exponential equation, list the bases and ask which single number they are all powers of (2, 3, 5, or 10 nearly always).</li>
+<li>For \(f(a + h)\), write the formula with empty parentheses where each \(x\) was, then fill every pair with \((a + h)\).</li>
+</ul></div>
+
+<div class="qc"><div class="rt">Quick check</div>
+<details class="qa"><summary>If \(q(c) = 0\), must \(x = c\) be a vertical asymptote of \(\tfrac{p(x)}{q(x)}\)? Give an example.</summary><p>No. For \(\tfrac{x^2 - 4}{x - 2} = x + 2\) (with \(x \neq 2\)), the factor cancels and \(x = 2\) is a hole at \((2, 4)\), not an asymptote.</p></details>
+<details class="qa"><summary>Can the graph of a rational function cross its horizontal asymptote?</summary><p>Yes. \(f(x) = \tfrac{x}{x^2 + 1}\) has horizontal asymptote \(y = 0\) and crosses it at \(x = 0\). The asymptote only describes the far left and far right.</p></details>
+<details class="qa"><summary>What happens to the profit line if the marginal cost is larger than the price?</summary><p>The marginal profit \(p - m\) is negative, so the profit line slopes down from \(-b\) and the company loses more money with every unit; it never breaks even.</p></details>
+<details class="qa"><summary>How many \(x\)-intercepts does \(y = x^2 + 2x + 5\) have?</summary><p>None, because the discriminant is \(2^2 - 4(1)(5) = -16 \lt 0\). (Vertex form \((x + 1)^2 + 4\) shows its lowest point is at height 4.)</p></details>
+<details class="qa"><summary>What is the slope of a line perpendicular to \(y = -\tfrac{3}{4}x + 1\)? Of a line perpendicular to \(x = 5\)?</summary><p>\(\tfrac{4}{3}\), the negative reciprocal of \(-\tfrac{3}{4}\). A line perpendicular to the vertical line \(x = 5\) is horizontal, slope 0.</p></details>
+</div>
+
+<div class="mem"><div class="rt">What to have memorized</div><ul>
+<li>Slope \(m = \dfrac{y_2 - y_1}{x_2 - x_1}\); point-slope form \(y - y_1 = m(x - x_1)\); slope-intercept \(y = mx + b\).</li>
+<li>Parallel: same slope. Perpendicular: \(m_1 m_2 = -1\). Distance \(\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\).</li>
+<li>\(C(x) = mx + b\) (fixed cost \(b\), marginal cost \(m\)), \(R(x) = px\), \(P(x) = R(x) - C(x)\). Break-even: \(P(x) = 0\). Marginal profit \(p - m\).</li>
+<li>Equilibrium: \(D(q) = S(q)\); report \((q_0, p_0)\); reject negative quantities.</li>
+<li>Domain rules: no zero denominators, no negatives under even roots, inputs must make sense in context.</li>
+<li>Vertex at \(x = -\tfrac{b}{2a}\); quadratic formula \(x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}\); discriminant \(b^2 - 4ac\).</li>
+<li>Horizontal asymptote by comparing degrees; vertical asymptotes and holes by factoring and canceling.</li>
+<li>Exponent laws, \(a^{-x} = \tfrac{1}{a^x}\), \(a^{m/n} = \sqrt[n]{a^m}\); \(a^{x_1} = a^{x_2} \Rightarrow x_1 = x_2\).</li>
+<li>\(A = P\left(1 + \tfrac{r}{m}\right)^{mt}\) and \(A = Pe^{rt}\).</li>
+</ul></div>
+</section>
+<section id="vars"><h2>Every way this can be asked</h2>
+<p>These are the wordings for Sections 1.1, 1.2, and 2.1 to 2.4 that appear in the homework, the lecture notes, the GSI worksheets, Midterm 1, and the two practice finals (where these skills show up as steps inside calculus problems), with the problem on this page that practices each one.</p>
+<table class="t">
+<thead><tr><th>How the question is worded</th><th>What it is really asking</th><th>First move</th></tr></thead>
+<tbody>
+<tr><td>"Find the slope of the line through ..." or "find an equation of the line through two points"</td><td>Slope formula, then point-slope form</td><td>Compute \(\tfrac{y_2 - y_1}{x_2 - x_1}\) with the same order on top and bottom. Practice: Worked example 1, Problem 1.</td></tr>
+<tr><td>"Find the line through \(P\) parallel (or perpendicular) to \(ax + by = c\)"</td><td>Same slope, or negative reciprocal slope</td><td>Solve the given line for \(y\) to read its slope. Practice: Worked example 1, Problem 6.</td></tr>
+<tr><td>"Find the \(x\)- and \(y\)-intercepts" or "graph the line \(2x - 3y = 12\)"</td><td>Set \(y = 0\), then set \(x = 0\)</td><td>Two intercepts are two points, which draw the line. Practice: Worked example 1, Problem 6.</td></tr>
+<tr><td>"Find \(k\) so that the line through \((k, 3)\) and ... is perpendicular to ..."</td><td>A reverse question: the slope contains the unknown</td><td>Write the slope with \(k\) in it and set it equal to the needed slope. Practice: Problem 19.</td></tr>
+<tr><td>"Show the triangle has a right angle," "are these points collinear," "find the area of the triangle with vertices ..."</td><td>Compare slopes; use the distance formula</td><td>Find all three slopes first. Practice: Problem 13. (The practice final asks this area with calculus; the side equations are the same.)</td></tr>
+<tr><td>"The cost is linear; the marginal cost is $12 and 40 items cost $730. Find the cost function."</td><td>\(C(x) = mx + b\) with one unknown</td><td>Put the marginal cost in as \(m\) and use the data point to find \(b\). Practice: Problem 5.</td></tr>
+<tr><td>"The fixed cost is $360 and the break-even quantity is 45. Find the marginal profit (the slope of the profit function)." (Midterm 1, Question 1 style)</td><td>A line through \((0, -\text{fixed cost})\) and \((\text{break-even}, 0)\)</td><td>Write \(P(x) = Mx - 360\) and use \(P(45) = 0\). Practice: Worked example 2, Problem 15.</td></tr>
+<tr><td>"Find the break-even quantity," "the profit from 100 units," "how many units give a profit of $500"</td><td>Solve \(P(x) = 0\), evaluate \(P\), solve \(P(x) = 500\)</td><td>Write \(P(x) = R(x) - C(x)\) first. Practice: Worked example 2, Problem 15.</td></tr>
+<tr><td>"Demand is linear: at $40, 200 are sold; at $30, 300 are sold. Find the demand function."</td><td>Line through two \((q, p)\) points</td><td>Write the points with quantity first. Practice: Worked example 3, Problem 17.</td></tr>
+<tr><td>"Find the equilibrium quantity and price," or "find the equilibrium point"</td><td>Solve \(D(q) = S(q)\), then find \(p_0\)</td><td>Set the two formulas equal; report \((q_0, p_0)\). Practice: Worked example 3, Problems 7 and 16.</td></tr>
+<tr><td>"At a price of $75, is there a surplus or a shortage?"</td><td>Compare quantity supplied with quantity demanded at that price</td><td>Solve \(D(q) = 75\) and \(S(q) = 75\) separately. Practice: Worked example 3, Problems 7 and 16.</td></tr>
+<tr><td>Equilibrium with a fraction or a quadratic, such as \(D(q) = \tfrac{1200}{q + 8}\) (Fall 2025 final, Question 8 setup)</td><td>Clear the denominator, solve a quadratic, reject the negative root</td><td>Multiply both sides by the denominator, divide out common factors, factor. Practice: Problem 16.</td></tr>
+<tr><td>"Find the domain of \(f\)," with roots and fractions, or "give the domain that makes sense" in a word problem</td><td>All inputs with no zero denominator, no negative under an even root, and sensible in context</td><td>List each restriction on its own line, then combine. Practice: Worked example 4, Problem 2.</td></tr>
+<tr><td>"Find \(f(a + h)\)" or "simplify \(\dfrac{f(a + h) - f(a)}{h}\)"</td><td>Substitute with parentheses, cancel, factor out \(h\)</td><td>Write \(f(\ \ )\) with empty parentheses and fill each with \((a + h)\). Practice: Worked example 4, Problems 8 and 18.</td></tr>
+<tr><td>"Is \(f\) even, odd, or neither?", "does this equation define a function?", "find the range"</td><td>Compare \(f(-x)\) with \(f(x)\); vertical line test; find the extreme height</td><td>Compute \(f(-x)\) and simplify. Practice: Problem 22.</td></tr>
+<tr><td>"Find the vertex, axis of symmetry, and intercepts, and graph," or "complete the square"</td><td>Vertex at \(x = -\tfrac{b}{2a}\); zeros by factoring or the quadratic formula</td><td>Find the vertex first; it fixes the whole picture. Practice: lesson (\(3x^2 - 30x + 76\)), Problem 3.</td></tr>
+<tr><td>"Find the maximum revenue," "the price that maximizes profit," "the minimum break-even quantity"</td><td>Vertex of a downward parabola; smaller root of \(P = 0\)</td><td>Build \(R = q \cdot p\) and \(P = R - C\), then use \(-\tfrac{b}{2a}\). Practice: Worked example 5, Problems 11 and 17.</td></tr>
+<tr><td>"Find the quadratic with vertex \((2, -3)\) through \((4, 5)\)"</td><td>Reverse question: vertex form with one unknown</td><td>Write \(a(x - 2)^2 - 3\) and plug in the point. Practice: Problem 21.</td></tr>
+<tr><td>"Give the degree and the sign of the leading coefficient," "describe the end behavior," "how many turning points can it have"</td><td>Look at the leading term only</td><td>Multiply the top-power terms of the factors. Practice: Problem 20.</td></tr>
+<tr><td>"Find all vertical and horizontal asymptotes and any holes," "sketch the rational function"</td><td>Factor, cancel, compare degrees</td><td>Domain from the original denominator, then cancel. Practice: Worked example 6, Problems 9 and 12.</td></tr>
+<tr><td>Trick: a zero of the denominator that cancels, or a top degree bigger than the bottom degree</td><td>A hole instead of an asymptote; no horizontal asymptote</td><td>Check whether the top is also zero there. Practice: Worked example 6, Problems 9 and 12.</td></tr>
+<tr><td>"Evaluate \(16^{3/4}\)," "write as a single power of \(x\)"</td><td>Exponent laws</td><td>Root first, then power; turn every root into a fractional exponent. Practice: Problem 4.</td></tr>
+<tr><td>"Find \(x\) if \(\dfrac{1}{9^x} = 27^{2x - 5}\)" (Midterm 1, Question 2 style)</td><td>Rewrite both sides with one base and set exponents equal</td><td>Find the number that both bases are powers of. Practice: Worked example 7, Problem 10.</td></tr>
+<tr><td>"An exponential function passes through \((1, 6)\) and \((3, 54)\); find it," or "does this data fit an exponential?"</td><td>Divide the two equations so \(k\) cancels; equal steps in \(x\) give a constant ratio in \(y\)</td><td>Write \(ka^{x_1}\) and \(ka^{x_2}\) and divide. Practice: Problem 14.</td></tr>
+<tr><td>"Find the amount after \(t\) years compounded quarterly / monthly / continuously," "which is more"</td><td>\(P\left(1 + \tfrac{r}{m}\right)^{mt}\) or \(Pe^{rt}\)</td><td>Write \(r\) as a decimal and identify \(m\). Practice: Worked example 7, Problem 23.</td></tr>
+<tr><td>"Find the domain, range, and asymptote of \(3 - 2^{-x}\)"</td><td>A transformed exponential</td><td>Start from the range \((0, \infty)\) of the basic exponential and apply each change. Practice: Problem 23.</td></tr>
+</tbody></table>
+
+<div class="say"><b>Words that change the method.</b> "Marginal" means a slope (for a linear function, the change from one more unit). "Break-even" means profit equals zero, or revenue equals cost. "Equilibrium" means demand equals supply, and the answer is a point \((q_0, p_0)\). "Maximum revenue" or "maximum profit" for a quadratic means the vertex; read whether they want the quantity, the price, or the dollar amount. "Minimum break-even quantity" means the smaller root. "Parallel" means equal slopes; "perpendicular" means slopes multiplying to \(-1\). "Domain" in a word problem adds the context restrictions. "Hole" and "asymptote" are different answers for a zero of the denominator. "Compounded \(m\) times a year" uses \(\left(1 + \tfrac{r}{m}\right)^{mt}\); "compounded continuously" uses \(e^{rt}\). "Exact" or "simplify" means no decimals: leave \(e^{0.3}\) or \(\sqrt{6}\) as they are.</div>
+</section>
+<section id="L1"><div class="lvl"><h2>Level 1: Warm-ups</h2><span>One idea at a time.</span></div><div class="q" id="m1-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the slope of the line through \((2, -1)\) and \((6, 7)\), and write an equation of the line in slope-intercept form.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Use the slope formula with \((x_1, y_1) = (2, -1)\) and \((x_2, y_2) = (6, 7)\).
+\[m = \frac{7 - (-1)}{6 - 2} = \frac{8}{4} = 2\]</li>
+<li>Use point-slope form with the point \((2, -1)\). Note \(y - (-1) = y + 1\).
+\[\begin{aligned} y + 1 &= 2(x - 2) \\ y + 1 &= 2x - 4 \\ y &= 2x - 5 \end{aligned}\]</li>
+<li>Check with the other point: \(2(6) - 5 = 7\), which matches.</li>
+</ol>
+<p class="final">Answer: \(m = 2\), \(y = 2x - 5\).</p></div></details></div>
+
+<div class="q" id="m1-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the domain of each function. (a) \(g(x) = \sqrt{6 - 2x}\). (b) \(h(x) = \dfrac{5}{x^2 - 9}\). (c) A rectangle has perimeter 100 cm and width \(w\) cm, and its area is \(A(w) = w(50 - w)\). Give the domain that makes sense for \(A\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) The inside of a square root must be nonnegative. Solve the inequality. Dividing by the positive number 2 keeps the direction.
+\[\begin{aligned} 6 - 2x &\geq 0 \\ 6 &\geq 2x \\ 3 &\geq x \end{aligned}\]
+The domain is \((-\infty, 3]\).</li>
+<li>(b) The denominator cannot be 0. Factor it as a difference of squares.
+\[x^2 - 9 = (x - 3)(x + 3) = 0 \quad \Longrightarrow \quad x = 3 \ \text{ or } \ x = -3\]
+The domain is all real numbers except \(3\) and \(-3\).</li>
+<li>(c) The formula works for every \(x\), but the context does not. The width must be positive, \(w \gt 0\). The length is \(50 - w\) (half the perimeter minus the width), and it must also be positive, so \(50 - w \gt 0\), which means \(w \lt 50\).</li>
+</ol>
+<p class="final">Answer: (a) \((-\infty, 3]\). (b) All \(x\) except \(\pm 3\). (c) \(0 \lt w \lt 50\), that is, \((0, 50)\).</p></div></details></div>
+
+<div class="q" id="m1-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">For \(f(x) = x^2 - 8x + 7\), find the vertex, the axis of symmetry, the \(x\)- and \(y\)-intercepts, and the vertex form. Sketch the graph.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Here \(a = 1\), \(b = -8\), \(c = 7\). The vertex is at \(x = -\tfrac{b}{2a}\).
+\[x = -\frac{-8}{2(1)} = 4, \qquad f(4) = 16 - 32 + 7 = -9\]
+The vertex is \((4, -9)\) and the axis of symmetry is the line \(x = 4\).</li>
+<li>Since \(a = 1 \gt 0\), the parabola opens up and the vertex is the lowest point.</li>
+<li>For the \(x\)-intercepts, factor. Two numbers that multiply to 7 and add to \(-8\) are \(-1\) and \(-7\).
+\[x^2 - 8x + 7 = (x - 1)(x - 7) = 0 \quad \Longrightarrow \quad x = 1 \ \text{ or } \ x = 7\]</li>
+<li>The \(y\)-intercept is \(f(0) = 7\).</li>
+<li>Vertex form is \(a(x - h)^2 + k\) with \((h, k) = (4, -9)\) and \(a = 1\). Check by expanding.
+\[(x - 4)^2 - 9 = x^2 - 8x + 16 - 9 = x^2 - 8x + 7\]</li>
+</ol>
+<div class="plot" data-f="x**2-8*x+7" data-x="-1,9" data-y="-10,10"
+     data-pts="4,-9,vertex (4, -9)|1,0,(1, 0)|7,0,(7, 0)|0,7,(0, 7)"
+     data-v="4" data-cap="Graph of f(x) = x^2 - 8x + 7. The dashed line x = 4 is the axis of symmetry."></div>
+<p class="final">Answer: Vertex \((4, -9)\), axis \(x = 4\), \(x\)-intercepts 1 and 7, \(y\)-intercept 7, vertex form \(f(x) = (x - 4)^2 - 9\).</p></div></details></div>
+
+<div class="q" id="m1-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) Evaluate \(16^{3/4}\) and \(\left(\tfrac{1}{27}\right)^{-2/3}\) without a calculator. (b) Write \(\dfrac{x^2\sqrt{x}}{x^{-1}}\) and \(\dfrac{1}{x^3\sqrt[3]{x}}\) each as a single power of \(x\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) A fractional exponent \(\tfrac{m}{n}\) means take the \(n\)th root first, then the \(m\)th power. The fourth root of 16 is 2.
+\[16^{3/4} = \left(16^{1/4}\right)^3 = 2^3 = 8\]</li>
+<li>(a) A negative exponent flips the fraction. Then the cube root of 27 is 3.
+\[\left(\tfrac{1}{27}\right)^{-2/3} = 27^{2/3} = \left(27^{1/3}\right)^2 = 3^2 = 9\]</li>
+<li>(b) Write \(\sqrt{x} = x^{1/2}\). Multiplying adds exponents, and dividing by \(x^{-1}\) subtracts \(-1\), which adds 1.
+\[\frac{x^2 \cdot x^{1/2}}{x^{-1}} = x^{2 + \frac{1}{2} - (-1)} = x^{\frac{7}{2}}\]</li>
+<li>(b) Write \(\sqrt[3]{x} = x^{1/3}\), combine the bottom, then move it to the top with a negative exponent.
+\[\frac{1}{x^3 \cdot x^{1/3}} = \frac{1}{x^{10/3}} = x^{-10/3}\]</li>
+</ol>
+<p class="final">Answer: (a) \(16^{3/4} = 8\), \(\left(\tfrac{1}{27}\right)^{-2/3} = 9\). (b) \(x^{7/2}\) and \(x^{-10/3}\).</p></div></details></div>
+
+<div class="q" id="m1-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A print shop's cost is linear. The marginal cost is $12 per poster, and printing 40 posters costs $730. Find the cost function and the fixed cost. What does the 41st poster cost to make?</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>A linear cost has the form \(C(x) = mx + b\), and the marginal cost is the slope, so \(m = 12\).
+\[C(x) = 12x + b\]</li>
+<li>Use the data point: 40 posters cost $730.
+\[\begin{aligned} 730 &= 12(40) + b \\ 730 &= 480 + b \\ b &= 250 \end{aligned}\]</li>
+<li>For a linear cost function, each additional poster costs exactly the marginal cost. Check: \(C(41) - C(40) = (492 + 250) - (480 + 250) = 12\).</li>
+</ol>
+<p class="final">Answer: \(C(x) = 12x + 250\); fixed cost $250; the 41st poster costs $12.</p></div></details></div>
+</section>
+<section id="L2"><div class="lvl"><h2>Level 2: Standard</h2><span>Homework level.</span></div><div class="q" id="m1-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find an equation of the line through \((1, 4)\) that is perpendicular to \(3x + 2y = 6\). Write it in slope-intercept form and in the form \(ax + by = c\) with integers, and give its intercepts.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the slope of the given line by solving for \(y\).
+\[\begin{aligned} 3x + 2y &= 6 \\ 2y &= -3x + 6 \\ y &= -\tfrac{3}{2}x + 3 \end{aligned}\]
+Its slope is \(-\tfrac{3}{2}\).</li>
+<li>The perpendicular slope is the negative reciprocal: flip \(\tfrac{3}{2}\) to \(\tfrac{2}{3}\) and change the sign.
+\[m = -\frac{1}{-3/2} = \frac{2}{3}\]
+Check: \(\left(-\tfrac{3}{2}\right)\left(\tfrac{2}{3}\right) = -1\).</li>
+<li>Use point-slope form with \((1, 4)\) and solve for \(y\).
+\[\begin{aligned} y - 4 &= \tfrac{2}{3}(x - 1) \\ y - 4 &= \tfrac{2}{3}x - \tfrac{2}{3} \\ y &= \tfrac{2}{3}x + \tfrac{10}{3} \end{aligned}\]
+(Here \(4 - \tfrac{2}{3} = \tfrac{12}{3} - \tfrac{2}{3} = \tfrac{10}{3}\).)</li>
+<li>Multiply by 3 to clear fractions, then move the \(x\) term to the left.
+\[3y = 2x + 10 \quad \Longrightarrow \quad 2x - 3y = -10\]
+Check with \((1, 4)\): \(2 - 12 = -10\).</li>
+<li>The \(y\)-intercept is \(\tfrac{10}{3}\). For the \(x\)-intercept set \(y = 0\): \(2x = -10\), so \(x = -5\).</li>
+</ol>
+<p class="final">Answer: \(y = \tfrac{2}{3}x + \tfrac{10}{3}\), or \(2x - 3y = -10\). \(x\)-intercept \(-5\), \(y\)-intercept \(\tfrac{10}{3}\).</p></div></details></div>
+
+<div class="q" id="m1-q07"><div class="qh"><span class="qn">Problem 7</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The demand for a lamp is \(p = D(q) = 120 - 3q\) and the supply is \(p = S(q) = 2q + 20\), where \(p\) is in dollars and \(q\) is the number of lamps. (a) Find the equilibrium point. (b) If the price is set at $80, find the quantity demanded and the quantity supplied, and say whether there is a surplus or a shortage.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) At equilibrium the two prices are equal.
+\[\begin{aligned} 120 - 3q &= 2q + 20 \\ 100 &= 5q \\ q &= 20 \end{aligned}\]</li>
+<li>(a) Find the price from either function, and check with the other.
+\[S(20) = 2(20) + 20 = 60, \qquad D(20) = 120 - 60 = 60\]</li>
+<li>(b) Quantity demanded at $80: solve \(D(q) = 80\).
+\[120 - 3q = 80 \quad \Longrightarrow \quad 3q = 40 \quad \Longrightarrow \quad q = \tfrac{40}{3} \approx 13.3\]</li>
+<li>(b) Quantity supplied at $80: solve \(S(q) = 80\).
+\[2q + 20 = 80 \quad \Longrightarrow \quad 2q = 60 \quad \Longrightarrow \quad q = 30\]</li>
+<li>(b) Producers offer 30 lamps but buyers want only about 13. Supply is larger than demand, so there is a surplus. This matches the rule: $80 is above the equilibrium price of $60.</li>
+</ol>
+<div class="plot" data-f="120-3*x;;2*x+20" data-x="0,45" data-y="0,130" data-h="80"
+     data-pts="20,60,equilibrium (20, 60)|13.3333333333,80,demand at p = 80|30,80,supply at p = 80"
+     data-cap="Demand p = 120 - 3q and supply p = 2q + 20. At the dashed price p = 80 the supply curve is farther right than the demand curve: a surplus."></div>
+<p class="final">Answer: (a) \((q_0, p_0) = (20, 60)\): 20 lamps at $60. (b) Demand \(\tfrac{40}{3} \approx 13\) lamps, supply 30 lamps: a surplus.</p></div></details></div>
+
+<div class="q" id="m1-q08"><div class="qh"><span class="qn">Problem 8</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = 2x^2 - x + 3\). Find \(f(-2)\), \(f(a + h)\), and the difference quotient \(\dfrac{f(a + h) - f(a)}{h}\) for \(h \neq 0\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Substitute \(-2\) with parentheses.
+\[f(-2) = 2(-2)^2 - (-2) + 3 = 2(4) + 2 + 3 = 13\]</li>
+<li>Substitute \((a + h)\) for every \(x\). Expand \((a + h)^2 = a^2 + 2ah + h^2\) and multiply by 2.
+\[\begin{aligned} f(a + h) &= 2(a + h)^2 - (a + h) + 3 \\ &= 2a^2 + 4ah + 2h^2 - a - h + 3 \end{aligned}\]</li>
+<li>Subtract \(f(a) = 2a^2 - a + 3\). The terms \(2a^2\), \(-a\), and \(3\) cancel.
+\[f(a + h) - f(a) = 4ah + 2h^2 - h\]</li>
+<li>Factor \(h\) out of the top and cancel it with the bottom (allowed since \(h \neq 0\)).
+\[\frac{f(a + h) - f(a)}{h} = \frac{h(4a + 2h - 1)}{h} = 4a + 2h - 1\]</li>
+</ol>
+<p class="final">Answer: \(f(-2) = 13\); \(f(a + h) = 2a^2 + 4ah + 2h^2 - a - h + 3\); difference quotient \(4a + 2h - 1\).</p></div></details></div>
+
+<div class="q" id="m1-q09"><div class="qh"><span class="qn">Problem 9</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = \dfrac{x^2 - 9}{x^2 + x - 6}\). Find the domain, any holes, the vertical and horizontal asymptotes, and the intercepts. Sketch the graph.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Factor the denominator to find the domain.
+\[x^2 + x - 6 = (x + 3)(x - 2) = 0 \quad \Longrightarrow \quad x = -3 \ \text{ or } \ x = 2\]
+The domain is all real numbers except \(-3\) and \(2\).</li>
+<li>Factor the numerator and cancel the common factor \((x + 3)\).
+\[f(x) = \frac{(x - 3)(x + 3)}{(x + 3)(x - 2)} = \frac{x - 3}{x - 2} \qquad (x \neq -3)\]</li>
+<li>The canceled factor gives a hole at \(x = -3\). Its height comes from the simplified formula.
+\[\frac{-3 - 3}{-3 - 2} = \frac{-6}{-5} = \frac{6}{5}, \qquad \text{hole at } \left(-3, \tfrac{6}{5}\right)\]</li>
+<li>The remaining denominator is 0 at \(x = 2\), where the top is \(2 - 3 = -1 \neq 0\). So \(x = 2\) is a vertical asymptote.</li>
+<li>Top and bottom both have degree 2 with leading coefficients 1 and 1, so the horizontal asymptote is \(y = \tfrac{1}{1} = 1\).</li>
+<li>\(x\)-intercept: the simplified top is 0 at \(x = 3\), which is in the domain. \(y\)-intercept: \(f(0) = \tfrac{-9}{-6} = \tfrac{3}{2}\).</li>
+</ol>
+<div class="plot" data-f="(x-3)/(x-2)" data-x="-6,8" data-y="-6,8" data-v="2" data-h="1"
+     data-pts="3,0,(3, 0)|0,1.5,(0, 3/2)|-3,1.2,hole (-3, 6/5)"
+     data-cap="Graph of f(x) = (x^2 - 9)/(x^2 + x - 6). Asymptotes x = 2 and y = 1 are dashed. The point (-3, 6/5) is a hole: draw an open circle there."></div>
+<p class="final">Answer: Domain: all \(x \neq -3, 2\). Hole at \(\left(-3, \tfrac{6}{5}\right)\). Vertical asymptote \(x = 2\). Horizontal asymptote \(y = 1\). \(x\)-intercept 3, \(y\)-intercept \(\tfrac{3}{2}\).</p></div></details></div>
+
+<div class="q" id="m1-q10"><div class="qh"><span class="qn">Problem 10</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Solve each equation. (a) \(4^{x + 1} = 8^{2x - 1}\). (b) \(5^{x^2 - x} = 25^3\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Both 4 and 8 are powers of 2: \(4 = 2^2\) and \(8 = 2^3\). Rewrite each side and multiply the exponents.
+\[4^{x + 1} = (2^2)^{x + 1} = 2^{2x + 2}, \qquad 8^{2x - 1} = (2^3)^{2x - 1} = 2^{6x - 3}\]</li>
+<li>(a) Same base, so the exponents are equal.
+\[\begin{aligned} 2x + 2 &= 6x - 3 \\ 5 &= 4x \\ x &= \tfrac{5}{4} \end{aligned}\]</li>
+<li>(b) Write \(25 = 5^2\), so \(25^3 = (5^2)^3 = 5^6\). Set the exponents equal.
+\[x^2 - x = 6 \quad \Longrightarrow \quad x^2 - x - 6 = 0\]</li>
+<li>(b) Factor. Two numbers that multiply to \(-6\) and add to \(-1\) are \(-3\) and \(2\).
+\[(x - 3)(x + 2) = 0 \quad \Longrightarrow \quad x = 3 \ \text{ or } \ x = -2\]
+Check: \(3^2 - 3 = 6\) and \((-2)^2 - (-2) = 6\).</li>
+</ol>
+<p class="final">Answer: (a) \(x = \tfrac{5}{4}\). (b) \(x = 3\) or \(x = -2\).</p></div></details></div>
+</section>
+<section id="L3"><div class="lvl"><h2>Level 3: Harder</h2><span>Several ideas at once.</span></div><div class="q" id="m1-q11"><div class="qh"><span class="qn">Problem 11</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A company makes \(x\) batches of widgets. Its revenue is \(R(x) = -x^2 + 14x\) and its cost is \(C(x) = 2x + 20\), both in thousands of dollars. (a) Find the break-even quantities and say which is the minimum break-even quantity. (b) Find the maximum revenue. (c) Find the maximum profit and the number of batches that produces it.</div>
+<details class="hint"><summary>Hint</summary><div>Write \(P(x) = R(x) - C(x)\) first. Break-even means \(P(x) = 0\); both maximums are vertices of downward parabolas, at \(x = -\tfrac{b}{2a}\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Write the profit function. Distribute the minus sign over both terms of the cost.
+\[\begin{aligned} P(x) &= \big(-x^2 + 14x\big) - \big(2x + 20\big) \\ &= -x^2 + 12x - 20 \end{aligned}\]</li>
+<li>(a) Break-even means \(P(x) = 0\). Multiply by \(-1\), then factor: two numbers that multiply to 20 and add to \(-12\) are \(-2\) and \(-10\).
+\[\begin{aligned} -x^2 + 12x - 20 &= 0 \\ x^2 - 12x + 20 &= 0 \\ (x - 2)(x - 10) &= 0 \end{aligned}\]
+So \(x = 2\) or \(x = 10\). The minimum break-even quantity is 2 batches.</li>
+<li>(a) Check with revenue and cost: \(R(2) = -4 + 28 = 24\) and \(C(2) = 4 + 20 = 24\); \(R(10) = -100 + 140 = 40\) and \(C(10) = 20 + 20 = 40\).</li>
+<li>(b) \(R(x) = -x^2 + 14x\) has negative leading coefficient, so it opens down and its vertex is the maximum.
+\[x = -\frac{14}{2(-1)} = 7, \qquad R(7) = -49 + 98 = 49\]</li>
+<li>(c) \(P(x) = -x^2 + 12x - 20\) also opens down. Its vertex is the maximum.
+\[x = -\frac{12}{2(-1)} = 6, \qquad P(6) = -36 + 72 - 20 = 16\]</li>
+<li>(c) Note that profit peaks at 6 batches, earlier than revenue (7 batches), because each batch also adds cost.</li>
+</ol>
+<div class="plot" data-f="0-x**2+14*x;;2*x+20" data-x="0,14" data-y="0,55"
+     data-pts="2,24,break-even (2, 24)|10,40,break-even (10, 40)|7,49,max revenue (7, 49)"
+     data-cap="Revenue R(x) = -x^2 + 14x (parabola) and cost C(x) = 2x + 20 (line). The company makes a profit where the parabola is above the line, between x = 2 and x = 10."></div>
+<p class="final">Answer: (a) Break-even at 2 and 10 batches; the minimum break-even quantity is 2 batches. (b) Maximum revenue $49,000 (at 7 batches). (c) Maximum profit $16,000, at 6 batches.</p>
+<p class="wrong"><b>Where students lose points:</b> writing \(P(x) = -x^2 + 14x - 2x + 20\) (the fixed cost added instead of subtracted), and giving the \(x\) of the vertex when the question asks for the maximum amount. The units are thousands of dollars, so 16 means $16,000.</p></div></details></div>
+
+<div class="q" id="m1-q12"><div class="qh"><span class="qn">Problem 12</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = \dfrac{x^3 - x}{x^2 + 2x - 3}\). (a) Find the domain and any holes. (b) Find all vertical asymptotes and describe \(f(x)\) on each side of each one. (c) Does \(f\) have a horizontal asymptote? Describe \(\lim_{x \to \infty} f(x)\) and \(\lim_{x \to -\infty} f(x)\). (d) Find the intercepts and sketch the graph.</div>
+<details class="hint"><summary>Hint</summary><div>Factor the top completely (take out an \(x\), then a difference of squares) and the bottom, cancel, and work with the simplified formula. For the sides of the asymptote, look at the sign of the top and the sign of the bottom.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Factor the denominator. Two numbers that multiply to \(-3\) and add to 2 are 3 and \(-1\).
+\[x^2 + 2x - 3 = (x + 3)(x - 1)\]
+The domain is all real numbers except \(-3\) and \(1\).</li>
+<li>(a) Factor the numerator: take out \(x\), then use \(x^2 - 1 = (x - 1)(x + 1)\).
+\[x^3 - x = x(x^2 - 1) = x(x - 1)(x + 1)\]</li>
+<li>(a) Cancel the common factor \((x - 1)\).
+\[f(x) = \frac{x(x - 1)(x + 1)}{(x + 3)(x - 1)} = \frac{x(x + 1)}{x + 3} \qquad (x \neq 1)\]
+The hole is at \(x = 1\), with height \(\dfrac{1 \cdot 2}{1 + 3} = \dfrac{2}{4} = \dfrac{1}{2}\). So the hole is \(\left(1, \tfrac{1}{2}\right)\).</li>
+<li>(b) The remaining denominator \(x + 3\) is 0 at \(x = -3\). The top there is \((-3)(-2) = 6 \neq 0\), so \(x = -3\) is a vertical asymptote.</li>
+<li>(b) Near \(x = -3\) the top is close to 6, which is positive. Just to the right of \(-3\), the bottom \(x + 3\) is a tiny positive number, so \(f(x) \to \infty\). Just to the left, the bottom is a tiny negative number, so \(f(x) \to -\infty\).
+\[\lim_{x \to -3^+} f(x) = \infty, \qquad \lim_{x \to -3^-} f(x) = -\infty\]</li>
+<li>(c) The original top has degree 3 and the bottom has degree 2. The top has larger degree, so there is no horizontal asymptote. For large \(|x|\), the simplified function \(\tfrac{x^2 + x}{x + 3}\) behaves like \(\tfrac{x^2}{x} = x\).
+\[\lim_{x \to \infty} f(x) = \infty, \qquad \lim_{x \to -\infty} f(x) = -\infty\]</li>
+<li>(d) \(x\)-intercepts: the simplified top \(x(x + 1)\) is 0 at \(x = 0\) and \(x = -1\), and both are in the domain. \(y\)-intercept: \(f(0) = \tfrac{0}{-3} = 0\). So the graph passes through \((0, 0)\) and \((-1, 0)\).</li>
+</ol>
+<div class="plot" data-f="x*(x+1)/(x+3)" data-x="-10,6" data-y="-30,20" data-v="-3"
+     data-pts="0,0,(0, 0)|-1,0,(-1, 0)|1,0.5,hole (1, 1/2)"
+     data-cap="Graph of f(x) = (x^3 - x)/(x^2 + 2x - 3). Vertical asymptote x = -3 (dashed); no horizontal asymptote. The point (1, 1/2) is a hole."></div>
+<p class="final">Answer: (a) Domain: all \(x \neq -3, 1\); hole at \(\left(1, \tfrac{1}{2}\right)\). (b) Vertical asymptote \(x = -3\), with \(f \to -\infty\) from the left and \(f \to \infty\) from the right. (c) No horizontal asymptote; \(f(x) \to \infty\) as \(x \to \infty\) and \(f(x) \to -\infty\) as \(x \to -\infty\). (d) Intercepts \((0, 0)\) and \((-1, 0)\).</p>
+<p class="wrong"><b>Where students lose points:</b> listing \(x = 1\) as a vertical asymptote (it is a hole because \(x - 1\) cancels), and listing \(x = 1\) as an \(x\)-intercept because it makes the original top zero (it is not in the domain).</p></div></details></div>
+
+<div class="q" id="m1-q13"><div class="qh"><span class="qn">Problem 13</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A triangle has vertices \(O = (0, 0)\), \(A = (4, -2)\), and \(B = (6, 2)\). (a) Find an equation for the line containing each side. (b) Show that the triangle has a right angle, and say at which vertex. (c) Find the area of the triangle.</div>
+<details class="hint"><summary>Hint</summary><div>Find the three slopes first. Two slopes whose product is \(-1\) mark a right angle; then the two sides that meet there are the base and the height, and the distance formula gives their lengths.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Slopes of the three sides.
+\[m_{OA} = \frac{-2 - 0}{4 - 0} = -\frac{1}{2}, \qquad m_{AB} = \frac{2 - (-2)}{6 - 4} = \frac{4}{2} = 2, \qquad m_{OB} = \frac{2 - 0}{6 - 0} = \frac{1}{3}\]</li>
+<li>(a) Lines \(OA\) and \(OB\) pass through the origin, so their \(y\)-intercepts are 0: \(y = -\tfrac{1}{2}x\) and \(y = \tfrac{1}{3}x\). For \(AB\), use point-slope form with \(A = (4, -2)\).
+\[\begin{aligned} y + 2 &= 2(x - 4) \\ y + 2 &= 2x - 8 \\ y &= 2x - 10 \end{aligned}\]
+Check with \(B\): \(2(6) - 10 = 2\).</li>
+<li>(b) Multiply the slopes of the two sides that meet at \(A\).
+\[m_{OA} \cdot m_{AB} = \left(-\tfrac{1}{2}\right)(2) = -1\]
+The product is \(-1\), so sides \(OA\) and \(AB\) are perpendicular. The right angle is at \(A = (4, -2)\).</li>
+<li>(c) In a right triangle the two legs are a base and a height. Find their lengths with the distance formula.
+\[\begin{aligned} |OA| &= \sqrt{(4 - 0)^2 + (-2 - 0)^2} = \sqrt{16 + 4} = \sqrt{20} = 2\sqrt{5} \\ |AB| &= \sqrt{(6 - 4)^2 + (2 - (-2))^2} = \sqrt{4 + 16} = \sqrt{20} = 2\sqrt{5} \end{aligned}\]</li>
+<li>(c) Area is one half base times height.
+\[\text{Area} = \tfrac{1}{2} \cdot 2\sqrt{5} \cdot 2\sqrt{5} = \tfrac{1}{2} \cdot 4 \cdot 5 = 10\]
+Check with the Pythagorean theorem: \(|OB| = \sqrt{36 + 4} = \sqrt{40}\), and \(20 + 20 = 40\).</li>
+</ol>
+<div class="plot" data-f="0-x/2;;2*x-10;;x/3" data-x="-1,7" data-y="-4,4"
+     data-pts="0,0,O (0, 0)|4,-2,A (4, -2)|6,2,B (6, 2)"
+     data-cap="The three side lines y = -x/2, y = 2x - 10, and y = x/3. The triangle is the region they enclose, with a right angle at A."></div>
+<p class="final">Answer: (a) \(OA: y = -\tfrac{1}{2}x\); \(AB: y = 2x - 10\); \(OB: y = \tfrac{1}{3}x\). (b) Right angle at \(A = (4, -2)\), since \(\left(-\tfrac{1}{2}\right)(2) = -1\). (c) Area 10.</p>
+<p class="wrong"><b>Where students lose points:</b> computing the slope of \(AB\) as \(\tfrac{2 - 2}{6 - 4} = 0\) by dropping the minus sign of \(-2\), and using two sides that do not meet at the right angle as base and height. On the final, the same lines become the top and bottom curves of an area integral, so they must be right.</p></div></details></div>
+
+<div class="q" id="m1-q14"><div class="qh"><span class="qn">Problem 14</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">An exponential function \(f(x) = k a^x\) satisfies \(f(1) = 6\) and \(f(3) = 54\). (a) Find \(k\) and \(a\). (b) Find \(f(0)\) and explain what it means for the graph. (c) Solve \(f(x) = 486\).</div>
+<details class="hint"><summary>Hint</summary><div>Divide \(f(3)\) by \(f(1)\): the \(k\) cancels and leaves a power of \(a\). Remember that the base of an exponential function is positive.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Write the two conditions as equations.
+\[k a^1 = 6, \qquad k a^3 = 54\]</li>
+<li>(a) Divide the second equation by the first. The \(k\) cancels and \(\tfrac{a^3}{a} = a^2\).
+\[\frac{k a^3}{k a} = \frac{54}{6} \quad \Longrightarrow \quad a^2 = 9\]
+So \(a = 3\) or \(a = -3\). The base of an exponential function must be positive, so \(a = 3\).</li>
+<li>(a) Put \(a = 3\) into \(ka = 6\): \(3k = 6\), so \(k = 2\). The function is \(f(x) = 2 \cdot 3^x\). Check: \(f(3) = 2 \cdot 27 = 54\).</li>
+<li>(b) \(f(0) = 2 \cdot 3^0 = 2 \cdot 1 = 2\). This is the \(y\)-intercept: the graph crosses the \(y\)-axis at \((0, 2)\). In a growth model, \(k\) is the starting amount.</li>
+<li>(c) Set \(2 \cdot 3^x = 486\) and divide by 2.
+\[3^x = 243\]</li>
+<li>(c) Write 243 as a power of 3: \(3^5 = 3 \cdot 3 \cdot 3 \cdot 3 \cdot 3 = 243\). Same base, so the exponents are equal.
+\[3^x = 3^5 \quad \Longrightarrow \quad x = 5\]</li>
+</ol>
+<div class="plot" data-f="2*3**x" data-x="-3,5.5" data-y="-20,520"
+     data-pts="0,2,(0, 2)|3,54,(3, 54)|5,486,(5, 486)"
+     data-cap="Graph of f(x) = 2 * 3^x. It is always positive, rises fast to the right, and approaches 0 to the left."></div>
+<p class="final">Answer: (a) \(k = 2\), \(a = 3\), so \(f(x) = 2 \cdot 3^x\). (b) \(f(0) = 2\), the \(y\)-intercept (the starting value). (c) \(x = 5\).</p>
+<p class="wrong"><b>Where students lose points:</b> keeping \(a = -3\) (not allowed as a base), and solving \(2 \cdot 3^x = 486\) as \(6^x = 486\). The 2 multiplies the power; it does not join the base.</p></div></details></div>
+</section>
+<section id="L4"><div class="lvl"><h2>Level 4: Exam level</h2><span>Same style as the professor's exam questions.</span></div><div class="q" id="m1-q15"><div class="qh"><span class="qn">Problem 15</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A company makes and sells desk fans. The price of each fan is $12. The cost function is linear, with a fixed (start-up) cost of $360. The break-even quantity is 45 fans. (a) Find the marginal profit (that is, the slope of the profit function). (b) Find the marginal cost and the cost function. (c) How many fans must be sold for a profit of $600?</div>
+<details class="hint"><summary>Hint</summary><div>The profit function is a line. Its value at 0 fans is minus the fixed cost, and its value at the break-even quantity is 0. Two points on a line give its slope.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) The profit function is linear, \(P(x) = Mx + B\), where \(M\) is the marginal profit. Selling 0 fans earns nothing but still costs the fixed $360, so \(P(0) = -360\) and \(B = -360\).
+\[P(x) = Mx - 360\]</li>
+<li>(a) Break-even at 45 fans means \(P(45) = 0\).
+\[\begin{aligned} 45M - 360 &= 0 \\ 45M &= 360 \\ M &= 8 \end{aligned}\]
+Equivalently, the profit line passes through \((0, -360)\) and \((45, 0)\), so its slope is \(\tfrac{0 - (-360)}{45 - 0} = \tfrac{360}{45} = 8\).</li>
+<li>(b) Profit is \(P(x) = R(x) - C(x) = 12x - (mx + 360) = (12 - m)x - 360\). Its slope is \(12 - m\), so
+\[12 - m = 8 \quad \Longrightarrow \quad m = 4, \qquad C(x) = 4x + 360.\]</li>
+<li>(b) Check the break-even quantity: \(R(45) = 12 \cdot 45 = 540\) and \(C(45) = 4 \cdot 45 + 360 = 180 + 360 = 540\). They are equal.</li>
+<li>(c) Set the profit equal to 600.
+\[\begin{aligned} 8x - 360 &= 600 \\ 8x &= 960 \\ x &= 120 \end{aligned}\]</li>
+</ol>
+<p class="final">Answer: (a) Marginal profit $8 per fan, with \(P(x) = 8x - 360\). (b) Marginal cost $4 per fan, \(C(x) = 4x + 360\). (c) 120 fans.</p>
+<p class="wrong"><b>Where students lose points:</b> using \(+360\) as the intercept of the profit line (profit at zero sales is a loss), and answering with the marginal cost $4 when the question asks for the marginal profit. Write \(P(x) = Mx - 360\) before solving so the grader sees the setup.</p></div></details></div>
+
+<div class="q" id="m1-q16"><div class="qh"><span class="qn">Problem 16</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The demand for a product is \(p = D(q) = \dfrac{1200}{q + 8}\) and the supply is \(p = S(q) = 5q\), where \(p\) is the price in dollars and \(q\) is the quantity. (a) Find the equilibrium point \((q_0, p_0)\). (b) If the price is $75, is there a surplus or a shortage? By how many units? (c) Find \(D(0)\) and \(\lim_{q \to \infty} D(q)\), and say what each means.</div>
+<details class="hint"><summary>Hint</summary><div>Set \(D(q) = S(q)\) and multiply both sides by \(q + 8\) to clear the fraction. You get a quadratic; divide out the common factor before factoring, and throw away the root that makes no sense.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) At equilibrium the demand price equals the supply price.
+\[\frac{1200}{q + 8} = 5q\]</li>
+<li>(a) Multiply both sides by \(q + 8\) (which is positive since \(q \geq 0\)), then move everything to one side.
+\[\begin{aligned} 1200 &= 5q(q + 8) \\ 1200 &= 5q^2 + 40q \\ 0 &= 5q^2 + 40q - 1200 \end{aligned}\]</li>
+<li>(a) Every coefficient is divisible by 5. Divide, then factor: two numbers that multiply to \(-240\) and add to 8 are 20 and \(-12\).
+\[\begin{aligned} q^2 + 8q - 240 &= 0 \\ (q + 20)(q - 12) &= 0 \end{aligned}\]
+So \(q = -20\) or \(q = 12\). A quantity cannot be negative, so \(q = -20\) is rejected and \(q_0 = 12\).</li>
+<li>(a) Find the price from both functions as a check.
+\[S(12) = 5(12) = 60, \qquad D(12) = \frac{1200}{12 + 8} = \frac{1200}{20} = 60\]</li>
+<li>(b) Quantity demanded at $75: solve \(D(q) = 75\).
+\[\frac{1200}{q + 8} = 75 \quad \Longrightarrow \quad q + 8 = \frac{1200}{75} = 16 \quad \Longrightarrow \quad q = 8\]</li>
+<li>(b) Quantity supplied at $75: solve \(S(q) = 75\).
+\[5q = 75 \quad \Longrightarrow \quad q = 15\]
+Producers supply 15 units but buyers want 8. Supply exceeds demand by \(15 - 8 = 7\) units: a surplus. This fits the rule, since $75 is above the equilibrium price $60.</li>
+<li>(c) \(D(0) = \dfrac{1200}{8} = 150\). At a price of $150 the demand is zero: no one buys at $150 or more.</li>
+<li>(c) The top is a constant and the bottom \(q + 8\) grows without bound, so the fraction shrinks to 0.
+\[\lim_{q \to \infty} \frac{1200}{q + 8} = 0\]
+The line \(p = 0\) is a horizontal asymptote: to sell very large quantities, the price has to drop close to zero.</li>
+</ol>
+<div class="plot" data-f="1200/(x+8);;5*x" data-x="0,30" data-y="0,160" data-h="75"
+     data-pts="12,60,equilibrium (12, 60)|0,150,(0, 150)|8,75,demand at p = 75|15,75,supply at p = 75"
+     data-cap="Demand p = 1200/(q + 8) (falling curve) and supply p = 5q (line). The dashed line is the price 75."></div>
+<p class="final">Answer: (a) \((q_0, p_0) = (12, 60)\). (b) A surplus of 7 units (8 demanded, 15 supplied). (c) \(D(0) = 150\), the price at which demand drops to zero; \(\lim_{q \to \infty} D(q) = 0\), so the price must approach $0 to sell huge quantities.</p>
+<p class="wrong"><b>Where students lose points:</b> multiplying only one side by \(q + 8\), which gives \(1200 = 5q + 8\), and keeping \(q = -20\) or reporting only \(q_0\) without \(p_0\). This setup is exactly the first step of a consumer surplus problem on the final.</p></div></details></div>
+
+<div class="q" id="m1-q17"><div class="qh"><span class="qn">Problem 17</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The demand for a concert T-shirt is linear. At a price of $40, 200 shirts are sold; at a price of $30, 300 shirts are sold. The cost of making \(q\) shirts is \(C(q) = 10q + 4000\) dollars. (a) Find the demand function \(p = D(q)\). (b) Find the revenue and profit functions. (c) Find the quantity and the price that maximize profit, and the maximum profit. Explain why it is a maximum. (d) Find the break-even quantities.</div>
+<details class="hint"><summary>Hint</summary><div>Write the data as points \((q, p) = (200, 40)\) and \((300, 30)\). Then \(R = q \cdot D(q)\) is a quadratic, so the profit is a quadratic too. Clear the fraction \(\tfrac{1}{10}\) before factoring in part (d).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Slope of the demand line through \((200, 40)\) and \((300, 30)\).
+\[m = \frac{30 - 40}{300 - 200} = \frac{-10}{100} = -\frac{1}{10}\]</li>
+<li>(a) Point-slope form with \((200, 40)\), then solve for \(p\).
+\[\begin{aligned} p - 40 &= -\tfrac{1}{10}(q - 200) \\ p - 40 &= -\tfrac{1}{10}q + 20 \\ p &= 60 - \tfrac{1}{10}q \end{aligned}\]
+Check with \((300, 30)\): \(60 - 30 = 30\).</li>
+<li>(b) Revenue is quantity times price.
+\[R(q) = q\left(60 - \tfrac{1}{10}q\right) = 60q - \tfrac{1}{10}q^2\]</li>
+<li>(b) Profit is revenue minus cost.
+\[\begin{aligned} P(q) &= 60q - \tfrac{1}{10}q^2 - (10q + 4000) \\ &= -\tfrac{1}{10}q^2 + 50q - 4000 \end{aligned}\]</li>
+<li>(c) \(P\) is a quadratic with \(a = -\tfrac{1}{10} \lt 0\), so its graph is a parabola opening down. Its vertex is the highest point, which is the maximum profit.
+\[q = -\frac{b}{2a} = -\frac{50}{2\left(-\tfrac{1}{10}\right)} = -\frac{50}{-\tfrac{1}{5}} = 250\]</li>
+<li>(c) Evaluate the profit and the price at \(q = 250\).
+\[\begin{aligned} P(250) &= -\tfrac{1}{10}(62500) + 50(250) - 4000 \\ &= -6250 + 12500 - 4000 = 2250 \end{aligned} \qquad D(250) = 60 - 25 = 35\]</li>
+<li>(d) Break-even means \(P(q) = 0\). Multiply by \(-10\) to clear the fraction and make the leading coefficient 1.
+\[\begin{aligned} -\tfrac{1}{10}q^2 + 50q - 4000 &= 0 \\ q^2 - 500q + 40000 &= 0 \end{aligned}\]</li>
+<li>(d) Factor: two numbers that multiply to 40000 and add to \(-500\) are \(-100\) and \(-400\).
+\[(q - 100)(q - 400) = 0 \quad \Longrightarrow \quad q = 100 \ \text{ or } \ q = 400\]
+Check: \(P(100) = -1000 + 5000 - 4000 = 0\). The vertex 250 is exactly halfway between 100 and 400, as symmetry requires.</li>
+</ol>
+<div class="plot" data-f="0-x**2/10+50*x-4000" data-x="0,500" data-y="-4500,3000"
+     data-pts="100,0,break-even (100, 0)|400,0,break-even (400, 0)|250,2250,max (250, 2250)"
+     data-cap="Profit P(q) = -q^2/10 + 50q - 4000, a parabola opening down with vertex (250, 2250)."></div>
+<p class="final">Answer: (a) \(D(q) = 60 - \tfrac{1}{10}q\). (b) \(R(q) = 60q - \tfrac{1}{10}q^2\), \(P(q) = -\tfrac{1}{10}q^2 + 50q - 4000\). (c) 250 shirts at $35 each, maximum profit $2250; it is a maximum because the coefficient of \(q^2\) is negative, so the parabola opens down and the vertex is its highest point. (d) 100 and 400 shirts.</p>
+<p class="wrong"><b>Where students lose points:</b> writing the points as \((40, 200)\) and \((30, 300)\), which gives demand \(q\) as a function of \(p\) and a slope of \(-10\); and the arithmetic \(2 \cdot \left(-\tfrac{1}{10}\right) = -\tfrac{1}{5}\), so \(\tfrac{50}{1/5} = 250\), not 25 or 500.</p></div></details></div>
+
+<div class="q" id="m1-q18"><div class="qh"><span class="qn">Problem 18</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = \dfrac{1}{x - 2}\). (a) Give the domain of \(f\) and its vertical and horizontal asymptotes. (b) For \(h \neq 0\), simplify the difference quotient \(\dfrac{f(a + h) - f(a)}{h}\) to a single fraction with no \(h\) left alone in the denominator. (c) Use part (b) with \(a = 3\). What number does the slope of the line through \((3, f(3))\) and \((3 + h, f(3 + h))\) approach as \(h\) gets close to 0? Write the equation of the line through \((3, f(3))\) with that slope.</div>
+<details class="hint"><summary>Hint</summary><div>Combine \(\dfrac{1}{a + h - 2} - \dfrac{1}{a - 2}\) over the common denominator \((a + h - 2)(a - 2)\). The top collapses to \(-h\), which cancels with the \(h\) on the bottom.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) The denominator is 0 at \(x = 2\), so the domain is all real numbers except 2. The top is 1, never 0, so \(x = 2\) is a vertical asymptote. The top has degree 0 and the bottom degree 1, so the horizontal asymptote is \(y = 0\).</li>
+<li>(b) Substitute: \(f(a + h) = \dfrac{1}{a + h - 2}\) and \(f(a) = \dfrac{1}{a - 2}\). Subtract using the common denominator \((a + h - 2)(a - 2)\).
+\[\begin{aligned} f(a + h) - f(a) &= \frac{1}{a + h - 2} - \frac{1}{a - 2} \\ &= \frac{(a - 2) - (a + h - 2)}{(a + h - 2)(a - 2)} \\ &= \frac{a - 2 - a - h + 2}{(a + h - 2)(a - 2)} \\ &= \frac{-h}{(a + h - 2)(a - 2)} \end{aligned}\]</li>
+<li>(b) Divide by \(h\). Dividing by \(h\) is the same as multiplying by \(\tfrac{1}{h}\), and the \(h\) cancels.
+\[\frac{f(a + h) - f(a)}{h} = \frac{-h}{(a + h - 2)(a - 2)} \cdot \frac{1}{h} = \frac{-1}{(a + h - 2)(a - 2)}\]</li>
+<li>(c) Put \(a = 3\). Then \(a - 2 = 1\) and \(a + h - 2 = 1 + h\).
+\[\frac{f(3 + h) - f(3)}{h} = \frac{-1}{(1 + h)(1)} = -\frac{1}{1 + h}\]</li>
+<li>(c) As \(h\) gets close to 0, \(1 + h\) gets close to 1, so the slope gets close to \(-\tfrac{1}{1} = -1\).
+\[\lim_{h \to 0} \left(-\frac{1}{1 + h}\right) = -1\]</li>
+<li>(c) The point is \((3, f(3)) = \left(3, \tfrac{1}{3 - 2}\right) = (3, 1)\). Use point-slope form with slope \(-1\).
+\[\begin{aligned} y - 1 &= -1(x - 3) \\ y &= -x + 4 \end{aligned}\]
+This line touches the graph only at \(x = 3\): setting \(\tfrac{1}{x - 2} = -x + 4\) gives \(1 = (x - 2)(4 - x)\), which is \(x^2 - 6x + 9 = 0\), so \((x - 3)^2 = 0\). It is the tangent line at \(x = 3\).</li>
+</ol>
+<div class="plot" data-f="1/(x-2);;0-x+4" data-x="-2,7" data-y="-6,6" data-v="2" data-h="0"
+     data-pts="3,1,(3, 1)"
+     data-cap="Graph of f(x) = 1/(x - 2) with the line y = -x + 4, which touches the curve at (3, 1). Dashed: the asymptotes x = 2 and y = 0."></div>
+<p class="final">Answer: (a) Domain: all \(x \neq 2\); vertical asymptote \(x = 2\); horizontal asymptote \(y = 0\). (b) \(\dfrac{-1}{(a + h - 2)(a - 2)}\). (c) The slope \(-\tfrac{1}{1 + h}\) approaches \(-1\); the line is \(y = -x + 4\).</p>
+<p class="wrong"><b>Where students lose points:</b> writing \(f(a + h) = \dfrac{1}{a - 2} + h\) or \(\dfrac{1}{a - 2} + \dfrac{1}{h}\), and losing the minus sign when subtracting \((a + h - 2)\). This exact algebra is the limit definition of the derivative, which the final still tests.</p></div></details></div>
+</section>
+<section id="L5"><div class="lvl"><h2>Level 5: More variations</h2><span>Every other way this section can be asked.</span></div><div class="q" id="m1-q19"><div class="qh"><span class="qn">Problem 19</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The line through \((k, 3)\) and \((2, -5)\) is called \(L\). (a) Find \(k\) so that \(L\) is perpendicular to \(y = 2x + 1\). (b) Find \(k\) so that \(L\) is parallel to \(y = 2x + 1\).</div>
+<details class="hint"><summary>Hint</summary><div>Write the slope of \(L\) with the slope formula; it will contain \(k\). Then set it equal to the slope you need and solve for \(k\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The slope of \(L\), using the two points, is
+\[m_L = \frac{3 - (-5)}{k - 2} = \frac{8}{k - 2}.\]
+(We need \(k \neq 2\), otherwise \(L\) is vertical.)</li>
+<li>(a) The line \(y = 2x + 1\) has slope 2, so a perpendicular line has slope \(-\tfrac{1}{2}\). Set them equal and cross-multiply.
+\[\begin{aligned} \frac{8}{k - 2} &= -\frac{1}{2} \\ 16 &= -(k - 2) \\ 16 &= -k + 2 \\ k &= -14 \end{aligned}\]
+Check: \(\tfrac{8}{-14 - 2} = \tfrac{8}{-16} = -\tfrac{1}{2}\).</li>
+<li>(b) A parallel line has the same slope, 2.
+\[\frac{8}{k - 2} = 2 \quad \Longrightarrow \quad 8 = 2(k - 2) \quad \Longrightarrow \quad 4 = k - 2 \quad \Longrightarrow \quad k = 6\]
+Check: \(\tfrac{8}{6 - 2} = 2\).</li>
+</ol>
+<p class="final">Answer: (a) \(k = -14\). (b) \(k = 6\).</p>
+<p class="wrong"><b>Where students lose points:</b> using \(-2\) (just the sign change) or \(\tfrac{1}{2}\) (just the flip) as the perpendicular slope, and cross-multiplying \(\tfrac{8}{k - 2} = -\tfrac{1}{2}\) into \(8 = -\tfrac{1}{2}k - 2\) by forgetting to distribute over \((k - 2)\).</p></div></details></div>
+
+<div class="q" id="m1-q20"><div class="qh"><span class="qn">Problem 20</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = -2x^3(x - 1)^2(x + 4)\). Without multiplying everything out, find (a) the degree and the leading coefficient, (b) the end behavior, (c) the largest possible number of turning points, and (d) the zeros. Then sketch the general shape.</div>
+<details class="hint"><summary>Hint</summary><div>The leading term is the product of the leading terms of the factors: \(-2x^3\), \(x^2\), and \(x\). Its degree and sign decide the ends.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Multiply only the highest-power term of each factor: \(-2x^3\) from the first, \(x^2\) from \((x - 1)^2\), and \(x\) from \((x + 4)\).
+\[(-2x^3)(x^2)(x) = -2x^6\]
+The degree is \(3 + 2 + 1 = 6\) and the leading coefficient is \(-2\).</li>
+<li>(b) The degree is even and the leading coefficient is negative, so both ends go down.
+\[\lim_{x \to \infty} f(x) = -\infty, \qquad \lim_{x \to -\infty} f(x) = -\infty\]</li>
+<li>(c) A polynomial of degree \(n\) has at most \(n - 1\) turning points, so at most \(6 - 1 = 5\).</li>
+<li>(d) A product is zero when a factor is zero: \(x^3 = 0\), \((x - 1)^2 = 0\), or \(x + 4 = 0\). The zeros are \(x = 0\), \(x = 1\), and \(x = -4\).</li>
+<li>Shape: the graph comes up from \(-\infty\) on the left, crosses at \(x = -4\), stays positive until \(x = 0\) (for example \(f(-2) = -2(-8)(9)(2) = 288 \gt 0\)), crosses at 0, touches the axis at \(x = 1\) without crossing (the factor is squared), and goes down to \(-\infty\) on the right.</li>
+</ol>
+<div class="plot" data-f="0-2*x**3*(x-1)**2*(x+4)" data-x="-4.6,1.8" data-y="-400,1000"
+     data-pts="-4,0,(-4, 0)|0,0,(0, 0)|1,0,(1, 0)|-2,288,(-2, 288)"
+     data-cap="Graph of f(x) = -2x^3(x - 1)^2(x + 4). Both ends point down (even degree, negative leading coefficient)."></div>
+<p class="final">Answer: (a) Degree 6, leading coefficient \(-2\). (b) \(f(x) \to -\infty\) as \(x \to \infty\) and as \(x \to -\infty\). (c) At most 5 turning points. (d) Zeros \(0\), \(1\), \(-4\).</p>
+<p class="wrong"><b>Where students lose points:</b> adding the coefficient instead of multiplying, or taking the degree as 3 (the first factor only). The degree is the sum of the powers of all the factors.</p></div></details></div>
+
+<div class="q" id="m1-q21"><div class="qh"><span class="qn">Problem 21</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the quadratic function whose graph has vertex \((2, -3)\) and passes through the point \((4, 5)\). Write it in vertex form and in standard form \(ax^2 + bx + c\), and find its zeros exactly.</div>
+<details class="hint"><summary>Hint</summary><div>Start from vertex form \(f(x) = a(x - 2)^2 - 3\). The only unknown is \(a\); plug in the point \((4, 5)\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>A parabola with vertex \((h, k) = (2, -3)\) has the form
+\[f(x) = a(x - 2)^2 - 3.\]</li>
+<li>The point \((4, 5)\) is on the graph, so \(f(4) = 5\).
+\[\begin{aligned} a(4 - 2)^2 - 3 &= 5 \\ 4a &= 8 \\ a &= 2 \end{aligned}\]</li>
+<li>Expand to standard form.
+\[\begin{aligned} f(x) &= 2(x - 2)^2 - 3 \\ &= 2(x^2 - 4x + 4) - 3 \\ &= 2x^2 - 8x + 5 \end{aligned}\]</li>
+<li>Find the zeros from vertex form. Set \(f(x) = 0\) and isolate the square.
+\[\begin{aligned} 2(x - 2)^2 - 3 &= 0 \\ (x - 2)^2 &= \tfrac{3}{2} \\ x - 2 &= \pm\sqrt{\tfrac{3}{2}} = \pm\frac{\sqrt{6}}{2} \end{aligned}\]
+(Here \(\sqrt{\tfrac{3}{2}} = \tfrac{\sqrt{3}}{\sqrt{2}} = \tfrac{\sqrt{3}\sqrt{2}}{2} = \tfrac{\sqrt{6}}{2}\).)</li>
+<li>Check with the quadratic formula on \(2x^2 - 8x + 5\).
+\[x = \frac{8 \pm \sqrt{64 - 40}}{4} = \frac{8 \pm \sqrt{24}}{4} = \frac{8 \pm 2\sqrt{6}}{4} = 2 \pm \frac{\sqrt{6}}{2}\]</li>
+</ol>
+<div class="plot" data-f="2*(x-2)**2-3" data-x="-1,5" data-y="-4,10"
+     data-pts="2,-3,vertex (2, -3)|4,5,(4, 5)|0,5,(0, 5)"
+     data-cap="Graph of f(x) = 2(x - 2)^2 - 3. The point (0, 5) is the mirror image of (4, 5) across the axis x = 2."></div>
+<p class="final">Answer: \(f(x) = 2(x - 2)^2 - 3 = 2x^2 - 8x + 5\); zeros \(x = 2 \pm \dfrac{\sqrt{6}}{2}\).</p>
+<p class="wrong"><b>Where students lose points:</b> writing the vertex form as \(a(x + 2)^2 - 3\) (the sign inside is opposite to the vertex coordinate), and expanding \((x - 2)^2\) as \(x^2 + 4\).</p></div></details></div>
+
+<div class="q" id="m1-q22"><div class="qh"><span class="qn">Problem 22</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) Decide whether each function is even, odd, or neither, and justify: \(f(x) = x^3 - 4x\), \(g(x) = x^4 + 3x^2\), \(h(x) = x^2 + x\). (b) Does the equation \(x = y^2\) define \(y\) as a function of \(x\)? Explain. (c) Find the range of \(k(x) = -x^2 + 6x - 5\).</div>
+<details class="hint"><summary>Hint</summary><div>For (a), compute \(f(-x)\) and compare with \(f(x)\) and \(-f(x)\). For (c), the range of a parabola is everything below (or above) the height of its vertex.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Replace \(x\) by \(-x\) in \(f\). Odd powers keep the minus sign.
+\[f(-x) = (-x)^3 - 4(-x) = -x^3 + 4x = -(x^3 - 4x) = -f(x)\]
+So \(f\) is odd.</li>
+<li>(a) Even powers lose the minus sign.
+\[g(-x) = (-x)^4 + 3(-x)^2 = x^4 + 3x^2 = g(x)\]
+So \(g\) is even.</li>
+<li>(a) For \(h\), one counterexample is enough: \(h(1) = 1 + 1 = 2\) and \(h(-1) = 1 - 1 = 0\). Since \(h(-1) \neq h(1)\), \(h\) is not even, and since \(h(-1) \neq -h(1) = -2\), \(h\) is not odd. So \(h\) is neither.</li>
+<li>(b) No. The input \(x = 4\) gives \(y^2 = 4\), so \(y = 2\) or \(y = -2\): one input, two outputs. On the graph (a sideways parabola), the vertical line \(x = 4\) crosses it twice, so it fails the vertical line test.</li>
+<li>(c) \(k\) has \(a = -1 \lt 0\), so it opens down and its vertex is the highest point.
+\[x = -\frac{6}{2(-1)} = 3, \qquad k(3) = -9 + 18 - 5 = 4\]
+The parabola reaches height 4 and every height below it, so the range is \((-\infty, 4]\).</li>
+</ol>
+<div class="plot" data-f="0-x**2+6*x-5" data-x="-1,7" data-y="-8,6" data-h="4"
+     data-pts="3,4,vertex (3, 4)|1,0,(1, 0)|5,0,(5, 0)"
+     data-cap="Graph of k(x) = -x^2 + 6x - 5. Its highest point has height 4 (dashed), so the range is all y at most 4."></div>
+<p class="final">Answer: (a) \(f\) is odd, \(g\) is even, \(h\) is neither. (b) No: \(x = 4\) gives both \(y = 2\) and \(y = -2\). (c) Range \((-\infty, 4]\).</p>
+<p class="wrong"><b>Where students lose points:</b> claiming \(h\) is "neither" without showing a specific \(x\) that fails, and giving the range as \([4, \infty)\) by forgetting that the parabola opens down.</p></div></details></div>
+
+<div class="q" id="m1-q23"><div class="qh"><span class="qn">Problem 23</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) Let \(f(x) = 3 - 2^{-x}\). Find the domain, the range, the \(y\)-intercept, the horizontal asymptote, and say whether \(f\) is increasing or decreasing. (b) Without a calculator, decide which grows to more money in one year: $1000 at 6% compounded monthly, or $1000 at 6% compounded continuously. Explain.</div>
+<details class="hint"><summary>Hint</summary><div>For (a), \(2^{-x} = \left(\tfrac{1}{2}\right)^x\) is always positive and decreasing; \(f\) is 3 minus that. For (b), compare \(\left(1 + \tfrac{r}{m}\right)^m\) with its limit \(e^r\) as \(m\) grows.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Any real number can be an exponent, so the domain is all real numbers.</li>
+<li>(a) Since \(2^{-x} = \left(\tfrac{1}{2}\right)^x\) and the base \(\tfrac{1}{2}\) is between 0 and 1, this term is always positive, decreases as \(x\) increases, goes to 0 as \(x \to \infty\), and goes to \(\infty\) as \(x \to -\infty\).</li>
+<li>(a) So \(f(x) = 3 - (\text{a positive number})\) is always less than 3. As \(x \to \infty\), \(f(x) \to 3 - 0 = 3\), so \(y = 3\) is a horizontal asymptote. As \(x \to -\infty\), \(f(x) \to -\infty\). The values fill everything below 3, so the range is \((-\infty, 3)\).</li>
+<li>(a) The \(y\)-intercept is \(f(0) = 3 - 2^0 = 3 - 1 = 2\).</li>
+<li>(a) Subtracting a decreasing quantity makes \(f\) increasing: as \(x\) grows, \(2^{-x}\) shrinks, so \(3 - 2^{-x}\) grows. Graphically, \(f\) is \(y = 2^x\) reflected across the \(y\)-axis, then across the \(x\)-axis, then shifted up 3.</li>
+<li>(b) Monthly compounding gives \(A_{12} = 1000\left(1 + \tfrac{0.06}{12}\right)^{12} = 1000(1.005)^{12}\). Continuous compounding gives \(A_\infty = 1000e^{0.06}\).</li>
+<li>(b) Compounding more often never earns less, and as the number of compoundings \(m\) grows, \(\left(1 + \tfrac{r}{m}\right)^{m}\) increases toward its limit \(e^{r}\) (this is how \(Pe^{rt}\) was derived). So \((1.005)^{12} \lt e^{0.06}\), and continuous compounding gives more. (A calculator shows about $1061.68 versus $1061.84: a difference of only a few cents per thousand.)</li>
+</ol>
+<div class="plot" data-f="3-2**(-x)" data-x="-3,5" data-y="-6,4" data-h="3"
+     data-pts="0,2,y-intercept (0, 2)|-1,1,(-1, 1)|1,2.5,(1, 5/2)"
+     data-cap="Graph of f(x) = 3 - 2^(-x). It rises toward the dashed asymptote y = 3 but never reaches it."></div>
+<p class="final">Answer: (a) Domain all reals; range \((-\infty, 3)\); \(y\)-intercept 2; horizontal asymptote \(y = 3\) (as \(x \to \infty\)); increasing. (b) Continuous compounding, \(1000e^{0.06}\), is larger than \(1000(1.005)^{12}\).</p>
+<p class="wrong"><b>Where students lose points:</b> giving the range as \((-\infty, 3]\) (the value 3 is never reached because \(2^{-x}\) is never 0), and saying \(f\) is decreasing because of the minus sign in the exponent without checking the second minus sign in front.</p></div></details></div>
+</section><div class="pager"><a href="u13.html">Back: Differentials and linear approximation</a><a href="m2.html">Next: Exponentials, logarithms, and trig functions</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script></body></html>

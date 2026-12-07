@@ -1,0 +1,583 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The derivative from the definition and from graphs | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Section 3.3 to 3.5</p><h1>The derivative from the definition and from graphs</h1><p class="sub">Rates of change, the limit definition, tangent lines, and sketching f&#x27; from f.</p><div class="toc"><a href="#learn">Lesson</a><a href="#vars">Every way it is asked</a><a href="#L1">Level 1</a><a href="#L2">Level 2</a><a href="#L3">Level 3</a><a href="#L4">Level 4</a><a href="#L5">Level 5</a></div><section id="learn"><h2>Sections 3.3 to 3.5: Rates of change, the derivative, and graphical differentiation</h2>
+
+<div class="big"><div class="rt">The big idea</div><p>The derivative \(f'(a)\) is the slope of the graph of \(f\) at \(x = a\), and it is also how fast \(f\) is changing right at \(a\). You get it by taking the slope between two nearby points and letting the second point slide into the first. On the final this comes back in two ways: computing \(f'(x)\) from the limit definition when a problem says "use the definition," and reading or sketching the graph of \(f'\) from the graph of \(f\) (or \(f\) from \(f'\)).</p></div>
+
+<p>This unit covers Lectures 7 to 9 (Sections 3.3, 3.4, and 3.5). These sections were on Midterm 1. The final tests them less directly, but two pieces keep coming back: the limit definition of the derivative (Midterm 1, Question 5 asked whether a piecewise function is differentiable and said "Explain using the definition of the derivative") and graphical differentiation (the Fall 2025 final, Question 5, gave the graph of \(f'\) and asked for a sketch of \(f\), worth 10 points).</p>
+
+<h3>Section 3.3: Average rate of change</h3>
+<p>Suppose a quantity \(f(x)\) depends on \(x\). When \(x\) moves from \(a\) to \(b\), the output changes by \(f(b) - f(a)\) and the input changes by \(b - a\). Dividing the first by the second tells you how much the output changed for each unit of input, on average, over that stretch.</p>
+<div class="rule"><div class="rt">Average rate of change</div>
+<p>The average rate of change of \(f\) over the interval \([a, b]\) is</p>
+\[\frac{f(b) - f(a)}{b - a}.\]
+<p>It equals the slope of the <b>secant line</b>, which is the straight line through the two points \((a, f(a))\) and \((b, f(b))\) on the graph.</p></div>
+<p class="plain"><b>In plain words:</b> the change in the output divided by the change in the input. It is the slope of the straight line joining the starting point and the ending point of the graph.</p>
+<p>Two facts from the professor's notes. First, an average rate of change only makes sense over a stated interval. Second, the units are "output units per input unit," for example miles per hour or dollars per item. If \(f(a) = f(b)\), the average rate of change over \([a, b]\) is 0, even if the function went up and down in between. A linear function \(f(x) = mx + k\) has the same average rate of change \(m\) over every interval, because</p>
+\[\frac{(mb + k) - (ma + k)}{b - a} = \frac{mb - ma}{b - a} = \frac{m(b - a)}{b - a} = m.\]
+
+<h3>Instantaneous rate of change</h3>
+<p>The average rate over \([a, a + h]\) depends on how wide the interval is. To get the rate of change <b>at the single instant</b> \(x = a\), shrink the interval by letting \(h\) go to 0. The width of the interval \([a, a + h]\) is \((a + h) - a = h\), so the average rate over it is \(\dfrac{f(a + h) - f(a)}{h}\).</p>
+<div class="rule"><div class="rt">Instantaneous rate of change</div>
+\[\text{instantaneous rate of change of } f \text{ at } a = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h} = \lim_{b \to a} \frac{f(b) - f(a)}{b - a}.\]
+<p>The two forms are the same limit: put \(b = a + h\), so \(h = b - a\), and \(h \to 0\) is the same as \(b \to a\). The limit must exist from both sides (\(h \to 0^-\) and \(h \to 0^+\)).</p></div>
+<p class="plain"><b>In plain words:</b> take the average rate over a tiny interval starting at \(a\), and see what number it settles down to as the interval shrinks to nothing.</p>
+<p>Two named instantaneous rates show up in this course. If \(s(t)\) is the position of an object moving on a line at time \(t\), its instantaneous rate of change is the <b>velocity</b>. If \(C(x)\) is the cost of making \(x\) units, its instantaneous rate of change is the <b>marginal cost</b>, which is approximately the cost of making one more unit. Marginal revenue and marginal profit are defined the same way from \(R(x)\) and \(P(x)\).</p>
+
+<div class="ex"><div class="et">Worked example 1</div><p class="p">A cart is \(s(t) = t^2 + 3t\) feet from its starting point after \(t\) seconds. (a) Find its average velocity between \(t = 1\) and \(t = 4\). (b) Find its velocity at \(t = 2\).</p>
+<p class="spot"><b>How to spot this type:</b> "average" over two times means a difference quotient with two numbers. "Velocity at" one time means the limit as \(h \to 0\).</p>
+<ol class="steps">
+<li>(a) Evaluate the position at both ends. \[s(4) = 16 + 12 = 28, \qquad s(1) = 1 + 3 = 4.\]</li>
+<li>Divide the change in position by the change in time. \[\frac{s(4) - s(1)}{4 - 1} = \frac{28 - 4}{3} = \frac{24}{3} = 8 \text{ feet per second}.\]</li>
+<li>(b) Write the limit for the instantaneous rate at \(t = 2\). First find \(s(2) = 4 + 6 = 10\). \[v(2) = \lim_{h \to 0} \frac{s(2 + h) - s(2)}{h} = \lim_{h \to 0} \frac{(2 + h)^2 + 3(2 + h) - 10}{h}.\]</li>
+<li>Expand the top. \[(2 + h)^2 + 3(2 + h) - 10 = 4 + 4h + h^2 + 6 + 3h - 10 = 7h + h^2.\]</li>
+<li>Factor out \(h\) and cancel it. Cancelling is allowed because \(h \neq 0\) while we take the limit. \[\frac{7h + h^2}{h} = \frac{h(7 + h)}{h} = 7 + h.\]</li>
+<li>Now let \(h \to 0\). \[v(2) = \lim_{h \to 0} (7 + h) = 7.\]</li>
+</ol><p class="final">Answer: (a) 8 feet per second. (b) 7 feet per second.</p></div>
+
+<div class="trap"><b>Common mistake.</b> Plugging \(h = 0\) straight into \(\dfrac{f(a + h) - f(a)}{h}\). That always gives \(\dfrac{0}{0}\), which is not an answer. You must simplify until the \(h\) in the denominator cancels, and only then let \(h \to 0\).</div>
+
+<h3>Section 3.4: The derivative</h3>
+<div class="rule"><div class="rt">The derivative at a point</div>
+<p>The derivative of \(f\) at \(x = a\) is</p>
+\[f'(a) = \lim_{h \to 0} \frac{f(a + h) - f(a)}{h} = \lim_{b \to a} \frac{f(b) - f(a)}{b - a},\]
+<p>if this limit exists. The fraction inside the limit is called the <b>difference quotient</b>. It is the slope of a secant line. The limit is the slope of the tangent line.</p></div>
+<p class="plain"><b>In plain words:</b> the derivative at a point is the instantaneous rate of change there, and it is the slope of the graph at that point.</p>
+<table class="t">
+<tr><th>Before the limit: difference quotient</th><th>After the limit: derivative \(f'(a)\)</th></tr>
+<tr><td>Slope of a secant line</td><td>Slope of the tangent line</td></tr>
+<tr><td>Average rate of change over \([a, a + h]\)</td><td>Instantaneous rate of change at \(x = a\)</td></tr>
+</table>
+
+<div class="rule"><div class="rt">Tangent line</div>
+<p>The tangent line to \(y = f(x)\) at the point \((a, f(a))\) is the line through that point with slope \(f'(a)\). By the point-slope formula, its equation is</p>
+\[y - f(a) = f'(a)(x - a).\]</div>
+<p class="plain"><b>In plain words:</b> you need one point and one slope. The point is \((a, f(a))\). The slope is the derivative at \(a\).</p>
+<p>If you solve for \(y\) you get \(L(x) = f(a) + f'(a)(x - a)\). This is the <b>linear approximation</b> to \(f\) at \(a\). Near \(x = a\) the tangent line hugs the graph, so \(f(x) \approx L(x)\) for \(x\) close to \(a\). The approximation gets worse the farther \(x\) is from \(a\).</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>I'm never gonna give you something where the point is not really on the curve, which would be a bad problem.</q><span class="src">Lecture 26 (review), 1:07:04</span></p>
+<p>On his exams the point in a tangent line question is on the curve. Still, plugging it in takes five seconds and catches a misread number.</p></div>
+
+<div class="rule"><div class="rt">The derivative as a function</div>
+<p>Replace the fixed number \(a\) by the variable \(x\):</p>
+\[f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}.\]
+<p>For each \(x\), the output \(f'(x)\) is the slope of the graph of \(f\) at \(x\). If \(f'(x)\) exists, \(f\) is <b>differentiable</b> at \(x\). Finding \(f'\) is called <b>differentiation</b>. The domain of \(f'\) is the set of \(x\) in the domain of \(f\) where this limit exists.</p></div>
+<p class="plain"><b>In plain words:</b> do the limit once with a letter \(x\) instead of a number, and you get a formula that gives the slope at every point at once.</p>
+
+<div class="recipe"><div class="rt">How to find \(f'(x)\) from the definition</div><ol>
+<li>Write \(f'(x) = \displaystyle\lim_{h \to 0} \frac{f(x + h) - f(x)}{h}\) with the actual formulas filled in. Put parentheses around \(f(x + h)\) and \(f(x)\).</li>
+<li>Simplify the numerator until every term in it has a factor of \(h\). The trick depends on the function.
+<ul>
+<li>Polynomial: expand \((x + h)^2\) or \((x + h)^3\) and cancel the terms of \(f(x)\).</li>
+<li>Fraction such as \(\dfrac{1}{x}\): combine the two fractions in the numerator over one common denominator.</li>
+<li>Square root: multiply top and bottom by the conjugate, \(\sqrt{x + h} + \sqrt{x}\), so the top becomes \((x + h) - x\).</li>
+</ul></li>
+<li>Factor \(h\) out of the numerator and cancel it with the \(h\) in the denominator (allowed because \(h \neq 0\) inside the limit).</li>
+<li>Only now let \(h \to 0\). Substitute \(h = 0\) in what is left.</li>
+<li>If the question asks for \(f'(a)\) or a tangent line, plug \(x = a\) into your formula at the end.</li>
+</ol></div>
+
+<table class="t">
+<tr><th>Expansion to have ready</th><th>Result</th></tr>
+<tr><td>\((x + h)^2\)</td><td>\(x^2 + 2xh + h^2\)</td></tr>
+<tr><td>\((x + h)^3\)</td><td>\(x^3 + 3x^2h + 3xh^2 + h^3\)</td></tr>
+<tr><td>\((\sqrt{A} - \sqrt{B})(\sqrt{A} + \sqrt{B})\)</td><td>\(A - B\)</td></tr>
+<tr><td>\(\dfrac{1}{A} - \dfrac{1}{B}\)</td><td>\(\dfrac{B - A}{AB}\)</td></tr>
+</table>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>now we don't need to do that nonsense. We have formulas for derivatives, and we're going to use them instead of suffering through the limit definition.</q><span class="src">Lecture 20, 0:27:35</span></p>
+<p>After Chapter 4 you use the derivative rules. You only go back to the limit definition when the question says "use the definition" or "do not use the power rule," as Midterm 1 did.</p></div>
+
+<div class="ex"><div class="et">Worked example 2 (polynomial)</div><p class="p">Use the definition of the derivative to find \(f'(x)\) for \(f(x) = 2x^2 - 5x + 1\). Then find an equation of the tangent line to the graph at \(x = 2\).</p>
+<p class="spot"><b>How to spot this type:</b> the words "use the definition" and a polynomial. Expand \(f(x + h)\).</p>
+<ol class="steps">
+<li>Write \(f(x + h)\) by replacing every \(x\) with \((x + h)\), then expand. \[\begin{aligned} f(x + h) &= 2(x + h)^2 - 5(x + h) + 1 \\ &= 2(x^2 + 2xh + h^2) - 5x - 5h + 1 \\ &= 2x^2 + 4xh + 2h^2 - 5x - 5h + 1. \end{aligned}\]</li>
+<li>Subtract \(f(x) = 2x^2 - 5x + 1\). The terms without \(h\) cancel. \[f(x + h) - f(x) = 4xh + 2h^2 - 5h.\]</li>
+<li>Divide by \(h\). Factor \(h\) out of the top and cancel. \[\frac{4xh + 2h^2 - 5h}{h} = \frac{h(4x + 2h - 5)}{h} = 4x + 2h - 5.\]</li>
+<li>Let \(h \to 0\). \[f'(x) = \lim_{h \to 0} (4x + 2h - 5) = 4x - 5.\]</li>
+<li>For the tangent line at \(x = 2\), find the point and the slope. \[f(2) = 8 - 10 + 1 = -1, \qquad f'(2) = 4(2) - 5 = 3.\]</li>
+<li>Use point-slope form, then solve for \(y\). \[\begin{aligned} y - (-1) &= 3(x - 2) \\ y + 1 &= 3x - 6 \\ y &= 3x - 7. \end{aligned}\]</li>
+</ol><p class="final">Answer: \(f'(x) = 4x - 5\), and the tangent line at \(x = 2\) is \(y = 3x - 7\).</p></div>
+
+<div class="ex"><div class="et">Worked example 3 (a fraction)</div><p class="p">Use the definition of the derivative to find \(f'(x)\) for \(f(x) = \dfrac{2}{x + 1}\). Then find the tangent line at \(x = 1\).</p>
+<p class="spot"><b>How to spot this type:</b> \(x\) sits in a denominator. The move is a common denominator in the numerator of the difference quotient.</p>
+<ol class="steps">
+<li>Set up the difference quotient. \[\frac{f(x + h) - f(x)}{h} = \frac{\dfrac{2}{x + h + 1} - \dfrac{2}{x + 1}}{h}.\]</li>
+<li>Combine the two fractions on top over the common denominator \((x + h + 1)(x + 1)\). \[\begin{aligned} \frac{2}{x + h + 1} - \frac{2}{x + 1} &= \frac{2(x + 1) - 2(x + h + 1)}{(x + h + 1)(x + 1)} \\ &= \frac{2x + 2 - 2x - 2h - 2}{(x + h + 1)(x + 1)} \\ &= \frac{-2h}{(x + h + 1)(x + 1)}. \end{aligned}\]</li>
+<li>Dividing by \(h\) is the same as multiplying by \(\tfrac{1}{h}\). Cancel the \(h\). \[\frac{-2h}{(x + h + 1)(x + 1)} \cdot \frac{1}{h} = \frac{-2}{(x + h + 1)(x + 1)}.\]</li>
+<li>Let \(h \to 0\). \[f'(x) = \frac{-2}{(x + 1)(x + 1)} = -\frac{2}{(x + 1)^2}.\]</li>
+<li>Point and slope at \(x = 1\). \[f(1) = \frac{2}{2} = 1, \qquad f'(1) = -\frac{2}{2^2} = -\frac{1}{2}.\]</li>
+<li>Point-slope form. \[\begin{aligned} y - 1 &= -\tfrac{1}{2}(x - 1) \\ y &= -\tfrac{1}{2}x + \tfrac{1}{2} + 1 = -\tfrac{1}{2}x + \tfrac{3}{2}. \end{aligned}\]</li>
+</ol><p class="final">Answer: \(f'(x) = -\dfrac{2}{(x + 1)^2}\), and the tangent line at \(x = 1\) is \(y = -\tfrac{1}{2}x + \tfrac{3}{2}\).</p></div>
+
+<div class="ex"><div class="et">Worked example 4 (a square root, plus a linear approximation)</div><p class="p">Use the definition of the derivative to find \(f'(x)\) for \(f(x) = \sqrt{x + 3}\). Then use the tangent line at \(x = 1\) to estimate \(\sqrt{4.4}\).</p>
+<p class="spot"><b>How to spot this type:</b> a square root in the function. Multiply by the conjugate. "Estimate" means use the tangent line \(L(x)\).</p>
+<ol class="steps">
+<li>Set up the difference quotient. Plugging in \(h = 0\) gives \(\tfrac{0}{0}\), so we must rewrite it. \[\frac{f(x + h) - f(x)}{h} = \frac{\sqrt{x + h + 3} - \sqrt{x + 3}}{h}.\]</li>
+<li>Multiply top and bottom by the conjugate \(\sqrt{x + h + 3} + \sqrt{x + 3}\). On top, \((\sqrt{A} - \sqrt{B})(\sqrt{A} + \sqrt{B}) = A - B\). \[\begin{aligned} \frac{\sqrt{x + h + 3} - \sqrt{x + 3}}{h} \cdot \frac{\sqrt{x + h + 3} + \sqrt{x + 3}}{\sqrt{x + h + 3} + \sqrt{x + 3}} &= \frac{(x + h + 3) - (x + 3)}{h\left(\sqrt{x + h + 3} + \sqrt{x + 3}\right)} \\ &= \frac{h}{h\left(\sqrt{x + h + 3} + \sqrt{x + 3}\right)} \\ &= \frac{1}{\sqrt{x + h + 3} + \sqrt{x + 3}}. \end{aligned}\] Leave the bottom unexpanded; you never need to multiply it out.</li>
+<li>Let \(h \to 0\). \[f'(x) = \frac{1}{\sqrt{x + 3} + \sqrt{x + 3}} = \frac{1}{2\sqrt{x + 3}}.\]</li>
+<li>Point and slope at \(x = 1\). \[f(1) = \sqrt{4} = 2, \qquad f'(1) = \frac{1}{2\sqrt{4}} = \frac{1}{4}.\]</li>
+<li>The tangent line is the linear approximation. \[L(x) = f(1) + f'(1)(x - 1) = 2 + \tfrac{1}{4}(x - 1).\]</li>
+<li>\(\sqrt{4.4} = f(1.4)\), and \(1.4\) is close to 1, so use \(L(1.4)\). \[L(1.4) = 2 + \tfrac{1}{4}(0.4) = 2 + 0.1 = 2.1.\]</li>
+</ol><p class="final">Answer: \(f'(x) = \dfrac{1}{2\sqrt{x + 3}}\), and \(\sqrt{4.4} \approx 2.1\).</p></div>
+
+<div class="trap"><b>Common mistake.</b> Writing \(\sqrt{x + h + 3} = \sqrt{x + 3} + \sqrt{h}\), or \(\dfrac{2}{x + h + 1} = \dfrac{2}{x + 1} + \dfrac{2}{h}\). Neither is true. Square roots and fractions do not split over a sum. Use the conjugate and the common denominator instead.</div>
+<div class="trap"><b>Common mistake.</b> Dropping the "lim" and writing a chain of equal signs between expressions that still have \(h\) in them and then suddenly no \(h\). Keep writing \(\displaystyle\lim_{h \to 0}\) in front of every line until the step where you actually let \(h \to 0\). Graders take points for missing limit signs.</div>
+
+<h3>Differentiability: where the derivative fails to exist</h3>
+<p>The limit in the definition can fail to exist. Then \(f\) is <b>not differentiable</b> at that point. On a graph, this happens in three ways.</p>
+<table class="t">
+<tr><th>What the graph has at \(x = a\)</th><th>Example</th><th>Why the limit fails</th></tr>
+<tr><td>A corner (kink): the graph comes in with one slope and leaves with another</td><td>\(f(x) = |x|\) at 0</td><td>The left limit of the difference quotient is \(-1\) and the right limit is \(1\). They disagree.</td></tr>
+<tr><td>A vertical tangent line</td><td>\(f(x) = x^{1/3}\) at 0</td><td>The difference quotient grows without bound, so the limit is infinite.</td></tr>
+<tr><td>A break: hole, jump, or vertical asymptote</td><td>A step function at the jump</td><td>A function that is not continuous at \(a\) is never differentiable at \(a\) (theorem below).</td></tr>
+</table>
+
+<div class="rule"><div class="rt">Theorem: differentiable implies continuous</div>
+<p>If \(f\) is differentiable at \(x = a\), then \(f\) is continuous at \(x = a\). Equivalently, if \(f\) is not continuous at \(a\), then \(f\) is not differentiable at \(a\). The reverse is false: \(f(x) = |x|\) is continuous at 0 but not differentiable there.</p></div>
+<p class="plain"><b>In plain words:</b> having a slope is a stronger requirement than having no break. Every smooth graph is unbroken, but an unbroken graph can still have a sharp corner or a vertical spot.</p>
+<p>The proof is short. If \(f'(a)\) exists, then</p>
+\[\lim_{h \to 0} \left[f(a + h) - f(a)\right] = \lim_{h \to 0} \left[\frac{f(a + h) - f(a)}{h} \cdot h\right] = f'(a) \cdot 0 = 0,\]
+<p>so \(f(a + h) \to f(a)\), which says \(\displaystyle\lim_{x \to a} f(x) = f(a)\). That is continuity.</p>
+
+<div class="recipe"><div class="rt">How to decide if a piecewise function is differentiable at the break point \(a\)</div><ol>
+<li>Check continuity first: compute \(f(a)\), the left-hand limit, and the right-hand limit. If they are not all equal, stop: \(f\) is not continuous, so it is not differentiable.</li>
+<li>Compute the left-hand limit of the difference quotient, \(\displaystyle\lim_{h \to 0^-} \frac{f(a + h) - f(a)}{h}\). Here \(a + h \lt a\), so use the formula for the left piece in \(f(a + h)\).</li>
+<li>Compute the right-hand limit \(\displaystyle\lim_{h \to 0^+} \frac{f(a + h) - f(a)}{h}\), using the right piece in \(f(a + h)\). Use the true value \(f(a)\) for \(f(a)\), from whichever piece has the "\(\le\)" or "\(\ge\)".</li>
+<li>If the two one-sided limits are equal (and finite), \(f'(a)\) exists and equals that number. If they differ, \(f'(a)\) does not exist.</li>
+</ol></div>
+
+<div class="ex"><div class="et">Worked example 5 (Midterm 1 style)</div><p class="p">Let \(f(x) = \begin{cases} x^2 + 1 & \text{if } x \le 1 \\ 2x & \text{if } x \gt 1. \end{cases}\) (a) Is \(f\) continuous at \(x = 1\)? Explain using the definition of continuity. (b) Is \(f\) differentiable at \(x = 1\)? Explain using the definition of the derivative.</p>
+<p class="spot"><b>How to spot this type:</b> a piecewise function and the words "continuous at" and "differentiable at" the break point. Do one-sided limits for both.</p>
+<ol class="steps">
+<li>(a) The value: \(x = 1\) uses the top piece. \[f(1) = 1^2 + 1 = 2.\]</li>
+<li>The left-hand limit uses the top piece and the right-hand limit uses the bottom piece. \[\lim_{x \to 1^-} (x^2 + 1) = 2, \qquad \lim_{x \to 1^+} 2x = 2.\]</li>
+<li>Both one-sided limits equal 2, so \(\displaystyle\lim_{x \to 1} f(x) = 2 = f(1)\). By definition, \(f\) is continuous at 1.</li>
+<li>(b) Left-hand limit of the difference quotient. For \(h \lt 0\), \(1 + h \lt 1\), so \(f(1 + h) = (1 + h)^2 + 1\). \[\begin{aligned} \lim_{h \to 0^-} \frac{f(1 + h) - f(1)}{h} &= \lim_{h \to 0^-} \frac{(1 + h)^2 + 1 - 2}{h} \\ &= \lim_{h \to 0^-} \frac{1 + 2h + h^2 - 1}{h} \\ &= \lim_{h \to 0^-} \frac{h(2 + h)}{h} = \lim_{h \to 0^-} (2 + h) = 2. \end{aligned}\]</li>
+<li>Right-hand limit. For \(h \gt 0\), \(1 + h \gt 1\), so \(f(1 + h) = 2(1 + h)\). \[\lim_{h \to 0^+} \frac{2(1 + h) - 2}{h} = \lim_{h \to 0^+} \frac{2h}{h} = \lim_{h \to 0^+} 2 = 2.\]</li>
+<li>The two one-sided limits are equal, so the limit exists and \(f'(1) = 2\).</li>
+</ol><p class="final">Answer: (a) Yes, continuous, because \(\lim_{x \to 1} f(x) = 2 = f(1)\). (b) Yes, differentiable, with \(f'(1) = 2\), because both one-sided limits of the difference quotient equal 2.</p></div>
+
+<div class="say"><b>What to write on the exam.</b> For continuity: "\(f(1) = 2\), \(\lim_{x \to 1^-} f(x) = 2\), and \(\lim_{x \to 1^+} f(x) = 2\), so \(\lim_{x \to 1} f(x) = f(1)\) and \(f\) is continuous at 1." For differentiability: write both one-sided limits of \(\dfrac{f(1 + h) - f(1)}{h}\) with the correct piece in each, then say "the one-sided limits are equal, so \(f'(1)\) exists" or "the one-sided limits are 2 and 1, which are different, so \(f'(1)\) does not exist and \(f\) is not differentiable at 1."</div>
+<div class="trap"><b>Common mistake.</b> Using the wrong value for \(f(1)\) in the right-hand difference quotient. Even when \(h \gt 0\), the \(f(1)\) in the numerator is the actual value of the function at 1, which comes from the piece that includes \(x = 1\). If the function is not continuous, the right-hand quotient blows up; that is consistent with the theorem.</div>
+<div class="trap"><b>Common mistake.</b> Concluding "continuous, so differentiable." Continuity is only the first check. Midterm 1's piecewise function \(x^2\) and \(x\) was continuous at 1 but had one-sided slopes 2 and 1, so it was not differentiable.</div>
+
+<h3>Section 3.5: Graphical differentiation</h3>
+<p>Sometimes you have only the graph of \(f\), with no formula. You can still sketch \(f'\), because \(f'(x)\) is the slope of the tangent line at each point. You will not know exact values, but the shape must be right.</p>
+<table class="t">
+<tr><th>What the graph of \(f\) does</th><th>What the graph of \(f'\) does</th></tr>
+<tr><td>\(f\) rises (increasing)</td><td>\(f'\) is above the \(x\)-axis (\(f' \gt 0\))</td></tr>
+<tr><td>\(f\) falls (decreasing)</td><td>\(f'\) is below the \(x\)-axis (\(f' \lt 0\))</td></tr>
+<tr><td>\(f\) has a horizontal tangent (a peak, a valley, or a flat spot)</td><td>\(f'\) touches or crosses the \(x\)-axis (\(f' = 0\))</td></tr>
+<tr><td>\(f\) is a straight line with slope \(m\)</td><td>\(f'\) is the horizontal line at height \(m\)</td></tr>
+<tr><td>The slopes of \(f\) are getting larger (bending upward, concave up)</td><td>\(f'\) is increasing</td></tr>
+<tr><td>The slopes of \(f\) are getting smaller (bending downward, concave down)</td><td>\(f'\) is decreasing</td></tr>
+<tr><td>\(f\) is steepest (an inflection point)</td><td>\(f'\) has a peak or a valley</td></tr>
+<tr><td>\(f\) has a corner, a vertical tangent, or a break</td><td>\(f'\) does not exist there (open circle or gap)</td></tr>
+<tr><td>\(f\) is shifted up or down</td><td>\(f'\) does not change at all</td></tr>
+</table>
+<p class="plain"><b>In plain words:</b> the height of \(f'\) is the steepness of \(f\). Uphill means positive, downhill means negative, flat means zero. The height of \(f\) itself does not matter.</p>
+
+<div class="recipe"><div class="rt">How to sketch \(f'\) from the graph of \(f\)</div><ol>
+<li>Mark every \(x\) where \(f\) has a horizontal tangent. Put a point on the \(x\)-axis there for \(f'\).</li>
+<li>Mark every \(x\) where \(f\) has a corner, a break, or a vertical tangent. \(f'\) does not exist there; draw a dashed vertical line.</li>
+<li>Between the marks, decide if \(f\) is rising or falling. Draw \(f'\) above or below the axis to match.</li>
+<li>Decide if the slopes are getting steeper or flatter as you move right. Make \(f'\) rise or fall to match. Where \(f\) is steepest, \(f'\) has its peak or valley.</li>
+<li>Straight pieces of \(f\) become flat pieces of \(f'\) at the height of their slope.</li>
+</ol></div>
+
+<div class="ex"><div class="et">Worked example 6 (from \(f\) to \(f'\))</div><p class="p">The graph of \(f\) is shown. It has a peak at \(x = -1\), a valley at \(x = 1\), and is steepest going down at \(x = 0\). Sketch the graph of \(f'\).</p>
+<div class="plot" data-f="x**3-3*x" data-x="-2.5,2.5" data-y="-5,5" data-cap="Graph of f"></div>
+<p class="spot"><b>How to spot this type:</b> you are handed \(f\) and asked for "the graph of the derivative" or "a rough sketch of \(f'\)."</p>
+<ol class="steps">
+<li>Horizontal tangents at \(x = -1\) and \(x = 1\), so \(f'(-1) = 0\) and \(f'(1) = 0\).</li>
+<li>On \((-\infty, -1)\), \(f\) rises, so \(f' \gt 0\). The slopes get flatter as you approach the peak, so \(f'\) is decreasing toward 0 there.</li>
+<li>On \((-1, 1)\), \(f\) falls, so \(f' \lt 0\). The fall is steepest at \(x = 0\), so \(f'\) reaches its lowest point at \(x = 0\) and comes back up to 0 at \(x = 1\).</li>
+<li>On \((1, \infty)\), \(f\) rises more and more steeply, so \(f' \gt 0\) and \(f'\) is increasing.</li>
+<li>Put it together: \(f'\) is a U shape that crosses the axis at \(-1\) and \(1\) with its bottom at \(x = 0\). (This \(f\) happens to be \(x^3 - 3x\), whose derivative is \(3x^2 - 3\), so the bottom is at height \(-3\). Without a formula you would only know that it is negative.)</li>
+</ol>
+<div class="plot" data-f="x**3-3*x;;3*x**2-3" data-x="-2.5,2.5" data-y="-5,5" data-pts="-1,2,peak of f|1,-2,valley of f|-1,0,f' = 0|1,0,f' = 0|0,-3,lowest point of f'" data-cap="Blue: f. Green: f'. The zeros of f' sit under the peak and the valley of f."></div>
+<p class="final">Answer: \(f'\) is positive on \((-\infty, -1)\) and \((1, \infty)\), zero at \(x = -1\) and \(x = 1\), negative on \((-1, 1)\), and lowest at \(x = 0\): a U shape through \((-1, 0)\) and \((1, 0)\).</p></div>
+
+<h3>Going backwards: from \(f'\) to \(f\)</h3>
+<p>Now you are given the graph of \(f'\) and asked to sketch \(f\). Read the same table from right to left. The sign of \(f'\) tells you where \(f\) rises and falls. Whether \(f'\) is going up or down tells you how \(f\) bends. A single given value such as \(f(0) = -2\) pins down where the graph sits vertically.</p>
+<table class="t">
+<tr><th>What the graph of \(f'\) does</th><th>What \(f\) does</th></tr>
+<tr><td>\(f'\) above the axis</td><td>\(f\) increasing</td></tr>
+<tr><td>\(f'\) below the axis</td><td>\(f\) decreasing</td></tr>
+<tr><td>\(f'\) crosses from below to above</td><td>local minimum of \(f\)</td></tr>
+<tr><td>\(f'\) crosses from above to below</td><td>local maximum of \(f\)</td></tr>
+<tr><td>\(f'\) touches the axis and stays on the same side</td><td>horizontal tangent but no maximum or minimum</td></tr>
+<tr><td>\(f'\) increasing (going uphill)</td><td>\(f\) concave up (bends like a cup)</td></tr>
+<tr><td>\(f'\) decreasing (going downhill)</td><td>\(f\) concave down (bends like a cap)</td></tr>
+<tr><td>\(f'\) has a peak or a valley</td><td>inflection point of \(f\) (the bending changes)</td></tr>
+</table>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>What I would give you is either F or F prime and ask you for the other one</q><span class="src">Lecture 26 (review), 0:56:22</span></p>
+<p>Expect one of the two directions on the final: graph of \(f\) to sketch of \(f'\), or graph of \(f'\) to sketch of \(f\). He said he would not hand you \(f''\).</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>You don't know exactly the values, but you should have the correct general shape.</q><span class="src">Lecture 26 (review), 0:50:34</span></p>
+<p>Points come from the right intervals of increase and decrease, the right bending, and the extrema and inflection points at the right \(x\)-values, not from exact heights.</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>F of 0 is negative 2. That means that your function goes through this point</q><span class="src">Lecture 26 (review), 0:50:40</span></p>
+<p>Start your sketch by plotting the given point. Everything else is shape.</p></div>
+
+<div class="recipe"><div class="rt">How to sketch \(f\) from the graph of \(f'\)</div><ol>
+<li>Mark the zeros of \(f'\) on the \(x\)-axis. Note whether \(f'\) crosses or only touches at each one.</li>
+<li>Make a sign row: where \(f' \gt 0\), write "\(f\) increasing"; where \(f' \lt 0\), write "\(f\) decreasing." Each sign change gives a local max or min.</li>
+<li>Make a second row: where \(f'\) goes uphill, write "concave up"; where \(f'\) goes downhill, write "concave down." The \(x\)-values of the peaks and valleys of \(f'\) are the inflection points of \(f\).</li>
+<li>Plot the given point, such as \((0, f(0))\).</li>
+<li>Draw \(f\) through that point, one interval at a time, following both rows. Make the tangent horizontal at each zero of \(f'\).</li>
+<li>Label each local extremum and each inflection point by its \(x\)-value, and write one sentence of reason for each (for example "local min at \(x = -2\) because \(f'\) changes from negative to positive").</li>
+</ol></div>
+
+<div class="ex"><div class="et">Worked example 7 (from \(f'\) to \(f\), final exam style)</div><p class="p">The function \(f\) has continuous first and second derivatives, and \(f(0) = 1\). The graph of \(f'\) is shown: it crosses the \(x\)-axis at \(x = -2\) and \(x = 2\), and it has its highest point at \(x = 0\). Give the intervals where \(f\) is increasing, decreasing, concave up, and concave down, locate the local extrema and inflection points, and sketch \(f\).</p>
+<div class="plot" data-f="4-x**2" data-x="-3.5,3.5" data-y="-9,8" data-pts="-2,0,x = -2|2,0,x = 2|0,4,top of f' at x = 0" data-cap="Graph of f' (not f)"></div>
+<p class="spot"><b>How to spot this type:</b> the words "the graph of \(f'\) is sketched" and "draw a reasonable sketch of the graph of \(f\)." Read signs for increasing and decreasing, and read uphill or downhill for concavity.</p>
+<ol class="steps">
+<li>Signs of \(f'\). The graph of \(f'\) is below the axis on \((-\infty, -2)\), above on \((-2, 2)\), and below on \((2, \infty)\). So \(f\) is decreasing on \((-\infty, -2)\), increasing on \((-2, 2)\), and decreasing on \((2, \infty)\).</li>
+<li>Extrema. At \(x = -2\), \(f'\) changes from negative to positive, so \(f\) has a local minimum there. At \(x = 2\), \(f'\) changes from positive to negative, so \(f\) has a local maximum there.</li>
+<li>Concavity. \(f'\) goes uphill on \((-\infty, 0)\), so \(f\) is concave up there. \(f'\) goes downhill on \((0, \infty)\), so \(f\) is concave down there.</li>
+<li>Inflection point. The bending changes at \(x = 0\), where \(f'\) has its peak. So \(f\) has an inflection point at \(x = 0\), and that point is \((0, f(0)) = (0, 1)\).</li>
+<li>Sketch. Plot \((0, 1)\). To its left, \(f\) goes down to a valley at \(x = -2\) while curving like a cup. Between \(-2\) and \(2\), \(f\) rises, steepest at \(x = 0\) (where \(f'\) is largest), and switches from cup to cap at \(x = 0\). It flattens to a peak at \(x = 2\), then falls while curving like a cap.</li>
+</ol>
+<div class="plot" data-f="4-x**2;;4*x-x**3/3+1" data-x="-3.5,3.5" data-y="-9,8" data-pts="-2,-4.33333,local min at x = -2|2,6.33333,local max at x = 2|0,1,inflection (0, 1)" data-cap="Blue: the given f'. Green: one correct sketch of f. Only (0, 1) is known exactly; the heights of the other labeled points come from this particular f."></div>
+<p class="final">Answer: \(f\) is decreasing on \((-\infty, -2)\) and \((2, \infty)\), increasing on \((-2, 2)\), concave up on \((-\infty, 0)\), concave down on \((0, \infty)\), with a local minimum at \(x = -2\), a local maximum at \(x = 2\), and an inflection point at \((0, 1)\).</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>tell me where the function F is increasing and tell me where it's concave up without giving me any graph.</q><span class="src">Lecture 26 (review), 0:56:43</span></p>
+<p>A short-answer version is fair game: from the graph of \(f'\), list the intervals in words, with no sketch at all.</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>it goes from positive to positive again</q><span class="src">Lecture 26 (review), 0:55:48</span></p>
+<p>On the Fall 2025 final, \(f'\) touched zero without changing sign. That gives a horizontal tangent but no local max or min. Check for this every time \(f'\) touches the axis.</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>Make sure that you can do this because if you understand this stuff, then you're in great shape</q><span class="src">Lecture 26 (review), 0:57:42</span></p>
+<p>He called this graphing question "not a very easy problem." Practice it until the two rows (sign and uphill or downhill) are automatic.</p></div>
+
+<div class="trap"><b>Common mistake.</b> Reading the graph of \(f'\) as if it were \(f\). When \(f'\) has a peak, \(f\) does not have a peak there; \(f\) has an inflection point. The peaks and valleys of \(f\) are where \(f'\) crosses zero.</div>
+<div class="trap"><b>Common mistake.</b> Thinking that "\(f\) is positive" means "\(f'\) is positive." The height of \(f\) has nothing to do with the sign of \(f'\). A function can be above the axis and falling.</div>
+<div class="trap"><b>Common mistake.</b> Forgetting to mark where \(f'\) does not exist. If \(f\) has a corner, draw an open gap or open circles in \(f'\) at that \(x\).</div>
+
+<div class="stuck"><div class="rt">If you get stuck</div><ul>
+<li>In a limit definition problem, write \(f(x + h)\) on its own line first, with parentheses, before subtracting anything.</li>
+<li>If the top of the difference quotient does not have a factor of \(h\) yet, you have not finished simplifying: expand, combine fractions, or multiply by the conjugate.</li>
+<li>For a piecewise differentiability question, write two separate limits, one with \(h \to 0^-\) and one with \(h \to 0^+\), and write next to each which piece you used.</li>
+<li>For a tangent line, write the three things on separate lines: the point \((a, f(a))\), the slope \(f'(a)\), then \(y - f(a) = f'(a)(x - a)\).</li>
+<li>For a graph question, draw two rows under the \(x\)-axis before sketching: a row of \(+\) and \(-\) for the sign of \(f'\), and a row of "up" and "down" for whether \(f'\) is rising or falling.</li>
+<li>To check a sketch of \(f'\), pick three points on \(f\), lay a pencil along the tangent at each, and compare the pencil's tilt with the height of your \(f'\).</li>
+</ul></div>
+
+<div class="qc"><div class="rt">Quick check</div>
+<details class="qa"><summary>Find the average rate of change of \(f(x) = x^2\) over \([0, 2]\).</summary><p>2, because \(\dfrac{f(2) - f(0)}{2 - 0} = \dfrac{4 - 0}{2} = 2\).</p></details>
+<details class="qa"><summary>Can a function be continuous at a point but not differentiable there? Give an example.</summary><p>Yes. \(f(x) = |x - 2|\) is continuous at 2 but has a corner there: the one-sided slopes are \(-1\) and \(1\).</p></details>
+<details class="qa"><summary>If \(f'(3) = 0\), what does the graph of \(f\) look like at \(x = 3\)?</summary><p>It has a horizontal tangent line there, because \(f'(3)\) is the slope of the tangent line.</p></details>
+<details class="qa"><summary>If you shift the graph of \(f\) up by 5, what happens to the graph of \(f'\)?</summary><p>Nothing. A vertical shift does not change any slope, so \(f'\) stays the same.</p></details>
+<details class="qa"><summary>\(C(x)\) is a cost in dollars for \(x\) items. What are the units of \(C'(10)\), and what does it mean?</summary><p>Dollars per item. It is the marginal cost: approximately the cost of making the 11th item.</p></details>
+</div>
+
+<div class="mem"><div class="rt">What to have memorized</div><ul>
+<li>Average rate of change over \([a, b]\): \(\dfrac{f(b) - f(a)}{b - a}\), the slope of the secant line.</li>
+<li>The definition \(f'(x) = \displaystyle\lim_{h \to 0} \frac{f(x + h) - f(x)}{h}\), and the other form \(f'(a) = \displaystyle\lim_{b \to a} \frac{f(b) - f(a)}{b - a}\).</li>
+<li>The three algebra moves: expand for polynomials, common denominator for fractions, conjugate for square roots.</li>
+<li>The tangent line \(y - f(a) = f'(a)(x - a)\), and the linear approximation \(f(x) \approx f(a) + f'(a)(x - a)\).</li>
+<li>Results worth knowing: the derivative of \(\dfrac{1}{x}\) is \(-\dfrac{1}{x^2}\), of \(\sqrt{x}\) is \(\dfrac{1}{2\sqrt{x}}\), of \(x^2\) is \(2x\), of \(x^3\) is \(3x^2\), of a constant is 0, and of \(mx + k\) is \(m\).</li>
+<li>Differentiable implies continuous. Continuous does not imply differentiable (corners like \(|x|\), vertical tangents like \(x^{1/3}\)).</li>
+<li>\(f' \gt 0\) means \(f\) increasing; \(f' \lt 0\) means \(f\) decreasing; \(f'\) increasing means \(f\) concave up; \(f'\) decreasing means \(f\) concave down.</li>
+</ul></div>
+</section>
+<section id="vars"><h2>Every way this can be asked</h2>
+<p>Each row below comes from the homework for Sections 3.3 to 3.5, the lecture notes, the GSI worksheets, the professor's Midterm 1 and Fall 2025 final, or past Berkeley exams, and each row names a problem on this page where you can practice it.</p>
+<table class="t">
+<tr><th>How the question is worded</th><th>What it is really asking</th><th>First move</th></tr>
+<tr><td>"Find the average rate of change of \(f\) over \([a, b]\)" or "between \(x = a\) and \(x = b\)."</td><td>The slope of the secant line through the two endpoints.</td><td>Compute \(f(b)\) and \(f(a)\), then \(\dfrac{f(b) - f(a)}{b - a}\). <a href="#m4-q01">Problem 1</a>, Worked example 1.</td></tr>
+<tr><td>A word problem: odometer readings, profit between two sales levels, cost from 10 to 20 units, "average velocity between \(t = 1\) and \(t = 2\)."</td><td>The same average rate, with units.</td><td>Write the answer with units "output per input" (miles per hour, dollars per unit). <a href="#m4-q09">Problem 9</a>, <a href="#m4-q14">Problem 14</a>.</td></tr>
+<tr><td>Reverse: "The average growth was 150 people per year from 2018 to 2024 and the population in 2018 was 9000. Find the 2024 population. Can you tell the 2021 population?"</td><td>Solve the average-rate equation for an endpoint value; the in-between values are unknown.</td><td>Set \(\dfrac{P(b) - P(a)}{b - a}\) equal to the given rate and solve. <a href="#m4-q05">Problem 5</a>.</td></tr>
+<tr><td>"Find the instantaneous rate of change at \(x = a\)" or "the velocity after 3 seconds."</td><td>The derivative at one point, from the limit.</td><td>Write \(\lim_{h \to 0} \dfrac{f(a + h) - f(a)}{h}\) and simplify until \(h\) cancels. Worked example 1, <a href="#m4-q14">Problem 14</a>.</td></tr>
+<tr><td>"Find the marginal cost (revenue, profit) when 10 units are produced."</td><td>\(C'(10)\), approximately the cost of the next unit.</td><td>Differentiate (by the definition if told to) and plug in 10. <a href="#m4-q09">Problem 9</a>.</td></tr>
+<tr><td>"Simplify the difference quotient \(\dfrac{f(3 + h) - f(3)}{h}\)."</td><td>Do the algebra but stop before the limit.</td><td>Expand \(f(3 + h)\), subtract, factor out \(h\), cancel. <a href="#m4-q02">Problem 2</a>.</td></tr>
+<tr><td>"Use the definition of the derivative to find \(f'(x)\)" for a polynomial.</td><td>The limit with a letter \(x\).</td><td>Expand \((x + h)^2\) or \((x + h)^3\); the terms of \(f(x)\) cancel. Worked example 2, <a href="#m4-q06">Problem 6</a>, <a href="#m4-q11">Problem 11</a>.</td></tr>
+<tr><td>The same with \(\dfrac{5}{x}\), \(\dfrac{2}{x + 1}\), or \(\dfrac{x}{x + 1}\).</td><td>The definition with fractions.</td><td>Combine the two fractions on top over one common denominator. Worked example 3, <a href="#m4-q07">Problem 7</a>, <a href="#m4-q18">Problem 18</a>.</td></tr>
+<tr><td>The same with \(\sqrt{x + 3}\), \(\sqrt{4x + 1}\), or \(\dfrac{1}{\sqrt{x}}\) (a Berkeley practice final asked this last one).</td><td>The definition with square roots.</td><td>Multiply by the conjugate. For \(\dfrac{1}{\sqrt{x}}\), combine the fractions first. Worked example 4, <a href="#m4-q08">Problem 8</a>, <a href="#m4-q12">Problem 12</a>.</td></tr>
+<tr><td>"Find \(f'(-1)\) and \(f'(0)\) when the derivative exists."</td><td>Plug in, and notice points outside the domain.</td><td>If \(f(a)\) is undefined, \(f'(a)\) does not exist. <a href="#m4-q07">Problem 7</a>.</td></tr>
+<tr><td>"Find an equation of the tangent line at \(x = a\)," including the Midterm 1 version "use the fact that \(\frac{d}{dx}\sin x = \cos x\)."</td><td>Point \((a, f(a))\) and slope \(f'(a)\).</td><td>\(y - f(a) = f'(a)(x - a)\). Worked example 2, <a href="#m4-q03">Problem 3</a>, <a href="#m4-q08">Problem 8</a>, <a href="#m4-q18">Problem 18</a>.</td></tr>
+<tr><td>"Find all points where the tangent line is horizontal" or "has slope 1."</td><td>Solve \(f'(x) = 0\) or \(f'(x) = 1\), then find \(y\).</td><td>Set the derivative equal to the slope and solve; report points, not only \(x\). <a href="#m4-q11">Problem 11</a>, <a href="#m4-q18">Problem 18</a>.</td></tr>
+<tr><td>"Use a linear approximation to estimate \(\sqrt{10}\)" (or \(\sqrt{4.4}\)).</td><td>Evaluate the tangent line at a nearby nice point.</td><td>Pick \(a\) with an exact root nearby, write \(L(x) = f(a) + f'(a)(x - a)\), plug in. Worked example 4.</td></tr>
+<tr><td>"The limit \(\lim_{h \to 0} \dfrac{\sqrt{16 + h} - 4}{h}\) is the derivative of some function at some point. Find them and the value."</td><td>Recognize the definition in disguise.</td><td>Match with \(\dfrac{f(a + h) - f(a)}{h}\) or \(\dfrac{f(x) - f(a)}{x - a}\). <a href="#m4-q13">Problem 13</a>.</td></tr>
+<tr><td>Midterm 1, Question 5: "Is \(f\) continuous at \(x = 1\)? Is it differentiable? Explain using the definitions. (Do not use the power rule.)"</td><td>Three values for continuity, then two one-sided limits of the difference quotient.</td><td>Use the correct piece on each side; compare the one-sided limits. Worked example 5, <a href="#m4-q15">Problem 15</a>.</td></tr>
+<tr><td>Reverse: "Find \(a\) and \(b\) so that \(f\) is differentiable at 1."</td><td>Continuity gives one equation, equal slopes give another.</td><td>Match values, then match one-sided slopes. <a href="#m4-q23">Problem 23</a>.</td></tr>
+<tr><td>"Show that \(x^{1/3}\) (or \(|x|\)) is not differentiable at 0."</td><td>A vertical tangent (infinite limit) or a corner (different one-sided limits).</td><td>Write the difference quotient at 0 and take one-sided limits. <a href="#m4-q22">Problem 22</a>, Quick check.</td></tr>
+<tr><td>"Find the \(x\)-values where \(f\) does not have a derivative" from a graph.</td><td>Find corners, breaks, and vertical tangents.</td><td>Compare slopes on the left and right of every joint. <a href="#m4-q17">Problem 17</a>.</td></tr>
+<tr><td>"From the graph of \(f\), give the intervals where \(f' \gt 0\), \(f' \lt 0\), and \(f' = 0\)" or "where the rate of change is positive."</td><td>Rising, falling, and flat parts of \(f\).</td><td>Mark peaks and valleys, then read rising and falling. <a href="#m4-q04">Problem 4</a>.</td></tr>
+<tr><td>"Draw a rough sketch of the graph of \(f'\)" for a smooth \(f\).</td><td>Graph the slopes.</td><td>Zeros of \(f'\) under the peaks and valleys; sign from rising or falling; extreme of \(f'\) where \(f\) is steepest. Worked example 6, <a href="#m4-q10">Problem 10</a>.</td></tr>
+<tr><td>"Sketch \(f'\)" when \(f\) is made of line segments and curves.</td><td>Flat pieces for segments, gaps at corners.</td><td>Each segment of slope \(m\) becomes height \(m\); mark corners as "does not exist." <a href="#m4-q17">Problem 17</a>.</td></tr>
+<tr><td>Fall 2025 final, Question 5: "The graph of \(f'\) is sketched and \(f(0) = -2\). On the same axes draw a reasonable sketch of \(f\) with correct intervals of increase, decrease, and concavity; label relative extrema and inflection points." In review he added a no-sketch version: from the graph of \(f'\), say in words where \(f\) is increasing and where it is concave up.</td><td>Read signs of \(f'\) for increase and decrease, uphill or downhill of \(f'\) for concavity.</td><td>Two rows under the axis, plot the given point, then draw. Worked example 7, <a href="#m4-q16">Problem 16</a>.</td></tr>
+<tr><td>"\(f\) is continuous, \(f(0) = -3\), and its derivative is the step graph shown. Sketch \(f\)."</td><td>Constant \(f'\) means straight pieces of \(f\).</td><td>Start at the given point and walk with each slope. <a href="#m4-q19">Problem 19</a>.</td></tr>
+<tr><td>"One graph is \(f\) and the other is \(f'\). Which is which?" or "Which graph is velocity and which is distance?"</td><td>Match zeros of one with the flat points of the other.</td><td>Check zeros and signs both ways. <a href="#m4-q21">Problem 21</a>.</td></tr>
+<tr><td>True or false: "If \(f(a) \gt 0\) then \(f'(a) \gt 0\)," "If \(f'(a)\) does not exist then \(f\) is discontinuous," and similar.</td><td>The theorem (differentiable implies continuous) and the height versus slope distinction.</td><td>Give a counterexample for every "false." <a href="#m4-q20">Problem 20</a>.</td></tr>
+</table>
+<div class="say"><b>Words that change the method.</b> "Average rate" means two points and a plain fraction, no limit; "instantaneous rate," "velocity at," "marginal," and "slope of the tangent" all mean the derivative. "Use the definition" or "do not use the power rule" means you must write the limit and simplify by hand, even if you know the answer from the rules. "Explain" or "justify" means you must state the one-sided limits or the sign of \(f'\) in a sentence. "Rough sketch" or "reasonable sketch" means the shape must be correct but the heights do not need to be exact. "Graph of \(f'\) is shown" means every reading is about the sign and the uphill or downhill direction of that curve, not its peaks. "Points" means give both coordinates. "Estimate" means use the tangent line, not the exact value.</div>
+</section>
+<section id="L1"><div class="lvl"><h2>Level 1: Warm-ups</h2><span>One idea at a time.</span></div><div class="q" id="m4-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the average rate of change of \(f(x) = x^2 - 4x\) over the interval \([1, 5]\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Evaluate \(f\) at the right end. \[f(5) = 25 - 20 = 5.\]</li>
+<li>Evaluate \(f\) at the left end. \[f(1) = 1 - 4 = -3.\]</li>
+<li>Divide the change in \(f\) by the change in \(x\). \[\frac{f(5) - f(1)}{5 - 1} = \frac{5 - (-3)}{4} = \frac{8}{4} = 2.\]</li>
+</ol><p class="final">Answer: 2</p></div></details></div>
+
+<div class="q" id="m4-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = x^2\). Simplify the difference quotient \(\dfrac{f(3 + h) - f(3)}{h}\) for \(h \neq 0\), then use it to find \(f'(3)\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Write \(f(3 + h)\) and expand. \[f(3 + h) = (3 + h)^2 = 9 + 6h + h^2.\]</li>
+<li>Subtract \(f(3) = 9\). \[f(3 + h) - f(3) = 9 + 6h + h^2 - 9 = 6h + h^2.\]</li>
+<li>Divide by \(h\) by factoring \(h\) out of the top. \[\frac{6h + h^2}{h} = \frac{h(6 + h)}{h} = 6 + h.\]</li>
+<li>The derivative is the limit as \(h \to 0\). \[f'(3) = \lim_{h \to 0} (6 + h) = 6.\]</li>
+</ol><p class="final">Answer: The difference quotient is \(6 + h\), and \(f'(3) = 6\).</p></div></details></div>
+
+<div class="q" id="m4-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A function satisfies \(f(2) = 5\) and \(f'(2) = -3\). Find an equation of the tangent line to the graph of \(f\) at \(x = 2\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The tangent line passes through the point \((2, f(2)) = (2, 5)\) and has slope \(f'(2) = -3\).</li>
+<li>Use point-slope form \(y - f(a) = f'(a)(x - a)\). \[y - 5 = -3(x - 2).\]</li>
+<li>Solve for \(y\). \[\begin{aligned} y - 5 &= -3x + 6 \\ y &= -3x + 11. \end{aligned}\]</li>
+</ol><p class="final">Answer: \(y = -3x + 11\)</p></div></details></div>
+
+<div class="q" id="m4-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The graph of \(f\) is shown. Its lowest point is at \(x = 1\). Give the \(x\)-values where \(f'(x) = 0\), the interval where \(f'(x) \gt 0\), and the interval where \(f'(x) \lt 0\).
+<div class="plot" data-f="x**2-2*x-3" data-x="-3,5" data-y="-5,8" data-pts="1,-4,lowest point (1, -4)" data-cap="Graph of f"></div></div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>\(f'(x)\) is the slope of the tangent line. At the lowest point \(x = 1\) the tangent line is horizontal, so \(f'(1) = 0\).</li>
+<li>To the left of \(x = 1\) the graph falls as you move right, so the slopes are negative: \(f'(x) \lt 0\) on \((-\infty, 1)\).</li>
+<li>To the right of \(x = 1\) the graph rises, so the slopes are positive: \(f'(x) \gt 0\) on \((1, \infty)\).</li>
+<li>The heights of \(f\) (for example, \(f\) is negative near \(x = 0\)) do not matter here. Only the direction the graph is going matters.</li>
+</ol><p class="final">Answer: \(f'(x) = 0\) at \(x = 1\); \(f'(x) \gt 0\) on \((1, \infty)\); \(f'(x) \lt 0\) on \((-\infty, 1)\).</p></div></details></div>
+
+<div class="q" id="m4-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A town's population grew at an average rate of 150 people per year between 2018 and 2024. The population in 2018 was 9000. (a) What was the population in 2024? (b) Can you tell what the population was in 2021?</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Let \(P(t)\) be the population in year \(t\). The average rate of change over \([2018, 2024]\) is given. \[\frac{P(2024) - P(2018)}{2024 - 2018} = 150.\]</li>
+<li>Substitute \(P(2018) = 9000\) and \(2024 - 2018 = 6\). \[\frac{P(2024) - 9000}{6} = 150.\]</li>
+<li>Multiply both sides by 6, then add 9000. \[\begin{aligned} P(2024) - 9000 &= 900 \\ P(2024) &= 9900. \end{aligned}\]</li>
+<li>(b) An average rate only uses the two endpoint values. The population could have grown evenly, or all at once in 2023, or gone down and then up. Any of these gives the same average. So the value in 2021 cannot be determined.</li>
+</ol><p class="final">Answer: (a) 9900 people. (b) No. The average rate says nothing about the values between the endpoints.</p></div></details></div>
+</section>
+<section id="L2"><div class="lvl"><h2>Level 2: Standard</h2><span>Homework level.</span></div><div class="q" id="m4-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Use the definition of the derivative to find \(f'(x)\) for \(f(x) = 3x^2 + x\). Then find \(f'(2)\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Write the definition with the formula filled in. \[f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h} = \lim_{h \to 0} \frac{\left[3(x + h)^2 + (x + h)\right] - \left[3x^2 + x\right]}{h}.\]</li>
+<li>Expand \(f(x + h)\). \[3(x + h)^2 + (x + h) = 3(x^2 + 2xh + h^2) + x + h = 3x^2 + 6xh + 3h^2 + x + h.\]</li>
+<li>Subtract \(f(x) = 3x^2 + x\). The terms without \(h\) cancel. \[f(x + h) - f(x) = 6xh + 3h^2 + h.\]</li>
+<li>Factor out \(h\) and cancel it with the denominator. \[\frac{6xh + 3h^2 + h}{h} = \frac{h(6x + 3h + 1)}{h} = 6x + 3h + 1.\]</li>
+<li>Let \(h \to 0\). \[f'(x) = \lim_{h \to 0} (6x + 3h + 1) = 6x + 1.\]</li>
+<li>Plug in \(x = 2\). \[f'(2) = 6(2) + 1 = 13.\]</li>
+</ol><p class="final">Answer: \(f'(x) = 6x + 1\) and \(f'(2) = 13\).</p></div></details></div>
+
+<div class="q" id="m4-q07"><div class="qh"><span class="qn">Problem 7</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Use the definition of the derivative to find \(f'(x)\) for \(f(x) = \dfrac{5}{x}\). Then find \(f'(-1)\) and \(f'(0)\) if they exist.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Set up the difference quotient. \[\frac{f(x + h) - f(x)}{h} = \frac{\dfrac{5}{x + h} - \dfrac{5}{x}}{h}.\]</li>
+<li>Combine the fractions on top over the common denominator \(x(x + h)\). \[\frac{5}{x + h} - \frac{5}{x} = \frac{5x - 5(x + h)}{x(x + h)} = \frac{5x - 5x - 5h}{x(x + h)} = \frac{-5h}{x(x + h)}.\]</li>
+<li>Divide by \(h\) (multiply by \(\tfrac{1}{h}\)) and cancel. \[\frac{-5h}{x(x + h)} \cdot \frac{1}{h} = \frac{-5}{x(x + h)}.\]</li>
+<li>Let \(h \to 0\). \[f'(x) = \lim_{h \to 0} \frac{-5}{x(x + h)} = \frac{-5}{x \cdot x} = -\frac{5}{x^2}.\]</li>
+<li>Evaluate at \(x = -1\). \[f'(-1) = -\frac{5}{(-1)^2} = -5.\]</li>
+<li>At \(x = 0\), \(f(0) = \tfrac{5}{0}\) is undefined, so 0 is not in the domain of \(f\). A derivative cannot exist where the function does not exist, so \(f'(0)\) does not exist.</li>
+</ol><p class="final">Answer: \(f'(x) = -\dfrac{5}{x^2}\); \(f'(-1) = -5\); \(f'(0)\) does not exist.</p></div></details></div>
+
+<div class="q" id="m4-q08"><div class="qh"><span class="qn">Problem 8</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Use the definition of the derivative to find \(f'(x)\) for \(f(x) = \sqrt{4x + 1}\). Then find an equation of the tangent line at \(x = 2\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Set up the difference quotient. \[\frac{f(x + h) - f(x)}{h} = \frac{\sqrt{4(x + h) + 1} - \sqrt{4x + 1}}{h} = \frac{\sqrt{4x + 4h + 1} - \sqrt{4x + 1}}{h}.\]</li>
+<li>Multiply top and bottom by the conjugate \(\sqrt{4x + 4h + 1} + \sqrt{4x + 1}\). The top becomes a difference of the insides. \[\begin{aligned} &\frac{(4x + 4h + 1) - (4x + 1)}{h\left(\sqrt{4x + 4h + 1} + \sqrt{4x + 1}\right)} \\ &= \frac{4h}{h\left(\sqrt{4x + 4h + 1} + \sqrt{4x + 1}\right)} \\ &= \frac{4}{\sqrt{4x + 4h + 1} + \sqrt{4x + 1}}. \end{aligned}\]</li>
+<li>Let \(h \to 0\). \[f'(x) = \frac{4}{\sqrt{4x + 1} + \sqrt{4x + 1}} = \frac{4}{2\sqrt{4x + 1}} = \frac{2}{\sqrt{4x + 1}}.\]</li>
+<li>Point and slope at \(x = 2\). \[f(2) = \sqrt{9} = 3, \qquad f'(2) = \frac{2}{\sqrt{9}} = \frac{2}{3}.\]</li>
+<li>Point-slope form, then solve for \(y\). \[\begin{aligned} y - 3 &= \tfrac{2}{3}(x - 2) \\ y &= \tfrac{2}{3}x - \tfrac{4}{3} + 3 = \tfrac{2}{3}x + \tfrac{5}{3}. \end{aligned}\]</li>
+</ol><p class="final">Answer: \(f'(x) = \dfrac{2}{\sqrt{4x + 1}}\), and the tangent line is \(y = \tfrac{2}{3}x + \tfrac{5}{3}\).</p></div></details></div>
+
+<div class="q" id="m4-q09"><div class="qh"><span class="qn">Problem 9</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The cost of producing \(x\) units of a product is \(C(x) = 300 + 50x - x^2\) dollars, for \(0 \le x \le 25\). (a) Find the average rate of change of cost as production goes from 10 to 20 units. (b) Use the definition of the derivative to find the marginal cost when 10 units are produced.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Evaluate the cost at both production levels. \[C(20) = 300 + 1000 - 400 = 900, \qquad C(10) = 300 + 500 - 100 = 700.\]</li>
+<li>Divide the change in cost by the change in units. \[\frac{C(20) - C(10)}{20 - 10} = \frac{900 - 700}{10} = 20 \text{ dollars per unit}.\]</li>
+<li>(b) The marginal cost at 10 units is \(C'(10)\). Write the definition at \(a = 10\). \[C'(10) = \lim_{h \to 0} \frac{C(10 + h) - C(10)}{h}.\]</li>
+<li>Expand \(C(10 + h)\). \[\begin{aligned} C(10 + h) &= 300 + 50(10 + h) - (10 + h)^2 \\ &= 300 + 500 + 50h - (100 + 20h + h^2) \\ &= 700 + 30h - h^2. \end{aligned}\]</li>
+<li>Subtract \(C(10) = 700\) and divide by \(h\). \[\frac{700 + 30h - h^2 - 700}{h} = \frac{h(30 - h)}{h} = 30 - h.\]</li>
+<li>Let \(h \to 0\). \[C'(10) = \lim_{h \to 0} (30 - h) = 30.\]</li>
+</ol><p class="final">Answer: (a) 20 dollars per unit. (b) The marginal cost at 10 units is 30 dollars per unit, so the 11th unit costs about 30 dollars.</p></div></details></div>
+
+<div class="q" id="m4-q10"><div class="qh"><span class="qn">Problem 10</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The graph of \(f\) is shown. It has a peak at \(x = -1\), a valley at \(x = 3\), and it is falling most steeply at \(x = 1\). Sketch the graph of \(f'\) and describe it in words.
+<div class="plot" data-f="x**3/3-x**2-3*x+2" data-x="-3,5" data-y="-9,7" data-cap="Graph of f"></div></div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Horizontal tangents at the peak and the valley, so \(f'(-1) = 0\) and \(f'(3) = 0\). The graph of \(f'\) crosses the \(x\)-axis at \(-1\) and \(3\).</li>
+<li>On \((-\infty, -1)\), \(f\) rises, so \(f' \gt 0\). The slopes flatten out as \(f\) reaches its peak, so \(f'\) is decreasing down to 0.</li>
+<li>On \((-1, 3)\), \(f\) falls, so \(f' \lt 0\). The fall is steepest at \(x = 1\), so \(f'\) is lowest at \(x = 1\).</li>
+<li>On \((3, \infty)\), \(f\) rises and gets steeper, so \(f' \gt 0\) and increasing.</li>
+<li>So \(f'\) is a U shape crossing the axis at \(-1\) and \(3\) with its bottom at \(x = 1\). (This \(f\) is \(\tfrac{x^3}{3} - x^2 - 3x + 2\), so \(f'(x) = x^2 - 2x - 3\) and the bottom is at height \(-4\). From the picture alone you only know the bottom is below the axis.)</li>
+</ol>
+<div class="plot" data-f="x**3/3-x**2-3*x+2;;x**2-2*x-3" data-x="-3,5" data-y="-9,7" data-pts="-1,3.66667,peak of f|3,-7,valley of f|-1,0,f' = 0|3,0,f' = 0|1,-4,lowest point of f'" data-cap="Blue: f. Green: f'."></div>
+<p class="final">Answer: \(f'\) is positive on \((-\infty, -1)\) and \((3, \infty)\), zero at \(x = -1\) and \(x = 3\), negative on \((-1, 3)\), with its lowest point at \(x = 1\).</p></div></details></div>
+</section>
+<section id="L3"><div class="lvl"><h2>Level 3: Harder</h2><span>Several ideas at once.</span></div><div class="q" id="m4-q11"><div class="qh"><span class="qn">Problem 11</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = x^3 - 2x\). (a) Use the definition of the derivative to find \(f'(x)\). (b) Find an equation of the tangent line at \(x = 1\). (c) Find every \(x\) where the tangent line is horizontal.</div>
+<details class="hint"><summary>Hint</summary><div>Expand \((x + h)^3 = x^3 + 3x^2h + 3xh^2 + h^3\). A horizontal tangent line means slope 0.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Write \(f(x + h)\) and expand. \[\begin{aligned} f(x + h) &= (x + h)^3 - 2(x + h) \\ &= x^3 + 3x^2h + 3xh^2 + h^3 - 2x - 2h. \end{aligned}\]</li>
+<li>Subtract \(f(x) = x^3 - 2x\). \[f(x + h) - f(x) = 3x^2h + 3xh^2 + h^3 - 2h.\]</li>
+<li>Factor out \(h\) and cancel. \[\frac{3x^2h + 3xh^2 + h^3 - 2h}{h} = \frac{h(3x^2 + 3xh + h^2 - 2)}{h} = 3x^2 + 3xh + h^2 - 2.\]</li>
+<li>Let \(h \to 0\). \[f'(x) = \lim_{h \to 0} (3x^2 + 3xh + h^2 - 2) = 3x^2 - 2.\]</li>
+<li>(b) Point and slope at \(x = 1\). \[f(1) = 1 - 2 = -1, \qquad f'(1) = 3 - 2 = 1.\]</li>
+<li>Point-slope form. \[\begin{aligned} y - (-1) &= 1(x - 1) \\ y &= x - 2. \end{aligned}\]</li>
+<li>(c) Set the slope equal to 0 and solve. \[\begin{aligned} 3x^2 - 2 &= 0 \\ x^2 &= \tfrac{2}{3} \\ x &= \pm\sqrt{\tfrac{2}{3}} = \pm\frac{\sqrt{2}}{\sqrt{3}} \cdot \frac{\sqrt{3}}{\sqrt{3}} = \pm\frac{\sqrt{6}}{3}. \end{aligned}\]</li>
+</ol><p class="final">Answer: (a) \(f'(x) = 3x^2 - 2\). (b) \(y = x - 2\). (c) \(x = \pm\dfrac{\sqrt{6}}{3}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Expanding \((x + h)^3\) as \(x^3 + h^3\), which loses the \(3x^2h\) term and gives the wrong derivative. In (c), giving only the positive root.</p></div></details></div>
+
+<div class="q" id="m4-q12"><div class="qh"><span class="qn">Problem 12</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Use the definition of the derivative to find \(f'(x)\) for \(f(x) = \dfrac{1}{\sqrt{x}}\), \(x \gt 0\). Then find \(f'(4)\).</div>
+<details class="hint"><summary>Hint</summary><div>First combine the two fractions on top into one fraction. Then the top is \(\sqrt{x} - \sqrt{x + h}\): multiply by its conjugate.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Set up the difference quotient. \[\frac{f(x + h) - f(x)}{h} = \frac{\dfrac{1}{\sqrt{x + h}} - \dfrac{1}{\sqrt{x}}}{h}.\]</li>
+<li>Combine the two fractions on top over the common denominator \(\sqrt{x}\sqrt{x + h}\). \[\frac{1}{\sqrt{x + h}} - \frac{1}{\sqrt{x}} = \frac{\sqrt{x} - \sqrt{x + h}}{\sqrt{x}\sqrt{x + h}}.\]</li>
+<li>So the difference quotient is \[\frac{\sqrt{x} - \sqrt{x + h}}{h\sqrt{x}\sqrt{x + h}}.\]</li>
+<li>Multiply top and bottom by the conjugate \(\sqrt{x} + \sqrt{x + h}\). The top becomes \(x - (x + h) = -h\). \[\begin{aligned} \frac{\sqrt{x} - \sqrt{x + h}}{h\sqrt{x}\sqrt{x + h}} \cdot \frac{\sqrt{x} + \sqrt{x + h}}{\sqrt{x} + \sqrt{x + h}} &= \frac{x - (x + h)}{h\sqrt{x}\sqrt{x + h}\left(\sqrt{x} + \sqrt{x + h}\right)} \\ &= \frac{-h}{h\sqrt{x}\sqrt{x + h}\left(\sqrt{x} + \sqrt{x + h}\right)} \\ &= \frac{-1}{\sqrt{x}\sqrt{x + h}\left(\sqrt{x} + \sqrt{x + h}\right)}. \end{aligned}\]</li>
+<li>Let \(h \to 0\). Each \(\sqrt{x + h}\) becomes \(\sqrt{x}\). \[f'(x) = \frac{-1}{\sqrt{x}\sqrt{x}\left(\sqrt{x} + \sqrt{x}\right)} = \frac{-1}{x \cdot 2\sqrt{x}} = -\frac{1}{2x\sqrt{x}}.\]</li>
+<li>Evaluate at \(x = 4\). \[f'(4) = -\frac{1}{2 \cdot 4 \cdot \sqrt{4}} = -\frac{1}{2 \cdot 4 \cdot 2} = -\frac{1}{16}.\]</li>
+</ol><p class="final">Answer: \(f'(x) = -\dfrac{1}{2x\sqrt{x}}\) (the same as \(-\tfrac{1}{2}x^{-3/2}\)), and \(f'(4) = -\dfrac{1}{16}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Multiplying by the conjugate before combining the fractions, which makes a mess that does not cancel. Also losing the minus sign when the top becomes \(x - (x + h)\).</p></div></details></div>
+
+<div class="q" id="m4-q13"><div class="qh"><span class="qn">Problem 13</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Each limit below is the derivative of some function at some point. Name the function and the point, then find the value of the limit. (a) \(\displaystyle\lim_{h \to 0} \frac{\sqrt{16 + h} - 4}{h}\) (b) \(\displaystyle\lim_{x \to 2} \frac{\frac{1}{x} - \frac{1}{2}}{x - 2}\)</div>
+<details class="hint"><summary>Hint</summary><div>Match (a) with \(\dfrac{f(a + h) - f(a)}{h}\) and (b) with \(\dfrac{f(x) - f(a)}{x - a}\). Notice that \(4 = \sqrt{16}\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Compare with \(\dfrac{f(a + h) - f(a)}{h}\). With \(f(x) = \sqrt{x}\) and \(a = 16\), \(f(16 + h) = \sqrt{16 + h}\) and \(f(16) = 4\). So the limit is \(f'(16)\) for \(f(x) = \sqrt{x}\).</li>
+<li>Compute it directly with the conjugate \(\sqrt{16 + h} + 4\). \[\begin{aligned} \frac{\sqrt{16 + h} - 4}{h} \cdot \frac{\sqrt{16 + h} + 4}{\sqrt{16 + h} + 4} &= \frac{(16 + h) - 16}{h\left(\sqrt{16 + h} + 4\right)} \\ &= \frac{1}{\sqrt{16 + h} + 4}. \end{aligned}\]</li>
+<li>Let \(h \to 0\). \[\lim_{h \to 0} \frac{1}{\sqrt{16 + h} + 4} = \frac{1}{4 + 4} = \frac{1}{8}.\] This agrees with \(f'(x) = \dfrac{1}{2\sqrt{x}}\): \(f'(16) = \dfrac{1}{2 \cdot 4} = \dfrac{1}{8}\).</li>
+<li>(b) Compare with \(\dfrac{f(x) - f(a)}{x - a}\) as \(x \to a\). With \(f(x) = \dfrac{1}{x}\) and \(a = 2\), \(f(2) = \tfrac{1}{2}\). So the limit is \(f'(2)\) for \(f(x) = \dfrac{1}{x}\).</li>
+<li>Compute it directly. Combine the top: \[\frac{1}{x} - \frac{1}{2} = \frac{2 - x}{2x}.\]</li>
+<li>Divide by \(x - 2\). Since \(2 - x = -(x - 2)\), the factor cancels. \[\frac{2 - x}{2x(x - 2)} = \frac{-(x - 2)}{2x(x - 2)} = -\frac{1}{2x}.\]</li>
+<li>Let \(x \to 2\). \[\lim_{x \to 2} \left(-\frac{1}{2x}\right) = -\frac{1}{4}.\] This agrees with \(f'(x) = -\dfrac{1}{x^2}\): \(f'(2) = -\dfrac{1}{4}\).</li>
+</ol><p class="final">Answer: (a) \(f(x) = \sqrt{x}\) at \(a = 16\); the limit is \(\tfrac{1}{8}\). (b) \(f(x) = \tfrac{1}{x}\) at \(a = 2\); the limit is \(-\tfrac{1}{4}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Plugging in \(h = 0\) and answering \(\tfrac{0}{0}\) or "does not exist." In (b), cancelling \(2 - x\) against \(x - 2\) without the minus sign, which gives \(+\tfrac{1}{4}\).</p></div></details></div>
+
+<div class="q" id="m4-q14"><div class="qh"><span class="qn">Problem 14</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A ball is thrown straight up. Its height after \(t\) seconds is \(s(t) = 64t - 16t^2\) feet. (a) Find the average velocity between \(t = 1\) and \(t = 2\). (b) Use the definition of the derivative to find the velocity at \(t = 1\). (c) Use the definition to find the velocity \(v(t)\) at any time \(t\), and find the maximum height of the ball.</div>
+<details class="hint"><summary>Hint</summary><div>For (c), the ball is highest at the instant its velocity is 0 (it stops going up and starts coming down).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Heights at both times. \[s(2) = 128 - 64 = 64, \qquad s(1) = 64 - 16 = 48.\]</li>
+<li>Average velocity. \[\frac{s(2) - s(1)}{2 - 1} = \frac{64 - 48}{1} = 16 \text{ ft/s}.\]</li>
+<li>(b) Expand \(s(1 + h)\). \[\begin{aligned} s(1 + h) &= 64(1 + h) - 16(1 + h)^2 \\ &= 64 + 64h - 16(1 + 2h + h^2) \\ &= 64 + 64h - 16 - 32h - 16h^2 \\ &= 48 + 32h - 16h^2. \end{aligned}\]</li>
+<li>Subtract \(s(1) = 48\), divide by \(h\), and let \(h \to 0\). \[v(1) = \lim_{h \to 0} \frac{32h - 16h^2}{h} = \lim_{h \to 0} (32 - 16h) = 32 \text{ ft/s}.\]</li>
+<li>(c) Expand \(s(t + h)\). \[\begin{aligned} s(t + h) &= 64t + 64h - 16(t^2 + 2th + h^2) \\ &= 64t + 64h - 16t^2 - 32th - 16h^2. \end{aligned}\]</li>
+<li>Subtract \(s(t) = 64t - 16t^2\). \[s(t + h) - s(t) = 64h - 32th - 16h^2 = h(64 - 32t - 16h).\]</li>
+<li>Divide by \(h\) and let \(h \to 0\). \[v(t) = \lim_{h \to 0} (64 - 32t - 16h) = 64 - 32t.\]</li>
+<li>The ball is highest when \(v(t) = 0\). \[64 - 32t = 0 \quad\Longrightarrow\quad t = 2.\] Before \(t = 2\), \(v \gt 0\) (going up); after, \(v \lt 0\) (coming down).</li>
+<li>Height at \(t = 2\). \[s(2) = 64 \text{ ft}.\]</li>
+</ol><p class="final">Answer: (a) 16 ft/s. (b) 32 ft/s. (c) \(v(t) = 64 - 32t\) ft/s; the maximum height is 64 feet, at \(t = 2\) seconds.</p>
+<p class="wrong"><b>Where students lose points:</b> Answering (b) with the average velocity from (a). The average over \([1, 2]\) is 16, but the velocity at the instant \(t = 1\) is 32. Also forgetting units.</p></div></details></div>
+</section>
+<section id="L4"><div class="lvl"><h2>Level 4: Exam level</h2><span>Same style as the professor's exam questions.</span></div><div class="q" id="m4-q15"><div class="qh"><span class="qn">Problem 15</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = \begin{cases} x^2 - 1 & \text{if } x \le 2 \\ 3x - 3 & \text{if } x \gt 2. \end{cases}\)<br>(a) (4 points) Is \(f\) continuous at \(x = 2\)? Explain using the definition of continuity.<br>(b) (6 points) Is \(f\) differentiable at \(x = 2\)? Explain using the definition of the derivative. (Do not use the power rule.)</div>
+<details class="hint"><summary>Hint</summary><div>For (b), compute \(\dfrac{f(2 + h) - f(2)}{h}\) twice: once with \(h \lt 0\) (top formula) and once with \(h \gt 0\) (bottom formula). In both, \(f(2)\) is the value from the top formula.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) The value at 2 comes from the top piece, since it includes \(x = 2\). \[f(2) = 2^2 - 1 = 3.\]</li>
+<li>Left-hand limit (top piece) and right-hand limit (bottom piece). \[\lim_{x \to 2^-} (x^2 - 1) = 4 - 1 = 3, \qquad \lim_{x \to 2^+} (3x - 3) = 6 - 3 = 3.\]</li>
+<li>The one-sided limits agree, so \(\displaystyle\lim_{x \to 2} f(x) = 3\), and this equals \(f(2) = 3\). By the definition of continuity, \(f\) is continuous at 2.</li>
+<li>(b) Left-hand limit of the difference quotient. For \(h \lt 0\), \(2 + h \lt 2\), so \(f(2 + h) = (2 + h)^2 - 1\). \[\begin{aligned} \lim_{h \to 0^-} \frac{f(2 + h) - f(2)}{h} &= \lim_{h \to 0^-} \frac{(2 + h)^2 - 1 - 3}{h} \\ &= \lim_{h \to 0^-} \frac{4 + 4h + h^2 - 4}{h} \\ &= \lim_{h \to 0^-} \frac{h(4 + h)}{h} \\ &= \lim_{h \to 0^-} (4 + h) = 4. \end{aligned}\]</li>
+<li>Right-hand limit. For \(h \gt 0\), \(2 + h \gt 2\), so \(f(2 + h) = 3(2 + h) - 3\). \[\begin{aligned} \lim_{h \to 0^+} \frac{f(2 + h) - f(2)}{h} &= \lim_{h \to 0^+} \frac{3(2 + h) - 3 - 3}{h} \\ &= \lim_{h \to 0^+} \frac{6 + 3h - 6}{h} \\ &= \lim_{h \to 0^+} \frac{3h}{h} = 3. \end{aligned}\]</li>
+<li>The one-sided limits are 4 and 3. They are different, so \(\displaystyle\lim_{h \to 0} \frac{f(2 + h) - f(2)}{h}\) does not exist. Therefore \(f'(2)\) does not exist. On the graph, \(f\) has a corner at \((2, 3)\).</li>
+</ol>
+<div class="plot" data-f="(x&lt;=2)*(x**2-1)+(x&gt;2)*(3*x-3)" data-x="-1,4" data-y="-2,9" data-pts="2,3,corner (2, 3)" data-cap="Graph of f: unbroken at x = 2, but the slope jumps from 4 to 3."></div>
+<p class="final">Answer: (a) Yes, \(f\) is continuous at 2, because \(\lim_{x \to 2^-} f(x) = \lim_{x \to 2^+} f(x) = 3 = f(2)\). (b) No, \(f\) is not differentiable at 2, because the left-hand limit of the difference quotient is 4 and the right-hand limit is 3.</p>
+<p class="wrong"><b>Where students lose points:</b> Using derivative rules (\(2x\) and \(3\)) instead of the limit definition, which the question forbids. Using \(f(2) = 3(2) - 3\) from the wrong piece happens to give 3 here, but on a jump it would give a wrong answer, so always say which piece gives \(f(2)\).</p></div></details></div>
+
+<div class="q" id="m4-q16"><div class="qh"><span class="qn">Problem 16</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The function \(f(x)\) has continuous first and second derivatives, and \(f(0) = 1\). The graph of \(f'(x)\) is sketched below. It crosses the \(x\)-axis at \(x = -1\), touches the \(x\)-axis at \(x = 2\) without crossing, has a high point at \(x = 0\), and has a low point at \(x = 2\). (a) Give the intervals where \(f\) is increasing, decreasing, concave up, and concave down. (b) Find the \(x\)-values of all relative extrema and inflection points, and classify each extremum. (c) Draw a reasonable sketch of \(f\) and label these points.
+<div class="plot" data-f="x**3-3*x**2+4" data-x="-2.5,3.5" data-y="-5,12" data-pts="-1,0,x = -1|2,0,x = 2|0,4,high point x = 0" data-cap="Graph of f' (not f)"></div></div>
+<details class="hint"><summary>Hint</summary><div>Make two rows under the axis: the sign of \(f'\) (gives increasing and decreasing) and whether \(f'\) is going uphill or downhill (gives concave up and down). Look closely at \(x = 2\) and check the sign of \(f'\) on each side of it.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Sign of \(f'\). The graph of \(f'\) is below the axis on \((-\infty, -1)\) and above the axis on \((-1, 2)\) and on \((2, \infty)\). At \(x = 2\) it only touches 0.</li>
+<li>So \(f\) is decreasing on \((-\infty, -1)\) and increasing on \((-1, 2)\) and \((2, \infty)\). Since \(f\) is continuous, it is increasing on all of \((-1, \infty)\).</li>
+<li>Uphill or downhill. \(f'\) goes uphill on \((-\infty, 0)\), downhill on \((0, 2)\), and uphill on \((2, \infty)\). So \(f\) is concave up on \((-\infty, 0)\), concave down on \((0, 2)\), and concave up on \((2, \infty)\).</li>
+<li>Extrema. At \(x = -1\), \(f'\) changes from negative to positive, so \(f\) has a relative minimum there. Since \(f\) decreases before \(-1\) and increases forever after, it is also the absolute minimum.</li>
+<li>At \(x = 2\), \(f'(2) = 0\), so the tangent line of \(f\) is horizontal. But \(f'\) is positive on both sides, so \(f\) keeps increasing through \(x = 2\). By the first derivative test there is no relative extremum at \(x = 2\).</li>
+<li>Inflection points. The concavity changes at \(x = 0\) (up to down) and at \(x = 2\) (down to up). Both are inflection points. The one at \(x = 0\) is the given point \((0, 1)\). The one at \(x = 2\) is a flat inflection point: the tangent is horizontal there.</li>
+<li>Sketch. Plot \((0, 1)\). Come down from the upper left, curving like a cup, to the minimum at \(x = -1\). Rise through \((0, 1)\), which is where \(f\) is climbing fastest, and switch to curving like a cap. Flatten out to a horizontal tangent at \(x = 2\) while still rising, switch back to curving like a cup there, and keep rising.</li>
+</ol>
+<div class="plot" data-f="x**3-3*x**2+4;;x**4/4-x**3+4*x+1" data-x="-2.5,3.5" data-y="-5,12" data-pts="-1,-1.75,min at x = -1|0,1,inflection (0, 1)|2,5,flat inflection at x = 2" data-cap="Blue: the given f'. Green: one correct sketch of f. Only (0, 1) is known exactly."></div>
+<p class="final">Answer: (a) \(f\) is decreasing on \((-\infty, -1)\), increasing on \((-1, \infty)\), concave up on \((-\infty, 0)\) and \((2, \infty)\), concave down on \((0, 2)\). (b) Relative (and absolute) minimum at \(x = -1\); no extremum at \(x = 2\) even though \(f'(2) = 0\); inflection points at \(x = 0\), which is \((0, 1)\), and at \(x = 2\). (c) See the sketch.</p>
+<p class="wrong"><b>Where students lose points:</b> Calling \(x = 2\) a maximum or minimum because \(f'(2) = 0\), when \(f'\) does not change sign there. Putting the inflection points at the zeros of \(f'\) instead of at the high and low points of \(f'\).</p></div></details></div>
+
+<div class="q" id="m4-q17"><div class="qh"><span class="qn">Problem 17</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The graph of \(f\) on \([-4, 4]\) is shown. It is a straight segment of slope 1 up to the point \((-1, 2)\), then a straight segment of slope \(-2\) from \((-1, 2)\) to \((1, -2)\), then for \(x \ge 1\) it is the parabola \(y = (x - 2)^2 - 3\), whose lowest point is \((2, -3)\). (a) Sketch the graph of \(f'\). (b) At which \(x\)-values in \((-4, 4)\) does \(f'\) fail to exist? Explain. (c) Is \(f\) differentiable at \(x = 1\)? Explain.
+<div class="plot" data-f="(x&lt;-1)*(x+3)+(x&gt;=-1)*(x&lt;1)*(-2*x)+(x&gt;=1)*((x-2)**2-3)" data-x="-4,4" data-y="-4,4" data-pts="-1,2,(-1, 2)|1,-2,(1, -2)|2,-3,(2, -3)" data-cap="Graph of f"></div></div>
+<details class="hint"><summary>Hint</summary><div>A straight piece of slope \(m\) becomes a flat piece of \(f'\) at height \(m\). At each joint, compare the slope coming in from the left with the slope going out to the right.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>On \((-4, -1)\), \(f\) is a line of slope 1, so \(f'(x) = 1\) there: a horizontal segment at height 1.</li>
+<li>On \((-1, 1)\), \(f\) is a line of slope \(-2\), so \(f'(x) = -2\) there: a horizontal segment at height \(-2\).</li>
+<li>For \(x \gt 1\), \(f(x) = (x - 2)^2 - 3 = x^2 - 4x + 1\). Its slope is \(f'(x) = 2x - 4\) (you can confirm with the definition: \(\dfrac{(x + h)^2 - 4(x + h) + 1 - (x^2 - 4x + 1)}{h} = 2x + h - 4 \to 2x - 4\)). This is a line through \((2, 0)\), under the valley of \(f\), and it equals \(2(1) - 4 = -2\) at \(x = 1\).</li>
+<li>(b) At \(x = -1\) the slope from the left is 1 and the slope from the right is \(-2\). They are different, so the graph has a corner and \(f'(-1)\) does not exist. On the graph of \(f'\), draw open circles at \((-1, 1)\) and \((-1, -2)\).</li>
+<li>(c) At \(x = 1\) the slope from the left is \(-2\) (the segment) and the slope from the right is \(2(1) - 4 = -2\) (the parabola). Written with the definition: for \(h \lt 0\), \(\dfrac{f(1 + h) - f(1)}{h} = \dfrac{-2(1 + h) + 2}{h} = -2\); for \(h \gt 0\), \(\dfrac{(h - 1)^2 - 3 + 2}{h} = \dfrac{h^2 - 2h}{h} = h - 2 \to -2\). The one-sided limits agree, so \(f'(1) = -2\) exists. The pieces join smoothly with no corner.</li>
+<li>Summary of the sketch of \(f'\): height 1 on \((-4, -1)\), a jump (with a gap at \(x = -1\)) down to height \(-2\) on \((-1, 1]\), then the rising line \(2x - 4\) from \((1, -2)\) through \((2, 0)\) to \((4, 4)\).</li>
+</ol>
+<div class="plot" data-f="(x&lt;-1)*(x+3)+(x&gt;=-1)*(x&lt;1)*(-2*x)+(x&gt;=1)*((x-2)**2-3);;((x&lt;-1)*1+(x&gt;-1)*(x&lt;1)*(-2)+(x&gt;=1)*(2*x-4))*(Math.log(Math.abs(x+1)-0.03)*0+1)" data-x="-4,4" data-y="-4,4" data-pts="1,-2,f'(1) = -2|2,0,f'(2) = 0" data-v="-1" data-cap="Blue: f. Green: f'. The dashed line marks x = -1, where f' does not exist."></div>
+<p class="final">Answer: (a) \(f' = 1\) on \((-4, -1)\), \(f' = -2\) on \((-1, 1]\), \(f'(x) = 2x - 4\) on \([1, 4)\). (b) Only at \(x = -1\), where \(f\) has a corner (slopes 1 and \(-2\)). (c) Yes, \(f'(1) = -2\), because the slopes from both sides are \(-2\).</p>
+<p class="wrong"><b>Where students lose points:</b> Marking \(x = 1\) as a point where \(f'\) does not exist just because the formula changes there. A change of formula only matters if the slopes from the two sides differ. Also drawing \(f'\) with the shape of \(f\) instead of its slopes.</p></div></details></div>
+
+<div class="q" id="m4-q18"><div class="qh"><span class="qn">Problem 18</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = \dfrac{x}{x + 1}\). (a) Use the definition of the derivative to find \(f'(x)\). (b) Find an equation of the tangent line to the graph at the point where \(x = 1\). (c) Find all points on the graph where the tangent line has slope 1.</div>
+<details class="hint"><summary>Hint</summary><div>Combine \(\dfrac{x + h}{x + h + 1} - \dfrac{x}{x + 1}\) over the denominator \((x + h + 1)(x + 1)\). Most of the top cancels.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Set up the difference quotient. \[\frac{f(x + h) - f(x)}{h} = \frac{\dfrac{x + h}{x + h + 1} - \dfrac{x}{x + 1}}{h}.\]</li>
+<li>Combine the top over the common denominator \((x + h + 1)(x + 1)\). \[\frac{x + h}{x + h + 1} - \frac{x}{x + 1} = \frac{(x + h)(x + 1) - x(x + h + 1)}{(x + h + 1)(x + 1)}.\]</li>
+<li>Expand the numerator carefully. \[\begin{aligned} (x + h)(x + 1) &= x^2 + x + hx + h, \\ x(x + h + 1) &= x^2 + xh + x, \\ \text{difference} &= x^2 + x + hx + h - x^2 - xh - x = h. \end{aligned}\]</li>
+<li>So the difference quotient is \[\frac{h}{(x + h + 1)(x + 1)} \cdot \frac{1}{h} = \frac{1}{(x + h + 1)(x + 1)}.\]</li>
+<li>Let \(h \to 0\). \[f'(x) = \frac{1}{(x + 1)(x + 1)} = \frac{1}{(x + 1)^2}.\]</li>
+<li>(b) Point and slope at \(x = 1\). \[f(1) = \frac{1}{2}, \qquad f'(1) = \frac{1}{2^2} = \frac{1}{4}.\]</li>
+<li>Point-slope form. \[\begin{aligned} y - \tfrac{1}{2} &= \tfrac{1}{4}(x - 1) \\ y &= \tfrac{1}{4}x - \tfrac{1}{4} + \tfrac{1}{2} = \tfrac{1}{4}x + \tfrac{1}{4}. \end{aligned}\]</li>
+<li>(c) Set \(f'(x) = 1\) and solve. \[\begin{aligned} \frac{1}{(x + 1)^2} &= 1 \\ (x + 1)^2 &= 1 \\ x + 1 &= \pm 1 \\ x &= 0 \text{ or } x = -2. \end{aligned}\]</li>
+<li>Find the \(y\)-coordinates, since the question asks for points. \[f(0) = \frac{0}{1} = 0, \qquad f(-2) = \frac{-2}{-1} = 2.\]</li>
+</ol><p class="final">Answer: (a) \(f'(x) = \dfrac{1}{(x + 1)^2}\). (b) \(y = \tfrac{1}{4}x + \tfrac{1}{4}\). (c) The points \((0, 0)\) and \((-2, 2)\).</p>
+<p class="wrong"><b>Where students lose points:</b> Sign errors when subtracting \(x(x + h + 1)\): the whole product must be subtracted. In (c), giving only \(x\)-values when the question asks for points, or dropping the \(-1\) root of \((x + 1)^2 = 1\).</p></div></details></div>
+</section>
+<section id="L5"><div class="lvl"><h2>Level 5: More variations</h2><span>Every other way this section can be asked.</span></div><div class="q" id="m4-q19"><div class="qh"><span class="qn">Problem 19</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The graph of \(f'\) is shown: \(f'(x) = 2\) for \(x \lt 1\), \(f'(x) = -1\) for \(x \gt 1\), and \(f'(1)\) does not exist. The function \(f\) is continuous and \(f(0) = 1\). Sketch the graph of \(f\), find \(f(1)\) and \(f(3)\), and describe what happens at \(x = 1\).
+<div class="plot" data-f="((x&lt;1)*2+(x&gt;1)*(-1))*(Math.log(Math.abs(x-1)-0.03)*0+1)" data-x="-2,4" data-y="-3,3" data-v="1" data-cap="Graph of f' (not f). It is undefined at x = 1."></div></div>
+<details class="hint"><summary>Hint</summary><div>A constant derivative means the graph of \(f\) is a straight line with that slope. Start at \((0, 1)\) and walk with slope 2 until \(x = 1\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>For \(x \lt 1\), \(f'(x) = 2\), so \(f\) is a line of slope 2 there. It passes through \((0, 1)\), so on this piece \(f(x) = 1 + 2x\).</li>
+<li>\(f\) is continuous at 1, so \(f(1)\) is the value the left piece reaches. \[f(1) = 1 + 2(1) = 3.\]</li>
+<li>For \(x \gt 1\), \(f'(x) = -1\), so \(f\) is a line of slope \(-1\) starting from \((1, 3)\). Using point-slope form, \(f(x) = 3 - (x - 1) = 4 - x\).</li>
+<li>Evaluate at 3. \[f(3) = 4 - 3 = 1.\]</li>
+<li>At \(x = 1\), \(f\) rises with slope 2 and then falls with slope \(-1\). The graph is a tent with a sharp peak at \((1, 3)\). That corner is why \(f'(1)\) does not exist, and it is a local maximum because \(f\) goes from increasing to decreasing.</li>
+</ol>
+<div class="plot" data-f="(x&lt;1)*(1+2*x)+(x&gt;=1)*(4-x)" data-x="-2,4" data-y="-3,4" data-pts="0,1,(0, 1) given|1,3,peak (1, 3)|3,1,(3, 1)" data-cap="Graph of f"></div>
+<p class="final">Answer: \(f(1) = 3\) and \(f(3) = 1\). The graph of \(f\) is the line \(y = 1 + 2x\) for \(x \le 1\) and the line \(y = 4 - x\) for \(x \ge 1\): a tent with a corner (local maximum) at \((1, 3)\).</p>
+<p class="wrong"><b>Where students lose points:</b> Drawing \(f\) with a jump at \(x = 1\). The problem says \(f\) is continuous, so the two pieces must meet. Also drawing \(f\) as two flat lines, copying the shape of \(f'\).</p></div></details></div>
+
+<div class="q" id="m4-q20"><div class="qh"><span class="qn">Problem 20</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Decide whether each statement is true or false. Give a reason or a counterexample. (a) If \(f(a) \gt 0\), then \(f'(a) \gt 0\). (b) If \(f\) is differentiable at \(x = a\), then \(f\) is continuous at \(x = a\). (c) If \(f'(a)\) does not exist, then \(f\) is discontinuous at \(x = a\). (d) If \(f\) has a horizontal tangent line at \(x = a\), then the graph of \(f'\) touches or crosses the \(x\)-axis at \(x = a\). (e) If \(g(x) = f(x) + 7\), then \(g'(x) = f'(x) + 7\).</div>
+<details class="hint"><summary>Hint</summary><div>Remember the theorem: differentiable implies continuous, but not the other way. For (a) and (e), think about the difference between the height of a graph and its slope.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) False. The height of \(f\) does not control its slope. Counterexample: \(f(x) = 3 - x\) has \(f(0) = 3 \gt 0\) but \(f'(0) = -1 \lt 0\).</li>
+<li>(b) True. This is the theorem from Section 3.4: if \(f'(a)\) exists, then \(\lim_{h \to 0}[f(a + h) - f(a)] = f'(a) \cdot 0 = 0\), so \(\lim_{x \to a} f(x) = f(a)\).</li>
+<li>(c) False. Counterexample: \(f(x) = |x|\) is continuous at 0, but \(f'(0)\) does not exist because the one-sided slopes are \(-1\) and \(1\).</li>
+<li>(d) True. A horizontal tangent line has slope 0, so \(f'(a) = 0\), which means the graph of \(f'\) is on the \(x\)-axis at \(x = a\).</li>
+<li>(e) False. Adding 7 shifts the graph up and does not change any slope. The difference quotients of \(g\) and \(f\) are equal, because the 7 cancels: \(\dfrac{[f(x + h) + 7] - [f(x) + 7]}{h} = \dfrac{f(x + h) - f(x)}{h}\). So \(g'(x) = f'(x)\).</li>
+</ol><p class="final">Answer: (a) False. (b) True. (c) False. (d) True. (e) False; \(g'(x) = f'(x)\).</p>
+<p class="wrong"><b>Where students lose points:</b> Answering (c) "true" by reversing the theorem. Giving "false" with no counterexample, which usually earns only part of the credit.</p></div></details></div>
+
+<div class="q" id="m4-q21"><div class="qh"><span class="qn">Problem 21</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The graphs of a function \(f\) and its derivative \(f'\) are drawn on the same axes below. One is the blue curve and one is the green curve. Decide which is \(f\) and which is \(f'\), and explain.
+<div class="plot" data-f="x**2-1;;x**3/3-x" data-x="-2.5,2.5" data-y="-3,4" data-cap="Two curves: blue and green"></div></div>
+<details class="hint"><summary>Hint</summary><div>Find the peaks and valleys of each curve. The derivative must be 0 at the \(x\)-values of the peaks and valleys of the function.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The green curve has a peak at \(x = -1\) and a valley at \(x = 1\), so its slopes are 0 at \(x = -1\) and \(x = 1\).</li>
+<li>The blue curve crosses the \(x\)-axis exactly at \(x = -1\) and \(x = 1\). So blue has the right zeros to be the derivative of green.</li>
+<li>Check the signs. Green rises on \((-\infty, -1)\) and \((1, \infty)\), and blue is above the axis there. Green falls on \((-1, 1)\), and blue is below the axis there. Everything matches.</li>
+<li>Check the other way round. The blue curve has a valley at \(x = 0\), so its derivative would be 0 at \(x = 0\). But green is 0 at \(x = 0\) and also at two other places, and green is positive just left of 0, while blue is falling there. So green cannot be the derivative of blue.</li>
+</ol><p class="final">Answer: The green curve is \(f\) and the blue curve is \(f'\): blue is zero exactly under the peak and valley of green, positive where green rises, and negative where green falls.</p>
+<p class="wrong"><b>Where students lose points:</b> Choosing by which curve looks "bigger" or "more complicated." Give the reason in terms of zeros and signs.</p></div></details></div>
+
+<div class="q" id="m4-q22"><div class="qh"><span class="qn">Problem 22</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = x^{1/3}\), the cube root of \(x\). (a) Is \(f\) continuous at 0? (b) Use the definition of the derivative to show that \(f'(0)\) does not exist, and describe what the graph looks like at the origin.</div>
+<details class="hint"><summary>Hint</summary><div>\(\dfrac{h^{1/3}}{h} = \dfrac{1}{h^{2/3}}\). Decide what this does as \(h \to 0\) from each side.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) \(f(0) = 0\), and \(\lim_{x \to 0} x^{1/3} = 0\) because the cube root is continuous everywhere. So \(f\) is continuous at 0.</li>
+<li>(b) Write the difference quotient at 0. \[\frac{f(0 + h) - f(0)}{h} = \frac{h^{1/3} - 0}{h} = \frac{h^{1/3}}{h^{1}} = \frac{1}{h^{2/3}}.\]</li>
+<li>\(h^{2/3} = \left(h^{1/3}\right)^2\) is positive for every \(h \neq 0\) and goes to 0 as \(h \to 0\). So \(\dfrac{1}{h^{2/3}}\) is positive and grows without bound from both sides. \[\lim_{h \to 0} \frac{1}{h^{2/3}} = \infty.\]</li>
+<li>An infinite limit is not a number, so \(f'(0)\) does not exist.</li>
+<li>Geometrically, the secant slopes get steeper and steeper, so the tangent line at the origin is vertical (the \(y\)-axis).</li>
+</ol>
+<div class="plot" data-f="Math.cbrt(x)" data-x="-3,3" data-y="-2,2" data-pts="0,0,vertical tangent at (0, 0)" data-cap="Graph of f(x) = x^(1/3)"></div>
+<p class="final">Answer: (a) Yes, \(f\) is continuous at 0. (b) The difference quotient is \(\dfrac{1}{h^{2/3}} \to \infty\), so \(f'(0)\) does not exist; the graph has a vertical tangent line at the origin.</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(f'(0) = \infty\) and calling that a derivative. Also concluding \(f\) is discontinuous because \(f'(0)\) fails to exist.</p></div></details></div>
+
+<div class="q" id="m4-q23"><div class="qh"><span class="qn">Problem 23</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the constants \(a\) and \(b\) so that the function \(f(x) = \begin{cases} x^3 & \text{if } x \le 1 \\ ax + b & \text{if } x \gt 1 \end{cases}\) is differentiable at \(x = 1\).</div>
+<details class="hint"><summary>Hint</summary><div>Differentiable at 1 needs two things: continuity at 1 (one equation) and equal one-sided slopes at 1 (a second equation).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>A differentiable function must be continuous, so first match the values at \(x = 1\). \(f(1) = 1^3 = 1\), and the right-hand limit is \(a(1) + b\). \[a + b = 1.\]</li>
+<li>Left-hand limit of the difference quotient, using \(f(1 + h) = (1 + h)^3\) for \(h \lt 0\). \[\begin{aligned} \lim_{h \to 0^-} \frac{(1 + h)^3 - 1}{h} &= \lim_{h \to 0^-} \frac{1 + 3h + 3h^2 + h^3 - 1}{h} \\ &= \lim_{h \to 0^-} (3 + 3h + h^2) = 3. \end{aligned}\]</li>
+<li>Right-hand limit, using \(f(1 + h) = a(1 + h) + b\) for \(h \gt 0\) and \(f(1) = 1 = a + b\). \[\lim_{h \to 0^+} \frac{a(1 + h) + b - (a + b)}{h} = \lim_{h \to 0^+} \frac{ah}{h} = a.\]</li>
+<li>Set the one-sided slopes equal: \(a = 3\).</li>
+<li>Substitute into \(a + b = 1\). \[3 + b = 1 \quad\Longrightarrow\quad b = -2.\]</li>
+<li>Check: the right piece is \(3x - 2\), which equals \(1\) at \(x = 1\) and has slope 3, matching \(x^3\) there.</li>
+</ol><p class="final">Answer: \(a = 3\), \(b = -2\).</p>
+<p class="wrong"><b>Where students lose points:</b> Matching only the slopes and forgetting continuity, which leaves \(b\) undetermined. Matching only the values, which leaves \(a\) undetermined.</p></div></details></div>
+</section><div class="pager"><a href="m3.html">Back: Limits and continuity</a><a href="x2.html">Next: Past Berkeley final exam problems</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script></body></html>

@@ -1,0 +1,505 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Past Berkeley final exam problems | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Past exams</p><h1>Past Berkeley final exam problems</h1><p class="sub">Problems from past Math 16A finals, restated and fully solved, grouped by topic.</p><div class="toc"><a href="#learn">Lesson</a><a href="#L1">Integration</a><a href="#L2">Derivatives and applications</a><a href="#L3">Midterm 1 topics</a><a href="#L4">Hardest</a></div><section id="learn"><h2>What past Berkeley finals ask</h2>
+<div class="big"><div class="rt">The big idea</div><p>Math 16A finals at Berkeley have asked the same kinds of questions for twenty years. If you can do every problem on this page, you have seen almost every question type a 16A final has used. Work through the integration set first, because Professor Gomez said the final will be heavy on Chapter 7 and Section 13.3.</p></div>
+
+<p>This page collects problems from eight past Math 16A final exams found on Berkeley websites and from one tutoring mock final. Each problem is restated in new words with the same math, and the small line under it names the exam it came from. Every solution shows complete work in the style this course expects.</p>
+<p>The exams are the Fall 2004 final (Prof. Lam), the Fall 2005 final (Prof. Sturmfels, solutions only), the Fall 2010 final (Prof. Slaman, version A; version B differs by one problem), three Fall 2017 practice finals (Prof. Paulin), a 2014 practice final (Prof. Coward), and the Student Learning Center mock final. These courses used other textbooks, so their section numbers differ from ours, but the topics match.</p>
+<p>Only problems inside this course's scope are here. Left out: volumes of solids of revolution, differential equations (including the logistic equation), a Fibonacci formula problem, and the true/false items (except two short ones in Problem 8 that test the Fundamental Theorem of Calculus).</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>What I mean by heavy is that probably four questions of the ten, or maybe even five, but probably four I think, are going to be on that material</q><span class="src">Lecture 25, 0:05:56</span></p>
+<p>About four of the ten final questions will be on Chapter 7 and Section 13.3, so the twelve integration problems below deserve the most time.</p></div>
+
+<h2>Which problem types show up most</h2>
+<p>The table counts every question or lettered part in the eight exams that falls in this course's scope (true/false items not counted). The "Exams" column says in how many of the eight exams the type appears at least once. The last column lists the problems on this page that practice it (problems are numbered straight through all four sets).</p>
+<table class="t">
+<tr><th>Problem type</th><th>Sections</th><th>Times asked</th><th>Exams (of 8)</th><th>Practice here</th></tr>
+<tr><td>Compute a derivative (chain, product, quotient, exponential and log rules, second derivatives)</td><td>4.1 to 4.5, 5.3</td><td>23</td><td>8</td><td>13, 14, 15</td></tr>
+<tr><td>Optimization word problem (box, can, fence, numbers)</td><td>6.1, 6.2</td><td>9</td><td>8</td><td>23, 24</td></tr>
+<tr><td>Indefinite integral (power rule, exponentials, substitution)</td><td>7.1, 7.2</td><td>12</td><td>7</td><td>1 to 5</td></tr>
+<tr><td>Definite integral by the Fundamental Theorem (including substitution with new limits)</td><td>7.4</td><td>9</td><td>6</td><td>6, 7, 8</td></tr>
+<tr><td>Area between two curves, or between a curve and the x-axis</td><td>7.5</td><td>9</td><td>6</td><td>12, 33, 34</td></tr>
+<tr><td>Tangent line by implicit differentiation</td><td>6.4</td><td>7</td><td>6</td><td>17, 18, 37</td></tr>
+<tr><td>Relative and absolute extrema, increasing and decreasing, concavity</td><td>5.1 to 5.3, 6.1</td><td>9</td><td>5</td><td>21</td></tr>
+<tr><td>Full curve sketch (intercepts, asymptotes, extrema, inflection points)</td><td>5.4</td><td>7</td><td>5</td><td>16, 38</td></tr>
+<tr><td>Total change from a rate (velocity to position, marginal profit to profit)</td><td>7.1, 7.4</td><td>5</td><td>4</td><td>10, 11, 31, 32</td></tr>
+<tr><td>Elasticity of demand and marginal analysis</td><td>6.3, 3.5</td><td>5</td><td>4</td><td>22, 35</td></tr>
+<tr><td>Derivative from the limit definition</td><td>3.4</td><td>5</td><td>4</td><td>27, 28</td></tr>
+<tr><td>Related rates</td><td>6.5</td><td>6</td><td>3</td><td>19</td></tr>
+<tr><td>Limits and continuity</td><td>3.1, 3.2</td><td>5</td><td>3</td><td>26</td></tr>
+<tr><td>Exponential growth, decay, and continuous compounding</td><td>2.5, 2.6</td><td>4</td><td>3</td><td>29, 30</td></tr>
+<tr><td>Linear cost and revenue, break-even, average versus instantaneous rate</td><td>1.2, 3.4</td><td>4</td><td>3</td><td>25</td></tr>
+<tr><td>Tangent line to y = f(x)</td><td>3.4, 4.2</td><td>4</td><td>2</td><td>14</td></tr>
+<tr><td>Linear approximation</td><td>6.6</td><td>2</td><td>2</td><td>20</td></tr>
+<tr><td>Derivatives of trig functions</td><td>13.2</td><td>4</td><td>1</td><td>13</td></tr>
+<tr><td>Riemann sums (left, right, midpoint)</td><td>7.3</td><td>1</td><td>1</td><td>9</td></tr>
+<tr><td>Consumer surplus</td><td>7.5</td><td>1</td><td>1</td><td>35</td></tr>
+<tr><td>Average value of a function (definition given in the problem)</td><td>uses 7.4</td><td>1</td><td>1</td><td>36</td></tr>
+<tr><td>Integrals of trig functions</td><td>13.3</td><td>0</td><td>0</td><td>none here; use the 13.3 unit</td></tr>
+</table>
+
+<div class="say"><b>What the table tells you.</b> Three things appear on nearly every past final: computing derivatives, an optimization word problem, and integrals (indefinite, definite, and area together make up 30 of the counted items). Implicit tangent lines and curve analysis come next. Integrals of trig functions never appear in these older exams because those courses skipped trig, but Professor Gomez covered Section 13.3 and named it for the final, so practice it in its own unit.</div>
+
+<p>How the sets are organized: the Integration set has 12 problems from Chapter 7, the Derivatives and applications set has 12 from Chapters 4 to 6, the Midterm 1 topics set has 6, and the Hardest set has the 8 toughest problems across everything, each with notes on where students lose points. Every problem has a hint. Try each one on paper before opening the solution.</p>
+</section>
+<section id="L1"><div class="lvl"><h2>Integration</h2><span>Chapter 7 and 13.3.</span></div><div class="q" id="x2-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find each indefinite integral. (a) \(\displaystyle\int \left(x^2 + 4\sqrt{x}\right)dx\) (b) \(\displaystyle\int \frac{e^{3x} + 3^x}{e^x}\,dx\)</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 1, Question 2(a) and 2(b).</p>
+<details class="hint"><summary>Hint</summary><div>Write \(\sqrt{x}\) as \(x^{1/2}\). In (b), divide each term on top by \(e^x\) before integrating, and write \(\tfrac{3^x}{e^x}\) as one exponential \(\left(\tfrac{3}{e}\right)^x\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Rewrite the root as a power so the power rule applies. \[\int \left(x^2 + 4x^{1/2}\right)dx.\]</li>
+<li>Use the power rule \(\int x^n\,dx = \tfrac{x^{n+1}}{n+1} + C\) on each term. \[\begin{aligned} \int x^2\,dx &= \frac{x^3}{3}, \\ \int 4x^{1/2}\,dx &= 4\cdot\frac{x^{3/2}}{3/2} = 4\cdot\frac{2}{3}x^{3/2} = \frac{8}{3}x^{3/2}. \end{aligned}\]</li>
+<li>Add the pieces and one constant. \[\int \left(x^2 + 4\sqrt{x}\right)dx = \frac{x^3}{3} + \frac{8}{3}x^{3/2} + C.\]</li>
+<li>(b) Split the fraction into two terms. \[\frac{e^{3x} + 3^x}{e^x} = \frac{e^{3x}}{e^x} + \frac{3^x}{e^x} = e^{2x} + \left(\frac{3}{e}\right)^x.\] The first term uses \(e^{3x}/e^x = e^{3x - x}\). The second uses \(\tfrac{a^x}{b^x} = \left(\tfrac{a}{b}\right)^x\).</li>
+<li>Integrate \(e^{2x}\). The rule is \(\int e^{kx}\,dx = \tfrac{1}{k}e^{kx} + C\), so \[\int e^{2x}\,dx = \frac{1}{2}e^{2x}.\]</li>
+<li>Integrate \(a^x\) with \(a = \tfrac{3}{e}\). The rule is \(\int a^x\,dx = \tfrac{a^x}{\ln a} + C\). Here \[\ln\frac{3}{e} = \ln 3 - \ln e = \ln 3 - 1,\] so \[\int \left(\frac{3}{e}\right)^x dx = \frac{(3/e)^x}{\ln 3 - 1} = \frac{3^x e^{-x}}{\ln 3 - 1}.\]</li>
+<li>Add the two results. \[\int \frac{e^{3x} + 3^x}{e^x}\,dx = \frac{1}{2}e^{2x} + \frac{3^x e^{-x}}{\ln 3 - 1} + C.\]</li>
+</ol><p class="final">Answer: (a) \(\tfrac{x^3}{3} + \tfrac{8}{3}x^{3/2} + C\). (b) \(\tfrac{1}{2}e^{2x} + \tfrac{3^x e^{-x}}{\ln 3 - 1} + C\).</p></div></details></div>
+
+<div class="q" id="x2-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find each indefinite integral. (a) \(\displaystyle\int \left(x + \frac{1}{x}\right)^2 dx\) (b) \(\displaystyle\int \left[\frac{1}{(2 - 5t)^3} + e^{-4t}\right]dt\)</div>
+<p class="sub">Source: Fall 2004 Lam final, Question 12(a) and 12(b).</p>
+<details class="hint"><summary>Hint</summary><div>There is no rule for integrating a square directly: expand it first. In (b), substitute \(u = 2 - 5t\) for the first term.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Expand the square with \((a + b)^2 = a^2 + 2ab + b^2\). \[\left(x + \frac{1}{x}\right)^2 = x^2 + 2\cdot x\cdot\frac{1}{x} + \frac{1}{x^2} = x^2 + 2 + x^{-2}.\]</li>
+<li>Integrate each term with the power rule. \[\begin{aligned} \int \left(x^2 + 2 + x^{-2}\right)dx &= \frac{x^3}{3} + 2x + \frac{x^{-1}}{-1} + C \\ &= \frac{x^3}{3} + 2x - \frac{1}{x} + C. \end{aligned}\]</li>
+<li>(b) For the first term, let \(u = 2 - 5t\). Then \(du = -5\,dt\), so \(dt = -\tfrac{1}{5}\,du\). \[\int (2 - 5t)^{-3}\,dt = \int u^{-3}\left(-\frac{1}{5}\right)du = -\frac{1}{5}\cdot\frac{u^{-2}}{-2} = \frac{1}{10}u^{-2}.\]</li>
+<li>Put \(t\) back in. \[\frac{1}{10}u^{-2} = \frac{1}{10(2 - 5t)^2}.\]</li>
+<li>For the second term use \(\int e^{kt}\,dt = \tfrac{1}{k}e^{kt}\) with \(k = -4\). \[\int e^{-4t}\,dt = -\frac{1}{4}e^{-4t}.\]</li>
+<li>Add the two pieces and one constant. \[\int \left[\frac{1}{(2 - 5t)^3} + e^{-4t}\right]dt = \frac{1}{10(2 - 5t)^2} - \frac{1}{4}e^{-4t} + C.\]</li>
+<li>Check the first piece by differentiating: \(\tfrac{d}{dt}\left[\tfrac{1}{10}(2 - 5t)^{-2}\right] = \tfrac{1}{10}(-2)(2 - 5t)^{-3}(-5) = (2 - 5t)^{-3}\), which is the integrand.</li>
+</ol><p class="final">Answer: (a) \(\tfrac{x^3}{3} + 2x - \tfrac{1}{x} + C\). (b) \(\tfrac{1}{10(2 - 5t)^2} - \tfrac{1}{4}e^{-4t} + C\).</p></div></details></div>
+
+<div class="q" id="x2-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find each indefinite integral. (a) \(\displaystyle\int x e^{x^2}\,dx\) (b) \(\displaystyle\int \frac{1}{x}\,dx\), keeping in mind that \(\tfrac{1}{x}\) is defined for every \(x \neq 0\), including negative \(x\).</div>
+<p class="sub">Source: Fall 2010 Slaman final, Question 6.</p>
+<details class="hint"><summary>Hint</summary><div>In (a), the \(x\) in front is almost the derivative of the exponent \(x^2\). In (b), the note about negative \(x\) is asking for the absolute value.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Let \(u = x^2\), the exponent. Then \(du = 2x\,dx\), so \(x\,dx = \tfrac{1}{2}\,du\).</li>
+<li>Substitute and integrate. \[\int x e^{x^2}\,dx = \int e^{u}\cdot\frac{1}{2}\,du = \frac{1}{2}e^{u} + C = \frac{1}{2}e^{x^2} + C.\]</li>
+<li>(b) For \(x \gt 0\), \(\tfrac{d}{dx}\ln x = \tfrac{1}{x}\), so \(\ln x\) works there.</li>
+<li>For \(x \lt 0\), use \(\ln(-x)\) and the chain rule. \[\frac{d}{dx}\ln(-x) = \frac{1}{-x}\cdot(-1) = \frac{1}{x}.\] So \(\ln(-x)\) works there.</li>
+<li>Both cases are covered by one formula, because \(|x| = x\) when \(x \gt 0\) and \(|x| = -x\) when \(x \lt 0\). \[\int \frac{1}{x}\,dx = \ln|x| + C.\]</li>
+</ol><p class="final">Answer: (a) \(\tfrac{1}{2}e^{x^2} + C\). (b) \(\ln|x| + C\).</p></div></details></div>
+
+<div class="q" id="x2-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find each indefinite integral. (a) \(\displaystyle\int \sqrt{2x - 1}\,dx\) (b) \(\displaystyle\int \frac{2^x}{2^x + 1}\,dx\)</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 3, Question 2(a) and 2(b).</p>
+<details class="hint"><summary>Hint</summary><div>In (a), let \(u\) be what is under the root. In (b), let \(u\) be the denominator; its derivative is \(2^x\ln 2\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Let \(u = 2x - 1\). Then \(du = 2\,dx\), so \(dx = \tfrac{1}{2}\,du\).</li>
+<li>Substitute and use the power rule. \[\int u^{1/2}\cdot\frac{1}{2}\,du = \frac{1}{2}\cdot\frac{u^{3/2}}{3/2} = \frac{1}{2}\cdot\frac{2}{3}u^{3/2} = \frac{1}{3}u^{3/2}.\]</li>
+<li>Put \(x\) back in. \[\int \sqrt{2x - 1}\,dx = \frac{1}{3}(2x - 1)^{3/2} + C.\]</li>
+<li>(b) Let \(u = 2^x + 1\). The derivative of \(2^x\) is \(2^x\ln 2\), so \(du = 2^x\ln 2\,dx\), which gives \(2^x\,dx = \tfrac{1}{\ln 2}\,du\).</li>
+<li>Substitute. \[\int \frac{2^x}{2^x + 1}\,dx = \int \frac{1}{u}\cdot\frac{1}{\ln 2}\,du = \frac{1}{\ln 2}\ln|u| + C.\]</li>
+<li>Put \(x\) back in. Since \(2^x + 1 \gt 0\) for every \(x\), the absolute value can be dropped. \[\int \frac{2^x}{2^x + 1}\,dx = \frac{\ln(2^x + 1)}{\ln 2} + C.\]</li>
+</ol><p class="final">Answer: (a) \(\tfrac{1}{3}(2x - 1)^{3/2} + C\). (b) \(\tfrac{\ln(2^x + 1)}{\ln 2} + C\).</p></div></details></div>
+
+<div class="q" id="x2-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int \frac{x\left(\ln(x^2 + 1)\right)^3}{x^2 + 1}\,dx\).</div>
+<p class="sub">Source: Student Learning Center mock final, Question 1.</p>
+<details class="hint"><summary>Hint</summary><div>Something is raised to the third power. Let \(u\) be that something and compute \(du\) with the chain rule.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Let \(u = \ln(x^2 + 1)\), the expression being cubed.</li>
+<li>Differentiate with the chain rule: the derivative of \(\ln(g)\) is \(\tfrac{g'}{g}\). \[du = \frac{2x}{x^2 + 1}\,dx, \qquad\text{so}\qquad \frac{x}{x^2 + 1}\,dx = \frac{1}{2}\,du.\]</li>
+<li>The integrand is \(\left(\ln(x^2 + 1)\right)^3\cdot\tfrac{x}{x^2 + 1}\,dx\), so it becomes \[\int u^3\cdot\frac{1}{2}\,du = \frac{1}{2}\cdot\frac{u^4}{4} + C = \frac{u^4}{8} + C.\]</li>
+<li>Put \(x\) back in. \[\int \frac{x\left(\ln(x^2 + 1)\right)^3}{x^2 + 1}\,dx = \frac{\left(\ln(x^2 + 1)\right)^4}{8} + C.\]</li>
+</ol><p class="final">Answer: \(\tfrac{1}{8}\left(\ln(x^2 + 1)\right)^4 + C\).</p></div></details></div>
+
+<div class="q" id="x2-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate each definite integral. (a) \(\displaystyle\int_{-1}^{2} \frac{3}{(x + 2)^4}\,dx\) (b) \(\displaystyle\int_0^1 \frac{7}{e^{4x}}\,dx\) (c) \(\displaystyle\int_0^1 \left(e^x + 1\right)^2 dx\)</div>
+<p class="sub">Source: Fall 2005 Sturmfels final, Question 7 (parts a and b); Student Learning Center mock final, Question 2 (part c).</p>
+<details class="hint"><summary>Hint</summary><div>Find an antiderivative, then compute \(F(\text{top}) - F(\text{bottom})\). Rewrite \(\tfrac{7}{e^{4x}}\) as \(7e^{-4x}\) and expand the square in (c).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Write the integrand as a power: \(3(x + 2)^{-4}\). An antiderivative is \[F(x) = 3\cdot\frac{(x + 2)^{-3}}{-3} = -(x + 2)^{-3}.\] (The inner function \(x + 2\) has derivative 1, so nothing else changes.)</li>
+<li>Evaluate from \(-1\) to 2. \[\begin{aligned} F(2) - F(-1) &= -(4)^{-3} - \left(-(1)^{-3}\right) \\ &= -\frac{1}{64} + 1 = \frac{63}{64}. \end{aligned}\]</li>
+<li>(b) Rewrite as \(7e^{-4x}\). An antiderivative is \(G(x) = 7\cdot\tfrac{1}{-4}e^{-4x} = -\tfrac{7}{4}e^{-4x}\).</li>
+<li>Evaluate from 0 to 1. \[\begin{aligned} G(1) - G(0) &= -\frac{7}{4}e^{-4} - \left(-\frac{7}{4}e^{0}\right) \\ &= \frac{7}{4} - \frac{7}{4}e^{-4} = \frac{7}{4}\left(1 - e^{-4}\right). \end{aligned}\]</li>
+<li>(c) Expand the square. \[(e^x + 1)^2 = e^{2x} + 2e^x + 1.\]</li>
+<li>An antiderivative is \(H(x) = \tfrac{1}{2}e^{2x} + 2e^x + x\).</li>
+<li>Evaluate from 0 to 1. \[\begin{aligned} H(1) &= \frac{1}{2}e^2 + 2e + 1, \\ H(0) &= \frac{1}{2} + 2 + 0 = \frac{5}{2}, \\ H(1) - H(0) &= \frac{1}{2}e^2 + 2e + 1 - \frac{5}{2} = \frac{1}{2}e^2 + 2e - \frac{3}{2}. \end{aligned}\]</li>
+</ol><p class="final">Answer: (a) \(\tfrac{63}{64}\). (b) \(\tfrac{7}{4}\left(1 - e^{-4}\right)\). (c) \(\tfrac{1}{2}e^2 + 2e - \tfrac{3}{2}\).</p></div></details></div>
+
+<div class="q" id="x2-q07"><div class="qh"><span class="qn">Problem 7</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate each definite integral. (a) \(\displaystyle\int_1^4 \frac{2^{\sqrt{x}}}{5\sqrt{x}}\,dx\) (b) \(\displaystyle\int_1^2 \frac{2^{1/u}}{u^2}\,du\)</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 1, Question 2(c); Fall 2017 Paulin practice final 2, Question 2(c).</p>
+<details class="hint"><summary>Hint</summary><div>Substitute for the exponent: \(w = \sqrt{x}\) in (a) and \(w = \tfrac{1}{u}\) in (b). Change the limits of integration to \(w\)-values right away.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Let \(w = \sqrt{x} = x^{1/2}\). Then \(dw = \tfrac{1}{2\sqrt{x}}\,dx\), so \(\tfrac{1}{\sqrt{x}}\,dx = 2\,dw\).</li>
+<li>Change the limits: when \(x = 1\), \(w = 1\); when \(x = 4\), \(w = 2\).</li>
+<li>Substitute. \[\int_1^4 \frac{2^{\sqrt{x}}}{5\sqrt{x}}\,dx = \frac{1}{5}\int_1^2 2^{w}\cdot 2\,dw = \frac{2}{5}\int_1^2 2^{w}\,dw.\]</li>
+<li>Use \(\int 2^w\,dw = \tfrac{2^w}{\ln 2}\). \[\frac{2}{5}\left[\frac{2^w}{\ln 2}\right]_1^2 = \frac{2}{5}\cdot\frac{4 - 2}{\ln 2} = \frac{2}{5}\cdot\frac{2}{\ln 2} = \frac{4}{5\ln 2}.\]</li>
+<li>(b) Let \(w = \tfrac{1}{u} = u^{-1}\). Then \(dw = -u^{-2}\,du\), so \(\tfrac{1}{u^2}\,du = -dw\).</li>
+<li>Change the limits: when \(u = 1\), \(w = 1\); when \(u = 2\), \(w = \tfrac{1}{2}\).</li>
+<li>Substitute, then flip the limits to absorb the minus sign. \[\int_1^2 \frac{2^{1/u}}{u^2}\,du = \int_1^{1/2} 2^{w}(-dw) = \int_{1/2}^{1} 2^{w}\,dw.\]</li>
+<li>Evaluate. \[\left[\frac{2^w}{\ln 2}\right]_{1/2}^{1} = \frac{2 - 2^{1/2}}{\ln 2} = \frac{2 - \sqrt{2}}{\ln 2}.\]</li>
+</ol><p class="final">Answer: (a) \(\tfrac{4}{5\ln 2}\). (b) \(\tfrac{2 - \sqrt{2}}{\ln 2}\).</p></div></details></div>
+
+<div class="q" id="x2-q08"><div class="qh"><span class="qn">Problem 8</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) Find \(\displaystyle\frac{d}{dx}\int \left(e^{x^2} + \ln x\right)dx\). (b) Evaluate \(\displaystyle\int_0^4 \left(\sqrt{16 - x^2} + \frac{1}{2x + 1}\right)dx\). (c) True or false: if \(f(1) = 8\) and \(f(8) = 1\), then \(\displaystyle\int_1^8 f'(x)\,dx = 7\). (d) True or false: \(\displaystyle\frac{d}{dx}\int_1^8 \left(x + x^2 + x^3 + x^4\right)dx = 0\).</div>
+<p class="sub">Source: Fall 2004 Lam final, Question 12(c), 12(d), and true/false items 0(f), 0(g).</p>
+<details class="hint"><summary>Hint</summary><div>An indefinite integral is a family of antiderivatives, and a definite integral is a number. For \(\sqrt{16 - x^2}\), no antiderivative is needed: its graph is part of a circle.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) The indefinite integral \(\int g(x)\,dx\) means a function whose derivative is \(g(x)\). Differentiating it gives back the integrand. \[\frac{d}{dx}\int \left(e^{x^2} + \ln x\right)dx = e^{x^2} + \ln x.\] (Nobody can write an antiderivative of \(e^{x^2}\) with our functions, and the question does not need one.)</li>
+<li>(b) Split the integral into two pieces. \[\int_0^4 \sqrt{16 - x^2}\,dx + \int_0^4 \frac{1}{2x + 1}\,dx.\]</li>
+<li>For the first piece, \(y = \sqrt{16 - x^2}\) means \(x^2 + y^2 = 16\) with \(y \ge 0\): the top half of the circle of radius 4 centered at the origin. From \(x = 0\) to \(x = 4\) the region under it is a quarter of the disk. \[\int_0^4 \sqrt{16 - x^2}\,dx = \frac{1}{4}\pi(4)^2 = 4\pi.\]</li>
+<li>For the second piece, use \(u = 2x + 1\), \(du = 2\,dx\), so an antiderivative is \(\tfrac{1}{2}\ln|2x + 1|\). \[\left[\frac{1}{2}\ln|2x + 1|\right]_0^4 = \frac{1}{2}\ln 9 - \frac{1}{2}\ln 1 = \frac{1}{2}\ln 9 = \ln 9^{1/2} = \ln 3.\]</li>
+<li>Add the pieces: \(4\pi + \ln 3\).
+<div class="plot" data-f="Math.sqrt(16-x**2)" data-x="-1,5" data-y="-1,5" data-pts="0,4,(0, 4)|4,0,(4, 0)" data-cap="The quarter circle y = sqrt(16 - x^2) from 0 to 4 has area 4 pi"></div></li>
+<li>(c) By the Fundamental Theorem, \(f\) is an antiderivative of \(f'\). \[\int_1^8 f'(x)\,dx = f(8) - f(1) = 1 - 8 = -7.\] The statement says 7, so it is false.</li>
+<li>(d) \(\int_1^8 \left(x + x^2 + x^3 + x^4\right)dx\) is a definite integral, so it is a fixed number (the variable \(x\) is used up by the limits). The derivative of a constant is 0, so the statement is true.</li>
+</ol><p class="final">Answer: (a) \(e^{x^2} + \ln x\). (b) \(4\pi + \ln 3\). (c) False; the integral equals \(-7\). (d) True.</p></div></details></div>
+
+<div class="q" id="x2-q09"><div class="qh"><span class="qn">Problem 9</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Approximate \(\displaystyle\int_0^1 e^{-x}\,dx\) with 4 rectangles of equal width using (a) right endpoints, (b) left endpoints, (c) midpoints. Write each as a sum; no decimals are needed.</div>
+<p class="sub">Source: Student Learning Center mock final, Question 8 (the mock writes the limits in the order 1 and 0; here the interval is taken as [0, 1]).</p>
+<details class="hint"><summary>Hint</summary><div>The width is \(\Delta x = \tfrac{1 - 0}{4}\). List the four subintervals first, then pick the right end, left end, or middle of each.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the width of each rectangle. \[\Delta x = \frac{b - a}{n} = \frac{1 - 0}{4} = \frac{1}{4}.\]</li>
+<li>List the subintervals: \([0, \tfrac{1}{4}]\), \([\tfrac{1}{4}, \tfrac{1}{2}]\), \([\tfrac{1}{2}, \tfrac{3}{4}]\), \([\tfrac{3}{4}, 1]\).</li>
+<li>(a) Right endpoints are \(\tfrac{1}{4}, \tfrac{1}{2}, \tfrac{3}{4}, 1\). Each rectangle has area (height) times \(\Delta x\). \[R_4 = \frac{1}{4}\left(e^{-1/4} + e^{-1/2} + e^{-3/4} + e^{-1}\right).\]</li>
+<li>(b) Left endpoints are \(0, \tfrac{1}{4}, \tfrac{1}{2}, \tfrac{3}{4}\). \[L_4 = \frac{1}{4}\left(1 + e^{-1/4} + e^{-1/2} + e^{-3/4}\right).\]</li>
+<li>(c) Midpoints are \(\tfrac{1}{8}, \tfrac{3}{8}, \tfrac{5}{8}, \tfrac{7}{8}\). \[M_4 = \frac{1}{4}\left(e^{-1/8} + e^{-3/8} + e^{-5/8} + e^{-7/8}\right).\]</li>
+<li>Compare with the exact value as a check. \[\int_0^1 e^{-x}\,dx = \left[-e^{-x}\right]_0^1 = 1 - e^{-1}.\] Since \(e^{-x}\) is decreasing, left endpoints give the tallest height in each strip, so \(L_4\) is too big and \(R_4\) is too small. The two sums differ by exactly \(\tfrac{1}{4}(1 - e^{-1})\).</li>
+</ol><p class="final">Answer: (a) \(\tfrac{1}{4}\left(e^{-1/4} + e^{-1/2} + e^{-3/4} + e^{-1}\right)\). (b) \(\tfrac{1}{4}\left(1 + e^{-1/4} + e^{-1/2} + e^{-3/4}\right)\). (c) \(\tfrac{1}{4}\left(e^{-1/8} + e^{-3/8} + e^{-5/8} + e^{-7/8}\right)\). The exact value is \(1 - e^{-1}\).</p></div></details></div>
+
+<div class="q" id="x2-q10"><div class="qh"><span class="qn">Problem 10</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) A company's marginal profit is \(100 - 2x\) thousand dollars per million units, where \(x\) is production in millions of units. Fixed costs are 36 thousand dollars. Find the profit when production is 2 million units. (b) A helicopter rises straight up with velocity \(v(t) = 2t + 1\) feet per second. How high does it rise during the first 6 seconds?</div>
+<p class="sub">Source: Fall 2004 Lam final, Question 8 (multiple choice) and Question 13(b).</p>
+<details class="hint"><summary>Hint</summary><div>In (a), the profit at zero production is minus the fixed costs; use that to find \(C\). In (b), height gained is the integral of velocity.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Marginal profit is \(P'(x)\). Integrate to get the profit function. \[P(x) = \int (100 - 2x)\,dx = 100x - x^2 + C.\]</li>
+<li>Find \(C\). With zero production there is no revenue but the fixed costs are still paid, so \(P(0) = -36\). \[P(0) = 0 - 0 + C = -36 \quad\Longrightarrow\quad C = -36.\]</li>
+<li>Evaluate at \(x = 2\). \[P(2) = 100(2) - 2^2 - 36 = 200 - 4 - 36 = 160.\] (On the original multiple choice question, 160 was not among the listed numbers, so the answer was "none of the above".)</li>
+<li>(b) The rise from \(t = 0\) to \(t = 6\) is the change in height, which is the integral of velocity. \[\int_0^6 (2t + 1)\,dt = \left[t^2 + t\right]_0^6 = (36 + 6) - 0 = 42.\]</li>
+<li>The velocity \(2t + 1\) is positive on \([0, 6]\), so the helicopter only moves up and the change in height is also the distance traveled.</li>
+</ol><p class="final">Answer: (a) 160 thousand dollars. (b) 42 feet.</p></div></details></div>
+
+<div class="q" id="x2-q11"><div class="qh"><span class="qn">Problem 11</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A company's debt grows at a rate of \((2t + 3)\sqrt{t + 1}\) dollars per year, where \(t\) is the number of years since the company started. By how much does the debt grow between \(t = 3\) and \(t = 8\)?</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 2, Question 8.</p>
+<details class="hint"><summary>Hint</summary><div>Let \(u = t + 1\). The leftover \(2t + 3\) must also be written in terms of \(u\), using \(t = u - 1\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The growth in debt is the integral of its rate. \[\text{Growth} = \int_3^8 (2t + 3)\sqrt{t + 1}\,dt.\]</li>
+<li>Let \(u = t + 1\), so \(du = dt\) and \(t = u - 1\). Rewrite the leftover factor. \[2t + 3 = 2(u - 1) + 3 = 2u + 1.\]</li>
+<li>Change the limits: \(t = 3\) gives \(u = 4\), and \(t = 8\) gives \(u = 9\).</li>
+<li>Substitute and multiply out. \[\int_4^9 (2u + 1)u^{1/2}\,du = \int_4^9 \left(2u^{3/2} + u^{1/2}\right)du.\]</li>
+<li>Integrate with the power rule. \[\int \left(2u^{3/2} + u^{1/2}\right)du = 2\cdot\frac{u^{5/2}}{5/2} + \frac{u^{3/2}}{3/2} = \frac{4}{5}u^{5/2} + \frac{2}{3}u^{3/2}.\]</li>
+<li>Evaluate at \(u = 9\), using \(9^{1/2} = 3\), \(9^{3/2} = 27\), \(9^{5/2} = 243\). \[\frac{4}{5}(243) + \frac{2}{3}(27) = \frac{972}{5} + 18 = \frac{1062}{5}.\]</li>
+<li>Evaluate at \(u = 4\), using \(4^{3/2} = 8\), \(4^{5/2} = 32\). \[\frac{4}{5}(32) + \frac{2}{3}(8) = \frac{128}{5} + \frac{16}{3} = \frac{384 + 80}{15} = \frac{464}{15}.\]</li>
+<li>Subtract. \[\frac{1062}{5} - \frac{464}{15} = \frac{3186}{15} - \frac{464}{15} = \frac{2722}{15}.\]</li>
+</ol><p class="final">Answer: The debt grows by \(\tfrac{2722}{15}\) dollars (about 181.47 dollars).</p></div></details></div>
+
+<div class="q" id="x2-q12"><div class="qh"><span class="qn">Problem 12</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) Find the area of the finite region bounded by \(y = (1 - x)(x - 3)\) and the \(x\)-axis. (b) Find the area of the finite region bounded by \(y = x^2 + x\) and \(y = 3 - x\). (c) Find the area of the finite region bounded by \(y = x^2\) and \(y = \sqrt{x}\).</div>
+<p class="sub">Source: Fall 2004 Lam final, Question 14(a), 14(b), and Question 9 (multiple choice).</p>
+<details class="hint"><summary>Hint</summary><div>Set the two functions equal to find where the region starts and ends. Test one point in between to see which curve is on top, then integrate top minus bottom.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) The curve meets the \(x\)-axis where \((1 - x)(x - 3) = 0\), at \(x = 1\) and \(x = 3\). At \(x = 2\) the value is \((-1)(-1) = 1 \gt 0\), so the curve is above the axis between 1 and 3.</li>
+<li>Multiply out: \((1 - x)(x - 3) = x - 3 - x^2 + 3x = -x^2 + 4x - 3\). Integrate. \[\begin{aligned} \int_1^3 \left(-x^2 + 4x - 3\right)dx &= \left[-\frac{x^3}{3} + 2x^2 - 3x\right]_1^3 \\ &= (-9 + 18 - 9) - \left(-\frac{1}{3} + 2 - 3\right) \\ &= 0 - \left(-\frac{4}{3}\right) = \frac{4}{3}. \end{aligned}\]
+<div class="plot" data-f="(1-x)*(x-3)" data-x="0,4" data-y="-1.5,1.5" data-h="0" data-pts="1,0,(1, 0)|3,0,(3, 0)|2,1,vertex (2, 1)" data-cap="y = (1 - x)(x - 3) is above the x-axis between 1 and 3"></div></li>
+<li>(b) Set the curves equal. \[x^2 + x = 3 - x \;\Longrightarrow\; x^2 + 2x - 3 = 0 \;\Longrightarrow\; (x + 3)(x - 1) = 0,\] so \(x = -3\) and \(x = 1\).</li>
+<li>Test \(x = 0\): the line gives 3 and the parabola gives 0, so the line \(y = 3 - x\) is on top. Integrate top minus bottom. \[(3 - x) - (x^2 + x) = 3 - 2x - x^2.\] \[\begin{aligned} \int_{-3}^{1} \left(3 - 2x - x^2\right)dx &= \left[3x - x^2 - \frac{x^3}{3}\right]_{-3}^{1} \\ &= \left(3 - 1 - \frac{1}{3}\right) - \left(-9 - 9 + 9\right) \\ &= \frac{5}{3} + 9 = \frac{32}{3}. \end{aligned}\]
+<div class="plot" data-f="x**2+x;;3-x" data-x="-4,2" data-y="-1,8" data-pts="-3,6,(-3, 6)|1,2,(1, 2)" data-cap="The line y = 3 - x lies above y = x^2 + x between -3 and 1"></div></li>
+<li>(c) Set \(x^2 = \sqrt{x}\). Squaring gives \(x^4 = x\), so \(x(x^3 - 1) = 0\) and \(x = 0\) or \(x = 1\).</li>
+<li>Test \(x = \tfrac{1}{4}\): \(\sqrt{1/4} = \tfrac{1}{2}\) and \((1/4)^2 = \tfrac{1}{16}\), so \(\sqrt{x}\) is on top. \[\int_0^1 \left(x^{1/2} - x^2\right)dx = \left[\frac{2}{3}x^{3/2} - \frac{x^3}{3}\right]_0^1 = \frac{2}{3} - \frac{1}{3} = \frac{1}{3}.\]</li>
+</ol><p class="final">Answer: (a) \(\tfrac{4}{3}\). (b) \(\tfrac{32}{3}\). (c) \(\tfrac{1}{3}\).</p></div></details></div>
+</section>
+<section id="L2"><div class="lvl"><h2>Derivatives and applications</h2><span>Chapters 4 to 6.</span></div><div class="q" id="x2-q13"><div class="qh"><span class="qn">Problem 13</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find each derivative. (a) \(\dfrac{d}{ds}\log_2\!\left(2s^3 + 2^s\right)\) (b) \(\dfrac{d^2}{dx^2}\,e^{1/(2x)}\) (c) \(\dfrac{d}{dx}\left(x\tan(5x)\right)\)</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 1, Question 1(b) and 1(c); 2014 Coward practice final, Question 12(b)(i).</p>
+<details class="hint"><summary>Hint</summary><div>(a) uses \(\tfrac{d}{ds}\log_a g = \tfrac{g'}{g\ln a}\). (b) asks for the second derivative: take the first derivative, then differentiate again with the product rule. (c) is a product with a chain rule inside.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Let \(g(s) = 2s^3 + 2^s\). Its derivative is \(g'(s) = 6s^2 + 2^s\ln 2\), using \(\tfrac{d}{ds}2^s = 2^s\ln 2\).</li>
+<li>Apply the log rule. \[\frac{d}{ds}\log_2 g(s) = \frac{g'(s)}{g(s)\ln 2} = \frac{6s^2 + 2^s\ln 2}{\left(2s^3 + 2^s\right)\ln 2}.\]</li>
+<li>(b) Write the exponent as \(u = \tfrac{1}{2}x^{-1}\). Then \(u' = -\tfrac{1}{2}x^{-2} = -\tfrac{1}{2x^2}\) and \(u'' = x^{-3} = \tfrac{1}{x^3}\).</li>
+<li>First derivative by the chain rule: \(\tfrac{d}{dx}e^{u} = e^{u}u'\). \[f'(x) = e^{1/(2x)}\cdot\left(-\frac{1}{2x^2}\right).\]</li>
+<li>Second derivative by the product rule on \(e^{u}\cdot u'\): the derivative of \(e^u\) is \(e^u u'\), and the derivative of \(u'\) is \(u''\). \[f''(x) = e^{u}u'\cdot u' + e^{u}u'' = e^{u}\left((u')^2 + u''\right).\]</li>
+<li>Substitute and combine over the common denominator \(4x^4\). \[\begin{aligned} (u')^2 + u'' &= \frac{1}{4x^4} + \frac{1}{x^3} = \frac{1}{4x^4} + \frac{4x}{4x^4} = \frac{1 + 4x}{4x^4}, \\ f''(x) &= \frac{(1 + 4x)\,e^{1/(2x)}}{4x^4}. \end{aligned}\]</li>
+<li>(c) Product rule with \(u = x\), \(v = \tan(5x)\). Then \(u' = 1\) and, by the chain rule, \(v' = \sec^2(5x)\cdot 5\). \[\frac{d}{dx}\left(x\tan(5x)\right) = 1\cdot\tan(5x) + x\cdot 5\sec^2(5x) = \tan(5x) + 5x\sec^2(5x).\]</li>
+</ol><p class="final">Answer: (a) \(\dfrac{6s^2 + 2^s\ln 2}{(2s^3 + 2^s)\ln 2}\). (b) \(\dfrac{(1 + 4x)e^{1/(2x)}}{4x^4}\). (c) \(\tan(5x) + 5x\sec^2(5x)\).</p></div></details></div>
+
+<div class="q" id="x2-q14"><div class="qh"><span class="qn">Problem 14</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) Find \(\dfrac{d}{du}\left(u^{1/3}\ln u\right)\). (b) Find \(\dfrac{d^2}{dx^2}\ln\!\left(\dfrac{(x - 1)^{4x}}{x + 1}\right)\) for \(x \gt 1\). (c) Find the tangent line to \(y = (x^2 + 1)(e^x - 3)(x^2 + 3x - 1)\) at the point where the curve crosses the \(y\)-axis.</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 3, Question 1(b) and 1(c); Fall 2004 Lam final, Question 13(a).</p>
+<details class="hint"><summary>Hint</summary><div>In (b), use log rules to break the logarithm apart before differentiating. In (c), the curve crosses the \(y\)-axis where \(x = 0\); for a product of three factors, differentiate one factor at a time.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Product rule with \(f = u^{1/3}\) and \(g = \ln u\): \(f' = \tfrac{1}{3}u^{-2/3}\) and \(g' = \tfrac{1}{u}\). \[\begin{aligned} \frac{d}{du}\left(u^{1/3}\ln u\right) &= \frac{1}{3}u^{-2/3}\ln u + u^{1/3}\cdot\frac{1}{u} \\ &= \frac{1}{3}u^{-2/3}\ln u + u^{-2/3} = \frac{u^{-2/3}(\ln u + 3)}{3}. \end{aligned}\]</li>
+<li>(b) Use \(\ln\tfrac{A}{B} = \ln A - \ln B\) and \(\ln A^{k} = k\ln A\). \[\ln\frac{(x - 1)^{4x}}{x + 1} = 4x\ln(x - 1) - \ln(x + 1).\]</li>
+<li>First derivative: product rule on \(4x\ln(x - 1)\), and the chain rule on \(\ln(x + 1)\). \[y' = 4\ln(x - 1) + \frac{4x}{x - 1} - \frac{1}{x + 1}.\]</li>
+<li>Second derivative, term by term. The quotient rule gives \(\tfrac{d}{dx}\tfrac{4x}{x - 1} = \tfrac{4(x - 1) - 4x}{(x - 1)^2} = \tfrac{-4}{(x - 1)^2}\). \[y'' = \frac{4}{x - 1} - \frac{4}{(x - 1)^2} + \frac{1}{(x + 1)^2}.\]</li>
+<li>Combine the first two terms over \((x - 1)^2\). \[\frac{4(x - 1) - 4}{(x - 1)^2} = \frac{4x - 8}{(x - 1)^2}, \qquad y'' = \frac{4x - 8}{(x - 1)^2} + \frac{1}{(x + 1)^2}.\]</li>
+<li>(c) At \(x = 0\): \(y = (0 + 1)(1 - 3)(0 + 0 - 1) = (1)(-2)(-1) = 2\). The point is \((0, 2)\).</li>
+<li>Product rule for three factors \(ABC\): \((ABC)' = A'BC + AB'C + ABC'\). Here \(A = x^2 + 1\), \(B = e^x - 3\), \(C = x^2 + 3x - 1\), with \(A' = 2x\), \(B' = e^x\), \(C' = 2x + 3\).</li>
+<li>Evaluate at \(x = 0\), where \(A = 1\), \(B = -2\), \(C = -1\), \(A' = 0\), \(B' = 1\), \(C' = 3\). \[y'(0) = (0)(-2)(-1) + (1)(1)(-1) + (1)(-2)(3) = 0 - 1 - 6 = -7.\]</li>
+<li>Point-slope form. \[y - 2 = -7(x - 0) \;\Longrightarrow\; y = -7x + 2.\]</li>
+</ol><p class="final">Answer: (a) \(\tfrac{1}{3}u^{-2/3}(\ln u + 3)\). (b) \(\dfrac{4x - 8}{(x - 1)^2} + \dfrac{1}{(x + 1)^2}\). (c) \(y = -7x + 2\).</p></div></details></div>
+
+<div class="q" id="x2-q15"><div class="qh"><span class="qn">Problem 15</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Differentiate. (a) \(f(x) = x^x\) (b) \(g(x) = \left(2\ln(x + 2) + 1\right)^{200}\) (c) \(h(x) = (x + 1)^2(x + 2)^3(x + 3)^5(x + 4)^7(x + 5)^{11}\)</div>
+<p class="sub">Source: Fall 2010 Slaman final, Question 2; Fall 2005 Sturmfels final, Question 4(b).</p>
+<details class="hint"><summary>Hint</summary><div>When the variable is in both the base and the exponent, or when there is a long product, take ln of both sides first (logarithmic differentiation). (b) is the chain rule with a power outside.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Take ln of both sides and use \(\ln a^b = b\ln a\). \[\ln f = x\ln x.\]</li>
+<li>Differentiate both sides; the left side gives \(\tfrac{f'}{f}\) by the chain rule, and the right side uses the product rule. \[\frac{f'}{f} = 1\cdot\ln x + x\cdot\frac{1}{x} = \ln x + 1.\]</li>
+<li>Multiply by \(f = x^x\). \[f'(x) = x^x(\ln x + 1).\]</li>
+<li>(b) Chain rule: outside is \(w^{200}\), inside is \(w = 2\ln(x + 2) + 1\) with \(w' = \tfrac{2}{x + 2}\). \[g'(x) = 200\left(2\ln(x + 2) + 1\right)^{199}\cdot\frac{2}{x + 2} = \frac{400\left(2\ln(x + 2) + 1\right)^{199}}{x + 2}.\]</li>
+<li>(c) Take ln and turn the product into a sum. \[\ln h = 2\ln(x + 1) + 3\ln(x + 2) + 5\ln(x + 3) + 7\ln(x + 4) + 11\ln(x + 5).\]</li>
+<li>Differentiate both sides. \[\frac{h'}{h} = \frac{2}{x + 1} + \frac{3}{x + 2} + \frac{5}{x + 3} + \frac{7}{x + 4} + \frac{11}{x + 5}.\]</li>
+<li>Multiply by \(h\). \[h'(x) = (x + 1)^2(x + 2)^3(x + 3)^5(x + 4)^7(x + 5)^{11}\left(\frac{2}{x + 1} + \frac{3}{x + 2} + \frac{5}{x + 3} + \frac{7}{x + 4} + \frac{11}{x + 5}\right).\]</li>
+</ol><p class="final">Answer: (a) \(x^x(\ln x + 1)\). (b) \(\dfrac{400(2\ln(x + 2) + 1)^{199}}{x + 2}\). (c) \(h(x)\left(\tfrac{2}{x + 1} + \tfrac{3}{x + 2} + \tfrac{5}{x + 3} + \tfrac{7}{x + 4} + \tfrac{11}{x + 5}\right)\).</p></div></details></div>
+
+<div class="q" id="x2-q16"><div class="qh"><span class="qn">Problem 16</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Sketch the graph of \(y = xe^{-x^2}\). Show all \(x\)-intercepts, relative and absolute extreme points, and inflection points.</div>
+<p class="sub">Source: Fall 2010 Slaman final, Question 8.</p>
+<details class="hint"><summary>Hint</summary><div>Both derivatives factor as \(e^{-x^2}\) times a polynomial. Since \(e^{-x^2} \gt 0\), only the polynomial decides the sign.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Intercepts: \(y = 0\) only when \(x = 0\) (because \(e^{-x^2} \gt 0\)), so the only intercept is \((0, 0)\).</li>
+<li>Ends: as \(x \to \pm\infty\), \(e^{-x^2}\) shrinks much faster than \(x\) grows, so \(y \to 0\). The line \(y = 0\) is a horizontal asymptote on both sides. The function is odd (\(f(-x) = -f(x)\)), so the graph is symmetric about the origin.</li>
+<li>First derivative by the product rule (\(u = x\), \(v = e^{-x^2}\), \(u' = 1\), \(v' = -2xe^{-x^2}\)). \[f'(x) = e^{-x^2} + x(-2x)e^{-x^2} = e^{-x^2}(1 - 2x^2).\]</li>
+<li>Critical numbers: \(1 - 2x^2 = 0\) gives \(x^2 = \tfrac{1}{2}\), so \(x = \pm\tfrac{\sqrt{2}}{2}\). Sign chart of \(1 - 2x^2\):
+<table class="t"><tr><th>Interval</th><th>\((-\infty, -\tfrac{\sqrt2}{2})\)</th><th>\((-\tfrac{\sqrt2}{2}, \tfrac{\sqrt2}{2})\)</th><th>\((\tfrac{\sqrt2}{2}, \infty)\)</th></tr><tr><td>Test point</td><td>\(x = -1\): \(1 - 2 = -1\)</td><td>\(x = 0\): \(1\)</td><td>\(x = 1\): \(-1\)</td></tr><tr><td>\(f\)</td><td>decreasing</td><td>increasing</td><td>decreasing</td></tr></table></li>
+<li>Values at the critical numbers. \[f\!\left(\tfrac{\sqrt{2}}{2}\right) = \frac{\sqrt{2}}{2}e^{-1/2}, \qquad f\!\left(-\tfrac{\sqrt{2}}{2}\right) = -\frac{\sqrt{2}}{2}e^{-1/2}.\] Because \(f'\) changes from negative to positive at \(-\tfrac{\sqrt2}{2}\), that point is a relative minimum; because \(f'\) changes from positive to negative at \(\tfrac{\sqrt2}{2}\), that point is a relative maximum.</li>
+<li>They are also absolute. The function decreases toward 0 as \(x \to \infty\) after the maximum and is negative for \(x \lt 0\), so no value exceeds \(\tfrac{\sqrt2}{2}e^{-1/2}\). By the symmetry, no value is below \(-\tfrac{\sqrt2}{2}e^{-1/2}\).</li>
+<li>Second derivative: product rule on \(e^{-x^2}(1 - 2x^2)\). \[\begin{aligned} f''(x) &= -2xe^{-x^2}(1 - 2x^2) + e^{-x^2}(-4x) \\ &= e^{-x^2}\left(-2x + 4x^3 - 4x\right) = e^{-x^2}(4x^3 - 6x) = 2xe^{-x^2}(2x^2 - 3). \end{aligned}\]</li>
+<li>\(f'' = 0\) at \(x = 0\) and \(x = \pm\sqrt{3/2} = \pm\tfrac{\sqrt{6}}{2}\). Sign chart of \(2x(2x^2 - 3)\):
+<table class="t"><tr><th>Interval</th><th>\(x \lt -\tfrac{\sqrt6}{2}\)</th><th>\(-\tfrac{\sqrt6}{2} \lt x \lt 0\)</th><th>\(0 \lt x \lt \tfrac{\sqrt6}{2}\)</th><th>\(x \gt \tfrac{\sqrt6}{2}\)</th></tr><tr><td>Sign of \(f''\)</td><td>\((-)(+) = -\)</td><td>\((-)(-) = +\)</td><td>\((+)(-) = -\)</td><td>\((+)(+) = +\)</td></tr><tr><td>Concavity</td><td>down</td><td>up</td><td>down</td><td>up</td></tr></table></li>
+<li>Concavity changes at all three, so the inflection points are \(\left(-\tfrac{\sqrt6}{2}, -\tfrac{\sqrt6}{2}e^{-3/2}\right)\), \((0, 0)\), and \(\left(\tfrac{\sqrt6}{2}, \tfrac{\sqrt6}{2}e^{-3/2}\right)\).
+<div class="plot" data-f="x*Math.exp(-(x**2))" data-x="-3,3" data-y="-0.6,0.6" data-h="0" data-pts="0.70710678118654752,0.42888194248035340,absolute max|-0.70710678118654752,-0.42888194248035340,absolute min|0,0,inflection (0, 0)|1.2247448713915890,0.27327751929457336,inflection|-1.2247448713915890,-0.27327751929457336,inflection" data-cap="Graph of y = x e^(-x^2)"></div></li>
+</ol><p class="final">Answer: Intercept \((0, 0)\). Absolute maximum \(\left(\tfrac{\sqrt2}{2}, \tfrac{\sqrt2}{2}e^{-1/2}\right)\), absolute minimum \(\left(-\tfrac{\sqrt2}{2}, -\tfrac{\sqrt2}{2}e^{-1/2}\right)\). Inflection points at \(x = -\tfrac{\sqrt6}{2}, 0, \tfrac{\sqrt6}{2}\). Horizontal asymptote \(y = 0\).</p></div></details></div>
+
+<div class="q" id="x2-q17"><div class="qh"><span class="qn">Problem 17</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the equation of the tangent line (a) to \(y^2 = x^3 + x + 6\) at the point \((2, 4)\), and (b) to \(xy + y^3 = 14\) at the point \((3, 2)\).</div>
+<p class="sub">Source: Fall 2010 Slaman final, Question 3; Fall 2005 Sturmfels final, Question 3.</p>
+<details class="hint"><summary>Hint</summary><div>Differentiate both sides with respect to \(x\), writing \(y'\) every time you differentiate something with \(y\) in it. Plug in the point before solving for \(y'\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Check the point is on the curve: \(4^2 = 16\) and \(2^3 + 2 + 6 = 16\). Yes.</li>
+<li>Differentiate both sides with respect to \(x\). By the chain rule, \(\tfrac{d}{dx}y^2 = 2yy'\). \[2yy' = 3x^2 + 1.\]</li>
+<li>Substitute \((2, 4)\). \[2(4)y' = 3(4) + 1 \;\Longrightarrow\; 8y' = 13 \;\Longrightarrow\; y' = \frac{13}{8}.\]</li>
+<li>Point-slope form. \[y - 4 = \frac{13}{8}(x - 2) \;\Longrightarrow\; y = \frac{13}{8}x - \frac{13}{4} + 4 = \frac{13}{8}x + \frac{3}{4}.\]</li>
+<li>(b) Check the point: \(3(2) + 2^3 = 6 + 8 = 14\). Yes.</li>
+<li>Differentiate. \(xy\) needs the product rule: \(\tfrac{d}{dx}(xy) = y + xy'\). \[y + xy' + 3y^2y' = 0.\]</li>
+<li>Substitute \((3, 2)\). \[2 + 3y' + 12y' = 0 \;\Longrightarrow\; 15y' = -2 \;\Longrightarrow\; y' = -\frac{2}{15}.\]</li>
+<li>Point-slope form. \[y - 2 = -\frac{2}{15}(x - 3) \;\Longrightarrow\; y = -\frac{2}{15}x + \frac{6}{15} + 2 = -\frac{2}{15}x + \frac{12}{5}.\]</li>
+</ol><p class="final">Answer: (a) \(y = \tfrac{13}{8}x + \tfrac{3}{4}\). (b) \(y = -\tfrac{2}{15}x + \tfrac{12}{5}\).</p></div></details></div>
+
+<div class="q" id="x2-q18"><div class="qh"><span class="qn">Problem 18</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the equation of the tangent line to the curve \(2y^3(x - 3) + x\sqrt{y} = 3\) at the point where \(x = 3\).</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 1, Question 5.</p>
+<details class="hint"><summary>Hint</summary><div>You are only given \(x\). Put \(x = 3\) into the equation first to find \(y\); the first term vanishes.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find \(y\) when \(x = 3\). The first term has the factor \(x - 3 = 0\). \[0 + 3\sqrt{y} = 3 \;\Longrightarrow\; \sqrt{y} = 1 \;\Longrightarrow\; y = 1.\] The point is \((3, 1)\).</li>
+<li>Differentiate the first term with the product rule (\(u = 2y^3\), \(v = x - 3\), \(u' = 6y^2y'\), \(v' = 1\)). \[\frac{d}{dx}\left[2y^3(x - 3)\right] = 6y^2y'(x - 3) + 2y^3.\]</li>
+<li>Differentiate the second term with the product rule (\(u = x\), \(v = y^{1/2}\), \(u' = 1\), \(v' = \tfrac{1}{2}y^{-1/2}y'\)). \[\frac{d}{dx}\left[x\sqrt{y}\right] = \sqrt{y} + \frac{x\,y'}{2\sqrt{y}}.\]</li>
+<li>The right side 3 has derivative 0. So \[6y^2y'(x - 3) + 2y^3 + \sqrt{y} + \frac{x\,y'}{2\sqrt{y}} = 0.\]</li>
+<li>Substitute \(x = 3\), \(y = 1\). \[0 + 2 + 1 + \frac{3y'}{2} = 0 \;\Longrightarrow\; \frac{3}{2}y' = -3 \;\Longrightarrow\; y' = -2.\]</li>
+<li>Point-slope form. \[y - 1 = -2(x - 3) \;\Longrightarrow\; y = -2x + 7.\]</li>
+</ol><p class="final">Answer: \(y = -2x + 7\).</p></div></details></div>
+
+<div class="q" id="x2-q19"><div class="qh"><span class="qn">Problem 19</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">You watch a space shuttle launch from 3 miles away from the launch pad. At the instant when your distance to the shuttle is 5 miles and that distance is increasing at 5,000 miles per hour, how fast is the shuttle rising?</div>
+<p class="sub">Source: Fall 2010 Slaman final, Question 4.</p>
+<details class="hint"><summary>Hint</summary><div>The ground distance 3, the height, and your distance to the shuttle form a right triangle. The 3 never changes.</div></details><details class="sol"><summary>Show full solution</summary><div>
+<svg class="dia" viewBox="0 0 320 200"><line x1="40" y1="170" x2="240" y2="170" stroke="currentColor"/><line x1="240" y1="170" x2="240" y2="30" stroke="currentColor"/><line x1="40" y1="170" x2="240" y2="30" stroke="currentColor"/><circle cx="40" cy="170" r="4" stroke="currentColor" fill="none"/><rect x="232" y="22" width="16" height="16" stroke="currentColor" fill="none"/><text x="130" y="190" fill="currentColor">3</text><text x="250" y="105" fill="currentColor">h</text><text x="120" y="90" fill="currentColor">s</text><text x="20" y="160" fill="currentColor">you</text></svg>
+<ol class="steps">
+<li>Define the variables. Let \(h\) be the shuttle's height in miles and \(s\) your distance to the shuttle in miles, both functions of time \(t\) in hours. The ground distance is 3 miles and constant.</li>
+<li>Relate them with the Pythagorean theorem. \[s^2 = 3^2 + h^2.\]</li>
+<li>Find \(h\) at the given instant: \(25 = 9 + h^2\), so \(h^2 = 16\) and \(h = 4\).</li>
+<li>Differentiate with respect to \(t\). \[2s\frac{ds}{dt} = 2h\frac{dh}{dt} \;\Longrightarrow\; \frac{dh}{dt} = \frac{s}{h}\cdot\frac{ds}{dt}.\]</li>
+<li>Substitute \(s = 5\), \(h = 4\), \(\tfrac{ds}{dt} = 5000\). \[\frac{dh}{dt} = \frac{5}{4}(5000) = 6250.\]</li>
+</ol><p class="final">Answer: The shuttle is rising at 6,250 miles per hour.</p></div></details></div>
+
+<div class="q" id="x2-q20"><div class="qh"><span class="qn">Problem 20</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Use a linear approximation to estimate (a) \(1001^{1/3}\) and (b) \(\sqrt[4]{80}\).</div>
+<p class="sub">Source: Fall 2010 Slaman final, Question 5; Student Learning Center mock final, Question 7.</p>
+<details class="hint"><summary>Hint</summary><div>Pick a nearby number whose root you know exactly: 1000 for the cube root and 81 for the fourth root.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The linear approximation of \(f\) near \(a\) is \(f(x) \approx f(a) + f'(a)(x - a)\).</li>
+<li>(a) Let \(f(x) = x^{1/3}\) and \(a = 1000\). Then \(f(1000) = 10\) and \(f'(x) = \tfrac{1}{3}x^{-2/3}\). \[f'(1000) = \frac{1}{3}\cdot\frac{1}{1000^{2/3}} = \frac{1}{3}\cdot\frac{1}{100} = \frac{1}{300}.\]</li>
+<li>Estimate. \[1001^{1/3} \approx 10 + \frac{1}{300}(1001 - 1000) = 10 + \frac{1}{300} = \frac{3001}{300}.\]</li>
+<li>(b) Let \(f(x) = x^{1/4}\) and \(a = 81\). Then \(f(81) = 3\) and \(f'(x) = \tfrac{1}{4}x^{-3/4}\). \[f'(81) = \frac{1}{4}\cdot\frac{1}{81^{3/4}} = \frac{1}{4}\cdot\frac{1}{27} = \frac{1}{108}.\]</li>
+<li>Estimate. \[\sqrt[4]{80} \approx 3 + \frac{1}{108}(80 - 81) = 3 - \frac{1}{108} = \frac{323}{108}.\]</li>
+</ol><p class="final">Answer: (a) \(1001^{1/3} \approx 10 + \tfrac{1}{300} = \tfrac{3001}{300}\). (b) \(\sqrt[4]{80} \approx 3 - \tfrac{1}{108} = \tfrac{323}{108}\).</p></div></details></div>
+
+<div class="q" id="x2-q21"><div class="qh"><span class="qn">Problem 21</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = 4x + \dfrac{1}{\sqrt{x}} + 1\) for \(x \gt 0\). (a) Find all relative maxima and minima. Does \(f\) have an absolute maximum or minimum? Justify. (b) Where is the graph concave up? Are there inflection points? Justify.</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 1, Question 7.</p>
+<details class="hint"><summary>Hint</summary><div>Write \(\tfrac{1}{\sqrt{x}} = x^{-1/2}\). The domain is only \(x \gt 0\), so there are no endpoints to check, only the behavior near 0 and at infinity.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Differentiate. \[f'(x) = 4 - \frac{1}{2}x^{-3/2}.\]</li>
+<li>Solve \(f'(x) = 0\). \[\frac{1}{2}x^{-3/2} = 4 \;\Longrightarrow\; x^{-3/2} = 8 \;\Longrightarrow\; x^{3/2} = \frac{1}{8} \;\Longrightarrow\; x = \left(\frac{1}{8}\right)^{2/3} = \frac{1}{4}.\] \(f'\) is defined for all \(x \gt 0\), so \(x = \tfrac{1}{4}\) is the only critical number.</li>
+<li>Value there. \[f\!\left(\tfrac{1}{4}\right) = 4\cdot\frac{1}{4} + \frac{1}{\sqrt{1/4}} + 1 = 1 + 2 + 1 = 4.\]</li>
+<li>Second derivative. \[f''(x) = \frac{3}{4}x^{-5/2} \gt 0 \text{ for all } x \gt 0.\] Since \(f''(\tfrac14) \gt 0\), the second derivative test says \(x = \tfrac{1}{4}\) is a relative minimum. There is no relative maximum.</li>
+<li>Absolute extrema. \(f\) has only one critical number on the interval \((0, \infty)\) and it is a relative minimum, so \(f\) decreases before it and increases after it. So \(f(\tfrac14) = 4\) is the absolute minimum. There is no absolute maximum: as \(x \to 0^+\), \(\tfrac{1}{\sqrt{x}} \to \infty\), and as \(x \to \infty\), \(4x \to \infty\).</li>
+<li>(b) Since \(f''(x) = \tfrac{3}{4}x^{-5/2} \gt 0\) for every \(x \gt 0\), the graph is concave up on all of \((0, \infty)\). The concavity never changes, so there are no inflection points.
+<div class="plot" data-f="4*x+1/Math.sqrt(x)+1" data-x="0,2" data-y="0,12" data-pts="0.25,4,absolute min (1/4, 4)" data-cap="Graph of f(x) = 4x + 1/sqrt(x) + 1"></div></li>
+</ol><p class="final">Answer: (a) Relative and absolute minimum \(f(\tfrac14) = 4\); no relative or absolute maximum. (b) Concave up on \((0, \infty)\); no inflection points.</p></div></details></div>
+
+<div class="q" id="x2-q22"><div class="qh"><span class="qn">Problem 22</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The demand for a product satisfies \(q^2 + qp + 4p^2 = 10\), where \(p\) is the price per unit and \(q\) is the number of units sold. (a) Find the elasticity of demand in terms of \(p\) and \(q\). (b) When \(q = 3\), should the price be raised or lowered to increase revenue?</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 2, Question 4.</p>
+<details class="hint"><summary>Hint</summary><div>Elasticity is \(E = -\tfrac{p}{q}\cdot\tfrac{dq}{dp}\). Find \(\tfrac{dq}{dp}\) by implicit differentiation with \(p\) as the variable.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Differentiate both sides with respect to \(p\), treating \(q\) as a function of \(p\). Write \(q'\) for \(\tfrac{dq}{dp}\). The middle term needs the product rule. \[2qq' + (q'p + q) + 8p = 0.\]</li>
+<li>Collect the \(q'\) terms and solve. \[q'(2q + p) = -(q + 8p) \;\Longrightarrow\; q' = -\frac{q + 8p}{2q + p}.\]</li>
+<li>Elasticity. \[E = -\frac{p}{q}\cdot q' = \frac{p}{q}\cdot\frac{q + 8p}{2q + p} = \frac{p(q + 8p)}{q(2q + p)}.\]</li>
+<li>(b) Find \(p\) when \(q = 3\). \[9 + 3p + 4p^2 = 10 \;\Longrightarrow\; 4p^2 + 3p - 1 = 0 \;\Longrightarrow\; (4p - 1)(p + 1) = 0.\] Price must be positive, so \(p = \tfrac{1}{4}\).</li>
+<li>Substitute \(p = \tfrac14\), \(q = 3\). \[E = \frac{\tfrac14\left(3 + 2\right)}{3\left(6 + \tfrac14\right)} = \frac{\tfrac54}{\tfrac{75}{4}} = \frac{5}{75} = \frac{1}{15}.\]</li>
+<li>Since \(E = \tfrac{1}{15} \lt 1\), demand is inelastic: a price increase lowers quantity by a smaller percentage than it raises price, so revenue goes up.</li>
+</ol><p class="final">Answer: (a) \(E = \dfrac{p(q + 8p)}{q(2q + p)}\). (b) At \(q = 3\), \(p = \tfrac14\) and \(E = \tfrac{1}{15} \lt 1\), so raise the price.</p></div></details></div>
+
+<div class="q" id="x2-q23"><div class="qh"><span class="qn">Problem 23</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A drink is sold in cylindrical cans holding \(40\) cubic inches. The top and bottom cost 4 cents per square inch and the side costs 3 cents per square inch. Find the dimensions of the cheapest can.</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 3, Question 7.</p>
+<details class="hint"><summary>Hint</summary><div>Write the cost using \(r\) and \(h\), then use \(\pi r^2 h = 40\) to replace \(h\). Top plus bottom is \(2\pi r^2\); the side is \(2\pi rh\).</div></details><details class="sol"><summary>Show full solution</summary><div>
+<svg class="dia" viewBox="0 0 320 200"><ellipse cx="160" cy="40" rx="60" ry="14" stroke="currentColor" fill="none"/><ellipse cx="160" cy="160" rx="60" ry="14" stroke="currentColor" fill="none"/><line x1="100" y1="40" x2="100" y2="160" stroke="currentColor"/><line x1="220" y1="40" x2="220" y2="160" stroke="currentColor"/><line x1="160" y1="40" x2="220" y2="40" stroke="currentColor"/><text x="183" y="34" fill="currentColor">r</text><text x="228" y="105" fill="currentColor">h</text></svg>
+<ol class="steps">
+<li>Define the variables. Let \(r\) be the radius and \(h\) the height in inches, and \(C\) the cost in cents.</li>
+<li>Write the cost. \[C = 4\cdot 2\pi r^2 + 3\cdot 2\pi rh = 8\pi r^2 + 6\pi rh.\]</li>
+<li>Use the volume to remove \(h\): \(\pi r^2h = 40\) gives \(h = \tfrac{40}{\pi r^2}\). \[C(r) = 8\pi r^2 + 6\pi r\cdot\frac{40}{\pi r^2} = 8\pi r^2 + \frac{240}{r}, \qquad r \gt 0.\]</li>
+<li>Differentiate and set equal to 0. \[C'(r) = 16\pi r - \frac{240}{r^2} = 0 \;\Longrightarrow\; 16\pi r^3 = 240 \;\Longrightarrow\; r^3 = \frac{15}{\pi} \;\Longrightarrow\; r = \left(\frac{15}{\pi}\right)^{1/3}.\]</li>
+<li>Check it is a minimum. \(C''(r) = 16\pi + \tfrac{480}{r^3} \gt 0\) for all \(r \gt 0\), so this is a relative minimum, and since it is the only critical number on \((0, \infty)\), it is the absolute minimum.</li>
+<li>Find \(h\). Using \(r^3 = \tfrac{15}{\pi}\): \[\frac{h}{r} = \frac{40}{\pi r^3} = \frac{40}{\pi\cdot\tfrac{15}{\pi}} = \frac{40}{15} = \frac{8}{3}, \qquad h = \frac{8}{3}\left(\frac{15}{\pi}\right)^{1/3}.\]</li>
+</ol><p class="final">Answer: Radius \(\left(\tfrac{15}{\pi}\right)^{1/3}\) inches and height \(\tfrac{8}{3}\left(\tfrac{15}{\pi}\right)^{1/3}\) inches.</p></div></details></div>
+
+<div class="q" id="x2-q24"><div class="qh"><span class="qn">Problem 24</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">An open box is made by cutting equal squares from the four corners of a 3 foot by 8 foot sheet of cardboard and folding up the sides. What size squares give the largest volume?</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 2, Question 7.</p>
+<details class="hint"><summary>Hint</summary><div>If the squares have side \(x\), the base is \((8 - 2x)\) by \((3 - 2x)\) and the height is \(x\). The short side limits \(x\).</div></details><details class="sol"><summary>Show full solution</summary><div>
+<svg class="dia" viewBox="0 0 320 200"><rect x="20" y="40" width="280" height="105" stroke="currentColor" fill="none"/><rect x="20" y="40" width="30" height="30" stroke="currentColor" fill="none"/><rect x="270" y="40" width="30" height="30" stroke="currentColor" fill="none"/><rect x="20" y="115" width="30" height="30" stroke="currentColor" fill="none"/><rect x="270" y="115" width="30" height="30" stroke="currentColor" fill="none"/><text x="31" y="60" fill="currentColor">x</text><text x="150" y="165" fill="currentColor">8</text><text x="6" y="97" fill="currentColor">3</text></svg>
+<ol class="steps">
+<li>Define the variables. Let \(x\) be the side of each square in feet and \(V\) the volume in cubic feet. The base is \((8 - 2x)\) by \((3 - 2x)\) and the height is \(x\).</li>
+<li>Domain: lengths must be nonnegative, so \(0 \le x \le \tfrac{3}{2}\).</li>
+<li>Write and expand the volume. \[\begin{aligned} V(x) &= x(3 - 2x)(8 - 2x) \\ &= x\left(24 - 6x - 16x + 4x^2\right) = 4x^3 - 22x^2 + 24x. \end{aligned}\]</li>
+<li>Differentiate and factor. \[V'(x) = 12x^2 - 44x + 24 = 4(3x^2 - 11x + 6) = 4(3x - 2)(x - 3).\]</li>
+<li>Critical numbers are \(x = \tfrac{2}{3}\) and \(x = 3\). Only \(x = \tfrac23\) is in \([0, \tfrac32]\).</li>
+<li>Closed interval method: compare the values. \[V(0) = 0, \qquad V\!\left(\tfrac32\right) = 0, \qquad V\!\left(\tfrac23\right) = \frac{2}{3}\cdot\frac{5}{3}\cdot\frac{20}{3} = \frac{200}{27}.\] The largest is \(\tfrac{200}{27}\).</li>
+</ol><p class="final">Answer: Cut squares of side \(\tfrac{2}{3}\) foot; the maximum volume is \(\tfrac{200}{27}\) cubic feet.</p></div></details></div>
+</section>
+<section id="L3"><div class="lvl"><h2>Midterm 1 topics</h2><span>Functions, limits, the definition of the derivative.</span></div><div class="q" id="x2-q25"><div class="qh"><span class="qn">Problem 25</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A product is made and sold, and both the cost and revenue functions are linear. The marginal cost is 3 and the fixed cost is 5. Making and selling 2 items gives a loss of 3, and making and selling 6 items gives a profit of 1. (a) Find the revenue and cost functions. (b) Find the break-even quantity.</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 1, Question 3.</p>
+<details class="hint"><summary>Hint</summary><div>For a linear cost, the marginal cost is the slope and the fixed cost is the intercept. Write revenue as \(R(x) = mx + b\) and use the two profit facts to get two equations.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Cost: the slope is the marginal cost 3 and the intercept is the fixed cost 5. \[C(x) = 3x + 5.\]</li>
+<li>Revenue: write \(R(x) = mx + b\). Profit is revenue minus cost. \[P(x) = R(x) - C(x) = mx + b - 3x - 5.\]</li>
+<li>Use the two facts. A loss of 3 means \(P(2) = -3\), and a profit of 1 means \(P(6) = 1\). \[\begin{aligned} 2m + b - 6 - 5 &= -3 \;\Longrightarrow\; 2m + b = 8, \\ 6m + b - 18 - 5 &= 1 \;\Longrightarrow\; 6m + b = 24. \end{aligned}\]</li>
+<li>Subtract the first equation from the second: \(4m = 16\), so \(m = 4\). Then \(b = 8 - 2(4) = 0\). \[R(x) = 4x.\]</li>
+<li>(b) Break-even means revenue equals cost. \[4x = 3x + 5 \;\Longrightarrow\; x = 5.\]</li>
+</ol><p class="final">Answer: (a) \(R(x) = 4x\) and \(C(x) = 3x + 5\). (b) The break-even quantity is 5 items.</p></div></details></div>
+
+<div class="q" id="x2-q26"><div class="qh"><span class="qn">Problem 26</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate each limit. (a) \(\displaystyle\lim_{h \to 0}\frac{\ln(2 + h) - \ln 2}{h}\) (b) \(\displaystyle\lim_{x \to 1}\frac{x^3 - x}{x - 1}\) (c) \(\displaystyle\lim_{h \to 0}\frac{\sqrt{49 + h} - 7}{h}\)</div>
+<p class="sub">Source: Fall 2010 Slaman final, Question 1; Fall 2004 Lam final, Question 1 (multiple choice).</p>
+<details class="hint"><summary>Hint</summary><div>(a) and (c) have the shape \(\tfrac{f(a + h) - f(a)}{h}\), which is the definition of \(f'(a)\). For (b), factor the top.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) With \(f(x) = \ln x\) and \(a = 2\), the expression is \(\tfrac{f(2 + h) - f(2)}{h}\). Its limit is \(f'(2)\) by the definition of the derivative.</li>
+<li>Since \(f'(x) = \tfrac{1}{x}\), the limit is \(f'(2) = \tfrac{1}{2}\).</li>
+<li>(b) Plugging in gives \(\tfrac{0}{0}\), so simplify first. Factor the top. \[x^3 - x = x(x^2 - 1) = x(x - 1)(x + 1).\]</li>
+<li>Cancel \(x - 1\) (allowed because \(x \neq 1\) inside the limit), then plug in. \[\lim_{x \to 1}\frac{x(x - 1)(x + 1)}{x - 1} = \lim_{x \to 1}x(x + 1) = 1\cdot 2 = 2.\]</li>
+<li>(c) Multiply top and bottom by the conjugate \(\sqrt{49 + h} + 7\). \[\begin{aligned} \frac{\sqrt{49 + h} - 7}{h}\cdot\frac{\sqrt{49 + h} + 7}{\sqrt{49 + h} + 7} &= \frac{(49 + h) - 49}{h\left(\sqrt{49 + h} + 7\right)} \\ &= \frac{h}{h\left(\sqrt{49 + h} + 7\right)} = \frac{1}{\sqrt{49 + h} + 7}. \end{aligned}\]</li>
+<li>Let \(h \to 0\). \[\frac{1}{\sqrt{49} + 7} = \frac{1}{14}.\] This matches the derivative of \(\sqrt{x}\) at 49, which is \(\tfrac{1}{2\sqrt{49}} = \tfrac{1}{14}\).</li>
+</ol><p class="final">Answer: (a) \(\tfrac12\). (b) 2. (c) \(\tfrac{1}{14}\).</p></div></details></div>
+
+<div class="q" id="x2-q27"><div class="qh"><span class="qn">Problem 27</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Use the limit definition of the derivative to find the derivative of \(f(x) = \sqrt{x^2 + 1}\).</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 1, Question 4.</p>
+<details class="hint"><summary>Hint</summary><div>Multiply the top and bottom of the difference quotient by the conjugate \(\sqrt{(x + h)^2 + 1} + \sqrt{x^2 + 1}\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Write the definition. \[f'(x) = \lim_{h \to 0}\frac{\sqrt{(x + h)^2 + 1} - \sqrt{x^2 + 1}}{h}.\]</li>
+<li>Multiply top and bottom by the conjugate, using \((A - B)(A + B) = A^2 - B^2\). \[\frac{\left((x + h)^2 + 1\right) - \left(x^2 + 1\right)}{h\left(\sqrt{(x + h)^2 + 1} + \sqrt{x^2 + 1}\right)}.\]</li>
+<li>Simplify the top. \[(x + h)^2 + 1 - x^2 - 1 = x^2 + 2xh + h^2 - x^2 = 2xh + h^2 = h(2x + h).\]</li>
+<li>Cancel \(h\). \[\frac{2x + h}{\sqrt{(x + h)^2 + 1} + \sqrt{x^2 + 1}}.\]</li>
+<li>Let \(h \to 0\). \[f'(x) = \frac{2x}{\sqrt{x^2 + 1} + \sqrt{x^2 + 1}} = \frac{2x}{2\sqrt{x^2 + 1}} = \frac{x}{\sqrt{x^2 + 1}}.\]</li>
+</ol><p class="final">Answer: \(f'(x) = \dfrac{x}{\sqrt{x^2 + 1}}\).</p></div></details></div>
+
+<div class="q" id="x2-q28"><div class="qh"><span class="qn">Problem 28</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Use the limit definition of the derivative to find the derivative of (a) \(f(x) = \dfrac{2}{x^2} + x\) and (b) \(g(x) = \dfrac{1}{\sqrt{x}}\).</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 2, Question 3; Fall 2017 Paulin practice final 3, Question 3.</p>
+<details class="hint"><summary>Hint</summary><div>For fractions, combine \(\tfrac{2}{(x + h)^2} - \tfrac{2}{x^2}\) over one common denominator before doing anything else. In (b), combine the fractions and then use a conjugate.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Write the difference \(f(x + h) - f(x)\). \[\frac{2}{(x + h)^2} + (x + h) - \frac{2}{x^2} - x = \frac{2}{(x + h)^2} - \frac{2}{x^2} + h.\]</li>
+<li>Combine the fractions over \(x^2(x + h)^2\). \[\frac{2x^2 - 2(x + h)^2}{x^2(x + h)^2} = \frac{2x^2 - 2x^2 - 4xh - 2h^2}{x^2(x + h)^2} = \frac{-h(4x + 2h)}{x^2(x + h)^2}.\]</li>
+<li>Divide by \(h\). \[\frac{f(x + h) - f(x)}{h} = \frac{-(4x + 2h)}{x^2(x + h)^2} + 1.\]</li>
+<li>Let \(h \to 0\). \[f'(x) = \frac{-4x}{x^2\cdot x^2} + 1 = -\frac{4}{x^3} + 1.\]</li>
+<li>(b) Write the difference and combine over \(\sqrt{x}\sqrt{x + h}\). \[\frac{1}{\sqrt{x + h}} - \frac{1}{\sqrt{x}} = \frac{\sqrt{x} - \sqrt{x + h}}{\sqrt{x}\sqrt{x + h}}.\]</li>
+<li>Multiply top and bottom by \(\sqrt{x} + \sqrt{x + h}\). The top becomes \(x - (x + h) = -h\). \[\frac{-h}{\sqrt{x}\sqrt{x + h}\left(\sqrt{x} + \sqrt{x + h}\right)}.\]</li>
+<li>Divide by \(h\) and let \(h \to 0\). \[g'(x) = \lim_{h \to 0}\frac{-1}{\sqrt{x}\sqrt{x + h}\left(\sqrt{x} + \sqrt{x + h}\right)} = \frac{-1}{\sqrt{x}\sqrt{x}\cdot 2\sqrt{x}} = -\frac{1}{2x^{3/2}}.\]</li>
+</ol><p class="final">Answer: (a) \(f'(x) = 1 - \dfrac{4}{x^3}\). (b) \(g'(x) = -\dfrac{1}{2x^{3/2}}\).</p></div></details></div>
+
+<div class="q" id="x2-q29"><div class="qh"><span class="qn">Problem 29</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A savings account earns interest compounded continuously, and its balance doubles every 10 years. (a) Find the annual interest rate as a percentage (it need not be simplified). (b) After three years the balance is 1000 dollars. Find the initial deposit (it need not be simplified).</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 1, Question 6.</p>
+<details class="hint"><summary>Hint</summary><div>Continuous compounding means \(A(t) = Pe^{rt}\). Doubling means \(A(10) = 2P\); the \(P\) cancels.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) With continuous compounding, \(A(t) = Pe^{rt}\). Doubling in 10 years means \(Pe^{10r} = 2P\).</li>
+<li>Cancel \(P\) and take ln of both sides. \[e^{10r} = 2 \;\Longrightarrow\; 10r = \ln 2 \;\Longrightarrow\; r = \frac{\ln 2}{10}.\]</li>
+<li>As a percentage, multiply by 100: \(r = 10\ln 2\) percent (about 6.9 percent).</li>
+<li>(b) Use \(A(3) = 1000\). \[Pe^{3r} = 1000 \;\Longrightarrow\; P = 1000e^{-3r} = 1000e^{-3\ln 2/10}.\]</li>
+<li>Simplify with \(e^{k\ln 2} = 2^k\). \[P = 1000\cdot 2^{-3/10} = \frac{1000}{2^{3/10}}.\]</li>
+</ol><p class="final">Answer: (a) \(10\ln 2\) percent per year. (b) \(\dfrac{1000}{2^{3/10}}\) dollars.</p></div></details></div>
+
+<div class="q" id="x2-q30"><div class="qh"><span class="qn">Problem 30</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) A bank compounds interest continuously and advertises that your money doubles in 8 years. What is the present value of 10,000 dollars due in 10 years? Give the answer without logarithms or the number \(e\). (b) An investor puts 10,000 dollars into a venture that earns 20 percent compounded continuously for 5 years and then 6 percent compounded continuously for the next 5 years. What is it worth after 10 years?</div>
+<p class="sub">Source: Fall 2004 Lam final, Question 11(b); Fall 2010 Slaman final, Question 10.</p>
+<details class="hint"><summary>Hint</summary><div>(a) Present value \(P\) solves \(Pe^{10r} = 10000\). You never need \(r\) itself, only \(e^{8r} = 2\). (b) The balance after 5 years is the starting amount for the second 5 years.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Doubling in 8 years means \(e^{8r} = 2\).</li>
+<li>The present value \(P\) grows to 10,000 in 10 years: \(Pe^{10r} = 10000\), so \(P = 10000\,e^{-10r}\).</li>
+<li>Rewrite \(e^{-10r}\) using \(e^{8r} = 2\). \[e^{-10r} = \left(e^{8r}\right)^{-10/8} = 2^{-5/4}.\]</li>
+<li>So \[P = 10000\cdot 2^{-5/4} = \frac{10000}{2^{5/4}} \text{ dollars (about 4,204 dollars)}.\]</li>
+<li>(b) After the first 5 years at \(r = 0.2\): \[A(5) = 10000e^{0.2\cdot 5} = 10000e^{1}.\]</li>
+<li>That amount then grows for 5 years at \(r = 0.06\). \[10000e^{1}\cdot e^{0.06\cdot 5} = 10000e^{1}e^{0.3} = 10000e^{1.3}.\]</li>
+</ol><p class="final">Answer: (a) \(\dfrac{10000}{2^{5/4}}\) dollars. (b) \(10000e^{1.3}\) dollars.</p></div></details></div>
+</section>
+<section id="L4"><div class="lvl"><h2>Hardest</h2><span>The toughest problems across everything.</span></div><div class="q" id="x2-q31"><div class="qh"><span class="qn">Problem 31</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Two rockets are fired straight up from the ground. The second is launched 4 seconds after the first. The first rocket's velocity is \(v_1(t) = 6 - t\) meters per second and the second's is \(v_2(t) = 10 - t\) meters per second, where \(t\) is the time in seconds since the first launch. (a) When are the two rockets at the same height, and what is that height? (b) Find the total distance traveled by the first rocket up to that time.</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 1, Question 9.</p>
+<details class="hint"><summary>Hint</summary><div>Integrate each velocity to get a position, and use the launch condition to find each constant: \(s_1(0) = 0\) but \(s_2(4) = 0\). For (b), find when the first rocket stops going up.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Position of the first rocket. Integrate \(v_1\). \[s_1(t) = \int (6 - t)\,dt = 6t - \frac{t^2}{2} + C_1.\] It starts on the ground at \(t = 0\), so \(s_1(0) = 0\) gives \(C_1 = 0\). \[s_1(t) = 6t - \frac{t^2}{2}.\]</li>
+<li>Position of the second rocket. \[s_2(t) = \int (10 - t)\,dt = 10t - \frac{t^2}{2} + C_2.\] It leaves the ground at \(t = 4\), so \(s_2(4) = 0\). \[40 - 8 + C_2 = 0 \;\Longrightarrow\; C_2 = -32, \qquad s_2(t) = 10t - \frac{t^2}{2} - 32.\]</li>
+<li>Set the heights equal (for \(t \ge 4\)). \[6t - \frac{t^2}{2} = 10t - \frac{t^2}{2} - 32 \;\Longrightarrow\; 0 = 4t - 32 \;\Longrightarrow\; t = 8.\]</li>
+<li>Height at \(t = 8\). \[s_1(8) = 48 - 32 = 16, \qquad s_2(8) = 80 - 32 - 32 = 16.\] Both are 16 meters, and both rockets are still in the air (\(s_1(t) = t(6 - \tfrac{t}{2}) \gt 0\) for \(0 \lt t \lt 12\)).</li>
+<li>(b) Total distance needs the times when the direction changes. \(v_1(t) = 6 - t = 0\) at \(t = 6\): the first rocket goes up until \(t = 6\) and comes down after.</li>
+<li>Distance up: \(s_1(6) - s_1(0) = 36 - 18 - 0 = 18\). Distance down: \(s_1(6) - s_1(8) = 18 - 16 = 2\).</li>
+<li>Total distance \(= 18 + 2 = 20\). In integral form this is \(\int_0^8 |6 - t|\,dt = \int_0^6 (6 - t)\,dt + \int_6^8 (t - 6)\,dt = 18 + 2\).</li>
+</ol><p class="final">Answer: (a) At \(t = 8\) seconds, both at a height of 16 meters. (b) 20 meters.</p>
+<p class="wrong"><b>Where students lose points:</b> Using \(s_2(0) = 0\) instead of \(s_2(4) = 0\), which ignores the late launch. In (b), giving the net change 16 instead of the total distance 20.</p></div></details></div>
+
+<div class="q" id="x2-q32"><div class="qh"><span class="qn">Problem 32</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Two cars drive straight toward each other on a straight road, the first at 3 meters per second and the second at 6 meters per second. When they are 6 meters apart, both brake at the same moment. The first slows at a constant 2 meters per second per second and the second at a constant 4 meters per second per second. (a) How long after braking do they collide? Justify carefully. (b) Find each car's velocity at the collision.</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 3, Question 10.</p>
+<details class="hint"><summary>Hint</summary><div>Put the first car at position 0 moving in the positive direction and the second at position 6 moving in the negative direction. Find each position function from its acceleration, then solve \(s_1(t) = s_2(t)\). Check that the cars are still moving at the time you find.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Set up coordinates. The first car starts at 0 and moves in the positive direction; the second starts at 6 and moves in the negative direction. Let \(t\) be the seconds since braking.</li>
+<li>First car: acceleration \(-2\) (it slows down while moving forward), \(v_1(0) = 3\), \(s_1(0) = 0\). \[v_1(t) = 3 - 2t, \qquad s_1(t) = 3t - t^2.\]</li>
+<li>Second car: its velocity is negative, \(v_2(0) = -6\), and it slows down, so its acceleration points the other way, \(+4\). With \(s_2(0) = 6\): \[v_2(t) = -6 + 4t, \qquad s_2(t) = 6 - 6t + 2t^2.\]</li>
+<li>Each car stops when its velocity is 0: the first at \(3 - 2t = 0\), \(t = \tfrac32\); the second at \(-6 + 4t = 0\), \(t = \tfrac32\). These formulas only describe the motion for \(0 \le t \le \tfrac32\).</li>
+<li>Set the positions equal. \[3t - t^2 = 6 - 6t + 2t^2 \;\Longrightarrow\; 0 = 3t^2 - 9t + 6 = 3(t - 1)(t - 2).\]</li>
+<li>So \(t = 1\) or \(t = 2\). Only \(t = 1\) is in \([0, \tfrac32]\), and it is the first time they meet: \(s_1(1) = 3 - 1 = 2\) and \(s_2(1) = 6 - 6 + 2 = 2\). The value \(t = 2\) is not physical: the cars would have stopped (and they already hit).</li>
+<li>(b) Velocities at \(t = 1\). \[v_1(1) = 3 - 2 = 1, \qquad v_2(1) = -6 + 4 = -2.\]</li>
+</ol><p class="final">Answer: (a) They collide 1 second after braking, 2 meters from the first car's starting point. (b) The first car moves at 1 meter per second and the second at 2 meters per second toward it (velocity \(-2\) in these coordinates).</p>
+<p class="wrong"><b>Where students lose points:</b> Giving both cars the same sign of velocity, which makes them drive in the same direction. Reporting \(t = 2\) without checking that the cars have already collided and would have stopped by then.</p></div></details></div>
+
+<div class="q" id="x2-q33"><div class="qh"><span class="qn">Problem 33</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = 2e^{3x}\) and \(g(x) = e^{3x} + e^6\). Find the area of the region between \(y = f(x)\) and \(y = g(x)\) from \(x = 0\) to \(x = 3\).</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 1, Question 10.</p>
+<details class="hint"><summary>Hint</summary><div>Compute \(f(x) - g(x)\) and find where it is zero. The curves cross inside \([0, 3]\), so split the integral there.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the difference. \[f(x) - g(x) = 2e^{3x} - e^{3x} - e^6 = e^{3x} - e^6.\]</li>
+<li>It is zero when \(e^{3x} = e^6\), so \(3x = 6\) and \(x = 2\). For \(x \lt 2\), \(e^{3x} \lt e^6\), so \(g\) is on top; for \(x \gt 2\), \(f\) is on top.</li>
+<li>Set up the area as two integrals of top minus bottom. \[A = \int_0^2 \left(e^6 - e^{3x}\right)dx + \int_2^3 \left(e^{3x} - e^6\right)dx.\]</li>
+<li>First integral. Note \(e^6\) is a constant, so its antiderivative is \(e^6x\). \[\left[e^6x - \frac{e^{3x}}{3}\right]_0^2 = \left(2e^6 - \frac{e^6}{3}\right) - \left(0 - \frac{1}{3}\right) = \frac{5e^6}{3} + \frac{1}{3}.\]</li>
+<li>Second integral. \[\left[\frac{e^{3x}}{3} - e^6x\right]_2^3 = \left(\frac{e^9}{3} - 3e^6\right) - \left(\frac{e^6}{3} - 2e^6\right) = \frac{e^9}{3} - \frac{4e^6}{3}.\]</li>
+<li>Add. \[A = \frac{5e^6}{3} + \frac{1}{3} + \frac{e^9}{3} - \frac{4e^6}{3} = \frac{e^9 + e^6 + 1}{3}.\]</li>
+</ol><p class="final">Answer: \(\dfrac{e^9 + e^6 + 1}{3}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Integrating \(f - g\) straight from 0 to 3, which subtracts the left piece instead of adding it. Writing the antiderivative of \(e^6\) as \(e^6\) instead of \(e^6x\).</p></div></details></div>
+
+<div class="q" id="x2-q34"><div class="qh"><span class="qn">Problem 34</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = x^4 + x^3 + x^2 - 2x + 1\) and \(g(x) = x^4 + x^2 - x + 1\). Find the total area of the region bounded by \(y = f(x)\) and \(y = g(x)\).</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 2, Question 10.</p>
+<details class="hint"><summary>Hint</summary><div>Subtract first: most terms cancel. The difference has three zeros, which split the region into two pieces.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Subtract. \[f(x) - g(x) = x^3 - 2x + x = x^3 - x = x(x - 1)(x + 1).\]</li>
+<li>The curves meet at \(x = -1, 0, 1\), so the bounded region runs from \(-1\) to \(1\) in two pieces.</li>
+<li>Sign of \(x^3 - x\): at \(x = -\tfrac12\) it is \(-\tfrac18 + \tfrac12 = \tfrac38 \gt 0\), so \(f\) is on top on \((-1, 0)\). At \(x = \tfrac12\) it is \(\tfrac18 - \tfrac12 \lt 0\), so \(g\) is on top on \((0, 1)\).</li>
+<li>First piece. \[\int_{-1}^{0}\left(x^3 - x\right)dx = \left[\frac{x^4}{4} - \frac{x^2}{2}\right]_{-1}^{0} = 0 - \left(\frac14 - \frac12\right) = \frac14.\]</li>
+<li>Second piece. \[\int_0^1 \left(x - x^3\right)dx = \left[\frac{x^2}{2} - \frac{x^4}{4}\right]_0^1 = \frac12 - \frac14 = \frac14.\]</li>
+<li>Add: \(\tfrac14 + \tfrac14 = \tfrac12\).
+<div class="plot" data-f="x**3-x" data-x="-1.5,1.5" data-y="-0.6,0.6" data-h="0" data-pts="-1,0,(-1, 0)|0,0,(0, 0)|1,0,(1, 0)" data-cap="The difference f(x) - g(x) = x^3 - x: two pieces of equal area 1/4"></div></li>
+</ol><p class="final">Answer: \(\tfrac12\).</p>
+<p class="wrong"><b>Where students lose points:</b> Computing \(\int_{-1}^{1}(x^3 - x)\,dx = 0\) and reporting 0. Missing the crossing at \(x = 0\) and using only one piece.</p></div></details></div>
+
+<div class="q" id="x2-q35"><div class="qh"><span class="qn">Problem 35</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The supply equation for a product is \(p = q^2 + 2q + 1\) and the demand equation is \(p = \dfrac{1000}{q + 1}\). (a) Find the elasticity of demand at the equilibrium point. (b) Find the consumer surplus.</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 3, Question 4.</p>
+<details class="hint"><summary>Hint</summary><div>Notice \(q^2 + 2q + 1 = (q + 1)^2\), so the equilibrium equation becomes \((q + 1)^3 = 1000\). Consumer surplus is \(\int_0^{q_0}\left(D(q) - p_0\right)dq\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Equilibrium: set supply equal to demand and use \(q^2 + 2q + 1 = (q + 1)^2\). \[(q + 1)^2 = \frac{1000}{q + 1} \;\Longrightarrow\; (q + 1)^3 = 1000 \;\Longrightarrow\; q + 1 = 10.\] So \(q_0 = 9\) and \(p_0 = \tfrac{1000}{10} = 100\).</li>
+<li>(a) Solve demand for \(q\): \(q + 1 = \tfrac{1000}{p}\), so \(q = \tfrac{1000}{p} - 1\) and \(\tfrac{dq}{dp} = -\tfrac{1000}{p^2}\).</li>
+<li>Elasticity. \[E = -\frac{p}{q}\cdot\frac{dq}{dp} = \frac{p}{q}\cdot\frac{1000}{p^2} = \frac{1000}{pq}.\]</li>
+<li>At \(p = 100\), \(q = 9\). \[E = \frac{1000}{900} = \frac{10}{9}.\] Since \(E \gt 1\), demand is elastic there.</li>
+<li>(b) Consumer surplus is the area between the demand curve and the line \(p = p_0\) from 0 to \(q_0\). \[CS = \int_0^9 \left(\frac{1000}{q + 1} - 100\right)dq.\]</li>
+<li>Integrate. \[\left[1000\ln(q + 1) - 100q\right]_0^9 = (1000\ln 10 - 900) - (1000\ln 1 - 0) = 1000\ln 10 - 900.\]</li>
+</ol><p class="final">Answer: (a) \(E = \tfrac{10}{9}\) at \(q = 9\), \(p = 100\) (elastic). (b) \(1000\ln 10 - 900\) (about 1402.6).</p>
+<p class="wrong"><b>Where students lose points:</b> Integrating the supply curve instead of the demand curve for consumer surplus, or forgetting to subtract \(p_0\). Using \(\tfrac{dp}{dq}\) in place of \(\tfrac{dq}{dp}\) in the elasticity formula.</p></div></details></div>
+
+<div class="q" id="x2-q36"><div class="qh"><span class="qn">Problem 36</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The average value of a function \(f\) on \([a, b]\) is defined as \(\dfrac{1}{b - a}\displaystyle\int_a^b f(t)\,dt\). A sample of 100 grams of radium decays continuously with a half-life of 1600 years. Find the average amount of radium present over the next 1000 years (exact form is fine).</div>
+<p class="sub">Source: Fall 2005 Sturmfels final, Question 5. (The posted solution drops a factor of 160 in its last line; the answer here keeps it.)</p>
+<details class="hint"><summary>Hint</summary><div>Write \(P(t) = 100e^{-kt}\) and find \(k\) from the half-life. Keep \(k\) as a letter while integrating, then substitute at the end.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The amount after \(t\) years is \(P(t) = 100e^{-kt}\). Half-life 1600 means \(P(1600) = 50\). \[100e^{-1600k} = 50 \;\Longrightarrow\; e^{-1600k} = \frac12 \;\Longrightarrow\; k = \frac{\ln 2}{1600}.\]</li>
+<li>Apply the definition with \(a = 0\), \(b = 1000\). \[\text{Average} = \frac{1}{1000}\int_0^{1000} 100e^{-kt}\,dt = \frac{1}{10}\int_0^{1000} e^{-kt}\,dt.\]</li>
+<li>Integrate. \[\int_0^{1000} e^{-kt}\,dt = \left[-\frac{1}{k}e^{-kt}\right]_0^{1000} = \frac{1}{k}\left(1 - e^{-1000k}\right).\]</li>
+<li>Substitute \(k = \tfrac{\ln 2}{1600}\). Then \(\tfrac{1}{k} = \tfrac{1600}{\ln 2}\) and \(e^{-1000k} = e^{-\frac{1000}{1600}\ln 2} = 2^{-5/8}\). \[\text{Average} = \frac{1}{10}\cdot\frac{1600}{\ln 2}\left(1 - 2^{-5/8}\right) = \frac{160}{\ln 2}\left(1 - 2^{-5/8}\right).\]</li>
+<li>Sense check: the amount falls from 100 grams to \(100\cdot 2^{-5/8} \approx 65\) grams over the 1000 years, and the answer is about 81 grams, which lies between them.</li>
+</ol><p class="final">Answer: \(\dfrac{160}{\ln 2}\left(1 - 2^{-5/8}\right)\) grams, about 81 grams.</p>
+<p class="wrong"><b>Where students lose points:</b> Forgetting the factor \(\tfrac{1}{b - a} = \tfrac{1}{1000}\), or losing the \(\tfrac{1}{k}\) from integrating \(e^{-kt}\). Not checking that the average lies between the starting and ending amounts would catch either slip.</p></div></details></div>
+
+<div class="q" id="x2-q37"><div class="qh"><span class="qn">Problem 37</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the equation of the tangent line to the curve \(3(x^2 + y^2)^2 = 25(x^2 - y^2)\) at the point \((2, 1)\).</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 3, Question 5.</p>
+<details class="hint"><summary>Hint</summary><div>On the left, use the chain rule on the square: the inside \(x^2 + y^2\) has derivative \(2x + 2yy'\). Substitute \(x = 2\), \(y = 1\) right after differentiating.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Check the point: left side \(3(4 + 1)^2 = 75\), right side \(25(4 - 1) = 75\). Yes.</li>
+<li>Differentiate both sides with respect to \(x\). Left side by the chain rule (outer \(3w^2\), inner \(w = x^2 + y^2\)). \[6(x^2 + y^2)(2x + 2yy') = 25(2x - 2yy').\]</li>
+<li>Substitute \(x = 2\), \(y = 1\), so \(x^2 + y^2 = 5\). \[6(5)(4 + 2y') = 25(4 - 2y') \;\Longrightarrow\; 120 + 60y' = 100 - 50y'.\]</li>
+<li>Solve. \[110y' = -20 \;\Longrightarrow\; y' = -\frac{2}{11}.\]</li>
+<li>Point-slope form. \[y - 1 = -\frac{2}{11}(x - 2) \;\Longrightarrow\; y = -\frac{2}{11}x + \frac{4}{11} + 1 = -\frac{2}{11}x + \frac{15}{11}.\]</li>
+</ol><p class="final">Answer: \(y = -\tfrac{2}{11}x + \tfrac{15}{11}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(6(x^2 + y^2)\) without multiplying by the inside derivative \(2x + 2yy'\). Forgetting the \(y'\) on \(-25y^2\), which gives \(-50yy'\).</p></div></details></div>
+
+<div class="q" id="x2-q38"><div class="qh"><span class="qn">Problem 38</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Sketch \(y = \dfrac{1}{x^2 + 4x + 3}\). Show intercepts, asymptotes, relative extrema, and inflection points if they exist.</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 2, Question 6.</p>
+<details class="hint"><summary>Hint</summary><div>Factor the denominator as \((x + 1)(x + 3)\) to find the vertical asymptotes. For \(y''\), the numerator turns out to be a quadratic with no real roots.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Domain and vertical asymptotes. \(x^2 + 4x + 3 = (x + 1)(x + 3)\), which is 0 at \(x = -1\) and \(x = -3\). The top is 1, never 0, so both are vertical asymptotes.</li>
+<li>Horizontal asymptote: as \(x \to \pm\infty\) the denominator grows without bound, so \(y \to 0\). The line \(y = 0\) is a horizontal asymptote.</li>
+<li>Intercepts: at \(x = 0\), \(y = \tfrac13\). The curve never equals 0, so there is no \(x\)-intercept.</li>
+<li>First derivative. Write \(D = x^2 + 4x + 3\) so \(y = D^{-1}\). \[y' = -D^{-2}\cdot D' = -\frac{2x + 4}{(x^2 + 4x + 3)^2}.\]</li>
+<li>Critical number: \(2x + 4 = 0\) at \(x = -2\). The denominator is squared, so the sign of \(y'\) is the sign of \(-(2x + 4)\): positive for \(x \lt -2\) and negative for \(x \gt -2\). So \(y'\) changes from positive to negative and there is a relative maximum at \(x = -2\), with \(y = \tfrac{1}{4 - 8 + 3} = -1\).</li>
+<li>Second derivative by the quotient rule on \(-\tfrac{2x + 4}{D^2}\). \[\begin{aligned} y'' &= -\frac{2D^2 - (2x + 4)\cdot 2D\cdot(2x + 4)}{D^4} = \frac{-2D + 2(2x + 4)^2}{D^3} \\ &= \frac{-2x^2 - 8x - 6 + 8x^2 + 32x + 32}{D^3} = \frac{6x^2 + 24x + 26}{(x^2 + 4x + 3)^3}. \end{aligned}\]</li>
+<li>The top \(6x^2 + 24x + 26\) has discriminant \(24^2 - 4(6)(26) = 576 - 624 \lt 0\) and a positive leading coefficient, so it is always positive. The sign of \(y''\) is the sign of \(D = (x + 1)(x + 3)\).
+<table class="t"><tr><th>Interval</th><th>\(x \lt -3\)</th><th>\(-3 \lt x \lt -1\)</th><th>\(x \gt -1\)</th></tr><tr><td>Sign of \(D\)</td><td>\((-)(-) = +\)</td><td>\((+)(-) = -\)</td><td>\((+)(+) = +\)</td></tr><tr><td>Concavity</td><td>up</td><td>down</td><td>up</td></tr></table></li>
+<li>Concavity changes only at \(x = -3\) and \(x = -1\), where the function is undefined, so there are no inflection points.
+<div class="plot" data-f="1/(x**2+4*x+3)" data-x="-6,2" data-y="-4,4" data-v="-3,-1" data-h="0" data-pts="-2,-1,relative max (-2, -1)|0,0.333333333333,y-intercept (0, 1/3)" data-cap="Graph of y = 1/(x^2 + 4x + 3) with asymptotes x = -3, x = -1, y = 0"></div></li>
+</ol><p class="final">Answer: Vertical asymptotes \(x = -3\) and \(x = -1\); horizontal asymptote \(y = 0\); \(y\)-intercept \((0, \tfrac13)\); relative maximum \((-2, -1)\); concave up on \((-\infty, -3)\) and \((-1, \infty)\), concave down on \((-3, -1)\); no inflection points.</p>
+<p class="wrong"><b>Where students lose points:</b> Calling \(x = -3\) or \(x = -1\) inflection points even though the function is not defined there. Dropping the minus sign in \(y'\), which turns the relative maximum into a minimum.</p></div></details></div>
+</section><div class="pager"><a href="m4.html">Back: The derivative from the definition and from graphs</a><a href="x3.html">Next: Mock Final A</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script></body></html>

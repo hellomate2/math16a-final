@@ -1,0 +1,602 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Area between curves and surplus | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Section 7.5</p><h1>Area between curves and surplus</h1><p class="sub">Intersections, top minus bottom, splitting regions, consumers&#x27; and producers&#x27; surplus.</p><div class="toc"><a href="#learn">Lesson</a><a href="#vars">Every way it is asked</a><a href="#L1">Level 1</a><a href="#L2">Level 2</a><a href="#L3">Level 3</a><a href="#L4">Level 4</a><a href="#L5">Level 5</a></div><section id="learn"><h2>Section 7.5: Area between curves, and consumers' and producers' surplus</h2>
+
+<div class="big"><div class="rt">The big idea</div><p>The area between two curves is the integral of the top curve minus the bottom curve, taken between the x-values where the region starts and ends. Every problem in this section is that one move: find where the curves meet, decide which one is on top, and integrate top minus bottom. Consumers' and producers' surplus are the same move, with the demand or supply curve on one side and the flat line at the equilibrium price on the other.</p></div>
+
+<h3>Part 1. Area between a curve and the x-axis</h3>
+<p>Start with what you already know from Section 7.3. If \(f(x) \ge 0\) for \(a \le x \le b\), then \(\int_a^b f(x)\,dx\) is the area of the region below the graph of \(f\), above the x-axis, and between the vertical lines \(x = a\) and \(x = b\). The reason is that the integral is a limit of Riemann sums \(\sum f(x_i^*)\,\Delta x\), and when \(f\) is positive each term is the height times the width of a thin rectangle.</p>
+<p>Now suppose \(f(x) \le 0\) on \([a, b]\). Each term \(f(x_i^*)\,\Delta x\) is now negative, so the integral is a negative number. It equals the opposite of the area between the graph and the x-axis. So in this case the area is \(-\int_a^b f(x)\,dx\).</p>
+<p>Most functions are positive on some pieces and negative on others. Then you break \([a, b]\) into the pieces where \(f \ge 0\) and the pieces where \(f \le 0\). On a positive piece you integrate \(f\). On a negative piece you integrate \(-f\). Then you add the results.</p>
+
+<div class="rule"><div class="rt">Area between the graph of f and the x-axis</div>
+<p>The area of the region bounded by the graph of \(f\), the x-axis, and the lines \(x = a\) and \(x = b\) is</p>
+\[\text{Area} = \int_a^b |f(x)|\,dx.\]
+<p>In practice, since \(|f(x)| = f(x)\) where \(f(x) \ge 0\) and \(|f(x)| = -f(x)\) where \(f(x) \le 0\), you still split \([a, b]\) at the zeros of \(f\). For example, if \(f\) is negative on \([a, c]\) and positive on \([c, b]\), then</p>
+\[\text{Area} = -\int_a^c f(x)\,dx + \int_c^b f(x)\,dx.\]
+</div>
+<p class="plain"><b>In plain words:</b> area is never negative. Where the graph dips below the x-axis, the integral counts that part as negative, so you flip its sign before adding it in.</p>
+
+<div class="rule"><div class="rt">What the plain integral measures</div>
+<p>When \(f\) takes both signs on \([a, b]\), the number \(\int_a^b f(x)\,dx\) is (the total area of the regions above the x-axis) minus (the total area of the regions below the x-axis). If those areas are \(A_1\) above, \(A_2\) below, and \(A_3\) above again, then</p>
+\[\int_a^b f(x)\,dx = A_1 - A_2 + A_3, \qquad \int_a^b |f(x)|\,dx = A_1 + A_2 + A_3.\]
+</div>
+<p class="plain"><b>In plain words:</b> the integral is a net amount, with the parts below the axis subtracted. The area is a total, with every part added.</p>
+
+<div class="ex"><div class="et">Worked example 1 (the professor's lecture example)</div><p class="p">Find the area of the region bounded by \(y = x^2 - 1\), the x-axis, \(x = 0\), and \(x = 2\).</p>
+<p class="spot"><b>How to spot this type:</b> one curve, "the x-axis", and two vertical lines. Before integrating, ask whether the curve crosses the x-axis between the two lines. Here it does, at \(x = 1\).</p>
+<ol class="steps">
+<li>Sketch the curve. The graph of \(y = x^2 - 1\) is the parabola \(y = x^2\) shifted down 1 unit. It crosses the x-axis where \(x^2 - 1 = 0\), so at \(x = -1\) and \(x = 1\). Only \(x = 1\) lies between 0 and 2. At \(x = 2\) the height is \(2^2 - 1 = 3\).
+<div class="plot" data-f="x**2-1" data-x="-0.5,2.5" data-y="-1.5,3.5" data-v="2" data-pts="1,0,crosses at (1, 0)|0,-1,(0, -1)|2,3,(2, 3)" data-cap="y = x^2 - 1 from x = 0 to x = 2. The curve is below the x-axis from 0 to 1 and above it from 1 to 2. The region is both pieces between the curve and the axis."></div></li>
+<li>Decide the sign on each piece. Test \(x = \tfrac{1}{2}\): \(\left(\tfrac{1}{2}\right)^2 - 1 = -\tfrac{3}{4}\), which is negative. Test \(x = \tfrac{3}{2}\): \(\tfrac{9}{4} - 1 = \tfrac{5}{4}\), which is positive. So \(f \le 0\) on \([0, 1]\) and \(f \ge 0\) on \([1, 2]\).</li>
+<li>Write the area as the integral of \(|f|\) and split it at \(x = 1\). \[\begin{aligned} \text{Area} &= \int_0^2 |x^2 - 1|\,dx \\ &= -\int_0^1 (x^2 - 1)\,dx + \int_1^2 (x^2 - 1)\,dx. \end{aligned}\]</li>
+<li>Find an antiderivative with the power rule: \(F(x) = \tfrac{1}{3}x^3 - x\). Check: \(F'(x) = x^2 - 1\).</li>
+<li>Evaluate the first piece. \[\begin{aligned} \int_0^1 (x^2 - 1)\,dx &= \left[\tfrac{1}{3}x^3 - x\right]_0^1 \\ &= \left(\tfrac{1}{3} - 1\right) - (0 - 0) = -\tfrac{2}{3}. \end{aligned}\]</li>
+<li>Evaluate the second piece. \[\begin{aligned} \int_1^2 (x^2 - 1)\,dx &= \left[\tfrac{1}{3}x^3 - x\right]_1^2 \\ &= \left(\tfrac{8}{3} - 2\right) - \left(\tfrac{1}{3} - 1\right) \\ &= \tfrac{2}{3} - \left(-\tfrac{2}{3}\right) = \tfrac{4}{3}. \end{aligned}\]</li>
+<li>Put the pieces together, with the minus sign in front of the first one. \[\text{Area} = -\left(-\tfrac{2}{3}\right) + \tfrac{4}{3} = \tfrac{2}{3} + \tfrac{4}{3} = 2.\]</li>
+<li>Compare with the plain integral to see why the split matters. \(\int_0^2 (x^2 - 1)\,dx = -\tfrac{2}{3} + \tfrac{4}{3} = \tfrac{2}{3}\), which is the area above the axis minus the area below. It is not the area.</li>
+</ol><p class="final">Answer: The area is 2.</p></div>
+
+<h3>Application: displacement versus total distance traveled</h3>
+<p>Suppose an object moves along a straight line with position \(s(t)\) and velocity \(v(t)\), so \(s'(t) = v(t)\). By the Fundamental Theorem of Calculus (part 2),</p>
+\[\int_a^b v(t)\,dt = s(b) - s(a).\]
+<p>This is the <b>displacement</b>: the net change in position. It can be positive or negative. The <b>speed</b> is \(|v(t)|\), and the <b>total distance traveled</b> is \(\int_a^b |v(t)|\,dt\), which is never negative. For example, if an object moves 5 meters to the right and then 7 meters to the left, the displacement is \(-2\) meters and the total distance traveled is 12 meters. To compute the distance, split at the times where \(v(t) = 0\), exactly as in Worked example 1. The Fall 2025 final ended with this kind of question.</p>
+<p class="plain"><b>In plain words:</b> displacement asks "how far from the start did it end up". Distance asks "how far did it go in total", so backward motion is added, not subtracted.</p>
+
+<h3>Part 2. Area between two curves</h3>
+<p>The x-axis is just the curve \(y = 0\). So the area between a curve and the x-axis is a special case of the area between two curves \(y = f(x)\) and \(y = g(x)\).</p>
+
+<div class="rule"><div class="rt">Area between two curves</div>
+<p>If \(f(x) \ge g(x)\) for \(a \le x \le b\), then the area of the region between the graphs of \(f\) and \(g\), and between \(x = a\) and \(x = b\), is</p>
+\[A = \int_a^b \big[f(x) - g(x)\big]\,dx.\]
+<p>If instead \(g(x) \ge f(x)\) on \([a, b]\), then \(A = \int_a^b \big[g(x) - f(x)\big]\,dx\). The general formula, which works even when the curves cross, is</p>
+\[A = \int_a^b |f(x) - g(x)|\,dx,\]
+<p>and to compute it you split \([a, b]\) into the intervals where \(f \ge g\) (integrate \(f - g\)) and the intervals where \(g \ge f\) (integrate \(g - f\)).</p>
+</div>
+<p class="plain"><b>In plain words:</b> at each x, the height of the region is the top curve's y-value minus the bottom curve's y-value. Add up those heights times tiny widths, which is what the integral does.</p>
+<p>The formula does not need either curve to be above the x-axis. If both curves are shifted down by the same amount, the difference \(f(x) - g(x)\) does not change, and neither does the area. So you never split at the x-axis when there are two curves. You split only where the curves cross each other.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>You always wanna have the bigger one minus the smaller one, so you get positive</q><span class="src">Lecture 25, 0:34:46</span></p>
+<p>On the exam, write the integrand as (top curve) minus (bottom curve) on each piece, so every piece you integrate is positive.</p></div>
+
+<h3>How to tell which curve is on top</h3>
+<p>Between two neighboring crossing points, the curves cannot change order, because to change order they would have to cross. So you only need to test one x-value in each interval. Pick an easy number strictly between the crossing points, plug it into both formulas, and the bigger output belongs to the top curve on that whole interval. A quick sketch tells you the same thing, and the professor recommends drawing one.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>It's always a good idea, if you can, to graph these things, right?</q><span class="src">Lecture 26, 0:58:07</span></p>
+<p>Draw a rough sketch of the curves and shade the region before setting up any integral; it shows the limits and which curve is on top.</p></div>
+
+<div class="recipe"><div class="rt">How to find the area of a region bounded by curves</div><ol>
+<li>Sketch the curves and shade the region the question describes.</li>
+<li>Find the x-values where the curves meet by setting the formulas equal and solving. These, together with any given lines \(x = a\) and \(x = b\), are your limits of integration.</li>
+<li>On each interval between consecutive limits, test one x-value to see which curve is on top.</li>
+<li>Write the area as a sum of integrals of (top minus bottom), one integral per interval.</li>
+<li>Find antiderivatives, evaluate with the Fundamental Theorem, and add.</li>
+<li>Check that the answer is positive. A negative or zero area means a mistake.</li>
+</ol></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>I recommend trying to factor if you see an easy factorization because that's easier than the quadratic formula.</q><span class="src">Lecture 26, 0:59:59</span></p>
+<p>To find intersection points, move everything to one side and try to factor first; use the quadratic formula only if no easy factorization appears.</p></div>
+
+<div class="ex"><div class="et">Worked example 2 (the professor's lecture example)</div><p class="p">Find the area of the region bounded by \(y = \sqrt{x}\) and \(y = \tfrac{1}{2}x\).</p>
+<p class="spot"><b>How to spot this type:</b> "the region bounded by" two curves with no x-values given. The limits of integration are the x-coordinates of the points where the curves meet, so you must find them first.</p>
+<ol class="steps">
+<li>Find where the curves meet. Set the formulas equal: \(\sqrt{x} = \tfrac{1}{2}x\).</li>
+<li>Square both sides to remove the root. \[x = \tfrac{1}{4}x^2.\]</li>
+<li>Move everything to one side and factor. \[\begin{aligned} \tfrac{1}{4}x^2 - x &= 0 \\ x\left(\tfrac{1}{4}x - 1\right) &= 0. \end{aligned}\] So \(x = 0\) or \(\tfrac{1}{4}x = 1\), which gives \(x = 4\).</li>
+<li>Find the y-values. At \(x = 0\): \(y = 0\). At \(x = 4\): \(\sqrt{4} = 2\) and \(\tfrac{1}{2}(4) = 2\). Both formulas agree, so the curves meet at \((0, 0)\) and \((4, 2)\). (Squaring can create false solutions, so this check matters.)
+<div class="plot" data-f="Math.sqrt(x);;x/2" data-x="-0.5,5" data-y="-0.5,3" data-pts="0,0,(0, 0)|4,2,(4, 2)|1,1,test point (1, 1)" data-cap="y = sqrt(x) (blue) is above y = x/2 (green) between x = 0 and x = 4. The region is the sliver between them."></div></li>
+<li>Decide which curve is on top. Test \(x = 1\): \(\sqrt{1} = 1\) and \(\tfrac{1}{2}(1) = \tfrac{1}{2}\). Since \(1 \gt \tfrac{1}{2}\), \(y = \sqrt{x}\) is on top on \([0, 4]\).</li>
+<li>Set up top minus bottom. \[A = \int_0^4 \left(x^{1/2} - \tfrac{1}{2}x\right)dx.\]</li>
+<li>Find an antiderivative with the power rule. \[\int \left(x^{1/2} - \tfrac{1}{2}x\right)dx = \frac{x^{3/2}}{3/2} - \tfrac{1}{2}\cdot\tfrac{x^2}{2} = \tfrac{2}{3}x^{3/2} - \tfrac{1}{4}x^2.\] Check: the derivative is \(\tfrac{2}{3}\cdot\tfrac{3}{2}x^{1/2} - \tfrac{2}{4}x = x^{1/2} - \tfrac{1}{2}x\).</li>
+<li>Evaluate from 0 to 4. Use \(4^{3/2} = (\sqrt{4})^3 = 2^3 = 8\). \[\begin{aligned} A &= \left(\tfrac{2}{3}\cdot 8 - \tfrac{1}{4}\cdot 16\right) - (0 - 0) \\ &= \tfrac{16}{3} - 4 = \tfrac{16}{3} - \tfrac{12}{3} = \tfrac{4}{3}. \end{aligned}\]</li>
+<li>Check the sign. \(\tfrac{4}{3}\) is positive, as an area must be. If you had integrated \(\tfrac{1}{2}x - \sqrt{x}\) by mistake, you would have gotten \(-\tfrac{4}{3}\).</li>
+</ol><p class="final">Answer: The area is \(\tfrac{4}{3}\).</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>your answer should always be a positive number. If you come up with a negative number, somewhere you messed up</q><span class="src">Lecture 24, 0:32:46</span></p>
+<p>A negative area on the exam signals a mistake, usually bottom minus top or a sign slip when you substitute the limits; go back and find it.</p></div>
+
+<div class="ex"><div class="et">Worked example 3 (Fall 2025 final, Question 6)</div><p class="p">Find the area of the region bounded by the curves \(y = x\) and \(y = 2 - x^2\).</p>
+<p class="spot"><b>How to spot this type:</b> a line and a parabola, "the region bounded by", no x-values given. Setting them equal gives a quadratic, and its two roots are the limits.</p>
+<ol class="steps">
+<li>Sketch. The curve \(y = 2 - x^2\) is a downward parabola with top point \((0, 2)\). The line \(y = x\) passes through the origin with slope 1. The parabola arches over the line between their two meeting points.</li>
+<li>Find where they meet. Set \(x = 2 - x^2\) and move everything to the left side. \[x^2 + x - 2 = 0.\]</li>
+<li>Factor. You need two numbers with product \(-2\) and sum \(1\): they are \(2\) and \(-1\). \[(x + 2)(x - 1) = 0, \qquad x = -2 \ \text{or}\ x = 1.\] The points are \((-2, -2)\) and \((1, 1)\).
+<div class="plot" data-f="2-(x**2);;x" data-x="-3,2.5" data-y="-3.5,2.5" data-pts="-2,-2,(-2, -2)|1,1,(1, 1)|0,2,(0, 2)" data-cap="y = 2 - x^2 (blue) lies above y = x (green) between x = -2 and x = 1. The region is the area between them."></div></li>
+<li>Decide which curve is on top. Test \(x = 0\): \(2 - 0^2 = 2\) and \(y = 0\). Since \(2 \gt 0\), the parabola is on top on \([-2, 1]\).</li>
+<li>Set up top minus bottom, and write the integrand with the highest power first. \[\begin{aligned} A &= \int_{-2}^{1} \big[(2 - x^2) - x\big]\,dx \\ &= \int_{-2}^{1} \left(-x^2 - x + 2\right)dx. \end{aligned}\]</li>
+<li>Find an antiderivative term by term. \[F(x) = -\tfrac{1}{3}x^3 - \tfrac{1}{2}x^2 + 2x.\]</li>
+<li>Evaluate at the top limit. \[F(1) = -\tfrac{1}{3} - \tfrac{1}{2} + 2 = -\tfrac{2}{6} - \tfrac{3}{6} + \tfrac{12}{6} = \tfrac{7}{6}.\]</li>
+<li>Evaluate at the bottom limit. Use \((-2)^3 = -8\) and \((-2)^2 = 4\). \[F(-2) = -\tfrac{1}{3}(-8) - \tfrac{1}{2}(4) + 2(-2) = \tfrac{8}{3} - 2 - 4 = \tfrac{8}{3} - 6 = -\tfrac{10}{3}.\]</li>
+<li>Subtract. \[A = F(1) - F(-2) = \tfrac{7}{6} - \left(-\tfrac{10}{3}\right) = \tfrac{7}{6} + \tfrac{20}{6} = \tfrac{27}{6} = \tfrac{9}{2}.\]</li>
+</ol><p class="final">Answer: The area is \(\tfrac{9}{2}\).</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>if you get to here, this is the most important part. The rest wouldn't carry too many points</q><span class="src">Lecture 26, 1:06:24</span></p>
+<p>He said this pointing at the set-up integral on this exact problem: most of the credit is for the correct limits and the correct top minus bottom, so write that line carefully.</p></div>
+
+<h3>When the curves cross inside the interval</h3>
+<p>If the curves cross several times, the region comes in several pieces, and the top curve can be different on each piece. Find every crossing point, test which curve is on top between each pair, and integrate (top minus bottom) on each piece separately. If you integrate \(f - g\) over the whole interval without splitting, the pieces where \(g\) is on top count as negative and cancel part of the area.</p>
+
+<div class="ex"><div class="et">Worked example 4</div><p class="p">Find the total area of the region enclosed by the curves \(y = x^3 - 3x\) and \(y = x\).</p>
+<p class="spot"><b>How to spot this type:</b> a cubic and a line. Setting them equal gives a cubic equation with three roots, so the curves cross three times and enclose two pieces with different top curves.</p>
+<ol class="steps">
+<li>Find where they meet. Set \(x^3 - 3x = x\) and move everything to one side. \[x^3 - 4x = 0.\]</li>
+<li>Factor out \(x\), then use the difference of squares. \[x(x^2 - 4) = x(x - 2)(x + 2) = 0,\] so \(x = -2\), \(x = 0\), or \(x = 2\). The points are \((-2, -2)\), \((0, 0)\), and \((2, 2)\).
+<div class="plot" data-f="x**3-3*x;;x" data-x="-2.6,2.6" data-y="-3,3" data-pts="-2,-2,(-2, -2)|0,0,(0, 0)|2,2,(2, 2)" data-cap="y = x^3 - 3x (blue) and y = x (green). The cubic is on top from -2 to 0; the line is on top from 0 to 2. The enclosed region has two pieces."></div></li>
+<li>Test which curve is on top on \([-2, 0]\). At \(x = -1\): the cubic gives \((-1)^3 - 3(-1) = -1 + 3 = 2\), and the line gives \(-1\). The cubic is on top.</li>
+<li>Test which curve is on top on \([0, 2]\). At \(x = 1\): the cubic gives \(1 - 3 = -2\), and the line gives \(1\). The line is on top.</li>
+<li>Set up one integral per piece, each as top minus bottom. \[\begin{aligned} A &= \int_{-2}^{0} \big[(x^3 - 3x) - x\big]\,dx + \int_{0}^{2} \big[x - (x^3 - 3x)\big]\,dx \\ &= \int_{-2}^{0} (x^3 - 4x)\,dx + \int_{0}^{2} (4x - x^3)\,dx. \end{aligned}\]</li>
+<li>Evaluate the first piece. An antiderivative of \(x^3 - 4x\) is \(\tfrac{1}{4}x^4 - 2x^2\). \[\begin{aligned} \left[\tfrac{1}{4}x^4 - 2x^2\right]_{-2}^{0} &= (0 - 0) - \left(\tfrac{1}{4}(16) - 2(4)\right) \\ &= 0 - (4 - 8) = 4. \end{aligned}\]</li>
+<li>Evaluate the second piece. An antiderivative of \(4x - x^3\) is \(2x^2 - \tfrac{1}{4}x^4\). \[\begin{aligned} \left[2x^2 - \tfrac{1}{4}x^4\right]_{0}^{2} &= \left(2(4) - \tfrac{1}{4}(16)\right) - 0 \\ &= 8 - 4 = 4. \end{aligned}\]</li>
+<li>Add the pieces: \(A = 4 + 4 = 8\).</li>
+<li>See what goes wrong without splitting. \(\int_{-2}^{2} (x^3 - 4x)\,dx = 4 + (-4) = 0\). The two pieces cancel, and you would report an area of 0 for a region you can see.</li>
+</ol><p class="final">Answer: The total area is 8.</p></div>
+
+<h3>Regions with more than two boundary curves</h3>
+<p>Sometimes a region is bounded by three curves, or by curves plus an axis. The formula "top minus bottom" only works when the top is a single curve and the bottom is a single curve. So you cut the region with vertical lines at every x-value where the top curve or the bottom curve changes. Each piece then has one top and one bottom, and you add the pieces.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>you want to be able to chunk it up into pieces where the boundaries only involve two of the curves at a time</q><span class="src">Lecture 24, 0:40:47</span></p>
+<p>When a region has three boundary curves, draw a vertical line at each corner where the top or bottom curve changes, and integrate each piece separately.</p></div>
+
+<div class="ex"><div class="et">Worked example 5 (the professor's lecture example)</div><p class="p">Find the area of the region in the first quadrant bounded by the curves \(y = \dfrac{1}{x}\), \(y = x\), and \(y = \tfrac{1}{4}x\).</p>
+<p class="spot"><b>How to spot this type:</b> three curves are listed. The region has three corners, and the top curve changes at one of them, so the region must be split there.</p>
+<ol class="steps">
+<li>Find the corner where \(y = x\) meets \(y = \tfrac{1}{4}x\). Setting \(x = \tfrac{1}{4}x\) gives \(\tfrac{3}{4}x = 0\), so \(x = 0\). The corner is \((0, 0)\).</li>
+<li>Find the corner where \(y = \tfrac{1}{x}\) meets \(y = x\). Set \(\tfrac{1}{x} = x\) and multiply both sides by \(x\): \(x^2 = 1\). In the first quadrant \(x = 1\), so the corner is \((1, 1)\).</li>
+<li>Find the corner where \(y = \tfrac{1}{x}\) meets \(y = \tfrac{1}{4}x\). Set \(\tfrac{1}{x} = \tfrac{1}{4}x\) and multiply both sides by \(4x\): \(4 = x^2\). In the first quadrant \(x = 2\), and \(y = \tfrac{1}{2}\). The corner is \((2, \tfrac{1}{2})\).
+<div class="plot" data-f="1/x;;x;;x/4" data-x="0,3" data-y="0,2.5" data-v="1" data-pts="0,0,(0, 0)|1,1,(1, 1)|2,0.5,(2, 1/2)" data-cap="y = 1/x (blue), y = x (green), y = x/4 (purple). The region has corners (0, 0), (1, 1), (2, 1/2). The dashed line x = 1 cuts it into two pieces: top curve y = x on the left, top curve y = 1/x on the right."></div></li>
+<li>Read the top and bottom from the sketch. The bottom is always \(y = \tfrac{1}{4}x\). From \(x = 0\) to \(x = 1\) the top is \(y = x\). From \(x = 1\) to \(x = 2\) the top is \(y = \tfrac{1}{x}\). So cut at \(x = 1\): \[A = \underbrace{\int_0^1 \left(x - \tfrac{1}{4}x\right)dx}_{A_1} + \underbrace{\int_1^2 \left(\tfrac{1}{x} - \tfrac{1}{4}x\right)dx}_{A_2}.\]</li>
+<li>Simplify the first integrand and evaluate. \(x - \tfrac{1}{4}x = \tfrac{3}{4}x\), with antiderivative \(\tfrac{3}{4}\cdot\tfrac{1}{2}x^2 = \tfrac{3}{8}x^2\). \[A_1 = \left[\tfrac{3}{8}x^2\right]_0^1 = \tfrac{3}{8} - 0 = \tfrac{3}{8}.\]</li>
+<li>Evaluate the second piece. An antiderivative of \(\tfrac{1}{x}\) is \(\ln x\) (here \(x \gt 0\)), and an antiderivative of \(\tfrac{1}{4}x\) is \(\tfrac{1}{8}x^2\). \[\begin{aligned} A_2 &= \left[\ln x - \tfrac{1}{8}x^2\right]_1^2 \\ &= \left(\ln 2 - \tfrac{4}{8}\right) - \left(\ln 1 - \tfrac{1}{8}\right) \\ &= \ln 2 - \tfrac{4}{8} - 0 + \tfrac{1}{8} = \ln 2 - \tfrac{3}{8}. \end{aligned}\]</li>
+<li>Add the pieces. \[A = \tfrac{3}{8} + \left(\ln 2 - \tfrac{3}{8}\right) = \ln 2.\]</li>
+</ol><p class="final">Answer: The area is \(\ln 2\).</p></div>
+
+<h3>Area of a triangle or polygon by calculus</h3>
+<p>A polygon is a region bounded by straight lines, so you can find its area with the same method. Find the equation of each side with the point-slope formula, cut the polygon with vertical lines at the x-coordinates of the vertices, and integrate (top side minus bottom side) on each piece. The professor's practice final asks for exactly this, and the words "use calculus" mean the grader expects integrals, not the triangle formula. You can still use geometry afterward to check your answer.</p>
+
+<div class="ex"><div class="et">Worked example 6 (practice final, Question 2)</div><p class="p">Use calculus to find the area of the triangle with vertices \((0, 0)\), \((3, -2)\), and \((7, 2)\).</p>
+<p class="spot"><b>How to spot this type:</b> the word "triangle" (or "polygon") plus "use calculus". The vertices become the corners of the region, and the middle vertex's x-coordinate is where you split.</p>
+<ol class="steps">
+<li>Find the side from \((0, 0)\) to \((3, -2)\). Its slope is \(\dfrac{-2 - 0}{3 - 0} = -\tfrac{2}{3}\) and it passes through the origin, so \(y = -\tfrac{2}{3}x\).</li>
+<li>Find the side from \((3, -2)\) to \((7, 2)\). Its slope is \(\dfrac{2 - (-2)}{7 - 3} = \dfrac{4}{4} = 1\). By point-slope through \((3, -2)\): \(y + 2 = 1(x - 3)\), so \(y = x - 5\).</li>
+<li>Find the side from \((0, 0)\) to \((7, 2)\). Its slope is \(\tfrac{2}{7}\) and it passes through the origin, so \(y = \tfrac{2}{7}x\).
+<div class="plot" data-f="2*x/7;;0-2*x/3;;x-5" data-x="-1,8" data-y="-3,3" data-v="3" data-pts="0,0,(0, 0)|3,-2,(3, -2)|7,2,(7, 2)" data-cap="The three side lines: y = 2x/7 (blue, top side), y = -2x/3 (green), y = x - 5 (purple). The triangle has its top side on the blue line; the bottom side changes at x = 3 (dashed)."></div></li>
+<li>Read top and bottom from the sketch. The top side is always \(y = \tfrac{2}{7}x\). The bottom side is \(y = -\tfrac{2}{3}x\) for \(0 \le x \le 3\) and \(y = x - 5\) for \(3 \le x \le 7\). So split at \(x = 3\).</li>
+<li>Set up the two integrals. \[A = \int_0^3 \left[\tfrac{2}{7}x - \left(-\tfrac{2}{3}x\right)\right]dx + \int_3^7 \left[\tfrac{2}{7}x - (x - 5)\right]dx.\]</li>
+<li>Simplify the first integrand: \(\tfrac{2}{7}x + \tfrac{2}{3}x = \tfrac{6}{21}x + \tfrac{14}{21}x = \tfrac{20}{21}x\). Then integrate. \[\int_0^3 \tfrac{20}{21}x\,dx = \left[\tfrac{10}{21}x^2\right]_0^3 = \tfrac{10}{21}(9) = \tfrac{90}{21} = \tfrac{30}{7}.\]</li>
+<li>Simplify the second integrand: \(\tfrac{2}{7}x - x + 5 = 5 - \tfrac{5}{7}x\). Then integrate. \[\begin{aligned} \int_3^7 \left(5 - \tfrac{5}{7}x\right)dx &= \left[5x - \tfrac{5}{14}x^2\right]_3^7 \\ &= \left(35 - \tfrac{5}{14}(49)\right) - \left(15 - \tfrac{5}{14}(9)\right) \\ &= \left(35 - \tfrac{35}{2}\right) - \left(15 - \tfrac{45}{14}\right) \\ &= \tfrac{35}{2} - \tfrac{165}{14} = \tfrac{245}{14} - \tfrac{165}{14} = \tfrac{80}{14} = \tfrac{40}{7}. \end{aligned}\]</li>
+<li>Add the pieces: \(A = \tfrac{30}{7} + \tfrac{40}{7} = \tfrac{70}{7} = 10\).</li>
+<li>Check with geometry. The rectangle \(0 \le x \le 7\), \(-2 \le y \le 2\) has area \(7 \cdot 4 = 28\). Outside the triangle but inside the rectangle are three right triangles with areas \(\tfrac{1}{2}(3)(2) = 3\), \(\tfrac{1}{2}(4)(4) = 8\), and \(\tfrac{1}{2}(7)(2) = 7\). So the triangle's area is \(28 - 3 - 8 - 7 = 10\), which matches.</li>
+</ol><p class="final">Answer: The area of the triangle is 10.</p></div>
+
+<h3>Part 3. Consumers' surplus and producers' surplus</h3>
+<p>A market for an item has a <b>demand function</b> \(p = D(q)\), the price at which consumers will buy \(q\) units, and a <b>supply function</b> \(p = S(q)\), the price at which producers will make \(q\) units. Demand goes down as \(q\) grows and supply goes up. The <b>equilibrium point</b> \((q_0, p_0)\) is where they meet: \(D(q_0) = S(q_0) = p_0\). At equilibrium every unit sells at the price \(p_0\), and \(q_0\) units are sold, so consumers spend \(p_0 q_0\) in total. That is the area of the rectangle of width \(q_0\) and height \(p_0\).</p>
+<p>Many consumers would have paid more than \(p_0\). If each consumer had paid the highest price they were willing to pay, the total spent would be the area under the demand curve from 0 to \(q_0\). The difference between that area and the rectangle is money the consumers kept. It is the area between the demand curve and the horizontal line \(p = p_0\), and it is called the consumers' surplus.</p>
+<p>In the same way, some producers would have sold for less than \(p_0\). The area under the supply curve is the least the producers would have accepted in total, and they actually received the rectangle \(p_0 q_0\). The extra is the area between the line \(p = p_0\) and the supply curve, called the producers' surplus.</p>
+
+<div class="rule"><div class="rt">Consumers' surplus and producers' surplus</div>
+<p>If demand \(p = D(q)\) and supply \(p = S(q)\) meet at the equilibrium point \((q_0, p_0)\), then</p>
+\[\text{Consumers' surplus} = \int_0^{q_0} \big[D(q) - p_0\big]\,dq, \qquad \text{Producers' surplus} = \int_0^{q_0} \big[p_0 - S(q)\big]\,dq.\]
+</div>
+<p class="plain"><b>In plain words:</b> consumers' surplus is the area between the demand curve (on top) and the price line (below it). Producers' surplus is the area between the price line (on top) and the supply curve (below it). Both go from \(q = 0\) to the equilibrium quantity.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>In the exam, I will give you this formula. Because this is an application, it's kind of hard to remember this thing.</q><span class="src">Lecture 26, 1:12:54</span></p>
+<p>On the Fall 2025 final the consumers' surplus formula was printed in the question; what you must do yourself is find the equilibrium point and evaluate the integral. Know both formulas anyway, since a question could ask for the producers' surplus.</p></div>
+
+<div class="recipe"><div class="rt">How to find consumers' and producers' surplus</div><ol>
+<li>Find the equilibrium quantity: set \(D(q) = S(q)\) and solve for \(q\). Throw out negative solutions, since a quantity cannot be negative. Call the positive one \(q_0\).</li>
+<li>Find the equilibrium price: \(p_0 = S(q_0)\). Check that \(D(q_0)\) gives the same number.</li>
+<li>Consumers' surplus: integrate \(D(q) - p_0\) from 0 to \(q_0\).</li>
+<li>Producers' surplus: integrate \(p_0 - S(q)\) from 0 to \(q_0\).</li>
+<li>Check: both answers must be positive, and \(p_0\) is a number, so its integral from 0 to \(q_0\) is \(p_0 q_0\) (the area of a rectangle).</li>
+</ol></div>
+
+<div class="ex"><div class="et">Worked example 7 (Fall 2025 final, Question 8, with the producers' surplus added)</div><p class="p">The demand for a product is \(p = D(q) = \dfrac{400}{q + 10}\) and the supply is \(p = S(q) = 2q\), where \(p\) is the price in dollars and \(q\) is the quantity. Find the consumers' surplus and the producers' surplus.</p>
+<p class="spot"><b>How to spot this type:</b> a demand formula, a supply formula, and the word "surplus". Everything starts with the equilibrium point, which the question does not give you.</p>
+<ol class="steps">
+<li>Set demand equal to supply to find the equilibrium quantity. \[\frac{400}{q + 10} = 2q.\]</li>
+<li>Multiply both sides by \(q + 10\) to clear the fraction. \[400 = 2q(q + 10) = 2q^2 + 20q.\]</li>
+<li>Move everything to one side and divide by 2. \[\begin{aligned} 2q^2 + 20q - 400 &= 0 \\ q^2 + 10q - 200 &= 0. \end{aligned}\]</li>
+<li>Factor. You need two numbers with product \(-200\) and sum \(10\): they are \(20\) and \(-10\). \[(q + 20)(q - 10) = 0, \qquad q = -20 \ \text{or}\ q = 10.\] A negative quantity makes no sense, so \(q_0 = 10\).</li>
+<li>Find the equilibrium price. \(p_0 = S(10) = 2(10) = 20\). Check with demand: \(D(10) = \dfrac{400}{20} = 20\). The equilibrium point is \((10, 20)\).
+<div class="plot" data-f="400/(x+10);;2*x;;20" data-x="0,20" data-y="0,45" data-v="10" data-pts="10,20,equilibrium (10, 20)|0,40,D(0) = 40" data-cap="Horizontal axis q, vertical axis p. Demand D(q) = 400/(q + 10) (blue), supply S(q) = 2q (green), price line p = 20 (purple). Consumers' surplus: the region between the blue curve and the purple line from q = 0 to 10. Producers' surplus: the triangle between the purple line and the green line from q = 0 to 10."></div></li>
+<li>Set up the consumers' surplus. \[CS = \int_0^{10} \left[\frac{400}{q + 10} - 20\right]dq.\]</li>
+<li>Find an antiderivative. Since the derivative of \(\ln(q + 10)\) is \(\dfrac{1}{q + 10}\), an antiderivative of \(\dfrac{400}{q + 10}\) is \(400\ln(q + 10)\) (here \(q + 10 \gt 0\)). An antiderivative of 20 is \(20q\).</li>
+<li>Evaluate. \[\begin{aligned} CS &= \Big[400\ln(q + 10) - 20q\Big]_0^{10} \\ &= \big(400\ln 20 - 200\big) - \big(400\ln 10 - 0\big) \\ &= 400(\ln 20 - \ln 10) - 200. \end{aligned}\]</li>
+<li>Combine the logs with \(\ln A - \ln B = \ln\tfrac{A}{B}\). \[CS = 400\ln\tfrac{20}{10} - 200 = 400\ln 2 - 200.\] This is positive because \(\ln 2 \gt \tfrac{1}{2}\) (since \(e^{1/2} \lt 2\)), so \(400\ln 2 \gt 200\). It is about 77 dollars.</li>
+<li>Set up and evaluate the producers' surplus. \[\begin{aligned} PS &= \int_0^{10} (20 - 2q)\,dq = \Big[20q - q^2\Big]_0^{10} \\ &= (200 - 100) - 0 = 100. \end{aligned}\] Check with geometry: the region is a triangle with base 10 and height 20, and \(\tfrac{1}{2}(10)(20) = 100\).</li>
+</ol><p class="final">Answer: The consumers' surplus is \(400\ln 2 - 200\) dollars (about \$77), and the producers' surplus is \$100.</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>there's no such thing as negative quantities here</q><span class="src">Lecture 26, 1:16:07</span></p>
+<p>When the equilibrium equation gives a negative root, write one sentence saying you reject it because quantity cannot be negative.</p></div>
+
+<h3>Common mistakes</h3>
+<div class="trap"><b>Common mistake.</b> Integrating bottom minus top. The result is the negative of the area. If your area comes out negative, you have the curves in the wrong order.</div>
+<div class="trap"><b>Common mistake.</b> Integrating \(f - g\) across a crossing point. The pieces where the other curve is on top get subtracted instead of added. Find every crossing inside the interval and split there.</div>
+<div class="trap"><b>Common mistake.</b> Splitting at the x-axis when there are two curves. With two curves, only the points where the curves cross matter. Where the x-axis is does not matter, because \(f(x) - g(x)\) is the height of the region whether the curves are above or below the axis.</div>
+<div class="trap"><b>Common mistake.</b> Using the y-coordinates of the intersection points as limits. The limits are x-values, because you are integrating with respect to \(x\).</div>
+<div class="trap"><b>Common mistake.</b> In the surplus formulas, integrating \(D(q) - S(q)\) or using \(p_0\) as the upper limit. The limits are \(0\) to \(q_0\), and the other function is the constant \(p_0\).</div>
+<div class="trap"><b>Common mistake.</b> Dropping a minus sign when substituting a negative lower limit, such as \(x = -2\). Write \((-2)^3 = -8\) and \((-2)^2 = 4\) in separate steps, inside parentheses.</div>
+
+<div class="say"><b>What to write on the exam.</b> State the intersection points and how you found them ("the curves meet where \(x = 2 - x^2\), so \(x = -2\) and \(x = 1\)"). Say which curve is on top and why ("at \(x = 0\), \(2 - x^2 = 2\) is bigger than \(x = 0\), so the parabola is on top on \([-2, 1]\)"). Write the area integral as (top minus bottom) with its limits before you compute anything, then show the antiderivative and the substitution of both limits. For surplus questions, write the equilibrium point \((q_0, p_0)\) on its own line, say why you rejected the negative root, and write the formula with numbers in it before integrating. End with a sentence that answers the question, with units for money.</div>
+
+<div class="stuck"><div class="rt">If you get stuck</div><ul>
+<li>Draw the curves, even roughly, and shade the region. Mark every point where two boundaries meet.</li>
+<li>Set the two formulas equal, move everything to one side, and factor. For a cubic, factor out \(x\) first.</li>
+<li>Not sure which curve is on top? Plug one easy x-value between the crossing points into both formulas and compare.</li>
+<li>If the top or bottom boundary changes partway across, draw a vertical line there and split into two integrals.</li>
+<li>For a triangle, write each side's equation with point-slope, then split at the middle vertex's x-coordinate.</li>
+<li>For surplus, find \((q_0, p_0)\) first, then the integral is just (upper curve minus lower curve) from 0 to \(q_0\).</li>
+</ul></div>
+
+<div class="qc"><div class="rt">Quick check</div>
+<details class="qa"><summary>Can the area between two curves be negative?</summary><p>No. Area is always positive; a negative result means you subtracted in the wrong order or made a sign error.</p></details>
+<details class="qa"><summary>\(\int_{-1}^{1} x^3\,dx = 0\). Is the area between \(y = x^3\) and the x-axis from \(-1\) to 1 equal to 0?</summary><p>No. The area is \(\tfrac{1}{4} + \tfrac{1}{4} = \tfrac{1}{2}\); the integral is 0 only because the piece below the axis is subtracted from the equal piece above.</p></details>
+<details class="qa"><summary>To use \(\int_a^b [f(x) - g(x)]\,dx\) for the area, must both curves be above the x-axis?</summary><p>No. You only need \(f(x) \ge g(x)\) on \([a, b]\); the difference of heights is the same no matter where the axis is.</p></details>
+<details class="qa"><summary>What do you get if you integrate (bottom minus top) over an interval where the order never changes?</summary><p>The negative of the area, because every height you add up is the opposite of the true height.</p></details>
+<details class="qa"><summary>Why does the consumers' surplus integral stop at \(q_0\)?</summary><p>Only \(q_0\) units are sold at equilibrium, so only those buyers save money; past \(q_0\), the demand price is below \(p_0\) and nobody buys.</p></details>
+</div>
+
+<div class="mem"><div class="rt">What to have memorized</div><ul>
+<li>Area between two curves: \(A = \int_a^b [\text{top} - \text{bottom}]\,dx\), and in general \(A = \int_a^b |f(x) - g(x)|\,dx\), split where the curves cross.</li>
+<li>Area between \(f\) and the x-axis: \(\int_a^b |f(x)|\,dx\), split at the zeros of \(f\); on pieces where \(f \le 0\), integrate \(-f\).</li>
+<li>The plain integral \(\int_a^b f(x)\,dx\) is (area above the axis) minus (area below the axis).</li>
+<li>Displacement is \(\int_a^b v(t)\,dt = s(b) - s(a)\); total distance traveled is \(\int_a^b |v(t)|\,dt\).</li>
+<li>Limits of integration come from setting the curves equal; they are x-values.</li>
+<li>Consumers' surplus \(= \int_0^{q_0} [D(q) - p_0]\,dq\); producers' surplus \(= \int_0^{q_0} [p_0 - S(q)]\,dq\); \((q_0, p_0)\) comes from \(D(q) = S(q)\).</li>
+<li>Antiderivatives you will need: \(\int x^n\,dx = \tfrac{x^{n+1}}{n+1} + C\) for \(n \ne -1\), \(\int \tfrac{1}{x}\,dx = \ln|x| + C\), \(\int \tfrac{1}{x + a}\,dx = \ln|x + a| + C\), \(\int e^x\,dx = e^x + C\), \(\int \sin x\,dx = -\cos x + C\), \(\int \cos x\,dx = \sin x + C\).</li>
+</ul></div>
+</section>
+<section id="vars"><h2>Every way this can be asked</h2>
+<p>These are the forms of Section 7.5 questions found in the textbook exercises, the lecture notes, the GSI worksheets, the professor's practice final and his Fall 2025 final, and past Berkeley finals, with the problems in this unit that practice each one.</p>
+<table class="t">
+<tr><th>How the question is worded</th><th>What it is really asking</th><th>First move</th></tr>
+<tr><td>"Find the area of the region bounded by \(y = f(x)\), the x-axis, \(x = a\), and \(x = b\)" where the curve crosses the axis (Example 1, L2 #3, L5 #7)</td><td>\(\int_a^b |f(x)|\,dx\), split at the zeros of \(f\)</td><td>Solve \(f(x) = 0\) and keep the roots between \(a\) and \(b\)</td></tr>
+<tr><td>"Find the area of the region enclosed by the curve and the x-axis" with no x-values given (L1 #5)</td><td>The limits are the x-intercepts</td><td>Solve \(f(x) = 0\); the region runs between neighboring roots</td></tr>
+<tr><td>"Find the area between \(f\), \(g\), \(x = a\), and \(x = b\)" where the curves never cross on \([a, b]\) (L1 #1, L2 #2)</td><td>One integral of top minus bottom from \(a\) to \(b\)</td><td>Test one x-value to see which curve is on top</td></tr>
+<tr><td>"Find the area of the region bounded by the curves" (two curves, no x-values) (Example 2, Example 3, L1 #4, L2 #1, L4 #1)</td><td>Find the intersection points, then integrate top minus bottom between them</td><td>Set the formulas equal, move to one side, factor</td></tr>
+<tr><td>"Find the intersection points" or "which curve is above the other" as a first part (L1 #2, L1 #3)</td><td>The set-up step on its own</td><td>Set equal and solve; plug a test point into both</td></tr>
+<tr><td>A curve with \(\tfrac{1}{x}\) or a root, bounded with a line (Example 2, L2 #4)</td><td>Same method; clearing the fraction or squaring gives a polynomial equation</td><td>Multiply through by \(x\) (or square), then check each solution in both formulas</td></tr>
+<tr><td>"Find the total area between the curves on \([a, b]\)" where they cross inside the interval (Example 4, L3 #2, L4 #4)</td><td>\(\int_a^b |f - g|\,dx\): several pieces with different top curves</td><td>Find every crossing in \([a, b]\), test the order on each piece</td></tr>
+<tr><td>"Explain why \(\int_a^b [f(x) - g(x)]\,dx\) is different from the area" (L5 #2)</td><td>The integral subtracts the pieces where \(g\) is on top</td><td>Compute both and point to the piece that cancels</td></tr>
+<tr><td>"Find the area of the region bounded by three curves" or "in the first quadrant" (Example 5, L3 #1)</td><td>The top or bottom boundary changes at a corner, so split there</td><td>Find all three corners, draw a vertical line at the middle one</td></tr>
+<tr><td>"Find the area of the region bounded by \(y = \sqrt{x}\), the y-axis, and \(y = 2\)" (L5 #4)</td><td>The y-axis is the line \(x = 0\); a horizontal line is the top curve</td><td>Find where the curve reaches the horizontal line; that x is the upper limit</td></tr>
+<tr><td>"Use calculus to find the area of the triangle (or polygon) with vertices ..." (Example 6, L3 #4, L4 #2)</td><td>Area between straight lines, split at the middle vertex</td><td>Write each side's equation with point-slope</td></tr>
+<tr><td>Two complicated curves whose difference is simple, such as both containing log terms (L3 #3)</td><td>Subtract first; the messy parts cancel</td><td>Simplify \(f(x) - g(x)\) with log rules before anything else</td></tr>
+<tr><td>Trig curves: "the area between \(y = \sin x\) and \(y = \cos x\) on \([0, \pi]\)" (L3 #2)</td><td>Crossings at angles where \(\sin x = \cos x\)</td><td>Use \(\tan x = 1\), so \(x = \tfrac{\pi}{4}\) or \(\tfrac{5\pi}{4}\)</td></tr>
+<tr><td>Reverse: "find the constant \(c\) so that the area is ..." (L5 #1, L5 #8)</td><td>Area as a formula in \(c\), set equal to the given number</td><td>Find the limits in terms of \(c\), integrate, solve for \(c\)</td></tr>
+<tr><td>"Use the graph (geometry) to find \(\int_a^b f(x)\,dx\) and the area" (L5 #8)</td><td>Integral = area above minus area below; area = sum</td><td>Find each piece's area with triangle or rectangle formulas</td></tr>
+<tr><td>"An object moves with velocity \(v(t)\). Find the total distance traveled" (L2 #6, L5 #3)</td><td>\(\int_a^b |v(t)|\,dt\), split where \(v(t) = 0\)</td><td>Solve \(v(t) = 0\) on the time interval</td></tr>
+<tr><td>"Find the displacement" or "net change in position" (L2 #6, L5 #3)</td><td>\(\int_a^b v(t)\,dt\), no absolute value, no split</td><td>Find one antiderivative and evaluate once</td></tr>
+<tr><td>"Given demand and supply, find the consumers' surplus" with the formula printed (Example 7, L4 #3)</td><td>Find \((q_0, p_0)\), then \(\int_0^{q_0}[D(q) - p_0]\,dq\)</td><td>Set \(D(q) = S(q)\), reject the negative root</td></tr>
+<tr><td>"Find the equilibrium point, the consumers' surplus, and the producers' surplus" (L2 #5, L3 #5, L4 #3)</td><td>Both surplus integrals from 0 to \(q_0\)</td><td>Equilibrium first; then \(D - p_0\) and \(p_0 - S\)</td></tr>
+<tr><td>"Supply and demand are in equilibrium at \(q = q_0\). Find the producers' surplus" (only one curve given) (L1 #6)</td><td>\(p_0\) comes from plugging \(q_0\) into the given curve</td><td>Compute \(p_0 = S(q_0)\)</td></tr>
+<tr><td>"The government sets the price at ... Find the new quantity and the new surpluses" (L5 #5)</td><td>Use the set price in place of \(p_0\) and the quantity producers supply at that price in place of \(q_0\)</td><td>Solve \(S(q) = \text{set price}\) for the new quantity</td></tr>
+<tr><td>"Rate of savings \(S'(t)\) and rate of costs \(C'(t)\): for how many years is it profitable, and what are the net savings?" (L5 #6)</td><td>The curves meet when profit stops; net savings is the area between them</td><td>Set \(S'(t) = C'(t)\), then integrate \(S' - C'\) from 0 to that time</td></tr>
+</table>
+<div class="say"><b>Words that change the method.</b> "Area" or "total area" means every piece counts as positive: split at crossings and integrate top minus bottom. "Evaluate the integral" or "net" means compute the signed integral with no splitting. "Total distance traveled" means integrate the speed \(|v(t)|\) and split where \(v(t) = 0\); "displacement" means integrate \(v(t)\) as it is. "Bounded by the curves" with no x-values means you must find the intersection points yourself; "from \(x = a\) to \(x = b\)" gives you the outer limits but you still check for crossings inside. "Use calculus" on a triangle means set up integrals, not \(\tfrac{1}{2}bh\). "Consumers' surplus" uses demand on top of the price line; "producers' surplus" uses the price line on top of supply. "Equilibrium" always means set demand equal to supply.</div>
+</section>
+<section id="L1"><div class="lvl"><h2>Level 1: Warm-ups</h2><span>One idea at a time.</span></div><div class="q" id="u25-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region bounded by \(y = x + 3\), \(y = 1\), \(x = 0\), and \(x = 2\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Sketch the region. The line \(y = x + 3\) goes from height 3 at \(x = 0\) to height 5 at \(x = 2\). The line \(y = 1\) is horizontal.
+<div class="plot" data-f="x+3;;1" data-x="-0.5,2.5" data-y="0,6" data-v="2" data-pts="0,3,(0, 3)|2,5,(2, 5)|0,1,(0, 1)|2,1,(2, 1)" data-cap="y = x + 3 (blue) above y = 1 (green) from x = 0 to x = 2."></div></li>
+<li>Decide which curve is on top. For \(0 \le x \le 2\), \(x + 3 \ge 3 \gt 1\), so \(y = x + 3\) is on top the whole way.</li>
+<li>Set up top minus bottom and simplify. \[A = \int_0^2 \big[(x + 3) - 1\big]\,dx = \int_0^2 (x + 2)\,dx.\]</li>
+<li>Integrate and evaluate. \[\begin{aligned} A &= \left[\tfrac{1}{2}x^2 + 2x\right]_0^2 \\ &= \left(\tfrac{1}{2}(4) + 4\right) - 0 = 2 + 4 = 6. \end{aligned}\]</li>
+<li>Check with geometry. The region is a trapezoid with parallel sides of length \(3 - 1 = 2\) and \(5 - 1 = 4\) and width 2, so its area is \(\tfrac{2 + 4}{2}\cdot 2 = 6\).</li>
+</ol><p class="final">Answer: The area is 6.</p></div></details></div>
+
+<div class="q" id="u25-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The curves \(y = x^2\) and \(y = \sqrt{x}\) meet at \((0, 0)\) and \((1, 1)\). Which curve is on top for \(0 \lt x \lt 1\)? Use that to find the area of the region between them.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Pick a test point strictly between 0 and 1. Take \(x = \tfrac{1}{4}\), since its square root is easy.</li>
+<li>Evaluate both curves there. \[\left(\tfrac{1}{4}\right)^2 = \tfrac{1}{16}, \qquad \sqrt{\tfrac{1}{4}} = \tfrac{1}{2}.\] Since \(\tfrac{1}{2} \gt \tfrac{1}{16}\), \(y = \sqrt{x}\) is on top on the whole interval (the curves do not cross between 0 and 1).
+<div class="plot" data-f="Math.sqrt(x);;x**2" data-x="-0.2,1.4" data-y="-0.2,1.4" data-pts="0,0,(0, 0)|1,1,(1, 1)|0.25,0.5,(1/4, 1/2)|0.25,0.0625,(1/4, 1/16)" data-cap="y = sqrt(x) (blue) above y = x^2 (green) between x = 0 and x = 1."></div></li>
+<li>Set up top minus bottom. \[A = \int_0^1 \left(x^{1/2} - x^2\right)dx.\]</li>
+<li>Integrate with the power rule and evaluate. \[\begin{aligned} A &= \left[\tfrac{2}{3}x^{3/2} - \tfrac{1}{3}x^3\right]_0^1 \\ &= \tfrac{2}{3} - \tfrac{1}{3} - 0 = \tfrac{1}{3}. \end{aligned}\]</li>
+</ol><p class="final">Answer: \(y = \sqrt{x}\) is on top for \(0 \lt x \lt 1\), and the area is \(\tfrac{1}{3}\).</p></div></details></div>
+
+<div class="q" id="u25-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the points where the curves \(y = x^2\) and \(y = x + 6\) intersect, and say which curve is on top between them.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Set the formulas equal and move everything to one side. \[x^2 = x + 6 \quad\Longrightarrow\quad x^2 - x - 6 = 0.\]</li>
+<li>Factor. You need two numbers with product \(-6\) and sum \(-1\): they are \(-3\) and \(2\). \[(x - 3)(x + 2) = 0, \qquad x = 3 \ \text{or}\ x = -2.\]</li>
+<li>Find the y-values from either formula. At \(x = 3\): \(y = 9\) (and \(3 + 6 = 9\)). At \(x = -2\): \(y = 4\) (and \(-2 + 6 = 4\)).
+<div class="plot" data-f="x**2;;x+6" data-x="-3,4" data-y="-1,11" data-pts="-2,4,(-2, 4)|3,9,(3, 9)|0,6,(0, 6)" data-cap="y = x^2 (blue) and y = x + 6 (green) meet at (-2, 4) and (3, 9). The line is above the parabola between them."></div></li>
+<li>Test \(x = 0\) to see which is on top: \(0^2 = 0\) and \(0 + 6 = 6\). The line is on top for \(-2 \lt x \lt 3\).</li>
+</ol><p class="final">Answer: The curves meet at \((-2, 4)\) and \((3, 9)\), and \(y = x + 6\) is on top between them.</p></div></details></div>
+
+<div class="q" id="u25-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region bounded by \(y = x^2\) and \(y = 2x\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find where they meet. \[x^2 = 2x \quad\Longrightarrow\quad x^2 - 2x = 0 \quad\Longrightarrow\quad x(x - 2) = 0,\] so \(x = 0\) or \(x = 2\). The points are \((0, 0)\) and \((2, 4)\).
+<div class="plot" data-f="2*x;;x**2" data-x="-0.5,2.5" data-y="-0.5,5" data-pts="0,0,(0, 0)|2,4,(2, 4)|1,2,test (1, 2)" data-cap="y = 2x (blue) above y = x^2 (green) between x = 0 and x = 2."></div></li>
+<li>Test \(x = 1\): \(2(1) = 2\) and \(1^2 = 1\). The line \(y = 2x\) is on top.</li>
+<li>Set up top minus bottom. \[A = \int_0^2 (2x - x^2)\,dx.\]</li>
+<li>Integrate and evaluate. \[\begin{aligned} A &= \left[x^2 - \tfrac{1}{3}x^3\right]_0^2 \\ &= \left(4 - \tfrac{8}{3}\right) - 0 = \tfrac{12}{3} - \tfrac{8}{3} = \tfrac{4}{3}. \end{aligned}\]</li>
+</ol><p class="final">Answer: The area is \(\tfrac{4}{3}\).</p></div></details></div>
+
+<div class="q" id="u25-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region enclosed by the curve \(y = x^2 - 4\) and the x-axis.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>No x-values are given, so find where the curve meets the x-axis. \[x^2 - 4 = 0 \quad\Longrightarrow\quad (x - 2)(x + 2) = 0,\] so \(x = -2\) or \(x = 2\).
+<div class="plot" data-f="x**2-4;;0" data-x="-3,3" data-y="-5,3" data-pts="-2,0,(-2, 0)|2,0,(2, 0)|0,-4,(0, -4)" data-cap="y = x^2 - 4 (blue) dips below the x-axis between x = -2 and x = 2. The enclosed region lies below the axis."></div></li>
+<li>Decide which is on top. At \(x = 0\) the curve is at \(-4\), below the x-axis (\(y = 0\)). So the x-axis is on top, and the height of the region is \(0 - (x^2 - 4) = 4 - x^2\).</li>
+<li>Set up top minus bottom. \[A = \int_{-2}^{2} (4 - x^2)\,dx.\]</li>
+<li>Integrate and evaluate. \[\begin{aligned} A &= \left[4x - \tfrac{1}{3}x^3\right]_{-2}^{2} \\ &= \left(8 - \tfrac{8}{3}\right) - \left(-8 - \tfrac{-8}{3}\right) \\ &= \left(8 - \tfrac{8}{3}\right) - \left(-8 + \tfrac{8}{3}\right) \\ &= \tfrac{16}{3} + \tfrac{16}{3} = \tfrac{32}{3}. \end{aligned}\]</li>
+<li>Note that \(\int_{-2}^{2}(x^2 - 4)\,dx = -\tfrac{32}{3}\), negative because the region is below the axis. The area is its opposite.</li>
+</ol><p class="final">Answer: The area is \(\tfrac{32}{3}\).</p></div></details></div>
+
+<div class="q" id="u25-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The supply function for a product is \(S(q) = q^2 + 4q\) dollars, and supply and demand are in equilibrium at \(q = 5\) units. Find the equilibrium price and the producers' surplus, \(\int_0^{q_0}[p_0 - S(q)]\,dq\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the equilibrium price by plugging \(q_0 = 5\) into the supply function. \[p_0 = S(5) = 5^2 + 4(5) = 25 + 20 = 45.\]
+<div class="plot" data-f="x**2+4*x;;45" data-x="0,7" data-y="0,80" data-v="5" data-pts="5,45,equilibrium (5, 45)" data-cap="Horizontal axis q. Supply S(q) = q^2 + 4q (blue) and the price line p = 45 (green). The producers' surplus is the region between the price line and the supply curve from q = 0 to q = 5."></div></li>
+<li>Set up the producers' surplus. \[PS = \int_0^5 \big[45 - (q^2 + 4q)\big]\,dq = \int_0^5 (45 - q^2 - 4q)\,dq.\]</li>
+<li>Integrate and evaluate. \[\begin{aligned} PS &= \left[45q - \tfrac{1}{3}q^3 - 2q^2\right]_0^5 \\ &= 225 - \tfrac{125}{3} - 50 - 0 \\ &= 175 - \tfrac{125}{3} = \tfrac{525}{3} - \tfrac{125}{3} = \tfrac{400}{3}. \end{aligned}\]</li>
+</ol><p class="final">Answer: The equilibrium price is \$45, and the producers' surplus is \(\tfrac{400}{3}\) dollars (about \$133.33).</p></div></details></div>
+</section>
+<section id="L2"><div class="lvl"><h2>Level 2: Standard</h2><span>Homework level.</span></div><div class="q" id="u25-q07"><div class="qh"><span class="qn">Problem 7</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region bounded by \(y = x^2 - 2\) and \(y = 2x + 1\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find where the curves meet. Set them equal and move everything to one side. \[\begin{aligned} x^2 - 2 &= 2x + 1 \\ x^2 - 2x - 3 &= 0. \end{aligned}\]</li>
+<li>Factor. Two numbers with product \(-3\) and sum \(-2\) are \(-3\) and \(1\). \[(x - 3)(x + 1) = 0, \qquad x = 3 \ \text{or}\ x = -1.\] The points are \((3, 7)\) and \((-1, -1)\).
+<div class="plot" data-f="2*x+1;;x**2-2" data-x="-2,4" data-y="-3,9" data-pts="-1,-1,(-1, -1)|3,7,(3, 7)|0,1,test (0, 1)" data-cap="y = 2x + 1 (blue) lies above y = x^2 - 2 (green) between x = -1 and x = 3."></div></li>
+<li>Test \(x = 0\): the line gives \(1\) and the parabola gives \(-2\). The line is on top.</li>
+<li>Set up top minus bottom and simplify. \[A = \int_{-1}^{3} \big[(2x + 1) - (x^2 - 2)\big]\,dx = \int_{-1}^{3} (3 + 2x - x^2)\,dx.\]</li>
+<li>Find an antiderivative: \(F(x) = 3x + x^2 - \tfrac{1}{3}x^3\).</li>
+<li>Evaluate at both limits. \[F(3) = 9 + 9 - 9 = 9, \qquad F(-1) = -3 + 1 - \tfrac{1}{3}(-1) = -2 + \tfrac{1}{3} = -\tfrac{5}{3}.\]</li>
+<li>Subtract. \[A = 9 - \left(-\tfrac{5}{3}\right) = \tfrac{27}{3} + \tfrac{5}{3} = \tfrac{32}{3}.\]</li>
+</ol><p class="final">Answer: The area is \(\tfrac{32}{3}\).</p></div></details></div>
+
+<div class="q" id="u25-q08"><div class="qh"><span class="qn">Problem 8</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region bounded by \(y = e^x\), \(y = x\), \(x = 0\), and \(x = 1\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Decide which curve is on top. For \(0 \le x \le 1\), \(e^x \ge e^0 = 1\) because \(e^x\) is increasing, while \(x \le 1\). The two are equal only if both are 1, which would need \(x = 0\) and \(x = 1\) at once. So \(e^x \gt x\) on the whole interval, and the curves do not cross.
+<div class="plot" data-f="Math.exp(x);;x" data-x="-0.3,1.5" data-y="-0.3,3.2" data-v="1" data-pts="0,1,(0, 1)|1,2.718281828,(1, e)|1,1,(1, 1)|0,0,(0, 0)" data-cap="y = e^x (blue) above y = x (green) from x = 0 to x = 1 (dashed)."></div></li>
+<li>Set up top minus bottom. \[A = \int_0^1 (e^x - x)\,dx.\]</li>
+<li>Integrate and evaluate. \[\begin{aligned} A &= \left[e^x - \tfrac{1}{2}x^2\right]_0^1 \\ &= \left(e - \tfrac{1}{2}\right) - \left(e^0 - 0\right) \\ &= e - \tfrac{1}{2} - 1 = e - \tfrac{3}{2}. \end{aligned}\]</li>
+<li>Check the sign: \(e \approx 2.718\), so \(e - \tfrac{3}{2} \approx 1.22\), positive.</li>
+</ol><p class="final">Answer: The area is \(e - \tfrac{3}{2}\).</p></div></details></div>
+
+<div class="q" id="u25-q09"><div class="qh"><span class="qn">Problem 9</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region between the graph of \(y = x^3\) and the x-axis from \(x = -1\) to \(x = 2\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find where the curve crosses the x-axis: \(x^3 = 0\) only at \(x = 0\), which is inside \([-1, 2]\).
+<div class="plot" data-f="x**3;;0" data-x="-1.5,2.5" data-y="-2,9" data-v="-1,2" data-pts="-1,-1,(-1, -1)|0,0,(0, 0)|2,8,(2, 8)" data-cap="y = x^3 (blue) is below the x-axis from -1 to 0 and above it from 0 to 2."></div></li>
+<li>Decide the sign on each piece. For \(-1 \le x \lt 0\), \(x^3 \lt 0\); for \(0 \lt x \le 2\), \(x^3 \gt 0\).</li>
+<li>Write the area with \(|x^3|\) and split at 0. \[A = \int_{-1}^{0} (-x^3)\,dx + \int_{0}^{2} x^3\,dx.\]</li>
+<li>Evaluate the first piece. \[\int_{-1}^{0} (-x^3)\,dx = \left[-\tfrac{1}{4}x^4\right]_{-1}^{0} = 0 - \left(-\tfrac{1}{4}(1)\right) = \tfrac{1}{4}.\]</li>
+<li>Evaluate the second piece. \[\int_{0}^{2} x^3\,dx = \left[\tfrac{1}{4}x^4\right]_0^2 = \tfrac{16}{4} - 0 = 4.\]</li>
+<li>Add: \(A = \tfrac{1}{4} + 4 = \tfrac{17}{4}\). For comparison, \(\int_{-1}^{2} x^3\,dx = 4 - \tfrac{1}{4} = \tfrac{15}{4}\), which is not the area.</li>
+</ol><p class="final">Answer: The area is \(\tfrac{17}{4}\).</p></div></details></div>
+
+<div class="q" id="u25-q10"><div class="qh"><span class="qn">Problem 10</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region bounded by \(y = \dfrac{1}{x}\) and \(y = \dfrac{5 - x}{4}\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find where they meet. Set \(\dfrac{1}{x} = \dfrac{5 - x}{4}\) and multiply both sides by \(4x\) (note \(x \ne 0\)). \[4 = x(5 - x) = 5x - x^2.\]</li>
+<li>Move everything to one side and factor. \[x^2 - 5x + 4 = 0 \quad\Longrightarrow\quad (x - 1)(x - 4) = 0,\] so \(x = 1\) or \(x = 4\). The points are \((1, 1)\) and \((4, \tfrac{1}{4})\). Check: \(\tfrac{5 - 1}{4} = 1\) and \(\tfrac{5 - 4}{4} = \tfrac{1}{4}\).
+<div class="plot" data-f="(5-x)/4;;1/x" data-x="0,5" data-y="0,2" data-pts="1,1,(1, 1)|4,0.25,(4, 1/4)|2,0.75,test (2, 3/4)|2,0.5,(2, 1/2)" data-cap="The line y = (5 - x)/4 (blue) lies above y = 1/x (green) between x = 1 and x = 4."></div></li>
+<li>Test \(x = 2\): the line gives \(\tfrac{3}{4}\) and \(\tfrac{1}{x}\) gives \(\tfrac{1}{2}\). The line is on top.</li>
+<li>Set up top minus bottom, writing the line as \(\tfrac{5}{4} - \tfrac{1}{4}x\). \[A = \int_1^4 \left(\tfrac{5}{4} - \tfrac{1}{4}x - \tfrac{1}{x}\right)dx.\]</li>
+<li>Find an antiderivative: \(F(x) = \tfrac{5}{4}x - \tfrac{1}{8}x^2 - \ln x\) (here \(x \gt 0\)).</li>
+<li>Evaluate at both limits. \[\begin{aligned} F(4) &= 5 - 2 - \ln 4 = 3 - \ln 4, \\ F(1) &= \tfrac{5}{4} - \tfrac{1}{8} - \ln 1 = \tfrac{10}{8} - \tfrac{1}{8} - 0 = \tfrac{9}{8}. \end{aligned}\]</li>
+<li>Subtract, and use \(\ln 4 = \ln 2^2 = 2\ln 2\). \[A = 3 - \ln 4 - \tfrac{9}{8} = \tfrac{15}{8} - 2\ln 2.\] This is about \(1.875 - 1.386 = 0.489\), which is positive.</li>
+</ol><p class="final">Answer: The area is \(\tfrac{15}{8} - 2\ln 2\).</p></div></details></div>
+
+<div class="q" id="u25-q11"><div class="qh"><span class="qn">Problem 11</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The demand function for a toy is \(D(q) = 200 - q^2\) and the supply function is \(S(q) = 10q\), with prices in dollars. Find the equilibrium point, the consumers' surplus, and the producers' surplus.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Set demand equal to supply. \[200 - q^2 = 10q \quad\Longrightarrow\quad q^2 + 10q - 200 = 0.\]</li>
+<li>Factor. Two numbers with product \(-200\) and sum \(10\) are \(20\) and \(-10\). \[(q + 20)(q - 10) = 0,\] so \(q = -20\) or \(q = 10\). Reject \(q = -20\) because a quantity cannot be negative. So \(q_0 = 10\).</li>
+<li>Find the equilibrium price. \(p_0 = S(10) = 100\). Check: \(D(10) = 200 - 100 = 100\). The equilibrium point is \((10, 100)\).
+<div class="plot" data-f="200-(x**2);;10*x;;100" data-x="0,15" data-y="0,210" data-v="10" data-pts="10,100,equilibrium (10, 100)|0,200,(0, 200)" data-cap="Horizontal axis q. Demand 200 - q^2 (blue), supply 10q (green), price line p = 100 (purple). Consumers' surplus is between blue and purple; producers' surplus is between purple and green; both from q = 0 to 10."></div></li>
+<li>Consumers' surplus. \[\begin{aligned} CS &= \int_0^{10} \big[(200 - q^2) - 100\big]\,dq = \int_0^{10} (100 - q^2)\,dq \\ &= \left[100q - \tfrac{1}{3}q^3\right]_0^{10} = 1000 - \tfrac{1000}{3} = \tfrac{2000}{3}. \end{aligned}\]</li>
+<li>Producers' surplus. \[\begin{aligned} PS &= \int_0^{10} (100 - 10q)\,dq = \left[100q - 5q^2\right]_0^{10} \\ &= 1000 - 500 = 500. \end{aligned}\]</li>
+</ol><p class="final">Answer: The equilibrium point is \((10, 100)\). The consumers' surplus is \(\tfrac{2000}{3}\) dollars (about \$666.67), and the producers' surplus is \$500.</p></div></details></div>
+
+<div class="q" id="u25-q12"><div class="qh"><span class="qn">Problem 12</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">An object moves along a line with velocity \(v(t) = t^2 - 4t + 3\) meters per second. Find (a) its displacement and (b) the total distance it travels between \(t = 0\) and \(t = 4\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find an antiderivative of \(v\): \(s(t) = \tfrac{1}{3}t^3 - 2t^2 + 3t\). Compute its values at the times you will need. \[s(0) = 0,\quad s(1) = \tfrac{1}{3} - 2 + 3 = \tfrac{4}{3},\quad s(3) = 9 - 18 + 9 = 0,\quad s(4) = \tfrac{64}{3} - 32 + 12 = \tfrac{4}{3}.\]</li>
+<li>(a) Displacement is the plain integral. \[\int_0^4 v(t)\,dt = s(4) - s(0) = \tfrac{4}{3}.\]</li>
+<li>(b) For distance, find where the velocity is zero. \[t^2 - 4t + 3 = (t - 1)(t - 3) = 0, \qquad t = 1 \ \text{or}\ t = 3.\]
+<div class="plot" data-f="x**2-4*x+3;;0" data-x="-0.5,4.5" data-y="-1.5,3.5" data-pts="1,0,(1, 0)|3,0,(3, 0)|0,3,(0, 3)|4,3,(4, 3)|2,-1,(2, -1)" data-cap="Velocity v(t) = t^2 - 4t + 3 (horizontal axis t). It is positive on [0, 1], negative on [1, 3], positive on [3, 4]."></div></li>
+<li>Find the sign on each piece. At \(t = \tfrac{1}{2}\): \(\tfrac{1}{4} - 2 + 3 \gt 0\). At \(t = 2\): \(4 - 8 + 3 = -1 \lt 0\). At \(t = \tfrac{7}{2}\): \(\tfrac{49}{4} - 14 + 3 = \tfrac{5}{4} \gt 0\).</li>
+<li>Integrate the speed \(|v|\) piece by piece. \[\begin{aligned} \int_0^1 v\,dt &= s(1) - s(0) = \tfrac{4}{3}, \\ \int_1^3 (-v)\,dt &= -\big(s(3) - s(1)\big) = -\left(0 - \tfrac{4}{3}\right) = \tfrac{4}{3}, \\ \int_3^4 v\,dt &= s(4) - s(3) = \tfrac{4}{3} - 0 = \tfrac{4}{3}. \end{aligned}\]</li>
+<li>Add: distance \(= \tfrac{4}{3} + \tfrac{4}{3} + \tfrac{4}{3} = 4\).</li>
+</ol><p class="final">Answer: (a) The displacement is \(\tfrac{4}{3}\) meters. (b) The total distance traveled is 4 meters.</p></div></details></div>
+</section>
+<section id="L3"><div class="lvl"><h2>Level 3: Harder</h2><span>Several ideas at once.</span></div><div class="q" id="u25-q13"><div class="qh"><span class="qn">Problem 13</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region bounded by \(y = \sqrt{x}\), \(y = 2 - x\), and the x-axis.</div>
+<details class="hint"><summary>Hint</summary><div>Find all three corners of the region. The top boundary changes at the corner where \(\sqrt{x} = 2 - x\), so split there.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the corners. \(y = \sqrt{x}\) meets the x-axis at \((0, 0)\). \(y = 2 - x\) meets the x-axis at \((2, 0)\).</li>
+<li>Find where the two curves meet. Set \(\sqrt{x} = 2 - x\). Let \(u = \sqrt{x}\), so \(x = u^2\): \[u = 2 - u^2 \quad\Longrightarrow\quad u^2 + u - 2 = 0 \quad\Longrightarrow\quad (u + 2)(u - 1) = 0.\] Since \(u = \sqrt{x} \ge 0\), \(u = 1\), so \(x = 1\) and the corner is \((1, 1)\).
+<div class="plot" data-f="Math.sqrt(x);;2-x;;0" data-x="-0.5,3" data-y="-0.5,2" data-v="1" data-pts="0,0,(0, 0)|1,1,(1, 1)|2,0,(2, 0)" data-cap="y = sqrt(x) (blue), y = 2 - x (green), and the x-axis. The region has corners (0, 0), (1, 1), (2, 0). Its top is sqrt(x) from 0 to 1 and 2 - x from 1 to 2 (split at the dashed line)."></div></li>
+<li>Read off top and bottom. The bottom is the x-axis throughout. The top is \(\sqrt{x}\) on \([0, 1]\) and \(2 - x\) on \([1, 2]\). \[A = \int_0^1 \sqrt{x}\,dx + \int_1^2 (2 - x)\,dx.\]</li>
+<li>Evaluate the first piece. \[\int_0^1 x^{1/2}\,dx = \left[\tfrac{2}{3}x^{3/2}\right]_0^1 = \tfrac{2}{3}.\]</li>
+<li>Evaluate the second piece. \[\begin{aligned} \int_1^2 (2 - x)\,dx &= \left[2x - \tfrac{1}{2}x^2\right]_1^2 \\ &= (4 - 2) - \left(2 - \tfrac{1}{2}\right) = 2 - \tfrac{3}{2} = \tfrac{1}{2}. \end{aligned}\] (Geometry check: a triangle with base 1 and height 1.)</li>
+<li>Add: \(A = \tfrac{2}{3} + \tfrac{1}{2} = \tfrac{4}{6} + \tfrac{3}{6} = \tfrac{7}{6}\).</li>
+</ol><p class="final">Answer: The area is \(\tfrac{7}{6}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Integrating \(\sqrt{x} - (2 - x)\) from 0 to 2 as if it were a two-curve region; that ignores the x-axis boundary and gives a meaningless number. Forgetting to reject \(u = -2\), which would give the false solution \(x = 4\).</p></div></details></div>
+
+<div class="q" id="u25-q14"><div class="qh"><span class="qn">Problem 14</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the total area of the region between \(y = \sin x\) and \(y = \cos x\) from \(x = 0\) to \(x = \pi\).</div>
+<details class="hint"><summary>Hint</summary><div>The curves cross where \(\sin x = \cos x\), which in \([0, \pi]\) happens once. Cosine is on top before that point and sine after it.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the crossing. \(\sin x = \cos x\) means \(\tan x = 1\) (where \(\cos x \ne 0\)). In \([0, \pi]\) the only solution is \(x = \tfrac{\pi}{4}\), where both equal \(\tfrac{\sqrt{2}}{2}\).
+<div class="plot" data-f="Math.sin(x);;Math.cos(x)" data-x="0,3.3" data-y="-1.2,1.2" data-v="0.785398,3.141593" data-pts="0.785398,0.707107,(pi/4, sqrt(2)/2)|0,1,(0, 1)|3.141593,-1,(pi, -1)|3.141593,0,(pi, 0)" data-cap="y = sin x (blue) and y = cos x (green). Cosine is on top from 0 to pi/4; sine is on top from pi/4 to pi."></div></li>
+<li>Decide the order. At \(x = 0\): \(\cos 0 = 1 \gt \sin 0 = 0\), so cosine is on top on \([0, \tfrac{\pi}{4}]\). At \(x = \tfrac{\pi}{2}\): \(\sin\tfrac{\pi}{2} = 1 \gt \cos\tfrac{\pi}{2} = 0\), so sine is on top on \([\tfrac{\pi}{4}, \pi]\).</li>
+<li>Set up the two pieces. \[A = \int_0^{\pi/4} (\cos x - \sin x)\,dx + \int_{\pi/4}^{\pi} (\sin x - \cos x)\,dx.\]</li>
+<li>Antiderivatives: \(\int(\cos x - \sin x)\,dx = \sin x + \cos x\) and \(\int(\sin x - \cos x)\,dx = -\cos x - \sin x\).</li>
+<li>First piece. \[\begin{aligned} \big[\sin x + \cos x\big]_0^{\pi/4} &= \left(\tfrac{\sqrt{2}}{2} + \tfrac{\sqrt{2}}{2}\right) - (0 + 1) = \sqrt{2} - 1. \end{aligned}\]</li>
+<li>Second piece. Use \(\cos\pi = -1\) and \(\sin\pi = 0\). \[\begin{aligned} \big[-\cos x - \sin x\big]_{\pi/4}^{\pi} &= \big(-(-1) - 0\big) - \left(-\tfrac{\sqrt{2}}{2} - \tfrac{\sqrt{2}}{2}\right) \\ &= 1 - (-\sqrt{2}) = 1 + \sqrt{2}. \end{aligned}\]</li>
+<li>Add: \(A = (\sqrt{2} - 1) + (1 + \sqrt{2}) = 2\sqrt{2}\).</li>
+</ol><p class="final">Answer: The total area is \(2\sqrt{2}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Writing the antiderivative of \(\sin x\) as \(\cos x\) instead of \(-\cos x\). Not splitting at \(\tfrac{\pi}{4}\): \(\int_0^{\pi}(\sin x - \cos x)\,dx = 2\), which is not the area.</p></div></details></div>
+
+<div class="q" id="u25-q15"><div class="qh"><span class="qn">Problem 15</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = x^3 + 2\ln(x + 4)\) and \(g(x) = x + \ln\big((x + 4)^2\big)\). Find the total area of the region bounded by the graphs of \(f\) and \(g\).</div>
+<details class="hint"><summary>Hint</summary><div>Before solving anything, compute \(f(x) - g(x)\) and simplify the logarithms with \(\ln(A^2) = 2\ln A\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Simplify the difference. For \(x \gt -4\), \(\ln\big((x + 4)^2\big) = 2\ln(x + 4)\). So \[f(x) - g(x) = x^3 + 2\ln(x + 4) - x - 2\ln(x + 4) = x^3 - x.\]</li>
+<li>Find where the curves meet: \(f(x) = g(x)\) exactly when \(x^3 - x = 0\), that is \(x(x - 1)(x + 1) = 0\). So \(x = -1, 0, 1\).
+<div class="plot" data-f="x**3+2*Math.log(x+4);;x+Math.log((x+4)**2)" data-x="-1.5,1.5" data-y="0,5" data-pts="-1,1.197225,x = -1|0,2.772589,x = 0|1,4.218876,x = 1" data-cap="y = f(x) (blue) and y = g(x) (green) cross at x = -1, 0, 1 and enclose two small regions."></div></li>
+<li>Find the order on each piece from the sign of \(f - g = x^3 - x\). At \(x = -\tfrac{1}{2}\): \(-\tfrac{1}{8} + \tfrac{1}{2} = \tfrac{3}{8} \gt 0\), so \(f\) is on top on \([-1, 0]\). At \(x = \tfrac{1}{2}\): \(\tfrac{1}{8} - \tfrac{1}{2} = -\tfrac{3}{8} \lt 0\), so \(g\) is on top on \([0, 1]\).</li>
+<li>Set up the two pieces. \[A = \int_{-1}^{0} (x^3 - x)\,dx + \int_{0}^{1} (x - x^3)\,dx.\]</li>
+<li>First piece. \[\left[\tfrac{1}{4}x^4 - \tfrac{1}{2}x^2\right]_{-1}^{0} = 0 - \left(\tfrac{1}{4} - \tfrac{1}{2}\right) = \tfrac{1}{4}.\]</li>
+<li>Second piece. \[\left[\tfrac{1}{2}x^2 - \tfrac{1}{4}x^4\right]_{0}^{1} = \tfrac{1}{2} - \tfrac{1}{4} - 0 = \tfrac{1}{4}.\]</li>
+<li>Add: \(A = \tfrac{1}{4} + \tfrac{1}{4} = \tfrac{1}{2}\).</li>
+</ol><p class="final">Answer: The total area is \(\tfrac{1}{2}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Trying to integrate \(\ln(x + 4)\) separately instead of noticing it cancels. Integrating \(x^3 - x\) from \(-1\) to 1 in one piece, which gives 0.</p></div></details></div>
+
+<div class="q" id="u25-q16"><div class="qh"><span class="qn">Problem 16</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Use calculus to find the area of the triangle with vertices \((0, 0)\), \((2, 6)\), and \((5, 1)\).</div>
+<details class="hint"><summary>Hint</summary><div>Find the equation of each side. The top side changes at \(x = 2\), so you need two integrals.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Side from \((0, 0)\) to \((2, 6)\): slope \(\tfrac{6}{2} = 3\), through the origin, so \(y = 3x\).</li>
+<li>Side from \((2, 6)\) to \((5, 1)\): slope \(\tfrac{1 - 6}{5 - 2} = -\tfrac{5}{3}\). Point-slope through \((5, 1)\): \(y - 1 = -\tfrac{5}{3}(x - 5)\), so \[y = -\tfrac{5}{3}x + \tfrac{25}{3} + 1 = \frac{28 - 5x}{3}.\] Check at \(x = 2\): \(\tfrac{28 - 10}{3} = 6\).</li>
+<li>Side from \((0, 0)\) to \((5, 1)\): slope \(\tfrac{1}{5}\), through the origin, so \(y = \tfrac{1}{5}x\).
+<div class="plot" data-f="3*x;;(28-5*x)/3;;x/5" data-x="-0.5,6" data-y="-1,7" data-v="2" data-pts="0,0,(0, 0)|2,6,(2, 6)|5,1,(5, 1)" data-cap="Sides y = 3x (blue), y = (28 - 5x)/3 (green), y = x/5 (purple). The bottom side is always y = x/5; the top side changes at x = 2 (dashed)."></div></li>
+<li>Read off top and bottom. Bottom: \(y = \tfrac{1}{5}x\) on all of \([0, 5]\). Top: \(y = 3x\) on \([0, 2]\), and \(y = \tfrac{28 - 5x}{3}\) on \([2, 5]\).</li>
+<li>First piece. \(3x - \tfrac{1}{5}x = \tfrac{14}{5}x\). \[\int_0^2 \tfrac{14}{5}x\,dx = \left[\tfrac{7}{5}x^2\right]_0^2 = \tfrac{7}{5}(4) = \tfrac{28}{5}.\]</li>
+<li>Second piece. \(\tfrac{28 - 5x}{3} - \tfrac{x}{5} = \tfrac{28}{3} - \tfrac{5x}{3} - \tfrac{x}{5} = \tfrac{28}{3} - \tfrac{25x + 3x}{15} = \tfrac{28}{3} - \tfrac{28}{15}x\). \[\begin{aligned} \int_2^5 \left(\tfrac{28}{3} - \tfrac{28}{15}x\right)dx &= \left[\tfrac{28}{3}x - \tfrac{14}{15}x^2\right]_2^5 \\ &= \left(\tfrac{140}{3} - \tfrac{350}{15}\right) - \left(\tfrac{56}{3} - \tfrac{56}{15}\right) \\ &= \left(\tfrac{700}{15} - \tfrac{350}{15}\right) - \left(\tfrac{280}{15} - \tfrac{56}{15}\right) \\ &= \tfrac{350}{15} - \tfrac{224}{15} = \tfrac{126}{15} = \tfrac{42}{5}. \end{aligned}\]</li>
+<li>Add: \(A = \tfrac{28}{5} + \tfrac{42}{5} = \tfrac{70}{5} = 14\).</li>
+<li>Geometry check: the box \(0 \le x \le 5\), \(0 \le y \le 6\) has area 30. Remove the right triangles with areas \(\tfrac{1}{2}(2)(6) = 6\), \(\tfrac{1}{2}(3)(5) = \tfrac{15}{2}\), and \(\tfrac{1}{2}(5)(1) = \tfrac{5}{2}\): \(30 - 6 - \tfrac{15}{2} - \tfrac{5}{2} = 14\).</li>
+</ol><p class="final">Answer: The area of the triangle is 14.</p>
+<p class="wrong"><b>Where students lose points:</b> Using one integral from 0 to 5 with a single top line. Arithmetic slips with the fractions in the second piece; put everything over 15 before subtracting.</p></div></details></div>
+
+<div class="q" id="u25-q17"><div class="qh"><span class="qn">Problem 17</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The demand function for a product is \(D(q) = \dfrac{128}{q + 2}\) and the supply function is \(S(q) = \tfrac{1}{4}q^2 + q + 1\), with prices in dollars. Find the equilibrium point, the consumers' surplus, and the producers' surplus.</div>
+<details class="hint"><summary>Hint</summary><div>Notice that \(\tfrac{1}{4}q^2 + q + 1 = \tfrac{1}{4}(q + 2)^2\). Setting demand equal to supply then gives an equation for \((q + 2)^3\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Rewrite the supply as a perfect square: \(\tfrac{1}{4}q^2 + q + 1 = \tfrac{1}{4}(q^2 + 4q + 4) = \tfrac{1}{4}(q + 2)^2\).</li>
+<li>Set demand equal to supply and multiply both sides by \(4(q + 2)\). \[\frac{128}{q + 2} = \frac{(q + 2)^2}{4} \quad\Longrightarrow\quad 512 = (q + 2)^3.\]</li>
+<li>Take the cube root: \(q + 2 = 8\), so \(q_0 = 6\). Then \(p_0 = D(6) = \tfrac{128}{8} = 16\). Check: \(S(6) = 9 + 6 + 1 = 16\). The equilibrium point is \((6, 16)\).
+<div class="plot" data-f="128/(x+2);;x**2/4+x+1;;16" data-x="0,10" data-y="0,70" data-v="6" data-pts="6,16,equilibrium (6, 16)|0,64,(0, 64)|0,1,(0, 1)" data-cap="Horizontal axis q. Demand 128/(q + 2) (blue), supply q^2/4 + q + 1 (green), price line p = 16 (purple). The surpluses are the regions above and below the purple line from q = 0 to 6."></div></li>
+<li>Consumers' surplus. An antiderivative of \(\tfrac{128}{q + 2}\) is \(128\ln(q + 2)\). \[\begin{aligned} CS &= \int_0^6 \left[\frac{128}{q + 2} - 16\right]dq = \Big[128\ln(q + 2) - 16q\Big]_0^6 \\ &= (128\ln 8 - 96) - (128\ln 2 - 0) \\ &= 128\ln\tfrac{8}{2} - 96 = 128\ln 4 - 96 = 256\ln 2 - 96. \end{aligned}\] This is about \(177.4 - 96 = 81.4\).</li>
+<li>Producers' surplus. \(16 - \left(\tfrac{1}{4}q^2 + q + 1\right) = 15 - q - \tfrac{1}{4}q^2\). \[\begin{aligned} PS &= \int_0^6 \left(15 - q - \tfrac{1}{4}q^2\right)dq = \left[15q - \tfrac{1}{2}q^2 - \tfrac{1}{12}q^3\right]_0^6 \\ &= 90 - 18 - \tfrac{216}{12} = 90 - 18 - 18 = 54. \end{aligned}\]</li>
+</ol><p class="final">Answer: The equilibrium point is \((6, 16)\). The consumers' surplus is \(256\ln 2 - 96\) dollars (about \$81.40), and the producers' surplus is \$54.</p>
+<p class="wrong"><b>Where students lose points:</b> Expanding \(128 = \tfrac{1}{4}(q + 2)^3\) into a cubic and getting stuck instead of taking a cube root. Forgetting the lower limit term \(128\ln 2\) (the log is not 0 at \(q = 0\)).</p></div></details></div>
+</section>
+<section id="L4"><div class="lvl"><h2>Level 4: Exam level</h2><span>Same style as the professor's exam questions.</span></div><div class="q" id="u25-q18"><div class="qh"><span class="qn">Problem 18</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region bounded by the curves \(y = x^2 - 2x\) and \(y = 4 - x^2\).</div>
+<details class="hint"><summary>Hint</summary><div>Set the two formulas equal; after moving everything to one side and dividing by 2 you get a quadratic that factors.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Sketch. \(y = x^2 - 2x = x(x - 2)\) is an upward parabola through \((0, 0)\) and \((2, 0)\). \(y = 4 - x^2\) is a downward parabola with top point \((0, 4)\). The downward one arches over the upward one between their meeting points.</li>
+<li>Find where they meet. \[\begin{aligned} x^2 - 2x &= 4 - x^2 \\ 2x^2 - 2x - 4 &= 0 \\ x^2 - x - 2 &= 0 \\ (x - 2)(x + 1) &= 0, \end{aligned}\] so \(x = -1\) or \(x = 2\). At \(x = -1\): \(1 + 2 = 3\) and \(4 - 1 = 3\). At \(x = 2\): \(4 - 4 = 0\) and \(4 - 4 = 0\). The points are \((-1, 3)\) and \((2, 0)\).
+<div class="plot" data-f="4-(x**2);;x**2-2*x" data-x="-2,3" data-y="-2,5" data-pts="-1,3,(-1, 3)|2,0,(2, 0)|0,4,(0, 4)|0,0,(0, 0)" data-cap="y = 4 - x^2 (blue) is above y = x^2 - 2x (green) between x = -1 and x = 2."></div></li>
+<li>Test \(x = 0\): \(4 - 0 = 4\) and \(0 - 0 = 0\). So \(y = 4 - x^2\) is on top on \([-1, 2]\).</li>
+<li>Set up top minus bottom and simplify. \[A = \int_{-1}^{2} \big[(4 - x^2) - (x^2 - 2x)\big]\,dx = \int_{-1}^{2} \left(4 + 2x - 2x^2\right)dx.\]</li>
+<li>Find an antiderivative: \(F(x) = 4x + x^2 - \tfrac{2}{3}x^3\).</li>
+<li>Evaluate at the limits. \[\begin{aligned} F(2) &= 8 + 4 - \tfrac{16}{3} = 12 - \tfrac{16}{3} = \tfrac{20}{3}, \\ F(-1) &= -4 + 1 - \tfrac{2}{3}(-1) = -3 + \tfrac{2}{3} = -\tfrac{7}{3}. \end{aligned}\]</li>
+<li>Subtract. \[A = \tfrac{20}{3} - \left(-\tfrac{7}{3}\right) = \tfrac{27}{3} = 9.\]</li>
+</ol><p class="final">Answer: The area is 9.</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \((4 - x^2) - x^2 - 2x\) (dropping the parentheses), which makes the \(2x\) term negative. Getting \(F(-1)\) wrong because \(-\tfrac{2}{3}(-1)^3 = +\tfrac{2}{3}\).</p></div></details></div>
+
+<div class="q" id="u25-q19"><div class="qh"><span class="qn">Problem 19</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Use calculus to find the area of the triangle with vertices \((0, 0)\), \((4, -2)\), and \((6, 3)\).</div>
+<details class="hint"><summary>Hint</summary><div>One side is the top boundary for the whole triangle; the bottom boundary changes at the vertex \((4, -2)\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Side from \((0, 0)\) to \((4, -2)\): slope \(\tfrac{-2}{4} = -\tfrac{1}{2}\), through the origin, so \(y = -\tfrac{1}{2}x\).</li>
+<li>Side from \((4, -2)\) to \((6, 3)\): slope \(\tfrac{3 - (-2)}{6 - 4} = \tfrac{5}{2}\). Point-slope through \((4, -2)\): \(y + 2 = \tfrac{5}{2}(x - 4)\), so \(y = \tfrac{5}{2}x - 10 - 2 = \tfrac{5}{2}x - 12\). Check at \(x = 6\): \(15 - 12 = 3\).</li>
+<li>Side from \((0, 0)\) to \((6, 3)\): slope \(\tfrac{3}{6} = \tfrac{1}{2}\), through the origin, so \(y = \tfrac{1}{2}x\).
+<div class="plot" data-f="x/2;;0-x/2;;5*x/2-12" data-x="-0.5,7" data-y="-3,4" data-v="4" data-pts="0,0,(0, 0)|4,-2,(4, -2)|6,3,(6, 3)" data-cap="Sides y = x/2 (blue, the top side), y = -x/2 (green), y = 5x/2 - 12 (purple). The bottom side changes at x = 4 (dashed)."></div></li>
+<li>Read off top and bottom. Top: \(y = \tfrac{1}{2}x\) on \([0, 6]\). Bottom: \(y = -\tfrac{1}{2}x\) on \([0, 4]\) and \(y = \tfrac{5}{2}x - 12\) on \([4, 6]\). \[A = \int_0^4 \left[\tfrac{1}{2}x - \left(-\tfrac{1}{2}x\right)\right]dx + \int_4^6 \left[\tfrac{1}{2}x - \left(\tfrac{5}{2}x - 12\right)\right]dx.\]</li>
+<li>First piece. The integrand is \(\tfrac{1}{2}x + \tfrac{1}{2}x = x\). \[\int_0^4 x\,dx = \left[\tfrac{1}{2}x^2\right]_0^4 = 8.\]</li>
+<li>Second piece. The integrand is \(\tfrac{1}{2}x - \tfrac{5}{2}x + 12 = 12 - 2x\). \[\begin{aligned} \int_4^6 (12 - 2x)\,dx &= \left[12x - x^2\right]_4^6 \\ &= (72 - 36) - (48 - 16) = 36 - 32 = 4. \end{aligned}\]</li>
+<li>Add: \(A = 8 + 4 = 12\).</li>
+<li>Geometry check: the box \(0 \le x \le 6\), \(-2 \le y \le 3\) has area 30. Remove the right triangles with areas \(\tfrac{1}{2}(4)(2) = 4\), \(\tfrac{1}{2}(2)(5) = 5\), and \(\tfrac{1}{2}(6)(3) = 9\): \(30 - 4 - 5 - 9 = 12\).</li>
+</ol><p class="final">Answer: The area of the triangle is 12.</p>
+<p class="wrong"><b>Where students lose points:</b> Using \(\tfrac{1}{2}bh\) when the problem says "use calculus" (the grader wants the integrals). Writing the second piece as \(\tfrac{1}{2}x - \tfrac{5}{2}x - 12\), which loses the sign on 12.</p></div></details></div>
+
+<div class="q" id="u25-q20"><div class="qh"><span class="qn">Problem 20</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The demand for a product is \(p = D(q) = \dfrac{450}{q + 5}\) and the supply is \(p = S(q) = 3q\), where \(p\) is the price in dollars and \(q\) is the quantity. Recall that the consumers' surplus is \(\int_0^{q_0}[D(q) - p_0]\,dq\) and the producers' surplus is \(\int_0^{q_0}[p_0 - S(q)]\,dq\), where \((q_0, p_0)\) is the equilibrium point. Find both.</div>
+<details class="hint"><summary>Hint</summary><div>Clear the denominator in \(D(q) = S(q)\) and divide by 3; the quadratic factors. Then the consumers' surplus integral needs \(\int \tfrac{1}{q + 5}\,dq = \ln(q + 5)\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Set demand equal to supply and multiply by \(q + 5\). \[\frac{450}{q + 5} = 3q \quad\Longrightarrow\quad 450 = 3q^2 + 15q.\]</li>
+<li>Move everything to one side and divide by 3. \[q^2 + 5q - 150 = 0.\] Two numbers with product \(-150\) and sum \(5\) are \(15\) and \(-10\): \[(q + 15)(q - 10) = 0,\] so \(q = -15\) or \(q = 10\). Reject \(-15\) because a quantity cannot be negative. So \(q_0 = 10\).</li>
+<li>Find the price. \(p_0 = S(10) = 30\). Check: \(D(10) = \tfrac{450}{15} = 30\). The equilibrium point is \((10, 30)\).
+<div class="plot" data-f="450/(x+5);;3*x;;30" data-x="0,20" data-y="0,95" data-v="10" data-pts="10,30,equilibrium (10, 30)|0,90,D(0) = 90" data-cap="Horizontal axis q. Demand 450/(q + 5) (blue), supply 3q (green), price line p = 30 (purple). CS lies between blue and purple, PS between purple and green, from q = 0 to 10."></div></li>
+<li>Consumers' surplus. \[\begin{aligned} CS &= \int_0^{10} \left[\frac{450}{q + 5} - 30\right]dq = \Big[450\ln(q + 5) - 30q\Big]_0^{10} \\ &= (450\ln 15 - 300) - (450\ln 5 - 0) \\ &= 450(\ln 15 - \ln 5) - 300 = 450\ln 3 - 300. \end{aligned}\] Since \(\ln 3 \gt 1\), this is more than \(450 - 300 = 150\), so it is positive (about \$194.38).</li>
+<li>Producers' surplus. \[\begin{aligned} PS &= \int_0^{10} (30 - 3q)\,dq = \left[30q - \tfrac{3}{2}q^2\right]_0^{10} \\ &= 300 - 150 = 150. \end{aligned}\] Check: a triangle with base 10 and height 30 has area \(\tfrac{1}{2}(10)(30) = 150\).</li>
+</ol><p class="final">Answer: The equilibrium point is \((10, 30)\). The consumers' surplus is \(450\ln 3 - 300\) dollars (about \$194.38), and the producers' surplus is \$150.</p>
+<p class="wrong"><b>Where students lose points:</b> Forgetting that \(\ln(q + 5)\) is not 0 at \(q = 0\), so the \(-450\ln 5\) term gets dropped. Integrating \(D(q) - S(q)\) instead of \(D(q) - p_0\).</p></div></details></div>
+
+<div class="q" id="u25-q21"><div class="qh"><span class="qn">Problem 21</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the total area of the region between the curves \(y = x^3\) and \(y = 4x\) from \(x = -1\) to \(x = 3\).</div>
+<details class="hint"><summary>Hint</summary><div>Solve \(x^3 = 4x\) and keep only the crossings between \(-1\) and 3. That leaves three pieces, and the top curve alternates.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find all crossings. \(x^3 - 4x = x(x - 2)(x + 2) = 0\) gives \(x = -2, 0, 2\). Only \(x = 0\) and \(x = 2\) lie in \([-1, 3]\). So the pieces are \([-1, 0]\), \([0, 2]\), and \([2, 3]\).
+<div class="plot" data-f="x**3;;4*x" data-x="-1.5,3.5" data-y="-6,28" data-v="-1,3" data-pts="0,0,(0, 0)|2,8,(2, 8)|3,27,(3, 27)|3,12,(3, 12)|-1,-1,(-1, -1)" data-cap="y = x^3 (blue) and y = 4x (green) from x = -1 to x = 3 (dashed). They cross at x = 0 and x = 2."></div></li>
+<li>Find the order on each piece. At \(x = -\tfrac{1}{2}\): \(x^3 = -\tfrac{1}{8}\), \(4x = -2\), so \(x^3\) is on top. At \(x = 1\): \(1\) versus \(4\), so \(4x\) is on top. At \(x = \tfrac{5}{2}\): \(\tfrac{125}{8} \approx 15.6\) versus \(10\), so \(x^3\) is on top.</li>
+<li>Set up three integrals. \[A = \int_{-1}^{0} (x^3 - 4x)\,dx + \int_{0}^{2} (4x - x^3)\,dx + \int_{2}^{3} (x^3 - 4x)\,dx.\] Use \(G(x) = \tfrac{1}{4}x^4 - 2x^2\), an antiderivative of \(x^3 - 4x\).</li>
+<li>Values of \(G\): \(G(-1) = \tfrac{1}{4} - 2 = -\tfrac{7}{4}\), \(G(0) = 0\), \(G(2) = 4 - 8 = -4\), \(G(3) = \tfrac{81}{4} - 18 = \tfrac{9}{4}\).</li>
+<li>First piece: \(G(0) - G(-1) = 0 - \left(-\tfrac{7}{4}\right) = \tfrac{7}{4}\).</li>
+<li>Second piece (the integrand is \(-(x^3 - 4x)\)): \(-\big(G(2) - G(0)\big) = -(-4 - 0) = 4\).</li>
+<li>Third piece: \(G(3) - G(2) = \tfrac{9}{4} - (-4) = \tfrac{9}{4} + \tfrac{16}{4} = \tfrac{25}{4}\).</li>
+<li>Add: \(A = \tfrac{7}{4} + 4 + \tfrac{25}{4} = \tfrac{7}{4} + \tfrac{16}{4} + \tfrac{25}{4} = \tfrac{48}{4} = 12\).</li>
+</ol><p class="final">Answer: The total area is 12.</p>
+<p class="wrong"><b>Where students lose points:</b> Including the crossing at \(x = -2\), which is outside the interval. Computing \(\int_{-1}^{3}(x^3 - 4x)\,dx = 4\) in one piece, which counts the middle region as negative.</p></div></details></div>
+</section>
+<section id="L5"><div class="lvl"><h2>Level 5: More variations</h2><span>Every other way this section can be asked.</span></div><div class="q" id="u25-q22"><div class="qh"><span class="qn">Problem 22</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(c \gt 0\). The region bounded by \(y = x^2\) and the horizontal line \(y = c\) has area 36. Find \(c\).</div>
+<details class="hint"><summary>Hint</summary><div>The curves meet at \(x = \pm\sqrt{c}\). Write the area as a formula in \(c\), then set it equal to 36.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find where they meet: \(x^2 = c\) gives \(x = -\sqrt{c}\) and \(x = \sqrt{c}\). Between them the line \(y = c\) is on top (at \(x = 0\), \(c \gt 0\)).</li>
+<li>Set up the area. \[A = \int_{-\sqrt{c}}^{\sqrt{c}} (c - x^2)\,dx.\]</li>
+<li>Integrate. \[\begin{aligned} A &= \left[cx - \tfrac{1}{3}x^3\right]_{-\sqrt{c}}^{\sqrt{c}} \\ &= \left(c\sqrt{c} - \tfrac{1}{3}c\sqrt{c}\right) - \left(-c\sqrt{c} + \tfrac{1}{3}c\sqrt{c}\right) \\ &= \tfrac{2}{3}c^{3/2} + \tfrac{2}{3}c^{3/2} = \tfrac{4}{3}c^{3/2}. \end{aligned}\] (Here \((\sqrt{c})^3 = c\sqrt{c} = c^{3/2}\).)</li>
+<li>Set the area equal to 36 and solve. \[\tfrac{4}{3}c^{3/2} = 36 \quad\Longrightarrow\quad c^{3/2} = 27 \quad\Longrightarrow\quad c = 27^{2/3} = \left(\sqrt[3]{27}\right)^2 = 3^2 = 9.\]
+<div class="plot" data-f="x**2;;9" data-x="-4,4" data-y="-1,11" data-pts="-3,9,(-3, 9)|3,9,(3, 9)|0,0,(0, 0)" data-cap="With c = 9: y = x^2 (blue) and y = 9 (green) meet at x = -3 and x = 3; the region between them has area 36."></div></li>
+<li>Check: with \(c = 9\), \(A = \int_{-3}^{3}(9 - x^2)\,dx = \left[9x - \tfrac{1}{3}x^3\right]_{-3}^{3} = (27 - 9) - (-27 + 9) = 18 + 18 = 36\).</li>
+</ol><p class="final">Answer: \(c = 9\).</p></div></details></div>
+
+<div class="q" id="u25-q23"><div class="qh"><span class="qn">Problem 23</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Compute \(\int_{-1}^{1} (x^3 - x)\,dx\) and the area of the region bounded by \(y = x^3\) and \(y = x\). Explain why the two numbers are different.</div>
+<details class="hint"><summary>Hint</summary><div>The curves cross at \(x = -1, 0, 1\). Check which curve is on top on each side of 0.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The integral. \(x^3 - x\) is an odd function, so its integral over an interval centered at 0 is 0. Directly: \[\int_{-1}^{1}(x^3 - x)\,dx = \left[\tfrac{1}{4}x^4 - \tfrac{1}{2}x^2\right]_{-1}^{1} = \left(\tfrac{1}{4} - \tfrac{1}{2}\right) - \left(\tfrac{1}{4} - \tfrac{1}{2}\right) = 0.\]</li>
+<li>The crossings. \(x^3 = x\) gives \(x(x - 1)(x + 1) = 0\), so \(x = -1, 0, 1\).
+<div class="plot" data-f="x**3;;x" data-x="-1.5,1.5" data-y="-1.5,1.5" data-pts="-1,-1,(-1, -1)|0,0,(0, 0)|1,1,(1, 1)" data-cap="y = x^3 (blue) is above y = x (green) on [-1, 0] and below it on [0, 1]. The two pieces have equal area."></div></li>
+<li>The order. At \(x = -\tfrac{1}{2}\): \(x^3 = -\tfrac{1}{8} \gt x = -\tfrac{1}{2}\), so \(x^3\) is on top on \([-1, 0]\). At \(x = \tfrac{1}{2}\): \(\tfrac{1}{8} \lt \tfrac{1}{2}\), so \(x\) is on top on \([0, 1]\).</li>
+<li>The area. \[\begin{aligned} A &= \int_{-1}^{0}(x^3 - x)\,dx + \int_{0}^{1}(x - x^3)\,dx \\ &= \left[0 - \left(\tfrac{1}{4} - \tfrac{1}{2}\right)\right] + \left[\left(\tfrac{1}{2} - \tfrac{1}{4}\right) - 0\right] = \tfrac{1}{4} + \tfrac{1}{4} = \tfrac{1}{2}. \end{aligned}\]</li>
+<li>Explain. On \([0, 1]\) the integrand \(x^3 - x\) is bottom minus top, so that piece contributes \(-\tfrac{1}{4}\) to the integral and cancels the \(+\tfrac{1}{4}\) from \([-1, 0]\). The area counts both pieces as positive.</li>
+</ol><p class="final">Answer: The integral is 0 and the area is \(\tfrac{1}{2}\). They differ because on \([0, 1]\) the integrand is (bottom minus top), so that piece is subtracted instead of added.</p></div></details></div>
+
+<div class="q" id="u25-q24"><div class="qh"><span class="qn">Problem 24</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">An object moves along a straight line with velocity \(v(t) = \sin t + \cos t\). Find its displacement and the total distance it travels between \(t = 0\) and \(t = \pi\). (The total distance traveled is the integral of the speed \(|v(t)|\).)</div>
+<details class="hint"><summary>Hint</summary><div>\(v(t) = 0\) when \(\sin t = -\cos t\), that is \(\tan t = -1\). In \([0, \pi]\) that is \(t = \tfrac{3\pi}{4}\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Antiderivative of \(v\): \(s(t) = -\cos t + \sin t\). Values you will need: \[s(0) = -1 + 0 = -1, \quad s\!\left(\tfrac{3\pi}{4}\right) = -\left(-\tfrac{\sqrt{2}}{2}\right) + \tfrac{\sqrt{2}}{2} = \sqrt{2}, \quad s(\pi) = -(-1) + 0 = 1.\]</li>
+<li>Displacement. \[\int_0^{\pi} v(t)\,dt = s(\pi) - s(0) = 1 - (-1) = 2.\]</li>
+<li>Find where \(v = 0\) in \([0, \pi]\): \(\sin t = -\cos t\) means \(\tan t = -1\), so \(t = \tfrac{3\pi}{4}\). Check the sign: at \(t = \tfrac{\pi}{2}\), \(v = 1 + 0 \gt 0\); at \(t = \pi\), \(v = 0 + (-1) \lt 0\).
+<div class="plot" data-f="Math.sin(x)+Math.cos(x);;0" data-x="0,3.3" data-y="-1.2,1.6" data-pts="0,1,(0, 1)|0.785398,1.414214,(pi/4, sqrt 2)|2.356194,0,(3pi/4, 0)|3.141593,-1,(pi, -1)" data-cap="Velocity v(t) = sin t + cos t (horizontal axis t). It is positive before t = 3pi/4 and negative after."></div></li>
+<li>Integrate the speed piece by piece. \[\begin{aligned} \int_0^{3\pi/4} v\,dt &= s\!\left(\tfrac{3\pi}{4}\right) - s(0) = \sqrt{2} - (-1) = \sqrt{2} + 1, \\ \int_{3\pi/4}^{\pi} (-v)\,dt &= -\left(s(\pi) - s\!\left(\tfrac{3\pi}{4}\right)\right) = -(1 - \sqrt{2}) = \sqrt{2} - 1. \end{aligned}\]</li>
+<li>Add: distance \(= (\sqrt{2} + 1) + (\sqrt{2} - 1) = 2\sqrt{2}\).</li>
+</ol><p class="final">Answer: The displacement is 2, and the total distance traveled is \(2\sqrt{2}\).</p></div></details></div>
+
+<div class="q" id="u25-q25"><div class="qh"><span class="qn">Problem 25</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region bounded by \(y = \sqrt{x}\), the y-axis, and the line \(y = 2\).</div>
+<details class="hint"><summary>Hint</summary><div>The y-axis is the line \(x = 0\). The horizontal line \(y = 2\) is the top boundary, and it meets \(y = \sqrt{x}\) where \(\sqrt{x} = 2\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the corners. The y-axis (\(x = 0\)) meets \(y = \sqrt{x}\) at \((0, 0)\) and meets \(y = 2\) at \((0, 2)\). The curve meets \(y = 2\) where \(\sqrt{x} = 2\), so \(x = 4\): the corner \((4, 2)\).
+<div class="plot" data-f="Math.sqrt(x);;2" data-x="-0.5,5" data-y="-0.5,3" data-pts="0,0,(0, 0)|0,2,(0, 2)|4,2,(4, 2)" data-cap="y = sqrt(x) (blue) and y = 2 (green). The region lies to the right of the y-axis, below y = 2 and above the curve, for x from 0 to 4."></div></li>
+<li>Read off top and bottom. For \(0 \le x \le 4\), \(\sqrt{x} \le 2\), so \(y = 2\) is on top and \(y = \sqrt{x}\) is on the bottom.</li>
+<li>Integrate. \[\begin{aligned} A &= \int_0^4 \left(2 - x^{1/2}\right)dx = \left[2x - \tfrac{2}{3}x^{3/2}\right]_0^4 \\ &= 8 - \tfrac{2}{3}(8) = 8 - \tfrac{16}{3} = \tfrac{8}{3}. \end{aligned}\]</li>
+<li>Check: the rectangle \(0 \le x \le 4\), \(0 \le y \le 2\) has area 8, and the part under the curve has area \(\int_0^4 \sqrt{x}\,dx = \tfrac{16}{3}\). The region is the rest: \(8 - \tfrac{16}{3} = \tfrac{8}{3}\).</li>
+</ol><p class="final">Answer: The area is \(\tfrac{8}{3}\).</p></div></details></div>
+
+<div class="q" id="u25-q26"><div class="qh"><span class="qn">Problem 26</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">For the toy market with demand \(D(q) = 200 - q^2\) and supply \(S(q) = 10q\) (equilibrium \((10, 100)\), consumers' surplus \(\tfrac{2000}{3}\), producers' surplus 500), the government sets the price at \$60. (a) How many units will producers supply at this price? (b) Find the consumers' surplus at the new price, using that quantity in place of \(q_0\) and 60 in place of \(p_0\). (c) Find the producers' surplus the same way. (d) How do they compare with the equilibrium values?</div>
+<details class="hint"><summary>Hint</summary><div>Producers decide the quantity: solve \(S(q) = 60\). Then use the same two surplus formulas with the new price and quantity.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Solve \(S(q) = 60\): \(10q = 60\), so \(q = 6\) units.
+<div class="plot" data-f="200-(x**2);;10*x;;60" data-x="0,15" data-y="0,210" data-v="6" data-pts="6,60,(6, 60)|10,100,old equilibrium (10, 100)" data-cap="Horizontal axis q. Demand (blue), supply (green), government price p = 60 (purple). Only 6 units are sold, so both surpluses stop at q = 6 (dashed)."></div></li>
+<li>(b) Consumers' surplus at the set price. \[\begin{aligned} \int_0^{6} \big[(200 - q^2) - 60\big]\,dq &= \int_0^6 (140 - q^2)\,dq = \left[140q - \tfrac{1}{3}q^3\right]_0^6 \\ &= 840 - 72 = 768. \end{aligned}\]</li>
+<li>(c) Producers' surplus at the set price. \[\int_0^{6} (60 - 10q)\,dq = \left[60q - 5q^2\right]_0^6 = 360 - 180 = 180.\]</li>
+<li>(d) Compare. The consumers' surplus rose by \(768 - \tfrac{2000}{3} = \tfrac{2304 - 2000}{3} = \tfrac{304}{3}\) (about \$101.33). The producers' surplus fell by \(500 - 180 = 320\). The total fell from \(\tfrac{2000}{3} + 500 = \tfrac{3500}{3}\) to \(768 + 180 = 948\), a drop of \(\tfrac{3500}{3} - \tfrac{2844}{3} = \tfrac{656}{3}\) (about \$218.67).</li>
+</ol><p class="final">Answer: (a) 6 units. (b) \$768. (c) \$180. (d) Consumers gain \(\tfrac{304}{3}\) dollars (about \$101.33), producers lose \$320, and the total surplus drops by \(\tfrac{656}{3}\) dollars (about \$218.67).</p></div></details></div>
+
+<div class="q" id="u25-q27"><div class="qh"><span class="qn">Problem 27</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A new machine produces savings at the rate \(S'(t) = 100 - t^2\) and costs at the rate \(C'(t) = t^2 + 4t + 4\), both in thousands of dollars per year, where \(t\) is years of use. (a) For how many years is the machine profitable to use? (b) What are the net total savings over that period?</div>
+<details class="hint"><summary>Hint</summary><div>It is profitable while the savings rate is above the cost rate. Set the rates equal to find when that stops, then integrate (savings rate minus cost rate).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Set the rates equal. \[100 - t^2 = t^2 + 4t + 4 \quad\Longrightarrow\quad 2t^2 + 4t - 96 = 0 \quad\Longrightarrow\quad t^2 + 2t - 48 = 0.\]</li>
+<li>Factor: two numbers with product \(-48\) and sum \(2\) are \(8\) and \(-6\), so \((t + 8)(t - 6) = 0\). Reject \(t = -8\). The rates are equal at \(t = 6\). At \(t = 0\), savings rate 100 is above cost rate 4, so the machine is profitable for the first 6 years.
+<div class="plot" data-f="100-(x**2);;x**2+4*x+4" data-x="0,8" data-y="0,110" data-v="6" data-pts="0,100,(0, 100)|0,4,(0, 4)|6,64,(6, 64)" data-cap="Horizontal axis t (years). Savings rate 100 - t^2 (blue) and cost rate t^2 + 4t + 4 (green) meet at t = 6. Net savings is the area between them from t = 0 to 6."></div></li>
+<li>(b) Net savings is the area between the rate curves from 0 to 6. \[\begin{aligned} \int_0^6 \big[(100 - t^2) - (t^2 + 4t + 4)\big]\,dt &= \int_0^6 (96 - 4t - 2t^2)\,dt \\ &= \left[96t - 2t^2 - \tfrac{2}{3}t^3\right]_0^6 \\ &= 576 - 72 - 144 = 360. \end{aligned}\]</li>
+</ol><p class="final">Answer: (a) 6 years. (b) The net total savings are 360 thousand dollars, that is \$360,000.</p></div></details></div>
+
+<div class="q" id="u25-q28"><div class="qh"><span class="qn">Problem 28</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region between the graph of \(y = e^x - 2\) and the x-axis from \(x = 0\) to \(x = 2\).</div>
+<details class="hint"><summary>Hint</summary><div>The curve crosses the x-axis where \(e^x = 2\), that is \(x = \ln 2\), which lies between 0 and 2.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the zero: \(e^x - 2 = 0\) gives \(x = \ln 2\) (about 0.69). Since \(e^x\) is increasing, \(e^x - 2 \lt 0\) on \([0, \ln 2)\) and \(e^x - 2 \gt 0\) on \((\ln 2, 2]\).
+<div class="plot" data-f="Math.exp(x)-2;;0" data-x="-0.3,2.3" data-y="-1.5,6" data-v="2" data-pts="0.693147,0,(ln 2, 0)|0,-1,(0, -1)|2,5.389056,(2, e^2 - 2)" data-cap="y = e^x - 2 (blue) is below the x-axis until x = ln 2 and above it after."></div></li>
+<li>Split the area at \(\ln 2\). \[A = \int_0^{\ln 2} (2 - e^x)\,dx + \int_{\ln 2}^{2} (e^x - 2)\,dx.\]</li>
+<li>First piece. Use \(e^{\ln 2} = 2\). \[\left[2x - e^x\right]_0^{\ln 2} = (2\ln 2 - 2) - (0 - 1) = 2\ln 2 - 1.\]</li>
+<li>Second piece. \[\left[e^x - 2x\right]_{\ln 2}^{2} = (e^2 - 4) - (2 - 2\ln 2) = e^2 - 6 + 2\ln 2.\]</li>
+<li>Add: \(A = (2\ln 2 - 1) + (e^2 - 6 + 2\ln 2) = e^2 - 7 + 4\ln 2\). This is about \(7.389 - 7 + 2.773 = 3.16\).</li>
+</ol><p class="final">Answer: The area is \(e^2 - 7 + 4\ln 2\).</p></div></details></div>
+
+<div class="q" id="u25-q29"><div class="qh"><span class="qn">Problem 29</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = 4 - x\). (a) Using only the areas of triangles (no antiderivatives), find \(\int_0^7 f(x)\,dx\) and the area of the region between the graph of \(f\) and the x-axis from \(x = 0\) to \(x = 7\). (b) Find the number \(b \gt 4\) for which \(\int_0^b f(x)\,dx = 0\).</div>
+<details class="hint"><summary>Hint</summary><div>The line crosses the x-axis at \(x = 4\). The part above the axis is one triangle, the part below is another. The integral is (area above) minus (area below).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The graph is a line crossing the x-axis at \(x = 4\), with \(f(0) = 4\) and \(f(7) = -3\).
+<div class="plot" data-f="4-x;;0" data-x="-0.5,8.5" data-y="-5,5" data-v="7" data-pts="0,4,(0, 4)|4,0,(4, 0)|7,-3,(7, -3)|8,-4,(8, -4)" data-cap="y = 4 - x (blue). Above the axis from 0 to 4 (a triangle of area 8); below it from 4 to 7 (a triangle of area 9/2)."></div></li>
+<li>(a) Area above the axis: a triangle with base 4 and height 4, so \(A_1 = \tfrac{1}{2}(4)(4) = 8\). Area below: a triangle with base \(7 - 4 = 3\) and height 3, so \(A_2 = \tfrac{1}{2}(3)(3) = \tfrac{9}{2}\).</li>
+<li>The integral is area above minus area below: \(\int_0^7 f(x)\,dx = 8 - \tfrac{9}{2} = \tfrac{7}{2}\). The area is the sum: \(8 + \tfrac{9}{2} = \tfrac{25}{2}\).</li>
+<li>(b) For \(b \gt 4\), the part below the axis from 4 to \(b\) is a triangle with base \(b - 4\) and height \(b - 4\), area \(\tfrac{1}{2}(b - 4)^2\). The integral is zero when this equals the area above: \[\tfrac{1}{2}(b - 4)^2 = 8 \quad\Longrightarrow\quad (b - 4)^2 = 16 \quad\Longrightarrow\quad b - 4 = 4,\] so \(b = 8\) (the root \(b - 4 = -4\) gives \(b = 0\), not bigger than 4).</li>
+<li>Check with an antiderivative: \(\int_0^8 (4 - x)\,dx = \left[4x - \tfrac{1}{2}x^2\right]_0^8 = 32 - 32 = 0\).</li>
+</ol><p class="final">Answer: (a) \(\int_0^7 f(x)\,dx = \tfrac{7}{2}\) and the area is \(\tfrac{25}{2}\). (b) \(b = 8\).</p></div></details></div>
+</section><div class="pager"><a href="u24.html">Back: The Fundamental Theorem of Calculus</a><a href="u26.html">Next: Integrals of trig functions</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script></body></html>

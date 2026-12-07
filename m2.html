@@ -1,0 +1,566 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exponentials, logarithms, and trig functions | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Section 2.5, 2.6, 13.1</p><h1>Exponentials, logarithms, and trig functions</h1><p class="sub">Interest, log rules, solving equations, growth and decay, radians and the unit circle.</p><div class="toc"><a href="#learn">Lesson</a><a href="#vars">Every way it is asked</a><a href="#L1">Level 1</a><a href="#L2">Level 2</a><a href="#L3">Level 3</a><a href="#L4">Level 4</a><a href="#L5">Level 5</a></div><section id="learn"><h2>Sections 2.5, 2.6 and 13.1: Exponentials, logarithms, growth and decay, and the trigonometric functions</h2>
+
+<div class="big"><div class="rt">The big idea</div><p>A logarithm answers one question: "what power do I need?" The statement \(\log_a x = y\) means exactly the same thing as \(a^y = x\), so logs are the tool that pulls an unknown down out of an exponent. The trigonometric functions are the coordinates of a point on the unit circle, so almost every trig value you need comes from two special triangles. On the final these ideas rarely get their own question, but they show up inside derivative and integral problems, where one wrong value of \(\ln\) or \(\cos\) costs points.</p></div>
+
+<h3>Exponential functions and the rules of exponents</h3>
+<p>An <b>exponential function</b> has the form \(f(x) = a^x\), where the base \(a\) is a fixed positive number other than 1 and the variable \(x\) sits in the exponent. Its domain is all real numbers and its range is \((0, \infty)\): a positive number raised to any power is positive. When \(a \gt 1\) the graph rises from left to right, and when \(0 \lt a \lt 1\) it falls.</p>
+<div class="rule"><div class="rt">Rules of exponents (for \(a \gt 0\), \(b \gt 0\))</div>
+<p>\[a^m a^n = a^{m+n}, \qquad \frac{a^m}{a^n} = a^{m-n}, \qquad (a^m)^n = a^{mn}, \qquad (ab)^n = a^n b^n, \qquad a^{-n} = \frac{1}{a^n}, \qquad a^{1/n} = \sqrt[n]{a}, \qquad a^0 = 1.\]</p></div>
+<p class="plain"><b>In plain words:</b> when you multiply powers of the same base you add the exponents, when you divide them you subtract, and a power of a power multiplies the exponents. A negative exponent means "one over", and a fractional exponent means a root.</p>
+<p>The most important base is the number \(e = \lim_{n \to \infty}\left(1 + \frac1n\right)^n \approx 2.71828\). The function \(e^x\) is called the natural exponential function.</p>
+
+<h3>Inverse functions</h3>
+<div class="rule"><div class="rt">Definition (inverse function)</div>
+<p>Suppose \(f\) has domain \(A\) and range \(B\), and \(f\) is one-to-one (no two inputs give the same output). Its inverse function \(g = f^{-1}\) has domain \(B\) and range \(A\), and is defined by \[g(b) = a \iff f(a) = b.\] Then \(f(g(b)) = b\) for every \(b\) in \(B\) and \(g(f(a)) = a\) for every \(a\) in \(A\).</p></div>
+<p class="plain"><b>In plain words:</b> the inverse function undoes what the function did. If \(f\) sends 2 to 7, then \(f^{-1}\) sends 7 back to 2. The graph of \(f^{-1}\) is the graph of \(f\) reflected across the line \(y = x\), because the point \((a, b)\) on one graph becomes the point \((b, a)\) on the other.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>But in this case, in this notation, this is not the same as a reciprocal one over F. It's different. It's the inverse function, okay?</q><span class="src">Lecture 4, 0:05:53</span></p>
+<p>Write \(f^{-1}\) only for the inverse function. If you mean \(\frac{1}{f(x)}\), write it as a fraction.</p></div>
+<p>A function that is not one-to-one has no inverse function. For example, \(x^2\) on all real numbers sends both 3 and \(-3\) to 9, so an inverse would not know where to send 9. Restricted to \([0, \infty)\), the function \(x^2\) is one-to-one and its inverse is \(\sqrt{x}\).</p>
+<div class="recipe"><div class="rt">How to find the formula for an inverse function</div><ol>
+<li>Write \(y = f(x)\).</li>
+<li>Solve this equation for \(x\) in terms of \(y\).</li>
+<li>Swap the letters: the result is \(f^{-1}(x)\).</li>
+<li>Domain of \(f^{-1}\) is the range of \(f\), and range of \(f^{-1}\) is the domain of \(f\).</li>
+</ol></div>
+
+<h3>Logarithms</h3>
+<div class="rule"><div class="rt">Definition (logarithm with base \(a\))</div>
+<p>For \(a \gt 0\), \(a \ne 1\), the logarithm with base \(a\), written \(\log_a x\), is the inverse function of \(a^x\). It has domain \((0, \infty)\) and range all real numbers, and</p>
+<p>\[\log_a x = y \iff a^y = x, \qquad a^{\log_a x} = x \ \ (x \gt 0), \qquad \log_a\left(a^x\right) = x \ \ (\text{all } x).\]</p></div>
+<p class="plain"><b>In plain words:</b> \(\log_a x\) is the exponent you put on \(a\) to get \(x\). So \(\log_2 8 = 3\) because \(2^3 = 8\). You can only take the log of a positive number, because \(a\) raised to any power is positive.</p>
+<p>Two bases get their own names. The <b>common logarithm</b> is base 10 and is written \(\log x\). The <b>natural logarithm</b> is base \(e\) and is written \(\ln x\). So \(\log 1000 = 3\), \(\ln 1 = 0\), \(\ln e = 1\), \(\ln e^5 = 5\), and \(e^{\ln 7} = 7\).</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>You cannot have the logarithm of negative one or negative two, or zero, only positive numbers, okay?</q><span class="src">Lecture 4, 0:12:29</span></p>
+<p><q>When you plug in these values for X into E to the X, the E to the X and the natural log of X will cancel each other out</q><span class="src">Lecture 26, 0:48:29</span></p>
+<p>Check that every log input is positive before you solve anything. On the final, \(e^{\ln c} = c\) and \(\ln e^c = c\) show up inside definite integrals, and you are expected to use them without a second thought.</p></div>
+
+<div class="plot" data-f="Math.exp(x);;Math.log(x);;x" data-x="-3,5" data-y="-3,5" data-pts="0,1,(0, 1) on y = e^x|1,0,(1, 0) on y = ln x|1,2.718282,(1, e)|2.718282,1,(e, 1)" data-cap="y = e^x, y = ln x, and the line y = x. Each curve is the mirror image of the other across y = x."></div>
+<p>Read the graph of \(\ln x\): it is only defined for \(x \gt 0\), it is negative for \(0 \lt x \lt 1\), it crosses the axis at \((1, 0)\), and it increases forever, but very slowly. As \(x \to 0^+\), \(\ln x \to -\infty\), so the \(y\)-axis is a vertical asymptote.</p>
+
+<div class="ex"><div class="et">Worked example 1: evaluating logarithms by hand</div>
+<p class="p">Without a calculator, evaluate (a) \(\log_5 125\), (b) \(\log_3 \frac{1}{81}\), (c) \(\log_8 32\), (d) \(\log_{1/2} 16\). (e) An integer \(n\) has \(\log n \approx 9.42\). How many digits does \(n\) have?</p>
+<p class="spot"><b>How to spot this type:</b> the words "evaluate" or "without a calculator" next to a log whose input and base are both powers of the same small number.</p>
+<ol class="steps">
+<li>(a) Ask what power of 5 gives 125. Since \(5^3 = 125\), \[\log_5 125 = 3.\]</li>
+<li>(b) Write \(\frac1{81}\) as a power of 3. Since \(81 = 3^4\), we get \(\frac1{81} = 3^{-4}\), so \[\log_3 \tfrac{1}{81} = \log_3 3^{-4} = -4.\]</li>
+<li>(c) Neither 32 nor 8 is a power of the other, but both are powers of 2. Call the answer \(y\) and rewrite \(\log_8 32 = y\) as an exponential equation. \[\begin{aligned} 8^y &= 32 \\ (2^3)^y &= 2^5 \\ 2^{3y} &= 2^5. \end{aligned}\] Two powers of 2 are equal only when the exponents are equal, so \(3y = 5\) and \(y = \frac53\).</li>
+<li>(d) Call the answer \(y\). Then \(\left(\frac12\right)^y = 16\). Write both sides as powers of 2: \(\left(\frac12\right)^y = (2^{-1})^y = 2^{-y}\) and \(16 = 2^4\). So \(2^{-y} = 2^4\), which gives \(-y = 4\) and \(y = -4\).</li>
+<li>(e) A whole number with \(d\) digits lies between \(10^{d-1}\) and \(10^d\). Since \(9 \le 9.42 \lt 10\), \[10^{9} \le 10^{9.42} \approx n \lt 10^{10}.\] The smallest 10-digit number is \(10^9 = 1{,}000{,}000{,}000\), and every number below \(10^{10}\) has at most 10 digits.</li>
+</ol><p class="final">Answer: (a) 3, (b) \(-4\), (c) \(\frac53\), (d) \(-4\), (e) \(n\) has 10 digits.</p></div>
+
+<h3>Properties of logarithms</h3>
+<div class="rule"><div class="rt">Properties of logarithms (for \(x \gt 0\), \(y \gt 0\))</div>
+<p>\[\log_a(xy) = \log_a x + \log_a y, \qquad \log_a\left(\frac{x}{y}\right) = \log_a x - \log_a y, \qquad \log_a\left(x^r\right) = r\log_a x,\]
+\[\log_a a = 1, \qquad \log_a 1 = 0, \qquad \log_a\left(a^r\right) = r.\]</p></div>
+<p class="plain"><b>In plain words:</b> the log of a product is the sum of the logs, the log of a quotient is the difference of the logs, and an exponent inside a log can come out front as a multiplier. These come straight from the rules of exponents, because a log is an exponent.</p>
+<p>Why the product rule is true (the professor said he will not ask you to prove these, but seeing it once helps you trust them): let \(r = \log_a x\) and \(s = \log_a y\). Then \(a^r = x\) and \(a^s = y\), so \(xy = a^r a^s = a^{r+s}\), and therefore \(\log_a(xy) = r + s\).</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>So I'm never going to ask you to actually prove these things</q><span class="src">Lecture 4, 0:33:53</span></p>
+<p><q>I remember that the natural log of \(a^b\), right, is b natural log of a</q><span class="src">Lecture 25, 0:13:46</span></p>
+<p>You need to use the log rules, not prove them. He uses the power rule to switch between \(-\ln|\cos x|\) and \(\ln|\sec x|\): since \(\sec x = (\cos x)^{-1}\), the two are the same function. Expect to need it when you simplify an integral answer.</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>If you'd leave it like this, yeah, maybe you lose one point for not making that simplification, but it wouldn't be a big deal.</q><span class="src">Lecture 26, 0:45:42</span></p>
+<p>He was talking about turning \(\ln 2 - \ln\frac{2}{\sqrt3}\) into \(\frac12 \ln 3\) on the Fall 2025 final. Simplify logs with the rules when it is quick, but the setup is worth far more than the last simplification.</p></div>
+
+<div class="trap"><b>Common mistake.</b> There is no rule for the log of a sum. \(\ln(x + y)\) does not split, and \(\ln(x^2 - 1)\) only splits after you factor: \(\ln(x^2 - 1) = \ln\big((x-1)(x+1)\big) = \ln(x - 1) + \ln(x + 1)\) for \(x \gt 1\).</div>
+<div class="trap"><b>Common mistake.</b> \(\dfrac{\ln x}{\ln y}\) is not \(\ln\dfrac{x}{y}\), and \((\ln x)^2\) is not \(\ln(x^2) = 2\ln x\). The power rule only applies when the exponent is on the input of the log.</div>
+
+<div class="rule"><div class="rt">Change of base</div>
+<p>For exponents: \(a^x = b^{(\log_b a)x}\). With \(b = e\) this is the useful form \[a^x = e^{(\ln a)x}.\]</p>
+<p>For logarithms: \[\log_a x = \frac{\log_b x}{\log_b a} = \frac{\ln x}{\ln a} = \frac{\log x}{\log a}.\]</p></div>
+<p class="plain"><b>In plain words:</b> any exponential can be rewritten with base \(e\), and any log can be written as a natural log divided by a natural log. So \(2^t = e^{(\ln 2)t}\) and \(\log_7 1000 = \dfrac{\ln 1000}{\ln 7}\).</p>
+
+<h3>Solving exponential and logarithmic equations</h3>
+<div class="recipe"><div class="rt">How to solve an equation with the unknown in an exponent</div><ol>
+<li>If both sides can be written as powers of the same base (for example 2, 3, or 5), do that, using the rules of exponents to collapse each side to a single power.</li>
+<li>Set the exponents equal and solve the ordinary equation that results.</li>
+<li>If the bases cannot be matched, first isolate the exponential term, then take \(\ln\) of both sides and bring the exponent down with \(\ln(a^u) = u\ln a\).</li>
+<li>Collect the terms containing \(x\) on one side, factor out \(x\), and divide.</li>
+<li>If the equation has \(e^{2x}\) and \(e^{x}\) together, substitute \(u = e^x\) to get a quadratic in \(u\). Remember that \(u = e^x\) must be positive.</li>
+</ol></div>
+
+<div class="ex"><div class="et">Worked example 2: exponential equations</div>
+<p class="p">(a) Find \(x\) if \(\left(\dfrac18\right)^x = 16^{3x - 2}\). (b) Solve \(2^{x+1} = 5^x\).</p>
+<p class="spot"><b>How to spot this type:</b> the unknown is in an exponent. In (a) both bases are powers of 2, so match bases. In (b) 2 and 5 have no common base, so take \(\ln\).</p>
+<ol class="steps">
+<li>(a) Write each base as a power of 2: \(\frac18 = 2^{-3}\) and \(16 = 2^4\).</li>
+<li>Use the power-of-a-power rule on each side. \[\begin{aligned} \left(2^{-3}\right)^x &= \left(2^4\right)^{3x - 2} \\ 2^{-3x} &= 2^{4(3x - 2)} \\ 2^{-3x} &= 2^{12x - 8}. \end{aligned}\]</li>
+<li>The function \(2^x\) is one-to-one, so the exponents must be equal. \[\begin{aligned} -3x &= 12x - 8 \\ -15x &= -8 \\ x &= \frac{8}{15}. \end{aligned}\]</li>
+<li>(b) The bases 2 and 5 cannot be matched, so take the natural log of both sides and use the power rule. \[\begin{aligned} \ln\left(2^{x+1}\right) &= \ln\left(5^x\right) \\ (x + 1)\ln 2 &= x\ln 5 \\ x\ln 2 + \ln 2 &= x\ln 5. \end{aligned}\]</li>
+<li>Move the \(x\) terms to one side and factor out \(x\). \[\begin{aligned} \ln 2 &= x\ln 5 - x\ln 2 \\ \ln 2 &= x(\ln 5 - \ln 2) \\ x &= \frac{\ln 2}{\ln 5 - \ln 2} = \frac{\ln 2}{\ln(5/2)}. \end{aligned}\]</li>
+</ol><p class="final">Answer: (a) \(x = \frac{8}{15}\). (b) \(x = \dfrac{\ln 2}{\ln 5 - \ln 2} = \dfrac{\ln 2}{\ln (5/2)}\).</p></div>
+
+<div class="recipe"><div class="rt">How to solve an equation with logarithms in it</div><ol>
+<li>Write down the domain first: every expression inside a log must be positive.</li>
+<li>Use the log properties to combine everything into a single log on one side.</li>
+<li>Rewrite \(\log_a(\text{stuff}) = c\) as \(\text{stuff} = a^c\). This removes the log.</li>
+<li>Solve the ordinary equation.</li>
+<li>Throw out any solution that is not in the domain from step 1, and say so in a sentence.</li>
+</ol></div>
+
+<div class="ex"><div class="et">Worked example 3: logarithmic equations</div>
+<p class="p">(a) Solve \(\log_2 x + \log_2(x - 2) = 3\). (b) Solve \(\ln(2x + 3) - \ln x = 2\).</p>
+<p class="spot"><b>How to spot this type:</b> the unknown is inside one or more logs. Combine the logs into one, then rewrite in exponential form.</p>
+<ol class="steps">
+<li>(a) Find the domain. We need \(x \gt 0\) and \(x - 2 \gt 0\), so the domain is \(x \gt 2\).</li>
+<li>Combine the two logs with the product rule. \[\log_2\big(x(x - 2)\big) = 3.\]</li>
+<li>Rewrite in exponential form: \(\log_2(\text{stuff}) = 3\) means \(\text{stuff} = 2^3\). \[\begin{aligned} x(x - 2) &= 8 \\ x^2 - 2x - 8 &= 0 \\ (x - 4)(x + 2) &= 0. \end{aligned}\] So \(x = 4\) or \(x = -2\).</li>
+<li>Check the domain. \(x = -2\) is not greater than 2 (and \(\log_2(-2)\) is undefined), so we reject it. Check \(x = 4\): \(\log_2 4 + \log_2 2 = 2 + 1 = 3\).</li>
+<li>(b) Find the domain. We need \(2x + 3 \gt 0\) and \(x \gt 0\), so \(x \gt 0\).</li>
+<li>Combine with the quotient rule and rewrite in exponential form. \[\begin{aligned} \ln\left(\frac{2x + 3}{x}\right) &= 2 \\ \frac{2x + 3}{x} &= e^2. \end{aligned}\]</li>
+<li>Multiply both sides by \(x\) and collect the \(x\) terms. \[\begin{aligned} 2x + 3 &= e^2 x \\ 3 &= e^2 x - 2x \\ 3 &= x(e^2 - 2) \\ x &= \frac{3}{e^2 - 2}. \end{aligned}\]</li>
+<li>Check the domain. Since \(e^2 \approx 7.39\) is bigger than 2, the denominator is positive, so \(x \gt 0\) and the answer is allowed.</li>
+</ol><p class="final">Answer: (a) \(x = 4\) (the value \(x = -2\) is rejected). (b) \(x = \dfrac{3}{e^2 - 2}\).</p></div>
+
+<div class="say"><b>What to write on the exam.</b> Start a log equation with the line "Domain: \(x \gt 2\)" (or whatever it is). When you reject a value, write the reason: "\(x = -2\) is rejected because \(\log_2(-2)\) is undefined." When you match bases, write "since \(2^x\) is one-to-one, the exponents are equal."</div>
+
+<h3>Section 2.6: Exponential growth and decay</h3>
+<div class="rule"><div class="rt">Exponential growth and decay</div>
+<p>A quantity of the form \[y = f(t) = y_0 e^{kt}, \qquad y_0 \gt 0,\ k \ne 0,\] has initial value \(f(0) = y_0 e^0 = y_0\). If \(k \gt 0\) it is an exponential <b>growth</b> function, \(k\) is the <b>growth constant</b>, and \(f(t) \to \infty\) as \(t \to \infty\). If \(k \lt 0\) it is an exponential <b>decay</b> function, \(k\) is the <b>decay constant</b>, and \(f(t) \to 0\) as \(t \to \infty\).</p></div>
+<p class="plain"><b>In plain words:</b> \(y_0\) is where you start, and \(k\) tells you how fast the quantity grows (positive \(k\)) or shrinks (negative \(k\)). The constant \(k\) always refers to the formula written with base \(e\). If a problem gives you another base, such as \(2^{t/5}\), change it to base \(e\) before you name \(k\).</p>
+
+<div class="rule"><div class="rt">Half-life</div>
+<p>For a decaying amount \(A(t) = A_0 e^{kt}\) with \(k \lt 0\), the half-life \(\tau\) is the time it takes for the amount to fall to half its size. Setting \(A(\tau) = \frac12 A_0\) gives \(\frac12 = e^{k\tau}\), so \(\ln\frac12 = k\tau\) and \[\tau = \frac{\ln(1/2)}{k} = -\frac{\ln 2}{k}.\]</p></div>
+<p class="plain"><b>In plain words:</b> every time one half-life passes, whatever is left gets cut in half. After \(n\) half-lives, the fraction left is \(\left(\frac12\right)^n\). If the amount went from 40 to 5, it was cut in half three times.</p>
+
+<div class="ex"><div class="et">Worked example 4: growth constant and half-life</div>
+<p class="p">(a) A bacteria population starts at 300 and doubles every 5 hours. Find a formula for the population \(P(t)\) after \(t\) hours and find the growth constant. (b) It takes 90 years for 40 grams of a radioactive material to decay to 5 grams. Find the half-life and the decay constant.</p>
+<p class="spot"><b>How to spot this type:</b> the words "doubles every", "half-life", or two amounts at two times. Write the model \(y_0 e^{kt}\), plug in the data you know, and solve for \(k\) with \(\ln\).</p>
+<ol class="steps">
+<li>(a) Doubling every 5 hours means 5 hours multiplies the population by 2, so \(t\) hours multiplies it by \(2^{t/5}\). \[P(t) = 300 \cdot 2^{t/5}.\]</li>
+<li>Change the base to \(e\) to read off \(k\). Since \(2 = e^{\ln 2}\), \[P(t) = 300\left(e^{\ln 2}\right)^{t/5} = 300\,e^{\frac{\ln 2}{5}t}.\] So the growth constant is \(k = \frac{\ln 2}{5}\).</li>
+<li>(b) Shortcut first: count the halvings. \(40 \to 20 \to 10 \to 5\) is three halvings, so 90 years is 3 half-lives, and \(\tau = \frac{90}{3} = 30\) years.</li>
+<li>Now the full method, which works even when the numbers are not powers of 2. Write \(A(t) = 40e^{kt}\) and use \(A(90) = 5\). \[\begin{aligned} 40e^{90k} &= 5 \\ e^{90k} &= \frac18 \\ 90k &= \ln\frac18 = -\ln 8 = -3\ln 2 \\ k &= -\frac{3\ln 2}{90} = -\frac{\ln 2}{30}. \end{aligned}\]</li>
+<li>Use the half-life formula. \[\tau = -\frac{\ln 2}{k} = -\frac{\ln 2}{-\ln 2/30} = 30.\]
+<div class="plot" data-f="40*2**(-x/30)" data-x="0,130" data-y="0,45" data-pts="0,40,(0, 40)|30,20,(30, 20)|60,10,(60, 10)|90,5,(90, 5)" data-cap="A(t) = 40(1/2)^(t/30): the amount halves every 30 years."></div></li>
+</ol><p class="final">Answer: (a) \(P(t) = 300\cdot 2^{t/5} = 300e^{(\ln 2/5)t}\), growth constant \(k = \frac{\ln 2}{5}\). (b) Half-life 30 years, decay constant \(k = -\frac{\ln 2}{30}\).</p></div>
+
+<div class="trap"><b>Common mistake.</b> Calling the growth constant 2 (or \(\frac15\)) in part (a). The growth constant is the \(k\) in \(e^{kt}\), so you must change base first and get \(\frac{\ln 2}{5}\).</div>
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>And so remember, if you're asking for the growth constant, you have to change back to base E.</q><span class="src">Lecture 4, 0:52:13</span></p>
+<p><q>It's better to just think about it before you start doing the computations, but sometimes the numbers are not going to be easy like this</q><span class="src">Lecture 4, 1:14:37</span></p>
+<p>Name \(k\) only after rewriting in base \(e\). Before you grind through logarithms, check whether the amounts are a clean number of doublings or halvings.</p></div>
+
+<div class="trap"><b>Common mistake.</b> Dividing 90 by the number of grams lost. The half-life is about halvings, not about subtraction: 40 to 5 is three halvings, not "35 grams in 90 years".</div>
+
+<div class="rule"><div class="rt">Limited growth (learning curves and cooling)</div>
+<p>A function \(y(t) = M - Ae^{kt}\) with \(k \lt 0\) levels off: as \(t \to \infty\), \(e^{kt} \to 0\), so \(y(t) \to M\). Newton's law of cooling (used on the professor's practice final) has the same shape: \[y = M + (C_0 - M)e^{-kt}, \qquad k \gt 0,\] where \(C_0\) is the starting temperature and \(M\) is the constant room temperature.</p></div>
+<p class="plain"><b>In plain words:</b> the temperature gap between the object and the room shrinks exponentially. So subtract \(M\) from both sides first. The gap \(y - M\) is an ordinary exponential decay that starts at \(C_0 - M\), and you solve it the same way as a half-life problem.</p>
+
+<h3>Mathematics of finance</h3>
+<div class="rule"><div class="rt">Compound interest</div>
+<p>A principal \(P\) invested at a yearly (stated, or nominal) rate \(r\), written as a decimal, grows to</p>
+<p>\[A(t) = P\left(1 + \frac{r}{m}\right)^{mt} \ \text{ if compounded } m \text{ times per year}, \qquad A(t) = Pe^{rt} \ \text{ if compounded continuously}.\]</p>
+<p>The <b>effective rate</b> is the rate actually earned in one year: \[r_E = \left(1 + \frac{r}{m}\right)^m - 1 \ \ (m \text{ times a year}), \qquad r_E = e^r - 1 \ \ (\text{continuously}).\]</p>
+<p>The <b>present value</b> of \(A\) dollars in \(t\) years is the amount \(P\) you must deposit today to have \(A\) then: solve the formula above for \(P\).</p></div>
+<p class="plain"><b>In plain words:</b> compounding more often means the interest earns interest sooner, so the effective rate is a bit larger than the stated rate. Continuous compounding is the limit as the number of compoundings per year goes to infinity. "Semiannually" means \(m = 2\), "quarterly" \(m = 4\), "monthly" \(m = 12\).</p>
+
+<div class="ex"><div class="et">Worked example 5: compound interest, effective rate, time, and present value</div>
+<p class="p">(a) Money is invested at 4% interest compounded once a year. How long does it take to double? (b) Find the effective rate of 6% compounded quarterly, and of 6% compounded continuously. (c) How long does it take $1000 to grow to $1500 at 5% compounded twice a year? (d) How much must be deposited today at 5% compounded twice a year to have $2000 in 10 years? Leave answers exact.</p>
+<p class="spot"><b>How to spot this type:</b> the words "compounded", "effective rate", "how long", or "deposit today" (present value). Write the compound amount formula first, then decide which letter is unknown.</p>
+<ol class="steps">
+<li>(a) With \(m = 1\) and \(r = 0.04\), \(A(t) = P(1.04)^t\). Doubling means \(A(t) = 2P\). \[\begin{aligned} P(1.04)^t &= 2P \\ (1.04)^t &= 2 \\ t\ln(1.04) &= \ln 2 \\ t &= \frac{\ln 2}{\ln 1.04} \text{ years}. \end{aligned}\] The principal cancels, so the doubling time does not depend on how much you invest.</li>
+<li>(b) Quarterly means \(m = 4\), so \(\frac{r}{m} = \frac{0.06}{4} = 0.015\). \[r_E = (1.015)^4 - 1.\] Continuously: \[r_E = e^{0.06} - 1.\] (These are about 6.14% and 6.18%. The continuous one is larger.)</li>
+<li>(c) Here \(P = 1000\), \(r = 0.05\), \(m = 2\), so \(\frac{r}{m} = 0.025\) and the exponent is \(2t\). Set \(A(t) = 1500\). \[\begin{aligned} 1000(1.025)^{2t} &= 1500 \\ (1.025)^{2t} &= 1.5 \\ 2t\ln(1.025) &= \ln 1.5 \\ t &= \frac{\ln 1.5}{2\ln 1.025} \text{ years}. \end{aligned}\]</li>
+<li>(d) Now \(A = 2000\), \(t = 10\), \(\frac{r}{m} = 0.025\), \(mt = 20\), and \(P\) is unknown. \[\begin{aligned} P(1.025)^{20} &= 2000 \\ P &= \frac{2000}{(1.025)^{20}} = 2000(1.025)^{-20} \text{ dollars}. \end{aligned}\]</li>
+</ol><p class="final">Answer: (a) \(t = \dfrac{\ln 2}{\ln 1.04}\) years. (b) \((1.015)^4 - 1\) and \(e^{0.06} - 1\). (c) \(t = \dfrac{\ln 1.5}{2\ln 1.025}\) years. (d) \(P = 2000(1.025)^{-20}\) dollars.</p></div>
+
+<div class="trap"><b>Common mistake.</b> Using \(r = 5\) instead of \(r = 0.05\), or forgetting to multiply the exponent by \(m\). With semiannual compounding for 10 years the exponent is \(2 \cdot 10 = 20\), not 10.</div>
+
+<h3>Section 13.1: Angles and radians</h3>
+<p>An angle in <b>standard position</b> has its vertex at the origin and its starting side on the positive \(x\)-axis. Angles measured counterclockwise are positive, and angles measured clockwise are negative.</p>
+<div class="rule"><div class="rt">Radians</div>
+<p>One radian is the central angle that cuts off an arc whose length equals the radius. A full turn is \(2\pi\) radians, so \[360^\circ = 2\pi \text{ radians}, \qquad 180^\circ = \pi \text{ radians}.\]
+To convert degrees to radians multiply by \(\frac{\pi}{180}\). To convert radians to degrees multiply by \(\frac{180}{\pi}\).</p></div>
+<p class="plain"><b>In plain words:</b> \(\pi\) radians is a half turn. So \(90^\circ = \frac{\pi}{2}\), \(60^\circ = \frac{\pi}{3}\), \(45^\circ = \frac{\pi}{4}\), \(30^\circ = \frac{\pi}{6}\). In calculus we always use radians, because the derivative formulas such as \(\frac{d}{dx}\sin x = \cos x\) are only true in radians.</p>
+<p>The <b>unit circle</b> is the circle of radius 1 centered at the origin, with equation \(x^2 + y^2 = 1\). It comes from the distance formula: the point \((x, y)\) is at distance \(\sqrt{x^2 + y^2}\) from the origin, and on this circle that distance is 1.</p>
+
+<h3>The six trigonometric functions</h3>
+<div class="rule"><div class="rt">Definition (the six trig functions)</div>
+<p>Let \(\theta\) be an angle in standard position, let \(P = (x, y)\) be any point other than the origin on its ending side, and let \(r = \sqrt{x^2 + y^2} \gt 0\). Then
+\[\sin\theta = \frac{y}{r}, \quad \cos\theta = \frac{x}{r}, \quad \tan\theta = \frac{y}{x}\ (x \ne 0), \quad \csc\theta = \frac{r}{y}\ (y \ne 0), \quad \sec\theta = \frac{r}{x}\ (x \ne 0), \quad \cot\theta = \frac{x}{y}\ (y \ne 0).\]</p></div>
+<p class="plain"><b>In plain words:</b> on the unit circle (\(r = 1\)), the point at angle \(\theta\) is \((\cos\theta, \sin\theta)\). Cosine is the \(x\)-coordinate and sine is the \(y\)-coordinate. The other four come from these two: \(\tan = \frac{\sin}{\cos}\), \(\sec = \frac{1}{\cos}\), \(\csc = \frac{1}{\sin}\), \(\cot = \frac{\cos}{\sin}\). For an acute angle in a right triangle this matches SOH-CAH-TOA: sine is opposite over hypotenuse, cosine is adjacent over hypotenuse, tangent is opposite over adjacent.</p>
+
+<h3>The two special triangles</h3>
+<svg class="dia" viewBox="0 0 320 200">
+<path d="M 20 170 L 180 170 L 20 78 Z" stroke="currentColor" fill="none"/>
+<rect x="20" y="158" width="12" height="12" stroke="currentColor" fill="none"/>
+<text x="90" y="188" font-size="13" fill="currentColor">√3</text>
+<text x="4" y="128" font-size="13" fill="currentColor">1</text>
+<text x="104" y="116" font-size="13" fill="currentColor">2</text>
+<text x="140" y="164" font-size="11" fill="currentColor">30° = π/6</text>
+<text x="26" y="98" font-size="11" fill="currentColor">60° = π/3</text>
+<path d="M 210 170 L 300 170 L 210 80 Z" stroke="currentColor" fill="none"/>
+<rect x="210" y="158" width="12" height="12" stroke="currentColor" fill="none"/>
+<text x="250" y="188" font-size="13" fill="currentColor">1</text>
+<text x="196" y="128" font-size="13" fill="currentColor">1</text>
+<text x="262" y="118" font-size="13" fill="currentColor">√2</text>
+<text x="252" y="164" font-size="11" fill="currentColor">45°</text>
+<text x="214" y="104" font-size="11" fill="currentColor">45°</text>
+</svg>
+<p>The 30-60-90 triangle is half of an equilateral triangle with side 2, so its sides are 1, \(\sqrt3\), 2. The 45-45-90 triangle has two legs of 1, so by the Pythagorean theorem its hypotenuse is \(\sqrt{1^2 + 1^2} = \sqrt2\). Reading SOH-CAH-TOA off these pictures gives every value in the first quadrant.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>all you need to do to remember all of this thing is to just remember two very special right triangles, only two of them</q><span class="src">Lecture 5, 0:19:21</span></p>
+<p><q>one thing that you should remember, if you don't remember the values of the three functions, remember that you have two special triangles</q><span class="src">Lecture 26, 0:43:40</span></p>
+<p><q>remember the hypotenuse is 2, the short side is 1, this is root 3.</q><span class="src">Lecture 26, 0:44:24</span></p>
+<p>He used this on the Fall 2025 final to get \(\cos\frac{\pi}{3} = \frac12\) and \(\cos\frac{\pi}{6} = \frac{\sqrt3}{2}\). With no formula sheet, the triangles are your backup when memory fails.</p></div>
+
+<table class="t">
+<tr><th>\(\theta\)</th><th>0</th><th>\(\frac{\pi}{6}\) (30°)</th><th>\(\frac{\pi}{4}\) (45°)</th><th>\(\frac{\pi}{3}\) (60°)</th><th>\(\frac{\pi}{2}\) (90°)</th></tr>
+<tr><td>\(\sin\theta\)</td><td>0</td><td>\(\frac12\)</td><td>\(\frac{\sqrt2}{2}\)</td><td>\(\frac{\sqrt3}{2}\)</td><td>1</td></tr>
+<tr><td>\(\cos\theta\)</td><td>1</td><td>\(\frac{\sqrt3}{2}\)</td><td>\(\frac{\sqrt2}{2}\)</td><td>\(\frac12\)</td><td>0</td></tr>
+<tr><td>\(\tan\theta\)</td><td>0</td><td>\(\frac{1}{\sqrt3} = \frac{\sqrt3}{3}\)</td><td>1</td><td>\(\sqrt3\)</td><td>undefined</td></tr>
+</table>
+
+<div class="recipe"><div class="rt">How to find a trig value of any special angle</div><ol>
+<li>Find the <b>reference angle</b>: the acute angle between the ending side and the \(x\)-axis. For \(\frac{5\pi}{6}\) it is \(\pi - \frac{5\pi}{6} = \frac{\pi}{6}\); for \(\frac{7\pi}{6}\) it is \(\frac{7\pi}{6} - \pi = \frac{\pi}{6}\); for \(\frac{5\pi}{3}\) it is \(2\pi - \frac{5\pi}{3} = \frac{\pi}{3}\).</li>
+<li>Get the size of the value from the table at the reference angle.</li>
+<li>Get the sign from the quadrant. Cosine is the \(x\)-coordinate, so it is negative on the left half (quadrants II and III). Sine is the \(y\)-coordinate, so it is negative on the bottom half (quadrants III and IV). Tangent is positive in quadrants I and III.</li>
+<li>If the angle is bigger than \(2\pi\) or negative, first add or subtract \(2\pi\) until it lands in \([0, 2\pi)\).</li>
+</ol></div>
+
+<div class="ex"><div class="et">Worked example 6: trig values and a trig equation</div>
+<p class="p">(a) Find all six trigonometric functions of \(\theta = \frac{7\pi}{6}\) and of \(\theta = \frac{3\pi}{4}\). (b) Find all \(\theta\) in \([0, 2\pi)\) with \(\sin\theta = -\frac{\sqrt3}{2}\).</p>
+<p class="spot"><b>How to spot this type:</b> an angle that is a multiple of \(\frac{\pi}{6}\) or \(\frac{\pi}{4}\), or an equation that sets a trig function equal to a value from the table.</p>
+<ol class="steps">
+<li>(a) \(\frac{7\pi}{6}\) is \(\pi + \frac{\pi}{6}\), so it is in quadrant III with reference angle \(\frac{\pi}{6}\). Both coordinates are negative there. From the table, \[\sin\tfrac{7\pi}{6} = -\tfrac12, \qquad \cos\tfrac{7\pi}{6} = -\tfrac{\sqrt3}{2}.\]</li>
+<li>Build the other four from sine and cosine. \[\begin{aligned} \tan\tfrac{7\pi}{6} &= \frac{-1/2}{-\sqrt3/2} = \frac{1}{\sqrt3} = \frac{\sqrt3}{3}, & \cot\tfrac{7\pi}{6} &= \sqrt3, \\ \csc\tfrac{7\pi}{6} &= \frac{1}{-1/2} = -2, & \sec\tfrac{7\pi}{6} &= \frac{1}{-\sqrt3/2} = -\frac{2}{\sqrt3} = -\frac{2\sqrt3}{3}. \end{aligned}\]</li>
+<li>\(\frac{3\pi}{4}\) is \(\pi - \frac{\pi}{4}\), so it is in quadrant II with reference angle \(\frac{\pi}{4}\). There \(x \lt 0\) and \(y \gt 0\). \[\sin\tfrac{3\pi}{4} = \tfrac{\sqrt2}{2}, \quad \cos\tfrac{3\pi}{4} = -\tfrac{\sqrt2}{2}, \quad \tan\tfrac{3\pi}{4} = -1, \quad \csc\tfrac{3\pi}{4} = \sqrt2, \quad \sec\tfrac{3\pi}{4} = -\sqrt2, \quad \cot\tfrac{3\pi}{4} = -1.\]</li>
+<li>(b) Ignore the sign first. The acute angle with \(\sin = \frac{\sqrt3}{2}\) is \(\frac{\pi}{3}\), so the reference angle is \(\frac{\pi}{3}\).</li>
+<li>Sine is negative in quadrants III and IV. The quadrant III angle is \(\pi + \frac{\pi}{3} = \frac{4\pi}{3}\), and the quadrant IV angle is \(2\pi - \frac{\pi}{3} = \frac{5\pi}{3}\).</li>
+</ol><p class="final">Answer: (a) At \(\frac{7\pi}{6}\): \(\sin = -\frac12\), \(\cos = -\frac{\sqrt3}{2}\), \(\tan = \frac{\sqrt3}{3}\), \(\csc = -2\), \(\sec = -\frac{2\sqrt3}{3}\), \(\cot = \sqrt3\). At \(\frac{3\pi}{4}\): \(\sin = \frac{\sqrt2}{2}\), \(\cos = -\frac{\sqrt2}{2}\), \(\tan = -1\), \(\csc = \sqrt2\), \(\sec = -\sqrt2\), \(\cot = -1\). (b) \(\theta = \frac{4\pi}{3}\) and \(\theta = \frac{5\pi}{3}\).</p></div>
+
+<div class="trap"><b>Common mistake.</b> Giving only one answer to a trig equation. On \([0, 2\pi)\) a value strictly between \(-1\) and 1 is hit by sine (or cosine) twice, so you should expect two angles.</div>
+
+<h3>Identities you will use in 13.2 and 13.3</h3>
+<div class="rule"><div class="rt">Basic identities</div>
+<p>Pythagorean identities: \[\sin^2\theta + \cos^2\theta = 1, \qquad 1 + \tan^2\theta = \sec^2\theta, \qquad 1 + \cot^2\theta = \csc^2\theta.\]
+Odd and even: \(\sin(-x) = -\sin x\), \(\cos(-x) = \cos x\), \(\tan(-x) = -\tan x\).<br>
+Periodicity: \(\sin(x + 2\pi n) = \sin x\) and \(\cos(x + 2\pi n) = \cos x\) for every integer \(n\); \(\tan(x + \pi) = \tan x\).<br>
+Complements: \(\sin\left(\frac{\pi}{2} - x\right) = \cos x\) and \(\cos\left(\frac{\pi}{2} - x\right) = \sin x\).<br>
+Addition formulas: \(\sin(x \pm y) = \sin x\cos y \pm \cos x\sin y\) and \(\cos(x \pm y) = \cos x\cos y \mp \sin x\sin y\).<br>
+Double angle: \(\sin 2x = 2\sin x\cos x\) and \(\cos 2x = \cos^2 x - \sin^2 x = 2\cos^2 x - 1 = 1 - 2\sin^2 x\), so \(\sin^2 x = \frac{1 - \cos 2x}{2}\) and \(\cos^2 x = \frac{1 + \cos 2x}{2}\).</p></div>
+<p class="plain"><b>In plain words:</b> the first identity is the unit circle equation \(x^2 + y^2 = 1\) with \(x = \cos\theta\) and \(y = \sin\theta\). Divide it by \(\cos^2\theta\) to get the second one and by \(\sin^2\theta\) to get the third. Sine flips sign when the input flips sign, and cosine does not. Adding a full turn does not change anything.</p>
+<p>Notation: \(\sin^2 x\) means \((\sin x)^2\), the sine of \(x\), squared. It never means \(\sin(\sin x)\) or \(\sin(x^2)\).</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>It's really important that you familiarize yourself, especially with the sine and the cosine. Those are the most important by far.</q><span class="src">Lecture 5, 0:38:13</span></p>
+<p><q>The most important one is the fact that sine squared of Theta plus cosine squared Theta is equal to one for any angle Theta.</q><span class="src">Lecture 5, 0:46:27</span></p>
+<p><q>By the way, this notation means secant of x times itself, okay? That's what it means.</q><span class="src">Lecture 25, 0:07:39</span></p>
+<p>Know sine and cosine cold and get the other four from them. Treat the three Pythagorean identities as one fact you can rebuild by dividing, and read \(\sec^2 x\) as \((\sec x)^2 = \frac{1}{\cos^2 x}\).</p></div>
+
+<h3>Graphs, periods, and transformed sine waves</h3>
+<div class="plot" data-f="Math.sin(x);;Math.cos(x)" data-x="-6.5,6.5" data-y="-1.6,1.6" data-pts="1.570796,1,(π/2, 1) max of sin|0,1,(0, 1) max of cos|3.141593,-1,(π, -1) min of cos" data-cap="y = sin x and y = cos x. Both have period 2π and range [-1, 1]; cos x is sin x shifted left by π/2."></div>
+<div class="plot" data-f="Math.tan(x)" data-x="-6.5,6.5" data-y="-4,4" data-v="-4.712389,-1.570796,1.570796,4.712389" data-pts="0,0,(0, 0)|0.785398,1,(π/4, 1)" data-cap="y = tan x: period π, vertical asymptotes where cos x = 0, at x = π/2 + nπ."></div>
+<p>A function \(f\) is <b>periodic</b> if there is a positive number \(a\) with \(f(x + a) = f(x)\) for all \(x\) in its domain; the smallest such \(a\) is the <b>period</b>. Sine, cosine, secant, and cosecant have period \(2\pi\). Tangent and cotangent have period \(\pi\). Sine and cosine have range \([-1, 1]\).</p>
+<div class="rule"><div class="rt">The sine wave \(f(x) = a\sin(bx - c) + d\) (same for cosine), with \(b \gt 0\)</div>
+<ul>
+<li>Amplitude \(|a|\): half the distance from the lowest to the highest value. Maximum \(d + |a|\), minimum \(d - |a|\).</li>
+<li>Period \(\frac{2\pi}{b}\): the length of one full cycle. Frequency \(\frac{b}{2\pi}\) is its reciprocal.</li>
+<li>Phase shift \(\frac{c}{b}\): the horizontal shift, because \(bx - c = b\left(x - \frac{c}{b}\right)\).</li>
+<li>Vertical shift \(d\): the midline is \(y = d\).</li>
+</ul></div>
+<p class="plain"><b>In plain words:</b> \(a\) stretches the wave up and down, \(b\) squeezes it sideways so more cycles fit, \(c\) slides it sideways, and \(d\) lifts it. To read the phase shift, factor \(b\) out of the inside first.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>amplitude and period I can ask you about, but these others I'm not going to ask you about unless I tell you what the definition is</q><span class="src">Lecture 5, 1:05:58</span></p>
+<p><q>it will be good for you to at least memorize these two because these are the most important</q><span class="src">Lecture 5, 1:01:47</span></p>
+<p>Amplitude and period are fair game without a definition given; for the other names he said he would supply the definition. The two graphs to have memorized are \(\sin x\) and \(\cos x\).</p></div>
+
+<div class="ex"><div class="et">Worked example 7: amplitude, period, and shifts</div>
+<p class="p">For \(f(x) = 2\sin(3x - \pi) + 1\), find the amplitude, period, phase shift, vertical shift, and the maximum and minimum values. Give the first \(x \gt 0\) where the maximum occurs.</p>
+<p class="spot"><b>How to spot this type:</b> a sine or cosine with numbers in front, inside, and added on, and the words "amplitude", "period", or "sketch".</p>
+<ol class="steps">
+<li>Match to \(a\sin(bx - c) + d\): \(a = 2\), \(b = 3\), \(c = \pi\), \(d = 1\).</li>
+<li>Amplitude \(|a| = 2\). Period \(\frac{2\pi}{b} = \frac{2\pi}{3}\).</li>
+<li>Factor \(b\) out of the inside to read the shift: \(3x - \pi = 3\left(x - \frac{\pi}{3}\right)\). The phase shift is \(\frac{\pi}{3}\) to the right. The vertical shift is 1, so the midline is \(y = 1\).</li>
+<li>Since \(-1 \le \sin(\text{anything}) \le 1\), \[-2 + 1 \le 2\sin(3x - \pi) + 1 \le 2 + 1,\] so the minimum is \(-1\) and the maximum is 3.</li>
+<li>The maximum happens when the inside equals \(\frac{\pi}{2}\) (where sine is 1). \[\begin{aligned} 3x - \pi &= \frac{\pi}{2} \\ 3x &= \frac{3\pi}{2} \\ x &= \frac{\pi}{2}. \end{aligned}\] Check: \(f\left(\frac{\pi}{2}\right) = 2\sin\left(\frac{\pi}{2}\right) + 1 = 3\).
+<div class="plot" data-f="2*Math.sin(3*x-Math.PI)+1" data-x="-1,6.5" data-y="-1.8,3.8" data-h="1" data-pts="1.047198,1,cycle starts (π/3, 1)|1.570796,3,max (π/2, 3)|2.617994,-1,min (5π/6, -1)" data-cap="f(x) = 2 sin(3x - π) + 1, with midline y = 1."></div></li>
+</ol><p class="final">Answer: amplitude 2, period \(\frac{2\pi}{3}\), phase shift \(\frac{\pi}{3}\) to the right, vertical shift 1, maximum 3, minimum \(-1\); the first maximum with \(x \gt 0\) is at \(x = \frac{\pi}{2}\).</p></div>
+
+<div class="trap"><b>Common mistake.</b> Reading the phase shift of \(\sin(3x - \pi)\) as \(\pi\). The shift is \(\frac{c}{b} = \frac{\pi}{3}\), because you have to factor out the 3.</div>
+<div class="trap"><b>Common mistake.</b> Using degrees in calculus. \(\sin 30\) means the sine of 30 radians, not of 30°. Convert first: \(30^\circ = \frac{\pi}{6}\).</div>
+
+<div class="say"><b>What to write on the exam.</b> For a trig value, write the reference angle and the quadrant ("\(\frac{2\pi}{3}\) is in quadrant II with reference angle \(\frac{\pi}{3}\), so cosine is negative"). For a growth or decay problem, write the model with its letters defined ("\(A(t) = A_0e^{kt}\), where \(t\) is in years") before plugging in.</div>
+
+<div class="stuck"><div class="rt">If you get stuck</div><ul>
+<li>Unknown in an exponent: try to write every base as a power of 2, 3, or 5. If that fails, isolate the exponential and take \(\ln\) of both sides.</li>
+<li>Logs on both sides or several logs: write the domain, then combine everything into one log and convert to exponential form.</li>
+<li>A growth or decay word problem: write \(y = y_0e^{kt}\), plug in \(t = 0\) to get \(y_0\), plug in the second data point to get \(e^{k\cdot(\text{time})}\), and only then take \(\ln\).</li>
+<li>A cooling or learning-curve problem: subtract the limiting value \(M\) from both sides so that the rest is a plain exponential.</li>
+<li>A trig value you do not remember: draw the 30-60-90 or 45-45-90 triangle, find the reference angle, and fix the sign by the quadrant.</li>
+<li>An expression with tan, sec, csc, or cot: rewrite everything in sine and cosine, then use \(\sin^2 + \cos^2 = 1\).</li>
+</ul></div>
+
+<div class="qc"><div class="rt">Quick check</div>
+<details class="qa"><summary>Why is \(\ln(-2)\) undefined?</summary><p>Because \(e^y \gt 0\) for every \(y\), so no power of \(e\) equals \(-2\).</p></details>
+<details class="qa"><summary>Is \(\ln(x + y) = \ln x + \ln y\)?</summary><p>No. With \(x = y = 1\) the left side is \(\ln 2\) and the right side is \(0 + 0 = 0\). The product rule is \(\ln(xy) = \ln x + \ln y\).</p></details>
+<details class="qa"><summary>A quantity follows \(y = 50e^{-0.2t}\). Is it growing or decaying, and what is its half-life?</summary><p>Decaying, since \(k = -0.2 \lt 0\). Half-life \(\tau = -\frac{\ln 2}{k} = \frac{\ln 2}{0.2} = 5\ln 2\).</p></details>
+<details class="qa"><summary>Which pays more per year: 6% compounded monthly or 6% compounded continuously?</summary><p>Continuously. Its effective rate \(e^{0.06} - 1\) is the limit of \(\left(1 + \frac{0.06}{m}\right)^m - 1\), which grows as \(m\) grows.</p></details>
+<details class="qa"><summary>Is \(\sin 2x\) the same as \(2\sin x\)?</summary><p>No. At \(x = \frac{\pi}{2}\), \(\sin 2x = \sin\pi = 0\) but \(2\sin\frac{\pi}{2} = 2\). The correct identity is \(\sin 2x = 2\sin x\cos x\).</p></details>
+</div>
+
+<div class="mem"><div class="rt">What to have memorized</div><ul>
+<li>\(\log_a x = y \iff a^y = x\); \(\ln\) is base \(e\), \(\log\) is base 10; \(\ln 1 = 0\), \(\ln e = 1\), \(e^{\ln x} = x\), \(\ln e^x = x\).</li>
+<li>\(\ln(xy) = \ln x + \ln y\), \(\ln\frac{x}{y} = \ln x - \ln y\), \(\ln x^r = r\ln x\); change of base \(\log_a x = \frac{\ln x}{\ln a}\) and \(a^x = e^{(\ln a)x}\).</li>
+<li>\(y = y_0e^{kt}\); half-life \(\tau = -\frac{\ln 2}{k}\); "doubles every \(d\)" means \(k = \frac{\ln 2}{d}\).</li>
+<li>\(A = P\left(1 + \frac{r}{m}\right)^{mt}\), \(A = Pe^{rt}\), \(r_E = \left(1 + \frac{r}{m}\right)^m - 1\), \(r_E = e^r - 1\).</li>
+<li>\(180^\circ = \pi\) radians; the two special triangles (1, \(\sqrt3\), 2 and 1, 1, \(\sqrt2\)); the first-quadrant table; signs by quadrant.</li>
+<li>\(\tan = \frac{\sin}{\cos}\), \(\sec = \frac{1}{\cos}\), \(\csc = \frac1{\sin}\), \(\cot = \frac{\cos}{\sin}\); \(\sin^2 + \cos^2 = 1\), \(1 + \tan^2 = \sec^2\); sine odd, cosine even.</li>
+<li>Period of \(a\sin(bx - c) + d\) is \(\frac{2\pi}{b}\), amplitude \(|a|\), phase shift \(\frac{c}{b}\).</li>
+</ul></div>
+</section>
+<section id="vars"><h2>Every way this can be asked</h2>
+<p>These are the wordings for Sections 2.5, 2.6 and 13.1 that appear in the textbook homework, the lecture notes, the GSI worksheets, the professor's Midterm 1 and practice final, and past Berkeley Math 16A finals, with what each one really wants and the first thing to write.</p>
+<table class="t">
+<tr><th>How the question is worded</th><th>What it is really asking</th><th>First move</th></tr>
+<tr><td>"Evaluate without a calculator: \(\log_8 32\), \(\log_{1/2} 16\), \(\log 0.001\)."</td><td>What power of the base gives the input.</td><td>Call the answer \(y\), write base\(^y\) = input, and write both sides as powers of one small number.</td></tr>
+<tr><td>"Simplify \(e^{3\ln 2}\)", "\(\ln\sqrt e\)", "\(10^{\log 7}\)."</td><td>Use that \(e^x\) and \(\ln x\) undo each other.</td><td>Move any coefficient inside the log first: \(3\ln 2 = \ln 8\), then cancel.</td></tr>
+<tr><td>"Suppose \(\log_b 2 = a\) and \(\log_b 5 = c\). Find \(\log_b(40b^2)\)," or "write as a sum and difference of logarithms."</td><td>Break the input into a product of known pieces and apply the product, quotient, and power rules.</td><td>Factor the number into primes (\(40 = 2^3\cdot 5\)) or the expression into factors and powers.</td></tr>
+<tr><td>"How many digits does \(n\) have if \(\log n \approx 9.42\)?" or "how many times greater is \(x\) than \(y\) if \(\log x - \log y = 3\)?"</td><td>Translate a base-10 log back into a power of 10.</td><td>Write \(10^{9} \le n \lt 10^{10}\), or \(\log\frac{x}{y} = 3\) so \(\frac{x}{y} = 10^3\).</td></tr>
+<tr><td>"Find the value of \(x\) if \(\left(\frac19\right)^x = 27^{2x-5}\)" (Midterm 1, question 2).</td><td>An exponential equation where both bases are powers of one number.</td><td>Rewrite both sides as powers of 3 (or 2, or 5), then set the exponents equal.</td></tr>
+<tr><td>"Solve \(2^{x+1} = 5^x\)."</td><td>Bases that cannot be matched.</td><td>Take \(\ln\) of both sides, bring exponents down, collect the \(x\) terms and factor out \(x\).</td></tr>
+<tr><td>"Solve \(\log_2 x + \log_2(x - 2) = 3\)" or "\(\ln(2x + 3) - \ln x = 2\)."</td><td>Combine logs, remove the log, solve, and reject values outside the domain.</td><td>Write the domain, then combine into one log.</td></tr>
+<tr><td>"Solve \(e^{2x} - 3e^x - 10 = 0\)."</td><td>A quadratic in disguise.</td><td>Let \(u = e^x\), factor, and remember \(u \gt 0\).</td></tr>
+<tr><td>"Find the inverse of \(f(x) = 2 + \ln(x - 1)\) and give its domain and range."</td><td>Undo the function step by step.</td><td>Write \(y = f(x)\) and solve for \(x\); domain of \(f^{-1}\) is the range of \(f\).</td></tr>
+<tr><td>"A population doubles (or triples) every \(d\) hours. Find a formula and the growth constant."</td><td>Write \(y_0 b^{t/d}\), then change to base \(e\) to name \(k\).</td><td>\(b^{t/d} = e^{(\ln b/d)t}\), so \(k = \frac{\ln b}{d}\).</td></tr>
+<tr><td>"It takes 600 years for 24 grams to decay to 3 grams. What is the half-life? Simplify as much as possible" (Midterm 1, question 4).</td><td>Find \(k\) from two amounts, then \(\tau = -\frac{\ln 2}{k}\); often the halvings can be counted.</td><td>Divide the amounts: \(\frac{3}{24} = \frac18 = \left(\frac12\right)^3\), so the time is 3 half-lives.</td></tr>
+<tr><td>"The population was 3000 in 2012 and 27000 in 2020. What was it in 2008?"</td><td>Two data points determine \(y_0\) and \(k\); then evaluate at an earlier time.</td><td>Put \(t = 0\) at the first data year and find the growth factor per year from the ratio.</td></tr>
+<tr><td>"An object at \(C_0\) is placed in a room at \(M\); temperature is \(M + (C_0 - M)e^{-kt}\). After 2 hours it is ... When does it reach ...? Write your answer as an expression" (practice final, question 9).</td><td>Use one data point to find \(e^{-k}\) (or \(k\)), then solve for the time.</td><td>Subtract \(M\) from both sides so the gap is a plain exponential.</td></tr>
+<tr><td>"What effective interest rate did she pay at 9% compounded semiannually?"</td><td>\(r_E = \left(1 + \frac{r}{m}\right)^m - 1\), or \(e^r - 1\) if continuous.</td><td>Identify \(r\) as a decimal and \(m\).</td></tr>
+<tr><td>"How long will it take to double your money?" or "how long until $1000 becomes $1500?"</td><td>Solve the compound interest formula for \(t\).</td><td>Divide by \(P\) to isolate the power, then take \(\ln\).</td></tr>
+<tr><td>"How much should they deposit today to have $40,000 in 5 years?" (present value)</td><td>Solve the compound interest formula for \(P\).</td><td>\(P = A\left(1 + \frac{r}{m}\right)^{-mt}\) or \(P = Ae^{-rt}\).</td></tr>
+<tr><td>"The balance doubles every 10 years with continuous compounding. Find the rate," or "what is the present value of $64,000 in 36 years? Do not use logarithms or \(e\)."</td><td>Doubling gives \(e^{10r} = 2\); the present value can be done by counting doublings.</td><td>Write \(r = \frac{\ln 2}{10}\); for present value, count how many doubling periods fit in the time.</td></tr>
+<tr><td>"Convert \(\frac{8\pi}{5}\) to degrees" or "convert \(150^\circ\) to radians."</td><td>Multiply by \(\frac{180}{\pi}\) or \(\frac{\pi}{180}\).</td><td>Write \(180^\circ = \pi\) and set up the ratio.</td></tr>
+<tr><td>"Find the values of all six trigonometric functions for \(\theta = \frac{7\pi}{6}\)."</td><td>Reference angle, quadrant signs, then reciprocals.</td><td>Find sine and cosine from the special triangle, then build the other four.</td></tr>
+<tr><td>"\(\sin\theta = -\frac35\) and \(\theta\) is in quadrant III. Find the other five," or "show that \(1 + \tan^2\theta = \sec^2\theta\)."</td><td>Use \(\sin^2 + \cos^2 = 1\) and the quadrant to choose the sign.</td><td>Draw a right triangle with sides 3, 4, 5 and attach signs from the quadrant.</td></tr>
+<tr><td>"Find all \(\theta\) between 0 and \(2\pi\) with \(\sin\theta = -\frac12\)."</td><td>Usually two answers.</td><td>Find the reference angle from the positive value, then list the quadrants where the sign fits.</td></tr>
+<tr><td>"Find the amplitude and period of \(-2\sin\left(\frac{\pi}{4}t + 2\right)\)," or "graph over two periods," or "find the period of \(\tan 3x\)."</td><td>Read \(a, b, c, d\) from \(a\sin(bx - c) + d\).</td><td>Amplitude \(|a|\), period \(\frac{2\pi}{b}\) (or \(\frac{\pi}{b}\) for tangent); factor \(b\) out for the shift.</td></tr>
+<tr><td>"\(f(x) = a\sin(bx) + d\) has maximum 7, minimum \(-1\), and period \(4\pi\). Find \(a\), \(b\), \(d\)."</td><td>The reverse of reading off amplitude and period.</td><td>\(d\) is the average of max and min, \(a\) is half their difference, and \(b = \frac{2\pi}{\text{period}}\).</td></tr>
+<tr><td>"Use the fact that \(\frac{d}{dx}\sin x = \cos x\) to find the tangent line to \(y = \sin x\) at \(x = \frac{\pi}{3}\)" (Midterm 1, question 3).</td><td>Point-slope form, where both the point and the slope need exact trig values.</td><td>Compute \(y\) at the point with the function, and the slope with the given derivative.</td></tr>
+<tr><td>Inside a final-exam integral: "\(u = e^x\), \(x\) from \(\ln\frac{\pi}{6}\) to \(\ln\frac{\pi}{3}\)," ending in \(\big[\ln|\sec u|\big]\) (Fall 2025 final, question 4).</td><td>Use \(e^{\ln c} = c\) for the new limits, exact values of sec, and log rules to simplify.</td><td>Write \(u = e^{\ln(\pi/3)} = \frac{\pi}{3}\), then \(\sec\frac{\pi}{3} = 2\) and \(\sec\frac{\pi}{6} = \frac{2}{\sqrt3}\).</td></tr>
+</table>
+<div class="say"><b>Words that change the method.</b> "Without a calculator" or "simplify as much as possible" means the numbers are chosen to be powers of one base: count halvings or match bases instead of reaching for \(\ln\). "Write your answer as an expression" means an answer like \(\frac{\ln 1.5}{2\ln 1.025}\) is complete. "Compounded continuously" means \(Pe^{rt}\); "compounded \(m\) times a year" (annually, semiannually, quarterly, monthly) means \(P\left(1 + \frac rm\right)^{mt}\). "Effective rate" is the rate earned in one year, not the stated rate. "Present value" means solve for \(P\). "Growth constant" or "decay constant" means the \(k\) in base \(e\). "Half-life" means the amount halves, and "doubles every" means it doubles. "All \(\theta\) in \([0, 2\pi)\)" means list every answer in one turn, usually two. "Radians" is assumed whenever no degree sign is written.</div>
+</section>
+<section id="L1"><div class="lvl"><h2>Level 1: Warm-ups</h2><span>One idea at a time.</span></div><div class="q" id="m2-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Without a calculator, evaluate (a) \(\log_2 \frac{1}{16}\), (b) \(\log_8 4\), (c) \(\log_{1/2} 8\), (d) \(\log 0.001\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Write \(\frac1{16}\) as a power of 2. Since \(16 = 2^4\), we have \(\frac1{16} = 2^{-4}\), so \[\log_2\tfrac1{16} = \log_2 2^{-4} = -4.\]</li>
+<li>(b) Call the answer \(y\), so \(8^y = 4\). Write both sides as powers of 2. \[\begin{aligned} (2^3)^y &= 2^2 \\ 2^{3y} &= 2^2. \end{aligned}\] The exponents must be equal, so \(3y = 2\) and \(y = \frac23\).</li>
+<li>(c) Call the answer \(y\), so \(\left(\frac12\right)^y = 8\). Since \(\left(\frac12\right)^y = 2^{-y}\) and \(8 = 2^3\), we get \(2^{-y} = 2^3\), so \(-y = 3\) and \(y = -3\).</li>
+<li>(d) \(\log\) with no base means base 10. Since \(0.001 = \frac{1}{1000} = 10^{-3}\), \[\log 0.001 = \log 10^{-3} = -3.\]</li>
+</ol><p class="final">Answer: (a) \(-4\), (b) \(\frac23\), (c) \(-3\), (d) \(-3\).</p></div></details></div>
+
+<div class="q" id="m2-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Simplify each expression to a number or a simple expression: (a) \(e^{3\ln 2}\), (b) \(\ln\sqrt{e}\), (c) \(10^{\log 7}\), (d) \(\ln\left(e^{x^2}\right) + \ln 1\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Move the 3 inside the log with the power rule, then cancel \(e\) and \(\ln\). \[e^{3\ln 2} = e^{\ln(2^3)} = e^{\ln 8} = 8.\]</li>
+<li>(b) Write the square root as a power: \(\sqrt e = e^{1/2}\). Then \[\ln\sqrt e = \ln e^{1/2} = \tfrac12.\]</li>
+<li>(c) \(10^x\) and \(\log x\) are inverse functions, so \(10^{\log 7} = 7\).</li>
+<li>(d) \(\ln\) undoes \(e\), so \(\ln\left(e^{x^2}\right) = x^2\). Also \(\ln 1 = 0\) because \(e^0 = 1\). So the sum is \(x^2 + 0 = x^2\).</li>
+</ol><p class="final">Answer: (a) 8, (b) \(\frac12\), (c) 7, (d) \(x^2\).</p></div></details></div>
+
+<div class="q" id="m2-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) Convert \(150^\circ\) to radians. (b) Convert \(\frac{7\pi}{4}\) radians to degrees. (c) Convert \(-\frac{\pi}{3}\) radians to degrees.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Degrees to radians: multiply by \(\frac{\pi}{180}\). \[150 \cdot \frac{\pi}{180} = \frac{150\pi}{180} = \frac{5\pi}{6}.\]</li>
+<li>(b) Radians to degrees: multiply by \(\frac{180}{\pi}\). \[\frac{7\pi}{4}\cdot\frac{180}{\pi} = \frac{7 \cdot 180}{4} = 7 \cdot 45 = 315^\circ.\]</li>
+<li>(c) Same rule. \[-\frac{\pi}{3}\cdot\frac{180}{\pi} = -\frac{180}{3} = -60^\circ.\] The minus sign means the angle is measured clockwise.</li>
+</ol><p class="final">Answer: (a) \(\frac{5\pi}{6}\), (b) \(315^\circ\), (c) \(-60^\circ\).</p></div></details></div>
+
+<div class="q" id="m2-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the exact values of \(\sin\frac{2\pi}{3}\), \(\cos\frac{2\pi}{3}\), \(\tan\frac{2\pi}{3}\), and \(\cos\left(-\frac{\pi}{4}\right)\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Locate \(\frac{2\pi}{3}\). It equals \(\pi - \frac{\pi}{3}\), so it is in quadrant II with reference angle \(\frac{\pi}{3}\). In quadrant II, \(x\) is negative and \(y\) is positive.</li>
+<li>Use the 30-60-90 triangle at \(\frac{\pi}{3}\): \(\sin\frac{\pi}{3} = \frac{\sqrt3}{2}\) and \(\cos\frac{\pi}{3} = \frac12\). Attach the signs. \[\sin\tfrac{2\pi}{3} = \tfrac{\sqrt3}{2}, \qquad \cos\tfrac{2\pi}{3} = -\tfrac12.\]</li>
+<li>Divide to get the tangent. \[\tan\tfrac{2\pi}{3} = \frac{\sqrt3/2}{-1/2} = -\sqrt3.\]</li>
+<li>Cosine is even, so \(\cos\left(-\frac{\pi}{4}\right) = \cos\frac{\pi}{4} = \frac{\sqrt2}{2}\).</li>
+</ol><p class="final">Answer: \(\sin\frac{2\pi}{3} = \frac{\sqrt3}{2}\), \(\cos\frac{2\pi}{3} = -\frac12\), \(\tan\frac{2\pi}{3} = -\sqrt3\), \(\cos\left(-\frac{\pi}{4}\right) = \frac{\sqrt2}{2}\).</p></div></details></div>
+
+<div class="q" id="m2-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">$5000 is invested at 4% interest compounded continuously. (a) How much is in the account after 10 years? (b) What is the effective interest rate? Leave both answers exact.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Continuous compounding uses \(A(t) = Pe^{rt}\) with \(P = 5000\) and \(r = 0.04\). At \(t = 10\), \[A(10) = 5000e^{0.04\cdot 10} = 5000e^{0.4} \text{ dollars}.\]</li>
+<li>(b) The effective rate for continuous compounding is \(r_E = e^r - 1\). \[r_E = e^{0.04} - 1.\] (This is slightly more than 4%, about 4.08%.)</li>
+</ol><p class="final">Answer: (a) \(5000e^{0.4}\) dollars, (b) \(r_E = e^{0.04} - 1\).</p></div></details></div>
+</section>
+<section id="L2"><div class="lvl"><h2>Level 2: Standard</h2><span>Homework level.</span></div><div class="q" id="m2-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) Suppose \(\log_b 2 = a\) and \(\log_b 5 = c\). Write \(\log_b(40b^2)\) in terms of \(a\) and \(c\). (b) For \(x \gt 2\), write \(\ln\dfrac{x^3\sqrt{x + 1}}{(x - 2)^4}\) as a sum and difference of simple logarithms. (c) If \(\log x - \log y = 3\), how many times larger than \(y\) is \(x\)?</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Factor 40 into primes: \(40 = 8 \cdot 5 = 2^3 \cdot 5\). So \(40b^2 = 2^3 \cdot 5 \cdot b^2\).</li>
+<li>Apply the product rule, then the power rule, then \(\log_b b = 1\). \[\begin{aligned} \log_b(40b^2) &= \log_b 2^3 + \log_b 5 + \log_b b^2 \\ &= 3\log_b 2 + \log_b 5 + 2\log_b b \\ &= 3a + c + 2. \end{aligned}\]</li>
+<li>(b) The quotient rule splits top from bottom, and the product rule splits the top. Write \(\sqrt{x + 1} = (x + 1)^{1/2}\). \[\begin{aligned} \ln\frac{x^3\sqrt{x + 1}}{(x - 2)^4} &= \ln x^3 + \ln(x + 1)^{1/2} - \ln(x - 2)^4 \\ &= 3\ln x + \tfrac12\ln(x + 1) - 4\ln(x - 2). \end{aligned}\] For \(x \gt 2\) every input is positive, so every step is allowed.</li>
+<li>(c) Combine with the quotient rule and rewrite in exponential form. \[\log\frac{x}{y} = 3 \quad\Longrightarrow\quad \frac{x}{y} = 10^3 = 1000.\]</li>
+</ol><p class="final">Answer: (a) \(3a + c + 2\). (b) \(3\ln x + \frac12\ln(x + 1) - 4\ln(x - 2)\). (c) \(x\) is 1000 times \(y\).</p></div></details></div>
+
+<div class="q" id="m2-q07"><div class="qh"><span class="qn">Problem 7</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Solve \(5^{x+1} = 3^{2x}\). Give an exact answer.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The bases 5 and 3 cannot be written as powers of one number, so take \(\ln\) of both sides and use the power rule. \[\begin{aligned} \ln 5^{x+1} &= \ln 3^{2x} \\ (x + 1)\ln 5 &= 2x\ln 3 \\ x\ln 5 + \ln 5 &= 2x\ln 3. \end{aligned}\]</li>
+<li>Collect the \(x\) terms on the right and factor out \(x\). \[\begin{aligned} \ln 5 &= 2x\ln 3 - x\ln 5 \\ \ln 5 &= x(2\ln 3 - \ln 5). \end{aligned}\]</li>
+<li>Divide. The denominator simplifies with log rules: \(2\ln 3 - \ln 5 = \ln 9 - \ln 5 = \ln\frac95\). \[x = \frac{\ln 5}{2\ln 3 - \ln 5} = \frac{\ln 5}{\ln(9/5)}.\]</li>
+</ol><p class="final">Answer: \(x = \dfrac{\ln 5}{2\ln 3 - \ln 5} = \dfrac{\ln 5}{\ln(9/5)}\).</p></div></details></div>
+
+<div class="q" id="m2-q08"><div class="qh"><span class="qn">Problem 8</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find all \(\theta\) in \([0, 2\pi)\) with (a) \(\cos\theta = -\frac{\sqrt3}{2}\), and (b) \(\tan\theta = \sqrt3\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Ignore the sign: \(\cos\theta' = \frac{\sqrt3}{2}\) at the reference angle \(\theta' = \frac{\pi}{6}\).</li>
+<li>Cosine (the \(x\)-coordinate) is negative in quadrants II and III. \[\text{QII: } \pi - \tfrac{\pi}{6} = \tfrac{5\pi}{6}, \qquad \text{QIII: } \pi + \tfrac{\pi}{6} = \tfrac{7\pi}{6}.\]</li>
+<li>(b) \(\tan\theta' = \sqrt3\) at \(\theta' = \frac{\pi}{3}\), since \(\frac{\sqrt3/2}{1/2} = \sqrt3\). Tangent is positive in quadrants I and III. \[\text{QI: } \tfrac{\pi}{3}, \qquad \text{QIII: } \pi + \tfrac{\pi}{3} = \tfrac{4\pi}{3}.\] This matches the fact that tangent has period \(\pi\).</li>
+</ol><p class="final">Answer: (a) \(\theta = \frac{5\pi}{6}, \frac{7\pi}{6}\). (b) \(\theta = \frac{\pi}{3}, \frac{4\pi}{3}\).</p></div></details></div>
+
+<div class="q" id="m2-q09"><div class="qh"><span class="qn">Problem 9</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A bacteria culture starts with 200 cells and triples every 4 hours. (a) Find a formula for the number of cells \(P(t)\) after \(t\) hours, in the form \(P_0e^{kt}\). (b) When will there be 5400 cells?</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Each 4 hours multiplies the count by 3, so \(t\) hours multiplies it by \(3^{t/4}\). \[P(t) = 200\cdot 3^{t/4}.\]</li>
+<li>Change to base \(e\) using \(3 = e^{\ln 3}\). \[P(t) = 200\left(e^{\ln 3}\right)^{t/4} = 200e^{\frac{\ln 3}{4}t}.\] So \(k = \frac{\ln 3}{4}\).</li>
+<li>(b) Set \(P(t) = 5400\) and divide by 200. \[\begin{aligned} 200\cdot 3^{t/4} &= 5400 \\ 3^{t/4} &= 27 = 3^3. \end{aligned}\]</li>
+<li>Set the exponents equal: \(\frac{t}{4} = 3\), so \(t = 12\).</li>
+</ol><p class="final">Answer: (a) \(P(t) = 200e^{(\ln 3/4)t}\), growth constant \(\frac{\ln 3}{4}\). (b) After 12 hours.</p></div></details></div>
+
+<div class="q" id="m2-q10"><div class="qh"><span class="qn">Problem 10</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) For \(y = 3\cos\left(2x - \frac{\pi}{2}\right) + 1\), find the amplitude, period, phase shift, vertical shift, the maximum and minimum values, and the first \(x \ge 0\) where each occurs. (b) Find the period of \(y = \tan 3x\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Match to \(a\cos(bx - c) + d\): \(a = 3\), \(b = 2\), \(c = \frac{\pi}{2}\), \(d = 1\).</li>
+<li>Amplitude \(|a| = 3\). Period \(\frac{2\pi}{b} = \frac{2\pi}{2} = \pi\).</li>
+<li>Factor \(b\) out of the inside: \(2x - \frac{\pi}{2} = 2\left(x - \frac{\pi}{4}\right)\). Phase shift \(\frac{\pi}{4}\) to the right. Vertical shift 1.</li>
+<li>Cosine runs from \(-1\) to 1, so \(y\) runs from \(3(-1) + 1 = -2\) to \(3(1) + 1 = 4\).</li>
+<li>The maximum happens when the inside is 0 (where \(\cos = 1\)): \(2x - \frac{\pi}{2} = 0\), so \(x = \frac{\pi}{4}\). The minimum happens when the inside is \(\pi\) (where \(\cos = -1\)): \(2x - \frac{\pi}{2} = \pi\), so \(2x = \frac{3\pi}{2}\) and \(x = \frac{3\pi}{4}\).
+<div class="plot" data-f="3*Math.cos(2*x-Math.PI/2)+1" data-x="-0.5,6.5" data-y="-2.8,4.8" data-h="1" data-pts="0.785398,4,max (π/4, 4)|2.356194,-2,min (3π/4, -2)" data-cap="y = 3 cos(2x - π/2) + 1 with midline y = 1."></div></li>
+<li>(b) \(\tan x\) has period \(\pi\), so \(\tan(bx)\) has period \(\frac{\pi}{b}\). With \(b = 3\) the period is \(\frac{\pi}{3}\).</li>
+</ol><p class="final">Answer: (a) amplitude 3, period \(\pi\), phase shift \(\frac{\pi}{4}\) right, vertical shift 1; maximum 4 at \(x = \frac{\pi}{4}\), minimum \(-2\) at \(x = \frac{3\pi}{4}\). (b) Period \(\frac{\pi}{3}\).</p></div></details></div>
+</section>
+<section id="L3"><div class="lvl"><h2>Level 3: Harder</h2><span>Several ideas at once.</span></div><div class="q" id="m2-q11"><div class="qh"><span class="qn">Problem 11</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Solve each equation. (a) \(\log_3 x + \log_3(x - 8) = 2\). (b) \(2\ln x = \ln(3x + 10)\).</div>
+<details class="hint"><summary>Hint</summary><div>Write the domain before anything else. In (b), move the 2 inside the log so that both sides are a single log of something.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Domain: \(x \gt 0\) and \(x - 8 \gt 0\), so \(x \gt 8\).</li>
+<li>Combine with the product rule and rewrite in exponential form. \[\begin{aligned} \log_3\big(x(x - 8)\big) &= 2 \\ x(x - 8) &= 3^2 = 9 \\ x^2 - 8x - 9 &= 0 \\ (x - 9)(x + 1) &= 0. \end{aligned}\]</li>
+<li>So \(x = 9\) or \(x = -1\). Reject \(x = -1\) because it is not greater than 8 (\(\log_3(-1)\) is undefined). Check \(x = 9\): \(\log_3 9 + \log_3 1 = 2 + 0 = 2\).</li>
+<li>(b) Domain: \(x \gt 0\) and \(3x + 10 \gt 0\), so \(x \gt 0\).</li>
+<li>Use the power rule on the left: \(2\ln x = \ln x^2\). Since \(\ln\) is one-to-one, equal logs mean equal inputs. \[\begin{aligned} \ln x^2 &= \ln(3x + 10) \\ x^2 &= 3x + 10 \\ x^2 - 3x - 10 &= 0 \\ (x - 5)(x + 2) &= 0. \end{aligned}\]</li>
+<li>So \(x = 5\) or \(x = -2\). Reject \(x = -2\) because \(\ln(-2)\) is undefined (the original equation has \(\ln x\), not \(\ln x^2\)). Check \(x = 5\): \(2\ln 5 = \ln 25\) and \(\ln(15 + 10) = \ln 25\).</li>
+</ol><p class="final">Answer: (a) \(x = 9\). (b) \(x = 5\).</p>
+<p class="wrong"><b>Where students lose points:</b> keeping \(x = -1\) or \(x = -2\) without checking the domain. In (b), a second trap is writing \(2\ln x = \ln 2x\); the power rule gives \(\ln x^2\).</p></div></details></div>
+
+<div class="q" id="m2-q12"><div class="qh"><span class="qn">Problem 12</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Solve \(e^{2x} - 3e^x - 10 = 0\).</div>
+<details class="hint"><summary>Hint</summary><div>Notice that \(e^{2x} = \left(e^x\right)^2\). Give \(e^x\) a new name and the equation becomes a quadratic you can factor.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Let \(u = e^x\). Then \(e^{2x} = (e^x)^2 = u^2\), and the equation becomes \[u^2 - 3u - 10 = 0.\]</li>
+<li>Factor: look for two numbers with product \(-10\) and sum \(-3\), which are \(-5\) and 2. \[(u - 5)(u + 2) = 0,\] so \(u = 5\) or \(u = -2\).</li>
+<li>Go back to \(x\). The equation \(e^x = -2\) has no solution because \(e^x \gt 0\) for every \(x\). The equation \(e^x = 5\) gives \(x = \ln 5\).</li>
+<li>Check: \(e^{2\ln 5} = e^{\ln 25} = 25\) and \(3e^{\ln 5} = 15\), so \(25 - 15 - 10 = 0\).</li>
+</ol><p class="final">Answer: \(x = \ln 5\).</p>
+<p class="wrong"><b>Where students lose points:</b> writing \(x = \ln(-2)\) as a second answer, or taking \(\ln\) of each term separately (\(\ln(e^{2x} - 3e^x) \ne 2x - \ln 3 - x\)). Logs do not split across subtraction.</p></div></details></div>
+
+<div class="q" id="m2-q13"><div class="qh"><span class="qn">Problem 13</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Suppose \(\sin\theta = -\frac35\) and \(\pi \lt \theta \lt \frac{3\pi}{2}\). (a) Find the other five trigonometric functions of \(\theta\). (b) Use your values to verify that \(1 + \tan^2\theta = \sec^2\theta\), and simplify \(\left(1 + \tan^2\theta\right)\cos^2\theta\) for any \(\theta\) where it is defined.</div>
+<details class="hint"><summary>Hint</summary><div>Use \(\sin^2\theta + \cos^2\theta = 1\) to find \(\cos\theta\), and let the quadrant decide its sign. Every other function comes from sine and cosine.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Find \(\cos^2\theta\) from the Pythagorean identity. \[\begin{aligned} \cos^2\theta &= 1 - \sin^2\theta = 1 - \frac{9}{25} = \frac{16}{25}, \\ \cos\theta &= \pm\frac45. \end{aligned}\]</li>
+<li>Choose the sign. \(\pi \lt \theta \lt \frac{3\pi}{2}\) is quadrant III, where the \(x\)-coordinate is negative, so \(\cos\theta = -\frac45\).</li>
+<li>Build the other four. \[\begin{aligned} \tan\theta &= \frac{\sin\theta}{\cos\theta} = \frac{-3/5}{-4/5} = \frac34, & \cot\theta &= \frac{1}{\tan\theta} = \frac43, \\ \csc\theta &= \frac{1}{\sin\theta} = -\frac53, & \sec\theta &= \frac{1}{\cos\theta} = -\frac54. \end{aligned}\]</li>
+<li>(b) Check the identity with these numbers. \[1 + \tan^2\theta = 1 + \frac{9}{16} = \frac{25}{16}, \qquad \sec^2\theta = \left(-\frac54\right)^2 = \frac{25}{16}.\] They agree.</li>
+<li>For the simplification, replace \(1 + \tan^2\theta\) with \(\sec^2\theta\) and use \(\sec\theta = \frac{1}{\cos\theta}\). \[\left(1 + \tan^2\theta\right)\cos^2\theta = \sec^2\theta\cos^2\theta = \frac{1}{\cos^2\theta}\cdot\cos^2\theta = 1.\]</li>
+</ol><p class="final">Answer: (a) \(\cos\theta = -\frac45\), \(\tan\theta = \frac34\), \(\csc\theta = -\frac53\), \(\sec\theta = -\frac54\), \(\cot\theta = \frac43\). (b) Both sides equal \(\frac{25}{16}\), and \(\left(1 + \tan^2\theta\right)\cos^2\theta = 1\).</p>
+<p class="wrong"><b>Where students lose points:</b> taking \(\cos\theta = +\frac45\) because the square root was written without \(\pm\). Then tangent and secant come out with the wrong signs as well.</p></div></details></div>
+
+<div class="q" id="m2-q14"><div class="qh"><span class="qn">Problem 14</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) How long does it take $1000 to grow to $1500 at 4% compounded semiannually? (b) What interest rate, compounded continuously, turns $20,000 into $40,000 in 5 years? (c) How much must be deposited today at 8% compounded quarterly to have $10,000 in 5 years? Leave all answers exact.</div>
+<details class="hint"><summary>Hint</summary><div>Write the compound amount formula with the given numbers, then decide which letter is unknown: \(t\) in (a), \(r\) in (b), \(P\) in (c). Divide before you take \(\ln\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Semiannually means \(m = 2\), so \(\frac{r}{m} = \frac{0.04}{2} = 0.02\) and the exponent is \(2t\). \[\begin{aligned} 1000(1.02)^{2t} &= 1500 \\ (1.02)^{2t} &= 1.5 \\ 2t\ln 1.02 &= \ln 1.5 \\ t &= \frac{\ln 1.5}{2\ln 1.02} \text{ years}. \end{aligned}\]</li>
+<li>(b) Continuous compounding: \(A = Pe^{rt}\) with \(P = 20000\), \(A = 40000\), \(t = 5\). \[\begin{aligned} 20000e^{5r} &= 40000 \\ e^{5r} &= 2 \\ 5r &= \ln 2 \\ r &= \frac{\ln 2}{5}. \end{aligned}\] (About 0.139, so roughly 13.9% per year.)</li>
+<li>(c) Quarterly means \(m = 4\): \(\frac{r}{m} = \frac{0.08}{4} = 0.02\), and \(mt = 4 \cdot 5 = 20\). Solve for \(P\). \[\begin{aligned} P(1.02)^{20} &= 10000 \\ P &= \frac{10000}{(1.02)^{20}} = 10000(1.02)^{-20} \text{ dollars}. \end{aligned}\]</li>
+</ol><p class="final">Answer: (a) \(t = \dfrac{\ln 1.5}{2\ln 1.02}\) years. (b) \(r = \dfrac{\ln 2}{5}\). (c) \(P = 10000(1.02)^{-20}\) dollars.</p>
+<p class="wrong"><b>Where students lose points:</b> using \(r = 4\) or \(r = 0.04\) without dividing by \(m\), or using exponent \(t\) instead of \(2t\) (or 5 instead of 20). In (b), forgetting to divide by \(P\) before taking \(\ln\).</p></div></details></div>
+</section>
+<section id="L4"><div class="lvl"><h2>Level 4: Exam level</h2><span>Same style as the professor's exam questions.</span></div><div class="q" id="m2-q15"><div class="qh"><span class="qn">Problem 15</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the value of \(x\) if \(\sqrt{8}\cdot 2^x = \left(\dfrac14\right)^{x - 1}\).</div>
+<details class="hint"><summary>Hint</summary><div>Every number here is a power of 2. Write \(\sqrt8\) and \(\frac14\) as powers of 2, collapse each side into a single power, and compare exponents.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Write each piece as a power of 2. \(\sqrt8 = 8^{1/2} = (2^3)^{1/2} = 2^{3/2}\), and \(\frac14 = 2^{-2}\).</li>
+<li>Collapse the left side with \(a^m a^n = a^{m+n}\). \[\sqrt8\cdot 2^x = 2^{3/2}\cdot 2^x = 2^{x + 3/2}.\]</li>
+<li>Collapse the right side with \((a^m)^n = a^{mn}\). \[\left(2^{-2}\right)^{x - 1} = 2^{-2(x - 1)} = 2^{-2x + 2}.\]</li>
+<li>Since \(2^x\) is one-to-one, the exponents are equal. \[\begin{aligned} x + \frac32 &= -2x + 2 \\ 3x &= 2 - \frac32 = \frac12 \\ x &= \frac16. \end{aligned}\]</li>
+<li>Check: the left side is \(2^{1/6 + 3/2} = 2^{10/6} = 2^{5/3}\), and the right side is \(2^{-2(1/6 - 1)} = 2^{-2(-5/6)} = 2^{5/3}\).</li>
+</ol><p class="final">Answer: \(x = \frac16\).</p>
+<p class="wrong"><b>Where students lose points:</b> writing \(\sqrt8 = 2^{3}\) or \(2^{1/2}\) instead of \(2^{3/2}\), and distributing \(-2(x - 1)\) as \(-2x - 2\). Both errors give a wrong exponent equation even though the method is right.</p></div></details></div>
+
+<div class="q" id="m2-q16"><div class="qh"><span class="qn">Problem 16</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">It takes 450 years for 80 grams of a radioactive material to decay to 10 grams. (a) What is the half-life of the material? Simplify your answer as much as possible. (b) Find the decay constant. (c) How much of the original 80 grams remains after 600 years?</div>
+<details class="hint"><summary>Hint</summary><div>Divide the final amount by the starting amount. If the ratio is a power of \(\frac12\), you can count half-lives; either way, write \(A(t) = 80e^{kt}\) and use the data point to find \(k\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Model: \(A(t) = A_0e^{kt}\) with \(A_0 = 80\) grams and \(t\) in years. Use \(A(450) = 10\). \[\begin{aligned} 80e^{450k} &= 10 \\ e^{450k} &= \frac{10}{80} = \frac18. \end{aligned}\]</li>
+<li>Take \(\ln\) of both sides. Since \(\ln\frac18 = -\ln 8 = -\ln 2^3 = -3\ln 2\), \[\begin{aligned} 450k &= -3\ln 2 \\ k &= -\frac{3\ln 2}{450} = -\frac{\ln 2}{150}. \end{aligned}\]</li>
+<li>Use the half-life formula. \[\tau = -\frac{\ln 2}{k} = -\frac{\ln 2}{-\ln 2/150} = 150 \text{ years}.\] As a check, \(80 \to 40 \to 20 \to 10\) is three halvings in 450 years, so one halving takes \(\frac{450}{3} = 150\) years.</li>
+<li>(b) The decay constant is \(k = -\frac{\ln 2}{150}\), found in step 2.</li>
+<li>(c) 600 years is \(\frac{600}{150} = 4\) half-lives, so the amount is cut in half four times. Using the formula, \[A(600) = 80e^{-\frac{\ln 2}{150}\cdot 600} = 80e^{-4\ln 2} = 80\cdot 2^{-4} = \frac{80}{16} = 5 \text{ grams}.\]
+<div class="plot" data-f="80*2**(-x/150)" data-x="0,700" data-y="0,90" data-pts="0,80,(0, 80)|150,40,(150, 40)|450,10,(450, 10)|600,5,(600, 5)" data-cap="A(t) = 80(1/2)^(t/150)."></div></li>
+</ol><p class="final">Answer: (a) 150 years. (b) \(k = -\frac{\ln 2}{150}\) per year. (c) 5 grams.</p>
+<p class="wrong"><b>Where students lose points:</b> treating the decay as linear ("70 grams lost in 450 years"), and leaving the answer as \(\frac{450\ln 2}{\ln 8}\) without simplifying, when the question says to simplify as much as possible.</p></div></details></div>
+
+<div class="q" id="m2-q17"><div class="qh"><span class="qn">Problem 17</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">If an object with initial temperature \(C_0\) is placed in a room with constant temperature \(M\), its temperature after \(t\) minutes is \(y = M + (C_0 - M)e^{-kt}\) for a positive constant \(k\). A cup of coffee at \(190^\circ\)F is set on a table in a room kept at \(70^\circ\)F. Ten minutes later the coffee is at \(100^\circ\)F. (a) Find \(k\). (b) How many minutes after it was set down does the coffee reach \(85^\circ\)F?</div>
+<details class="hint"><summary>Hint</summary><div>Plug in \(M = 70\) and \(C_0 = 190\), then subtract 70 from both sides so the temperature gap \(y - 70\) is a plain exponential decay.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Write the model with the given numbers: \(M = 70\) and \(C_0 - M = 190 - 70 = 120\). \[y(t) = 70 + 120e^{-kt}.\]</li>
+<li>(a) Use \(y(10) = 100\). Subtract 70 and divide by 120. \[\begin{aligned} 70 + 120e^{-10k} &= 100 \\ 120e^{-10k} &= 30 \\ e^{-10k} &= \frac14. \end{aligned}\]</li>
+<li>Take \(\ln\) of both sides. Since \(\ln\frac14 = -\ln 4\), \[\begin{aligned} -10k &= -\ln 4 \\ k &= \frac{\ln 4}{10} = \frac{2\ln 2}{10} = \frac{\ln 2}{5}. \end{aligned}\]</li>
+<li>(b) Set \(y(t) = 85\) and isolate the exponential. \[\begin{aligned} 70 + 120e^{-kt} &= 85 \\ 120e^{-kt} &= 15 \\ e^{-kt} &= \frac18. \end{aligned}\]</li>
+<li>Take \(\ln\) and substitute \(k = \frac{\ln 2}{5}\). \[\begin{aligned} -kt &= \ln\frac18 = -3\ln 2 \\ t &= \frac{3\ln 2}{k} = \frac{3\ln 2}{\ln 2/5} = 15. \end{aligned}\] A shortcut confirms it: the gap goes from 120 to 30 (one quarter) in 10 minutes, so it halves every 5 minutes, and 120 to 15 is three halvings, or 15 minutes.
+<div class="plot" data-f="70+120*Math.exp(-Math.log(2)/5*x)" data-x="0,40" data-y="60,200" data-h="70" data-pts="0,190,(0, 190)|10,100,(10, 100)|15,85,(15, 85)" data-cap="y = 70 + 120e^(-(ln 2/5)t); the dashed line is the room temperature 70."></div></li>
+</ol><p class="final">Answer: (a) \(k = \frac{\ln 2}{5}\) per minute. (b) 15 minutes.</p>
+<p class="wrong"><b>Where students lose points:</b> taking \(\ln\) before subtracting 70 (\(\ln(70 + 120e^{-kt})\) does not split), or using \(C_0 = 190\) as the coefficient instead of \(C_0 - M = 120\).</p></div></details></div>
+
+<div class="q" id="m2-q18"><div class="qh"><span class="qn">Problem 18</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Use the fact that \(\dfrac{d}{dx}\cos x = -\sin x\) to find an equation of the tangent line to the graph of \(y = \cos x\) at the point where \(x = \dfrac{2\pi}{3}\).</div>
+<details class="hint"><summary>Hint</summary><div>You need a point and a slope. The point's \(y\)-value is \(\cos\frac{2\pi}{3}\), and the slope is the derivative \(-\sin x\) at \(\frac{2\pi}{3}\). Both come from the reference angle \(\frac{\pi}{3}\) in quadrant II.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the point. \(\frac{2\pi}{3}\) is in quadrant II with reference angle \(\frac{\pi}{3}\), where cosine is negative. \[y = \cos\tfrac{2\pi}{3} = -\tfrac12.\] The point is \(\left(\frac{2\pi}{3}, -\frac12\right)\).</li>
+<li>Find the slope. Sine is positive in quadrant II, so \(\sin\frac{2\pi}{3} = \frac{\sqrt3}{2}\), and \[m = -\sin\tfrac{2\pi}{3} = -\tfrac{\sqrt3}{2}.\]</li>
+<li>Write the point-slope form \(y - y_1 = m(x - x_1)\). \[y - \left(-\frac12\right) = -\frac{\sqrt3}{2}\left(x - \frac{2\pi}{3}\right).\]</li>
+<li>Solve for \(y\) to get slope-intercept form. \[\begin{aligned} y &= -\frac{\sqrt3}{2}x + \frac{\sqrt3}{2}\cdot\frac{2\pi}{3} - \frac12 \\ &= -\frac{\sqrt3}{2}x + \frac{\sqrt3\,\pi}{3} - \frac12. \end{aligned}\]
+<div class="plot" data-f="Math.cos(x);;(0-Math.sqrt(3)/2)*(x-2*Math.PI/3)-0.5" data-x="-0.5,4.5" data-y="-2,1.6" data-pts="2.094395,-0.5,(2π/3, -1/2)" data-cap="y = cos x and its tangent line at x = 2π/3."></div></li>
+</ol><p class="final">Answer: \(y + \frac12 = -\frac{\sqrt3}{2}\left(x - \frac{2\pi}{3}\right)\), which is \(y = -\frac{\sqrt3}{2}x + \frac{\sqrt3\,\pi}{3} - \frac12\).</p>
+<p class="wrong"><b>Where students lose points:</b> using \(\cos\frac{2\pi}{3} = +\frac12\) (forgetting the quadrant), or dropping the minus sign in the derivative so the slope comes out \(+\frac{\sqrt3}{2}\).</p></div></details></div>
+</section>
+<section id="L5"><div class="lvl"><h2>Level 5: More variations</h2><span>Every other way this section can be asked.</span></div><div class="q" id="m2-q19"><div class="qh"><span class="qn">Problem 19</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">On a final exam, a student evaluates \(\displaystyle\int_{\ln(\pi/6)}^{\ln(\pi/3)} e^x\tan\left(e^x\right)dx\) with the substitution \(u = e^x\) and reaches \(\Big[\ln|\sec u|\Big]_{u = a}^{u = b}\). (a) Find the new limits \(a\) and \(b\), and explain why they are what they are. (b) Evaluate and simplify the bracket exactly. (c) Show that the antiderivative \(-\ln|\cos u|\) gives the same number.</div>
+<details class="hint"><summary>Hint</summary><div>For (a), plug each \(x\)-limit into \(u = e^x\) and use that \(e\) and \(\ln\) cancel. For (b), you need \(\sec\frac{\pi}{3}\) and \(\sec\frac{\pi}{6}\) from the 30-60-90 triangle, then the quotient and power rules for logs.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) When \(x = \ln\frac{\pi}{6}\), \(u = e^{\ln(\pi/6)} = \frac{\pi}{6}\), because \(e^x\) and \(\ln x\) are inverse functions. When \(x = \ln\frac{\pi}{3}\), \(u = e^{\ln(\pi/3)} = \frac{\pi}{3}\). So \(a = \frac{\pi}{6}\) and \(b = \frac{\pi}{3}\).</li>
+<li>(b) Get the cosines from the 30-60-90 triangle (hypotenuse 2, short side 1, long side \(\sqrt3\)): \(\cos\frac{\pi}{3} = \frac12\) and \(\cos\frac{\pi}{6} = \frac{\sqrt3}{2}\). Take reciprocals: \[\sec\tfrac{\pi}{3} = 2, \qquad \sec\tfrac{\pi}{6} = \tfrac{2}{\sqrt3}.\] Both are positive, so the absolute values change nothing.</li>
+<li>Evaluate the bracket, top minus bottom, and combine with the quotient rule. \[\begin{aligned} \ln 2 - \ln\frac{2}{\sqrt3} &= \ln\left(2 \div \frac{2}{\sqrt3}\right) \\ &= \ln\left(2\cdot\frac{\sqrt3}{2}\right) = \ln\sqrt3. \end{aligned}\]</li>
+<li>Use the power rule with \(\sqrt3 = 3^{1/2}\): \(\ln\sqrt3 = \frac12\ln 3\).</li>
+<li>(c) With \(-\ln|\cos u|\): \[\begin{aligned} -\ln\tfrac12 - \left(-\ln\tfrac{\sqrt3}{2}\right) &= -\ln\tfrac12 + \ln\tfrac{\sqrt3}{2} \\ &= \ln 2 + \ln\sqrt3 - \ln 2 = \ln\sqrt3 = \tfrac12\ln 3, \end{aligned}\] using \(-\ln\frac12 = \ln 2\) and \(\ln\frac{\sqrt3}{2} = \ln\sqrt3 - \ln 2\). The two antiderivatives agree because \(\ln|\sec u| = \ln|\cos u|^{-1} = -\ln|\cos u|\).</li>
+</ol><p class="final">Answer: (a) \(a = \frac{\pi}{6}\), \(b = \frac{\pi}{3}\). (b) \(\ln 2 - \ln\frac{2}{\sqrt3} = \ln\sqrt3 = \frac12\ln 3\). (c) The same value, \(\frac12\ln 3\).</p>
+<p class="wrong"><b>Where students lose points:</b> swapping the values (\(\sec\frac{\pi}{3} = \frac{2}{\sqrt3}\)), or subtracting in the wrong order (bottom minus top), which gives \(-\frac12\ln 3\).</p></div></details></div>
+
+<div class="q" id="m2-q20"><div class="qh"><span class="qn">Problem 20</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A bank pays interest compounded continuously at a fixed rate. A sign at the bank says "Double your money every 9 years." (a) What is the present value of $64,000 to be received in 36 years? Do not use logarithms or the number \(e\) in this part. (b) Find the annual interest rate \(r\).</div>
+<details class="hint"><summary>Hint</summary><div>For (a), count how many 9-year doubling periods fit in 36 years, and work backward. For (b), write \(e^{9r} = 2\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) In 36 years there are \(\frac{36}{9} = 4\) doubling periods, so any deposit gets multiplied by \(2^4 = 16\).</li>
+<li>The present value \(P\) is the deposit that grows to $64,000. \[\begin{aligned} 16P &= 64000 \\ P &= \frac{64000}{16} = 4000. \end{aligned}\]</li>
+<li>(b) Doubling in 9 years with continuous compounding means \(Pe^{9r} = 2P\). Divide by \(P\) and take \(\ln\). \[\begin{aligned} e^{9r} &= 2 \\ 9r &= \ln 2 \\ r &= \frac{\ln 2}{9}. \end{aligned}\] (This is about 0.077, or roughly 7.7% per year.)</li>
+<li>Check that (a) agrees with the formula: \(P = 64000e^{-36r} = 64000e^{-4\ln 2} = 64000\cdot 2^{-4} = 4000\).</li>
+</ol><p class="final">Answer: (a) $4000. (b) \(r = \frac{\ln 2}{9}\).</p>
+<p class="wrong"><b>Where students lose points:</b> dividing 64,000 by 4 (the number of doubling periods) instead of by \(2^4 = 16\). Doubling four times multiplies by 16.</p></div></details></div>
+
+<div class="q" id="m2-q21"><div class="qh"><span class="qn">Problem 21</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = 2 + \ln(x - 1)\). (a) State the domain and range of \(f\). (b) Find a formula for \(f^{-1}(x)\). (c) State the domain and range of \(f^{-1}\), and check that \(f\left(f^{-1}(x)\right) = x\).</div>
+<details class="hint"><summary>Hint</summary><div>Set \(y = 2 + \ln(x - 1)\), isolate the log, and undo it with \(e\). The domain and range swap between a function and its inverse.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) \(\ln(x - 1)\) needs \(x - 1 \gt 0\), so the domain is \((1, \infty)\). \(\ln\) takes every real value, and adding 2 still gives every real value, so the range is \((-\infty, \infty)\).</li>
+<li>(b) Write \(y = 2 + \ln(x - 1)\) and solve for \(x\). \[\begin{aligned} y - 2 &= \ln(x - 1) \\ e^{y - 2} &= x - 1 \\ x &= 1 + e^{y - 2}. \end{aligned}\]</li>
+<li>Swap the letters: \(f^{-1}(x) = 1 + e^{x - 2}\).</li>
+<li>(c) The domain of \(f^{-1}\) is the range of \(f\), which is all real numbers. The range of \(f^{-1}\) is the domain of \(f\), which is \((1, \infty)\); this matches \(1 + e^{x-2} \gt 1\) because \(e^{x - 2} \gt 0\).</li>
+<li>Check the composition. \[f\left(f^{-1}(x)\right) = 2 + \ln\left(\left(1 + e^{x - 2}\right) - 1\right) = 2 + \ln e^{x - 2} = 2 + (x - 2) = x.\]
+<div class="plot" data-f="2+Math.log(x-1);;1+Math.exp(x-2);;x" data-x="-2,7" data-y="-2,7" data-pts="2,2,(2, 2) on both|3,2.693147,(3, 2 + ln 2)|2.693147,3,(2 + ln 2, 3)" data-cap="f(x) = 2 + ln(x - 1), its inverse 1 + e^(x-2), and the mirror line y = x."></div></li>
+</ol><p class="final">Answer: (a) Domain \((1, \infty)\), range all real numbers. (b) \(f^{-1}(x) = 1 + e^{x - 2}\). (c) Domain all real numbers, range \((1, \infty)\); \(f(f^{-1}(x)) = x\).</p>
+<p class="wrong"><b>Where students lose points:</b> writing \(e^{y} - 2\) instead of \(e^{y - 2}\) (you must move the 2 before undoing the log), or answering \(f^{-1}(x) = \frac{1}{2 + \ln(x - 1)}\), which is a reciprocal, not an inverse.</p></div></details></div>
+
+<div class="q" id="m2-q22"><div class="qh"><span class="qn">Problem 22</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The population of a town grows exponentially. It was 3000 in 2012 and 27,000 in 2020. (a) Find the growth constant \(k\). (b) What was the population in 2008?</div>
+<details class="hint"><summary>Hint</summary><div>Put \(t = 0\) at 2012. The population multiplied by 9 in 8 years; that tells you \(e^{8k}\). Then 2008 is \(t = -4\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Let \(t\) be years after 2012 and \(P(t) = 3000e^{kt}\). Use \(P(8) = 27000\). \[\begin{aligned} 3000e^{8k} &= 27000 \\ e^{8k} &= 9. \end{aligned}\]</li>
+<li>(a) Take \(\ln\): \(8k = \ln 9 = 2\ln 3\), so \(k = \frac{2\ln 3}{8} = \frac{\ln 3}{4}\).</li>
+<li>(b) 2008 is \(t = -4\). \[P(-4) = 3000e^{-4k} = 3000e^{-\ln 3} = 3000\cdot\frac13 = 1000.\]</li>
+<li>Check by reasoning: the population multiplied by \(9 = 3^2\) in 8 years, so it triples every 4 years. Four years before 2012 it was one third of 3000, which is 1000.</li>
+</ol><p class="final">Answer: (a) \(k = \frac{\ln 3}{4}\). (b) 1000 people.</p>
+<p class="wrong"><b>Where students lose points:</b> putting \(t = 0\) at the year 0 or at 2008 and then using the wrong time differences, or assuming linear growth (an increase of 3000 per year would give a negative population in 2008).</p></div></details></div>
+
+<div class="q" id="m2-q23"><div class="qh"><span class="qn">Problem 23</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A function has the form \(f(x) = a\sin(bx) + d\) with \(a \gt 0\) and \(b \gt 0\). Its maximum value is 7, its minimum value is \(-1\), and its period is \(4\pi\). (a) Find \(a\), \(b\), and \(d\). (b) Find \(f(\pi)\) and \(f(3\pi)\).</div>
+<details class="hint"><summary>Hint</summary><div>The midline is halfway between the maximum and the minimum, and the amplitude is half the distance between them. The period is \(\frac{2\pi}{b}\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) The vertical shift is the average of the maximum and minimum. \[d = \frac{7 + (-1)}{2} = 3.\]</li>
+<li>The amplitude is half the difference. \[a = \frac{7 - (-1)}{2} = 4.\]</li>
+<li>The period is \(\frac{2\pi}{b}\). \[\frac{2\pi}{b} = 4\pi \quad\text{so}\quad b = \frac{2\pi}{4\pi} = \frac12.\] So \(f(x) = 4\sin\frac{x}{2} + 3\).</li>
+<li>(b) Evaluate. \[f(\pi) = 4\sin\tfrac{\pi}{2} + 3 = 4(1) + 3 = 7, \qquad f(3\pi) = 4\sin\tfrac{3\pi}{2} + 3 = 4(-1) + 3 = -1.\] These are the maximum and minimum, as they should be.
+<div class="plot" data-f="4*Math.sin(x/2)+3" data-x="-1,13" data-y="-2,8" data-h="3" data-pts="3.141593,7,max (π, 7)|9.424778,-1,min (3π, -1)" data-cap="f(x) = 4 sin(x/2) + 3: period 4π, midline y = 3."></div></li>
+</ol><p class="final">Answer: (a) \(a = 4\), \(b = \frac12\), \(d = 3\). (b) \(f(\pi) = 7\), \(f(3\pi) = -1\).</p>
+<p class="wrong"><b>Where students lose points:</b> taking the amplitude as \(7 - (-1) = 8\) (that is the full height, twice the amplitude), or setting \(b = 4\pi\) instead of solving \(\frac{2\pi}{b} = 4\pi\).</p></div></details></div>
+</section><div class="pager"><a href="m1.html">Back: Lines, functions, quadratics, rational functions</a><a href="m3.html">Next: Limits and continuity</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script></body></html>

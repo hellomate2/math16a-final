@@ -1,0 +1,555 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Area and the definite integral | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Section 7.3</p><h1>Area and the definite integral</h1><p class="sub">Riemann sums, the definite integral as an area, and total change.</p><div class="toc"><a href="#learn">Lesson</a><a href="#vars">Every way it is asked</a><a href="#L1">Level 1</a><a href="#L2">Level 2</a><a href="#L3">Level 3</a><a href="#L4">Level 4</a><a href="#L5">Level 5</a></div><section id="learn"><h2>Section 7.3: Area and the definite integral</h2>
+
+<div class="big"><div class="rt">The big idea</div><p>To find the area under a curve, cut the region into thin vertical rectangles, add up their areas, and let the rectangles get thinner and thinner. The sum of the rectangle areas is called a Riemann sum, and its limit is the definite integral \(\int_a^b f(x)\,dx\), which is a number. When \(f\) is a rate of change, the same integral gives the total change.</p></div>
+
+<h3>Why we need a new idea</h3>
+<p>Finding the area of a figure whose edges are straight line segments is easy: you cut it into triangles and add up the triangle areas. That trick fails for a region with a curved edge, such as the region under the parabola \(y = x^2\). In this section the professor handles one special case: the region that lies under the graph of a function \(y = f(x)\), above the \(x\)-axis, and between the vertical lines \(x = a\) and \(x = b\).</p>
+<p>The plan has two steps. First, approximate the area with rectangles, because rectangle areas are easy (base times height). Second, take the limit as the number of rectangles goes to infinity, so the rectangles become thinner and thinner and the approximation becomes exact. Before carrying out the plan you need two pieces of notation: sigma notation for sums, and partitions of an interval.</p>
+
+<h3>Sigma notation</h3>
+<div class="rule"><div class="rt">Sigma notation</div>
+<p>\[\sum_{i=1}^{n} a_i = a_1 + a_2 + a_3 + \cdots + a_n.\]</p>
+<p>The symbol \(\Sigma\) is the capital Greek letter sigma, and it means "add". The numbers \(a_i\) are the <b>terms</b> of the sum: \(a_1\) is the first term, \(a_2\) is the second term, and \(a_i\) is the \(i\)th term. The letter \(i\) is the <b>index</b>. It starts at the number written below the sigma and goes up by 1 until it reaches the number written on top. The index does not have to start at 1: for example \(\sum_{i=2}^{5} a_i = a_2 + a_3 + a_4 + a_5\).</p></div>
+<p class="plain"><b>In plain words:</b> plug \(i = \) the bottom number into the formula, then the next whole number, and keep going until you reach the top number. Add everything you got.</p>
+<p>The index is a <b>dummy variable</b>: renaming it changes nothing. The sums \(\sum_{i=1}^{n} a_i\), \(\sum_{j=1}^{n} a_j\) and \(\sum_{k=1}^{n} a_k\) are all the same sum.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>This variable here is just a dummy variable, it's an index variable, and it doesn't matter what you call it.</q><span class="src">Lecture 22, 0:36:32</span></p>
+<p>On the exam you may use \(i\), \(j\) or \(k\) as the index; any letter is correct as long as the terms come out the same.</p></div>
+
+<p>Going backwards (from a written-out sum to sigma notation) means finding the pattern. There is never only one right answer. For example \(5 + 7 + 9 + \cdots + 101\) is a sum of consecutive odd numbers, and the professor wrote it three ways in lecture: \(\sum_{i=2}^{50}(2i + 1)\), \(\sum_{i=3}^{51}(2i - 1)\) and \(\sum_{k=1}^{49}(2k + 3)\). All three expand to the same list of numbers.</p>
+
+<p>Three facts make sums with many terms easy to evaluate. The first two follow from the way addition works; the third and fourth are formulas the professor told the class to use as facts.</p>
+<div class="rule"><div class="rt">Rules and formulas for sums</div>
+<p>\[\sum_{i=1}^{n} (a_i \pm b_i) = \sum_{i=1}^{n} a_i \pm \sum_{i=1}^{n} b_i, \qquad \sum_{i=1}^{n} c\,a_i = c\sum_{i=1}^{n} a_i, \qquad \sum_{i=1}^{n} c = nc,\]</p>
+<p>\[\sum_{i=1}^{n} i = 1 + 2 + \cdots + n = \frac{n(n+1)}{2}, \qquad \sum_{i=1}^{n} i^2 = 1^2 + 2^2 + \cdots + n^2 = \frac{n(n+1)(2n+1)}{6}.\]</p></div>
+<p class="plain"><b>In plain words:</b> you may split a sum into pieces and pull a constant factor out front. Adding the same number \(c\) a total of \(n\) times gives \(nc\). The sum of the first \(n\) whole numbers and the sum of the first \(n\) squares each have a short formula.</p>
+<p>The formula for \(1 + 2 + \cdots + n\) comes from a trick attributed to Gauss, which the professor showed. Write the sum forwards and backwards and add the two rows. Each column adds to \(n + 1\), and there are \(n\) columns, so twice the sum is \(n(n+1)\). Divide by 2.</p>
+
+<div class="ex"><div class="et">Worked example 1</div><p class="p">(a) Evaluate \(\displaystyle\sum_{i=1}^{4} (i^2 + 1)\). (b) Expand \(\displaystyle\sum_{k=3}^{7} \frac{1}{k}\). (c) Write \(4 + 7 + 10 + \cdots + 61\) in sigma notation, and use the sum formulas to find its value.</p>
+<p class="spot"><b>How to spot this type:</b> the words "evaluate", "expand" or "write in sigma notation" next to a sum, with no function or interval in sight.</p>
+<ol class="steps">
+<li>(a) Plug in \(i = 1, 2, 3, 4\) one at a time and add. \[\begin{aligned} \sum_{i=1}^{4} (i^2 + 1) &= (1^2 + 1) + (2^2 + 1) + (3^2 + 1) + (4^2 + 1) \\ &= 2 + 5 + 10 + 17 \\ &= 34. \end{aligned}\]</li>
+<li>(b) The index \(k\) runs through 3, 4, 5, 6, 7, and the \(k\)th term is \(\tfrac{1}{k}\). \[\sum_{k=3}^{7} \frac{1}{k} = \frac{1}{3} + \frac{1}{4} + \frac{1}{5} + \frac{1}{6} + \frac{1}{7}.\]</li>
+<li>(c) Find the pattern. Each term is 3 more than the one before, so each term looks like \(3i + (\text{something})\). With \(i = 1\) the first term should be 4, so the something is 1. The terms are \(3i + 1\).</li>
+<li>Find the last value of the index. Set \(3i + 1 = 61\), so \(3i = 60\) and \(i = 20\). \[4 + 7 + 10 + \cdots + 61 = \sum_{i=1}^{20} (3i + 1).\]</li>
+<li>Split the sum and pull out the constant. \[\sum_{i=1}^{20} (3i + 1) = 3\sum_{i=1}^{20} i + \sum_{i=1}^{20} 1.\]</li>
+<li>Use \(\sum i = \tfrac{n(n+1)}{2}\) and \(\sum 1 = n\) with \(n = 20\). \[\begin{aligned} 3\cdot\frac{20 \cdot 21}{2} + 20 &= 3 \cdot 210 + 20 \\ &= 630 + 20 = 650. \end{aligned}\]</li>
+</ol><p class="final">Answer: (a) 34. (b) \(\tfrac13 + \tfrac14 + \tfrac15 + \tfrac16 + \tfrac17\). (c) \(\sum_{i=1}^{20}(3i + 1) = 650\).</p></div>
+
+<div class="trap"><b>Common mistake.</b> Miscounting the terms. A sum from \(i = 3\) to \(i = 7\) has \(7 - 3 + 1 = 5\) terms, not 4. Another one: writing \(\sum_{i=1}^{n} 1 = 1\). Adding 1 a total of \(n\) times gives \(n\).</div>
+
+<h3>Partitions, \(\Delta x\), and sample points</h3>
+<div class="rule"><div class="rt">Regular partition</div>
+<p>A <b>partition</b> of the interval \([a, b]\) is a list of points \(a = x_0 \lt x_1 \lt x_2 \lt \cdots \lt x_n = b\) that cuts \([a, b]\) into \(n\) subintervals \([x_0, x_1], [x_1, x_2], \ldots, [x_{n-1}, x_n]\). In this course every partition is <b>regular</b>: the points are equally spaced, so every subinterval has the same length</p>
+<p>\[\Delta x = \frac{b - a}{n}, \qquad x_i = a + i\,\Delta x \quad (i = 0, 1, \ldots, n).\]</p>
+<p>The \(i\)th subinterval is \([x_{i-1}, x_i]\). From each one you pick a <b>sample point</b> \(x_i^*\), any number in \([x_{i-1}, x_i]\).</p></div>
+<p class="plain"><b>In plain words:</b> chop the interval into \(n\) equal pieces. Each piece has width "total length divided by the number of pieces". Then pick one point in each piece.</p>
+<p>The professor's example: a regular partition of \([2, 10]\) into \(n = 4\) subintervals has \(\Delta x = \tfrac{10 - 2}{4} = 2\) and points \(x_0 = 2\), \(x_1 = 4\), \(x_2 = 6\), \(x_3 = 8\), \(x_4 = 10\).</p>
+<p>Three standard choices of sample point have names. The table uses the general formulas, which you will need for limits later.</p>
+<table class="t">
+<tr><th>Choice</th><th>Sample point in \([x_{i-1}, x_i]\)</th><th>Formula</th></tr>
+<tr><td>Left endpoint</td><td>\(x_i^* = x_{i-1}\)</td><td>\(a + (i - 1)\Delta x\)</td></tr>
+<tr><td>Right endpoint</td><td>\(x_i^* = x_i\)</td><td>\(a + i\,\Delta x\)</td></tr>
+<tr><td>Midpoint</td><td>\(x_i^* = \tfrac{x_{i-1} + x_i}{2}\)</td><td>\(a + (i - \tfrac12)\Delta x\)</td></tr>
+</table>
+
+<h3>Riemann sums: approximating area with rectangles</h3>
+<p>Suppose \(f(x) \ge 0\) on \([a, b]\). Over the \(i\)th subinterval build a rectangle. Its base is the subinterval, with width \(\Delta x\). Its height is the value of the function at the sample point, \(f(x_i^*)\). Its area is base times height, \(f(x_i^*)\,\Delta x\). Adding the areas of all \(n\) rectangles approximates the area under the curve.</p>
+<div class="rule"><div class="rt">Riemann sum</div>
+<p>\[\sum_{i=1}^{n} f(x_i^*)\,\Delta x = f(x_1^*)\,\Delta x + f(x_2^*)\,\Delta x + \cdots + f(x_n^*)\,\Delta x.\]</p>
+<p>This is called a <b>Riemann sum</b> for \(f\) on \([a, b]\). With left endpoints it is the left sum, with right endpoints the right sum, and with midpoints the midpoint sum. The textbook also uses the <b>average</b> of the left and right sums.</p></div>
+<p class="plain"><b>In plain words:</b> a Riemann sum is "width times height, added up over all the rectangles". Because all the widths are equal, you can add the heights first and multiply by \(\Delta x\) once at the end.</p>
+
+<div class="recipe"><div class="rt">How to compute a left, right, or midpoint sum by hand</div><ol>
+<li>Compute \(\Delta x = \tfrac{b - a}{n}\).</li>
+<li>List the partition points \(a, a + \Delta x, a + 2\Delta x, \ldots, b\).</li>
+<li>Pick the sample points: all points except the last one (left), all except the first one (right), or the halfway points (midpoint). You should have exactly \(n\) of them.</li>
+<li>Evaluate \(f\) at each sample point. A small table of \(x\) and \(f(x)\) keeps this tidy.</li>
+<li>Add the heights, then multiply the total by \(\Delta x\).</li>
+</ol></div>
+
+<div class="ex"><div class="et">Worked example 2</div><p class="p">Let \(f(x) = x^2 + 3\). Use \(n = 4\) rectangles to approximate the area under the graph of \(f\) from \(x = 0\) to \(x = 4\) with (a) left endpoints, (b) right endpoints, (c) midpoints. (d) Which of (a) and (b) is too small, and why?</p>
+<p class="spot"><b>How to spot this type:</b> a formula for \(f\), an interval, a number of rectangles \(n\), and the words "left", "right" or "midpoint".</p>
+<ol class="steps">
+<li>Find the width of each rectangle. \[\Delta x = \frac{4 - 0}{4} = 1.\]</li>
+<li>List the partition points: \(0, 1, 2, 3, 4\). The subintervals are \([0,1], [1,2], [2,3], [3,4]\).</li>
+<li>Make a table of the values you will need. \[\begin{array}{c|ccccccccc} x & 0 & 0.5 & 1 & 1.5 & 2 & 2.5 & 3 & 3.5 & 4 \\ \hline f(x) = x^2 + 3 & 3 & 3.25 & 4 & 5.25 & 7 & 9.25 & 12 & 15.25 & 19 \end{array}\]</li>
+<li>(a) The left endpoints are \(0, 1, 2, 3\). Add the heights and multiply by \(\Delta x = 1\). \[\begin{aligned} L_4 &= [f(0) + f(1) + f(2) + f(3)]\cdot 1 \\ &= (3 + 4 + 7 + 12)\cdot 1 = 26. \end{aligned}\]</li>
+<li>(b) The right endpoints are \(1, 2, 3, 4\). \[\begin{aligned} R_4 &= [f(1) + f(2) + f(3) + f(4)]\cdot 1 \\ &= (4 + 7 + 12 + 19)\cdot 1 = 42. \end{aligned}\]</li>
+<li>(c) The midpoints are \(0.5, 1.5, 2.5, 3.5\). \[\begin{aligned} M_4 &= [f(0.5) + f(1.5) + f(2.5) + f(3.5)]\cdot 1 \\ &= (3.25 + 5.25 + 9.25 + 15.25)\cdot 1 = 33. \end{aligned}\]</li>
+<li>(d) On \([0, 4]\) the function is increasing (its derivative \(2x\) is not negative there). So on each subinterval the smallest value of \(f\) is at the left end. Each left rectangle therefore sits under the curve, and the left sum is too small. Each right rectangle pokes above the curve, so the right sum is too large.</li>
+</ol><p class="final">Answer: (a) 26. (b) 42. (c) 33. (d) The left sum 26 is too small, because \(f\) is increasing, so each left rectangle lies below the curve.</p>
+<p>For comparison, the exact area (which Section 7.4 makes easy) is \(\tfrac{100}{3} \approx 33.3\). The midpoint sum is much closer than either endpoint sum.</p></div>
+
+<svg class="dia" viewBox="0 0 320 210"><line x1="30" y1="185" x2="300" y2="185" stroke="currentColor"/><line x1="40" y1="195" x2="40" y2="15" stroke="currentColor"/><rect x="40" y="161" width="60" height="24" stroke="currentColor" fill="none"/><rect x="100" y="153" width="60" height="32" stroke="currentColor" fill="none"/><rect x="160" y="129" width="60" height="56" stroke="currentColor" fill="none"/><rect x="220" y="89" width="60" height="96" stroke="currentColor" fill="none"/><path d="M40.0,161.0 L52.0,160.7 L64.0,159.7 L76.0,158.1 L88.0,155.9 L100.0,153.0 L112.0,149.5 L124.0,145.3 L136.0,140.5 L148.0,135.1 L160.0,129.0 L172.0,122.3 L184.0,114.9 L196.0,106.9 L208.0,98.3 L220.0,89.0 L232.0,79.1 L244.0,68.5 L256.0,57.3 L268.0,45.5 L280.0,33.0" stroke="currentColor" fill="none" stroke-width="2"/><text x="36" y="200" font-size="11" fill="currentColor">0</text><text x="96" y="200" font-size="11" fill="currentColor">1</text><text x="156" y="200" font-size="11" fill="currentColor">2</text><text x="216" y="200" font-size="11" fill="currentColor">3</text><text x="276" y="200" font-size="11" fill="currentColor">4</text><text x="60" y="155" font-size="11" fill="currentColor">3</text><text x="120" y="147" font-size="11" fill="currentColor">4</text><text x="182" y="123" font-size="11" fill="currentColor">7</text><text x="238" y="83" font-size="11" fill="currentColor">12</text><text x="200" y="30" font-size="11" fill="currentColor">y = x² + 3</text><text x="50" y="20" font-size="11" fill="currentColor">left sum: heights 3, 4, 7, 12</text></svg>
+
+<svg class="dia" viewBox="0 0 320 210"><line x1="30" y1="185" x2="300" y2="185" stroke="currentColor"/><line x1="40" y1="195" x2="40" y2="15" stroke="currentColor"/><rect x="40" y="153" width="60" height="32" stroke="currentColor" fill="none"/><rect x="100" y="129" width="60" height="56" stroke="currentColor" fill="none"/><rect x="160" y="89" width="60" height="96" stroke="currentColor" fill="none"/><rect x="220" y="33" width="60" height="152" stroke="currentColor" fill="none"/><path d="M40.0,161.0 L52.0,160.7 L64.0,159.7 L76.0,158.1 L88.0,155.9 L100.0,153.0 L112.0,149.5 L124.0,145.3 L136.0,140.5 L148.0,135.1 L160.0,129.0 L172.0,122.3 L184.0,114.9 L196.0,106.9 L208.0,98.3 L220.0,89.0 L232.0,79.1 L244.0,68.5 L256.0,57.3 L268.0,45.5 L280.0,33.0" stroke="currentColor" fill="none" stroke-width="2"/><text x="36" y="200" font-size="11" fill="currentColor">0</text><text x="96" y="200" font-size="11" fill="currentColor">1</text><text x="156" y="200" font-size="11" fill="currentColor">2</text><text x="216" y="200" font-size="11" fill="currentColor">3</text><text x="276" y="200" font-size="11" fill="currentColor">4</text><text x="60" y="147" font-size="11" fill="currentColor">4</text><text x="122" y="123" font-size="11" fill="currentColor">7</text><text x="178" y="83" font-size="11" fill="currentColor">12</text><text x="238" y="27" font-size="11" fill="currentColor">19</text><text x="50" y="20" font-size="11" fill="currentColor">right sum: heights 4, 7, 12, 19</text></svg>
+<p>In the two pictures above, the left rectangles all sit under the curve and the right rectangles all stick out above it. That is the picture behind part (d).</p>
+
+<div class="trap"><b>Common mistake.</b> Using \(n + 1\) heights. With \(n = 4\) there are 5 partition points but only 4 rectangles. The left sum drops the last point and the right sum drops the first point.</div>
+<div class="trap"><b>Common mistake.</b> Forgetting to multiply by \(\Delta x\). When \(\Delta x = 1\) this costs nothing, which is exactly why students forget it when \(\Delta x = 0.5\) or \(\Delta x = 2\).</div>
+<div class="say"><b>What to write on the exam.</b> State \(\Delta x\) with its computation, list the sample points, show each \(f\) value, then write the sum as "\(\Delta x\) times (sum of heights)". For an over or under question, write a sentence such as "Since \(f'(x) \gt 0\) on the interval, \(f\) is increasing, so the left endpoint is the lowest point of each subinterval and the left sum underestimates the area."</div>
+
+<h3>The area and the definite integral, defined as a limit</h3>
+<p>More rectangles give a better approximation. As \(n \to \infty\), \(\Delta x = \tfrac{b-a}{n} \to 0\), and you get more and more, thinner and thinner rectangles. The area is <b>defined</b> to be the limit.</p>
+<div class="rule"><div class="rt">Area under a curve and the definite integral</div>
+<p>If \(f(x) \ge 0\) on \([a, b]\), the area \(A\) of the region under the graph of \(f\), above the \(x\)-axis, between \(x = a\) and \(x = b\), is</p>
+<p>\[A = \lim_{n \to \infty} \sum_{i=1}^{n} f(x_i^*)\,\Delta x.\]</p>
+<p>For any \(f\) defined on \([a, b]\) (positive or not), the <b>definite integral</b> of \(f\) from \(a\) to \(b\) is the same limit:</p>
+<p>\[\int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{i=1}^{n} f(x_i^*)\,\Delta x,\]</p>
+<p>if the limit exists. If \(f\) is continuous, or has only finitely many jump or removable discontinuities, the limit exists and is the same for every choice of sample points. The numbers \(a\) and \(b\) are the <b>limits of integration</b>, and \(f(x)\) is the <b>integrand</b>.</p></div>
+<p class="plain"><b>In plain words:</b> the definite integral is what the rectangle sums settle down to as the rectangles get infinitely thin. When the graph is above the \(x\)-axis, that number is the area under the graph.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>this limit will always exist and not only will exist, it will be exactly the same no matter what sample points you choose</q><span class="src">Lecture 22, 0:53:14</span></p>
+<p>For the limit, left, right and midpoint all give the same answer, so pick whichever makes the algebra easiest. In both of his lecture examples he picked right endpoints.</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>when you see something like this, the definite integral, it's a number.</q><span class="src">Lecture 22, 0:54:37</span></p>
+<p>A definite integral has no \(+\,C\) and no \(x\) in the answer. If your final answer still contains the variable of integration, something went wrong.</p></div>
+
+<div class="trap"><b>Common mistake.</b> Treating \(\int_a^b f(x)\,dx\) as an area when \(f\) dips below the \(x\)-axis. Rectangles below the axis have negative "height" \(f(x_i^*)\), so they subtract. The integral equals the area only when \(f(x) \ge 0\) on the whole interval. Section 7.5 deals with the negative case.</div>
+
+<h3>Evaluating definite integrals with geometry</h3>
+<p>When the graph is made of straight lines or pieces of circles, the region under it is a triangle, rectangle, trapezoid, or part of a disk, and you already know those areas. The professor did this with a semicircle in lecture, and it is also in the homework.</p>
+<p>Useful shapes: the graph of \(y = \sqrt{r^2 - x^2}\) is the upper half of the circle \(x^2 + y^2 = r^2\) (square both sides and move \(x^2\) over). Its area from \(-r\) to \(r\) is half of \(\pi r^2\); from 0 to \(r\) it is a quarter of \(\pi r^2\). A trapezoid with parallel vertical sides of heights \(h_1\) and \(h_2\) and width \(w\) has area \(\tfrac12 (h_1 + h_2) w\).</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>it doesn't matter because you can just interpret what this is geometrically.</q><span class="src">Lecture 22, 0:59:03</span></p>
+<p>He said this about \(\int_{-3}^{3}\sqrt{9 - x^2}\,dx\), which needs a technique this course does not teach. If you see a square root of (number minus \(x^2\)), think "semicircle" and use the circle area formula.</p></div>
+
+<div class="ex"><div class="et">Worked example 3</div><p class="p">Use geometry to evaluate (a) \(\displaystyle\int_{-4}^{4} \sqrt{16 - x^2}\,dx\) and (b) \(\displaystyle\int_{1}^{4} (2x + 1)\,dx\).</p>
+<p class="spot"><b>How to spot this type:</b> the words "use geometry" or "use formulas from geometry", or an integrand that is a straight line, a constant, an absolute value, or \(\sqrt{r^2 - x^2}\).</p>
+<ol class="steps">
+<li>(a) Identify the graph. Set \(y = \sqrt{16 - x^2}\). Then \(y \ge 0\), and squaring gives \(y^2 = 16 - x^2\), which is \(x^2 + y^2 = 16\). That is the circle of radius 4 centered at the origin, and \(y \ge 0\) keeps only the upper half.</li>
+<li>The integrand is not negative, so the integral is the area under the graph from \(-4\) to 4, which is the whole upper half disk. \[\int_{-4}^{4} \sqrt{16 - x^2}\,dx = \frac12 \pi (4)^2 = \frac12 \cdot 16\pi = 8\pi.\]</li>
+<li>(b) Identify the graph. \(y = 2x + 1\) is a line. At \(x = 1\) the height is \(2(1) + 1 = 3\), and at \(x = 4\) it is \(2(4) + 1 = 9\). The line stays above the \(x\)-axis on \([1, 4]\).</li>
+<li>The region under the line is a trapezoid with vertical sides 3 and 9 and width \(4 - 1 = 3\). \[\begin{aligned} \int_{1}^{4} (2x + 1)\,dx &= \frac12 (3 + 9)(3) \\ &= \frac12 \cdot 12 \cdot 3 = 18. \end{aligned}\]</li>
+</ol><p class="final">Answer: (a) \(8\pi\). (b) 18.</p></div>
+
+<div class="plot" data-f="Math.sqrt(16-x**2);;2*x+1" data-x="-5,5" data-y="0,10" data-pts="-4,0,(-4, 0)|4,0,(4, 0)|1,3,(1, 3)|4,9,(4, 9)" data-v="1,4" data-cap="The upper half of the circle of radius 4 and the line y = 2x + 1. The region under the semicircle has area 8 pi; the region under the line between the dashed lines x = 1 and x = 4 is a trapezoid of area 18."></div>
+
+<h3>Using the definition: the limit of right-endpoint sums</h3>
+<p>The definition can be used directly to compute an integral. The professor did two of these in lecture (\(y = x\) and \(y = x^2\) on \([0, 1]\)) to show how much work it takes, which is the whole reason the Fundamental Theorem of Calculus in Section 7.4 matters.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>it's a great definition for the area, but computationally, it's not user friendly at all</q><span class="src">Lecture 22, 0:34:43</span></p>
+<p>Know the definition and be able to work a simple case; for everyday computing of integrals you will use antiderivatives (Section 7.4).</p></div>
+
+<div class="recipe"><div class="rt">How to evaluate \(\int_a^b f(x)\,dx\) from the definition (right endpoints)</div><ol>
+<li>Compute \(\Delta x = \tfrac{b - a}{n}\).</li>
+<li>Write the right endpoints: \(x_i = a + i\,\Delta x\).</li>
+<li>Compute \(f(x_i)\) and multiply by \(\Delta x\) to get the \(i\)th term, an expression in \(i\) and \(n\).</li>
+<li>Expand the term into pieces of the form (number or power of \(n\)) times \(1\), \(i\), or \(i^2\). Pull everything that does not contain \(i\) out of the sum.</li>
+<li>Replace \(\sum 1\), \(\sum i\), \(\sum i^2\) with \(n\), \(\tfrac{n(n+1)}{2}\), \(\tfrac{n(n+1)(2n+1)}{6}\).</li>
+<li>Simplify, and take the limit as \(n \to \infty\). Write ratios like \(\tfrac{n+1}{n}\), which tend to 1, and \(\tfrac{2n+1}{n}\), which tends to 2.</li>
+</ol></div>
+
+<div class="ex"><div class="et">Worked example 4</div><p class="p">Use the definition of the definite integral, with right endpoints as sample points, to evaluate \(\displaystyle\int_0^3 (2x + 1)\,dx\). Check your answer with geometry.</p>
+<p class="spot"><b>How to spot this type:</b> the words "use the definition", "as a limit of Riemann sums", or "use right endpoints and let \(n \to \infty\)", usually with a hint giving \(\sum i\) or \(\sum i^2\).</p>
+<ol class="steps">
+<li>Compute the width. \[\Delta x = \frac{3 - 0}{n} = \frac{3}{n}.\]</li>
+<li>Write the right endpoints. \[x_i = 0 + i \cdot \frac{3}{n} = \frac{3i}{n}.\]</li>
+<li>Evaluate \(f\) at \(x_i\) and multiply by \(\Delta x\). \[\begin{aligned} f(x_i)\,\Delta x &= \left(2 \cdot \frac{3i}{n} + 1\right)\frac{3}{n} \\ &= \left(\frac{6i}{n} + 1\right)\frac{3}{n} \\ &= \frac{18i}{n^2} + \frac{3}{n}. \end{aligned}\]</li>
+<li>Split the sum and pull out the factors that do not depend on \(i\). \[\sum_{i=1}^{n} \left(\frac{18i}{n^2} + \frac{3}{n}\right) = \frac{18}{n^2}\sum_{i=1}^{n} i + \frac{3}{n}\sum_{i=1}^{n} 1.\]</li>
+<li>Use \(\sum i = \tfrac{n(n+1)}{2}\) and \(\sum 1 = n\). \[\begin{aligned} \frac{18}{n^2}\cdot\frac{n(n+1)}{2} + \frac{3}{n}\cdot n &= \frac{9n(n+1)}{n^2} + 3 \\ &= 9\cdot\frac{n+1}{n} + 3. \end{aligned}\]</li>
+<li>Take the limit. Since \(\tfrac{n+1}{n} = 1 + \tfrac1n \to 1\), \[\int_0^3 (2x + 1)\,dx = \lim_{n\to\infty}\left(9\cdot\frac{n+1}{n} + 3\right) = 9 + 3 = 12.\]</li>
+<li>Check with geometry. The line has height 1 at \(x = 0\) and \(2(3) + 1 = 7\) at \(x = 3\). The trapezoid area is \(\tfrac12(1 + 7)(3) = 12\). The two answers agree.</li>
+</ol><p class="final">Answer: \(\int_0^3 (2x + 1)\,dx = 12\).</p></div>
+
+<div class="ex"><div class="et">Worked example 5</div><p class="p">Find the area under \(y = x^2\) between \(x = 0\) and \(x = 2\) as a limit of right-endpoint Riemann sums. Use \(\sum_{i=1}^{n} i^2 = \tfrac{n(n+1)(2n+1)}{6}\).</p>
+<p class="spot"><b>How to spot this type:</b> "find the area as a limit" with a curved graph and the formula for \(\sum i^2\) handed to you.</p>
+<ol class="steps">
+<li>Compute the width and the right endpoints. \[\Delta x = \frac{2 - 0}{n} = \frac{2}{n}, \qquad x_i = \frac{2i}{n}.\]</li>
+<li>Find the \(i\)th term. \[\begin{aligned} f(x_i)\,\Delta x &= \left(\frac{2i}{n}\right)^2 \cdot \frac{2}{n} \\ &= \frac{4i^2}{n^2}\cdot\frac{2}{n} = \frac{8i^2}{n^3}. \end{aligned}\]</li>
+<li>Pull \(\tfrac{8}{n^3}\) out of the sum (it does not depend on \(i\)) and use the formula. \[\sum_{i=1}^{n} \frac{8i^2}{n^3} = \frac{8}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}.\]</li>
+<li>Give one factor of \(n\) to each of the three factors on top, the way the professor did. \[\frac{8}{6}\cdot\frac{n}{n}\cdot\frac{n+1}{n}\cdot\frac{2n+1}{n} = \frac{4}{3}\cdot 1 \cdot\left(1 + \frac1n\right)\cdot\left(2 + \frac1n\right).\]</li>
+<li>Take the limit as \(n \to \infty\): the factor \(1 + \tfrac1n \to 1\) and \(2 + \tfrac1n \to 2\). \[A = \frac43 \cdot 1 \cdot 1 \cdot 2 = \frac83.\]</li>
+</ol><p class="final">Answer: the area is \(\tfrac83\).</p></div>
+
+<div class="trap"><b>Common mistake.</b> Writing \(x_i = i\) or \(x_i = \tfrac{i}{n}\) for every problem. The right endpoint is \(a + i\,\Delta x\). It is \(\tfrac{i}{n}\) only on \([0, 1]\). On \([0, 2]\) it is \(\tfrac{2i}{n}\), and on \([1, 3]\) it is \(1 + \tfrac{2i}{n}\).</div>
+<div class="trap"><b>Common mistake.</b> Pulling \(n\) out of the sum but leaving \(i\) inside it in the wrong place, or pulling \(i\) out. Only expressions without \(i\) may move outside the sigma.</div>
+
+<h3>Reading a limit of sums as an integral</h3>
+<p>Sometimes the question runs backwards: you are given \(\lim_{n\to\infty}\sum f(x_i)\,\Delta x\) written out in terms of \(i\) and \(n\), and you must recognize the integral. Match the pieces: the factor outside is \(\Delta x = \tfrac{b - a}{n}\), the expression inside \(f\) is \(x_i = a + i\,\Delta x\), so \(a\) is the constant part and \(b = a + (\text{the numerator of } \Delta x)\).</p>
+
+<div class="ex"><div class="et">Worked example 6</div><p class="p">The limit \(\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n} \sqrt{9 - \left(\frac{3i}{n}\right)^2}\cdot\frac{3}{n}\) is a definite integral computed with right endpoints. Find \(a\), \(b\) and \(f\), and evaluate the limit using geometry.</p>
+<p class="spot"><b>How to spot this type:</b> a limit of a sum that has a factor like \(\tfrac{3}{n}\) and an expression like \(\tfrac{3i}{n}\) inside a function.</p>
+<ol class="steps">
+<li>Match \(\Delta x\). The factor \(\tfrac{3}{n}\) plays the role of \(\Delta x = \tfrac{b - a}{n}\), so \(b - a = 3\).</li>
+<li>Match the sample points. The expression \(\tfrac{3i}{n}\) is \(x_i = a + i\,\Delta x = a + \tfrac{3i}{n}\), so \(a = 0\). Then \(b = a + 3 = 3\).</li>
+<li>Match the function. Replacing \(\tfrac{3i}{n}\) by \(x\) leaves \(f(x) = \sqrt{9 - x^2}\). \[\lim_{n\to\infty}\sum_{i=1}^{n} \sqrt{9 - \left(\frac{3i}{n}\right)^2}\cdot\frac{3}{n} = \int_0^3 \sqrt{9 - x^2}\,dx.\]</li>
+<li>Evaluate with geometry. The graph of \(\sqrt{9 - x^2}\) is the upper half of the circle of radius 3. From \(x = 0\) to \(x = 3\) the region is a quarter of the disk. \[\int_0^3 \sqrt{9 - x^2}\,dx = \frac14\pi(3)^2 = \frac{9\pi}{4}.\]</li>
+</ol><p class="final">Answer: \(a = 0\), \(b = 3\), \(f(x) = \sqrt{9 - x^2}\); the limit equals \(\tfrac{9\pi}{4}\).</p></div>
+
+<h3>Total change from a rate</h3>
+<div class="rule"><div class="rt">Total change</div>
+<p>If \(F'(x) = f(x)\) on \([a, b]\), then the total change in \(F\) as \(x\) goes from \(a\) to \(b\) is</p>
+<p>\[F(b) - F(a) = \int_a^b f(x)\,dx.\]</p>
+<p>Two cases from the lecture notes: if \(C'(x)\) is a marginal cost, then \(\int_a^b C'(x)\,dx\) is the net change in cost as production goes from \(a\) to \(b\) units. If \(v(t)\) is the velocity of an object moving on a line, then \(\int_a^b v(t)\,dt\) is its net <b>displacement</b> (change in position), and \(\int_a^b |v(t)|\,dt\) (the integral of the speed) is the total <b>distance traveled</b>.</p></div>
+<p class="plain"><b>In plain words:</b> integrating a rate of change over a time period gives how much the quantity changed over that period. The units are (rate units) times (\(x\) units), for example dollars per unit times units gives dollars.</p>
+<p>Why it makes sense: over a short piece of length \(\Delta x\), the change in \(F\) is about (rate) times (length), \(f(x_i^*)\,\Delta x\). Adding the pieces is a Riemann sum, and its limit is the integral. This is also why a table of rates can be turned into an estimate of a total: multiply each rate reading by the time step and add.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>the total change in big F as X goes from A to B is the definite integral of F from A to B.</q><span class="src">Lecture 22, 1:11:27</span></p>
+<p>Here "F" (small) is the derivative of "big F". Integrating a rate gives the change in the quantity, not the quantity itself; to get the final amount you add the starting amount.</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>This gives you the net displacement. This gives you total distance traveled</q><span class="src">Lecture 25, 1:01:26</span></p>
+<p>He was pointing first at \(\int v\,dt\) and then at \(\int |v|\,dt\). The real Fall 2025 final ended with a total distance question, so know which is which.</p></div>
+
+<div class="ex"><div class="et">Worked example 7</div><p class="p">An object moves along a straight line with velocity \(v(t) = 8 - 2t\) meters per second for \(0 \le t \le 6\). Use geometry to find (a) its displacement and (b) the total distance it travels during this time.</p>
+<p class="spot"><b>How to spot this type:</b> a velocity and the words "displacement" or "change in position" (integrate \(v\)) versus "total distance traveled" (integrate \(|v|\)).</p>
+<ol class="steps">
+<li>Find where the velocity changes sign. \(8 - 2t = 0\) gives \(t = 4\). For \(0 \le t \lt 4\), \(v \gt 0\) (moving forward); for \(4 \lt t \le 6\), \(v \lt 0\) (moving backward).</li>
+<li>Area of the triangle above the axis, from \(t = 0\) to \(t = 4\): base 4, height \(v(0) = 8\). \[\tfrac12 \cdot 4 \cdot 8 = 16.\]</li>
+<li>Area of the triangle below the axis, from \(t = 4\) to \(t = 6\): base 2, depth \(|v(6)| = |8 - 12| = 4\). \[\tfrac12 \cdot 2 \cdot 4 = 4.\]</li>
+<li>(a) Displacement is \(\int_0^6 v(t)\,dt\). The part below the axis counts as negative. \[\int_0^6 (8 - 2t)\,dt = 16 - 4 = 12.\]</li>
+<li>(b) Distance is \(\int_0^6 |v(t)|\,dt\). Flipping the negative part up makes both triangles count as positive. \[\int_0^6 |8 - 2t|\,dt = 16 + 4 = 20.\]</li>
+</ol><p class="final">Answer: (a) The displacement is 12 meters (the object ends 12 m ahead of where it started). (b) The total distance traveled is 20 meters.</p></div>
+
+<div class="plot" data-f="8-2*x" data-x="0,6.5" data-y="-5,9" data-pts="0,8,(0, 8)|4,0,v = 0 at t = 4|6,-4,(6, -4)" data-h="0" data-cap="Velocity v(t) = 8 - 2t. The triangle above the axis (area 16) is forward motion; the triangle below (area 4) is backward motion. Displacement 16 - 4 = 12, distance 16 + 4 = 20."></div>
+
+<div class="trap"><b>Common mistake.</b> Answering a total distance question with \(\int v\,dt\). Forward and backward motion cancel in the displacement, so the distance is never smaller than the absolute value of the displacement, and is bigger whenever the object turns around.</div>
+<div class="trap"><b>Common mistake.</b> Reporting the total change as the final amount. If the cost at 100 units is known and \(\int_{100}^{200} C'(x)\,dx = 3000\), the cost at 200 units is the old cost plus 3000.</div>
+
+<h3>How much of this is on the final</h3>
+<p>Neither of the two finals the professor posted (his practice final and the real Fall 2025 final) has a Riemann sum question; the Chapter 7 questions there are about integrals, area, surplus, and total distance. The professor said the final will be heavy on Chapter 7. At the very end of Lecture 25 a student asked him whether, for Riemann sums, students only have to set them up; the recording cuts out before his answer. So prepare for both: setting up a sum or limit, and computing a small left, right, or midpoint sum by hand.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>with the fundamental theorem of calculus, you don't need to do this nonsense. It's not nonsense, but it's tedious.</q><span class="src">Lecture 25, 0:53:26</span></p>
+<p>In his review he presented limits of Riemann sums as the definition and FTC as the way to compute. Expect integrals to be computed with antiderivatives unless the question says "use the definition" or "use geometry".</p></div>
+
+<div class="stuck"><div class="rt">If you get stuck</div><ul>
+<li>Write \(\Delta x = \tfrac{b - a}{n}\) first. Almost every question in this section starts there.</li>
+<li>List all \(n + 1\) partition points in a row, then circle the \(n\) sample points you need (drop the last for left, drop the first for right, take halfway points for midpoints).</li>
+<li>Make a two-row table of \(x\) and \(f(x)\) before adding anything.</li>
+<li>Sketch the graph. If it is made of lines and circle pieces, the integral is a sum of triangle, rectangle, trapezoid, and disk-piece areas, with pieces below the axis counted as negative.</li>
+<li>In a limit problem, expand the \(i\)th term until every piece is (something with \(n\)) times \(1\), \(i\), or \(i^2\), then use the three sum formulas.</li>
+<li>For a velocity question, find where \(v = 0\) first, then decide whether the question wants displacement or distance.</li>
+</ul></div>
+
+<div class="qc"><div class="rt">Quick check</div>
+<details class="qa"><summary>Is \(\int_1^5 x^2\,dx\) a number or a function?</summary><p>A number. A definite integral is a limit of sums of numbers, so it has no \(x\) and no \(+\,C\).</p></details>
+<details class="qa"><summary>If \(f\) is decreasing on \([a, b]\), is the left sum too big or too small?</summary><p>Too big. For a decreasing function the left endpoint is the highest point of each subinterval, so each left rectangle sticks out above the curve.</p></details>
+<details class="qa"><summary>Are \(\sum_{i=1}^{4} i^2\) and \(\sum_{k=1}^{4} k^2\) equal?</summary><p>Yes. The index is a dummy variable; both are \(1 + 4 + 9 + 16 = 30\).</p></details>
+<details class="qa"><summary>What is \(\Delta x\) for a regular partition of \([-1, 5]\) into 3 subintervals, and what are the partition points?</summary><p>\(\Delta x = \tfrac{5 - (-1)}{3} = 2\), and the points are \(-1, 1, 3, 5\).</p></details>
+<details class="qa"><summary>Can a Riemann sum be negative?</summary><p>Yes. If \(f\) is negative at the sample points, the terms \(f(x_i^*)\,\Delta x\) are negative. For example, every Riemann sum of \(f(x) = -1\) on \([0, 3]\) equals \(-3\).</p></details>
+</div>
+
+<div class="mem"><div class="rt">What to have memorized</div><ul>
+<li>\(\sum_{i=1}^{n} a_i = a_1 + a_2 + \cdots + a_n\); the index is a dummy variable; a sum from \(i = m\) to \(i = n\) has \(n - m + 1\) terms.</li>
+<li>\(\sum_{i=1}^{n} c = nc\), \(\sum_{i=1}^{n} i = \tfrac{n(n+1)}{2}\), and \(\sum_{i=1}^{n} i^2 = \tfrac{n(n+1)(2n+1)}{6}\) (the last may be given, but know how to use it).</li>
+<li>\(\Delta x = \tfrac{b - a}{n}\), \(x_i = a + i\,\Delta x\). Left endpoint \(a + (i-1)\Delta x\), right endpoint \(a + i\,\Delta x\), midpoint \(a + (i - \tfrac12)\Delta x\).</li>
+<li>Riemann sum: \(\sum_{i=1}^{n} f(x_i^*)\,\Delta x\). Definite integral: \(\int_a^b f(x)\,dx = \lim_{n\to\infty}\sum_{i=1}^{n} f(x_i^*)\,\Delta x\), a number.</li>
+<li>If \(f \ge 0\), \(\int_a^b f(x)\,dx\) is the area under the graph. For increasing \(f\): left sum too small, right sum too large. For decreasing \(f\): the reverse.</li>
+<li>\(y = \sqrt{r^2 - x^2}\) is the upper semicircle of radius \(r\); half disk area \(\tfrac12\pi r^2\), quarter disk \(\tfrac14\pi r^2\). Trapezoid area \(\tfrac12(h_1 + h_2)w\).</li>
+<li>Total change: \(\int_a^b F'(x)\,dx = F(b) - F(a)\). \(\int v\,dt\) is displacement, \(\int |v|\,dt\) is total distance.</li>
+</ul></div>
+</section>
+<section id="vars"><h2>Every way this can be asked</h2>
+<p>These are the forms of Section 7.3 questions found in the professor's Lecture 22 notes, the HW13 textbook exercises, the GSI worksheets for Week 12, and the two finals he posted, with the place on this page that practices each one.</p>
+<table class="t">
+<tr><th>How the question is worded</th><th>What it is really asking</th><th>First move</th></tr>
+<tr><td>"Evaluate \(\sum_{i=1}^{4}(i^2 + 1)\)" (Example 1, L1 #1)</td><td>Plug in each value of the index and add</td><td>List the terms one by one before adding</td></tr>
+<tr><td>"Expand the sum \(\sum_{k=3}^{7}\tfrac1k\)" or "\(\sum f(\tfrac in)\)" (Example 1, L1 #2)</td><td>Write every term out with plus signs</td><td>Count the terms: top minus bottom plus 1</td></tr>
+<tr><td>"Write \(5 + 7 + 9 + \cdots + 101\) in sigma notation" (Example 1, L2 #2)</td><td>Find a formula for the \(i\)th term and the last index</td><td>Find the step between terms, then solve (formula) = last term for \(i\)</td></tr>
+<tr><td>"Use the sum formulas to evaluate \(\sum_{i=1}^{20}(3i^2 - 2i)\)" (L3 #5)</td><td>Split, pull out constants, apply \(\sum i\) and \(\sum i^2\)</td><td>Rewrite as \(3\sum i^2 - 2\sum i\)</td></tr>
+<tr><td>A sum that starts at \(i = 3\) and must be rewritten from 1 (L5 #4)</td><td>An index shift</td><td>Set \(j = i - (\text{start} - 1)\) and change both limits</td></tr>
+<tr><td>"Draw a regular partition of \([2, 10]\) into 4 subintervals; what is \(\Delta x\)?" (lesson, L1 #3)</td><td>Equal pieces of the interval</td><td>\(\Delta x = \tfrac{b-a}{n}\), then add \(\Delta x\) repeatedly from \(a\)</td></tr>
+<tr><td>"Approximate the area using \(n\) rectangles and left (right) endpoints" (Example 2, L1 #4, L2 #1, L2 #5)</td><td>A left or right Riemann sum</td><td>\(\Delta x\), list sample points, table of \(f\) values</td></tr>
+<tr><td>"Use the midpoint rule" or "midpoints of the subintervals" (Example 2, L2 #1, L5 #5)</td><td>Heights at the halfway points</td><td>Midpoint \(= a + (i - \tfrac12)\Delta x\)</td></tr>
+<tr><td>"Use the average of the left and right sums" (L2 #1, L2 #3)</td><td>The textbook's average approximation</td><td>Compute both sums, add, divide by 2</td></tr>
+<tr><td>"Which approximation is too small, and why?" or "is it an overestimate?" (Example 2, L3 #4, L4 #3)</td><td>Whether \(f\) is increasing or decreasing</td><td>Check the sign of \(f'\) on the interval</td></tr>
+<tr><td>"Estimate the total from this table of rates" (water flow, electricity use, accidents per year) (L2 #3, L4 #3)</td><td>A Riemann sum with the table values as heights</td><td>The time step is \(\Delta x\); decide which readings are left or right ends</td></tr>
+<tr><td>"Use geometry (formulas from geometry) to evaluate \(\int_{-3}^{3}\sqrt{9 - x^2}\,dx\)" (Example 3, L2 #4, L4 #4)</td><td>Area of a half or quarter disk</td><td>Square both sides to see \(x^2 + y^2 = r^2\)</td></tr>
+<tr><td>"Evaluate \(\int\) of a line, constant, absolute value, or piecewise graph" (Example 3, L1 #5, L2 #4, L5 #3)</td><td>Areas of triangles, rectangles, trapezoids</td><td>Sketch the graph and cut the region into shapes</td></tr>
+<tr><td>"Use the definition (limit of Riemann sums, right endpoints) to find the area under \(y = x^2\)" (Examples 4 and 5, L3 #1, L4 #1)</td><td>Compute \(\lim_{n\to\infty}\sum f(x_i)\Delta x\) with sum formulas</td><td>\(\Delta x = \tfrac{b-a}{n}\), \(x_i = a + i\Delta x\), expand the \(i\)th term</td></tr>
+<tr><td>"Verify that the definition gives the correct area" or "check your answer with geometry" (Example 4, L3 #1)</td><td>Do the limit, then compare with a shape area</td><td>Do the limit first; the geometry check is one line</td></tr>
+<tr><td>"The limit \(\lim\sum(\ldots)\tfrac{3}{n}\) is a definite integral; find \(a\), \(b\), \(f\)" (Example 6, L3 #2)</td><td>Read the integral off the sum</td><td>Factor outside \(= \Delta x\); inside \(= a + i\Delta x\)</td></tr>
+<tr><td>"Write \(\int_a^b f(x)\,dx\) as a limit of Riemann sums" or "set up, do not evaluate" (L4 #4, L5 #2)</td><td>Write the definition with this \(f\), \(a\), \(b\)</td><td>Plug \(x_i = a + i\tfrac{b-a}{n}\) into \(f\), times \(\tfrac{b-a}{n}\)</td></tr>
+<tr><td>"The right sum with \(n = 4\) equals 30; find \(k\)" (L5 #1)</td><td>A reverse question: solve for a constant</td><td>Write the sum in terms of \(k\) and set it equal to the value</td></tr>
+<tr><td>"Which Riemann sum is \(0.5[(1.5)^2 + 2^2 + \cdots]\)?" (L5 #8)</td><td>Recover \(n\), \(\Delta x\), the interval and the rule</td><td>Count terms for \(n\); the factor in front is \(\Delta x\)</td></tr>
+<tr><td>A Riemann sum or integral for an \(f\) that goes below the axis (L5 #7, quick check)</td><td>Negative heights subtract; integral is not area</td><td>Find where \(f = 0\) and treat each side separately</td></tr>
+<tr><td>"Given \(F'(x) = f(x)\), \(F(2) = 7\), \(F(6) = 19\), find \(\int_2^6 f\)" (L1 #6)</td><td>Total change \(F(b) - F(a)\)</td><td>Subtract the two values</td></tr>
+<tr><td>"Find the total change in cost (population, water) when ..." given a rate (L2 #6, L5 #6)</td><td>\(\int_a^b\) (rate)</td><td>Integrate the rate between the two given values; add the start value if asked for the final amount</td></tr>
+<tr><td>"Find the displacement" or "net change in position" from a velocity (Example 7, L3 #3, L4 #2)</td><td>\(\int_a^b v(t)\,dt\), with backward motion negative</td><td>Find where \(v = 0\)</td></tr>
+<tr><td>"Find the total distance traveled" (Example 7, L3 #3, L4 #2; real Fall 2025 final, Question 10)</td><td>\(\int_a^b |v(t)|\,dt\), every piece positive</td><td>Find where \(v = 0\), split there, add absolute values</td></tr>
+</table>
+<div class="say"><b>Words that change the method.</b> "Approximate" or "estimate" means a finite Riemann sum with the given \(n\); "find exactly", "use the definition" or "as a limit" means let \(n \to \infty\). "Use geometry" means draw the graph and use shape areas, with no sums. "Left", "right" and "midpoint" pick the sample points; "average" means the mean of the left and right sums. "Set up" or "do not evaluate" means stop once the sum or limit is written correctly. "Displacement" or "net change" means integrate \(v\) itself; "total distance" means integrate \(|v|\). "Total change" means \(F(b) - F(a)\); "the amount at time \(b\)" means the starting amount plus that change. "Area" is never negative, while an integral can be.</div>
+</section>
+<section id="L1"><div class="lvl"><h2>Level 1: Warm-ups</h2><span>One idea at a time.</span></div><div class="q" id="u23-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \(\displaystyle\sum_{i=1}^{5} (2i - 1)\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Plug in \(i = 1, 2, 3, 4, 5\) one at a time. \[\begin{aligned} \sum_{i=1}^{5} (2i - 1) &= (2 - 1) + (4 - 1) + (6 - 1) + (8 - 1) + (10 - 1) \\ &= 1 + 3 + 5 + 7 + 9. \end{aligned}\]</li>
+<li>Add the terms. \[1 + 3 + 5 + 7 + 9 = 25.\]</li>
+</ol><p class="final">Answer: 25.</p></div></details></div>
+
+<div class="q" id="u23-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Expand \(\displaystyle\sum_{k=2}^{5} \frac{k}{k+1}\) and evaluate it as a single fraction.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The index \(k\) takes the values 2, 3, 4, 5, so there are \(5 - 2 + 1 = 4\) terms. \[\sum_{k=2}^{5} \frac{k}{k+1} = \frac{2}{3} + \frac{3}{4} + \frac{4}{5} + \frac{5}{6}.\]</li>
+<li>Use the common denominator 60 (the least common multiple of 3, 4, 5, 6). \[\frac{2}{3} = \frac{40}{60}, \quad \frac34 = \frac{45}{60}, \quad \frac45 = \frac{48}{60}, \quad \frac56 = \frac{50}{60}.\]</li>
+<li>Add the numerators and reduce. \[\frac{40 + 45 + 48 + 50}{60} = \frac{183}{60} = \frac{61}{20}.\]</li>
+</ol><p class="final">Answer: \(\tfrac23 + \tfrac34 + \tfrac45 + \tfrac56 = \tfrac{61}{20}\).</p></div></details></div>
+
+<div class="q" id="u23-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Make a regular partition of \([1, 7]\) into \(n = 3\) subintervals. Find \(\Delta x\), the partition points, and the left endpoints, right endpoints, and midpoints of the subintervals.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Compute the width. \[\Delta x = \frac{7 - 1}{3} = \frac{6}{3} = 2.\]</li>
+<li>Start at 1 and add 2 each time: the partition points are \(x_0 = 1\), \(x_1 = 3\), \(x_2 = 5\), \(x_3 = 7\). The subintervals are \([1, 3]\), \([3, 5]\), \([5, 7]\).</li>
+<li>Left endpoints are the first point of each subinterval: 1, 3, 5. Right endpoints are the last point of each: 3, 5, 7. Midpoints are halfway: \(\tfrac{1+3}{2} = 2\), \(\tfrac{3+5}{2} = 4\), \(\tfrac{5+7}{2} = 6\).</li>
+</ol><p class="final">Answer: \(\Delta x = 2\); points 1, 3, 5, 7; left endpoints 1, 3, 5; right endpoints 3, 5, 7; midpoints 2, 4, 6.</p></div></details></div>
+
+<div class="q" id="u23-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Approximate the area under \(f(x) = 3x\) from \(x = 0\) to \(x = 4\) using \(n = 4\) rectangles and left endpoints.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Compute the width. \[\Delta x = \frac{4 - 0}{4} = 1.\]</li>
+<li>The partition points are 0, 1, 2, 3, 4, so the left endpoints are 0, 1, 2, 3.</li>
+<li>Evaluate \(f\) at the left endpoints: \(f(0) = 0\), \(f(1) = 3\), \(f(2) = 6\), \(f(3) = 9\).</li>
+<li>Add the heights and multiply by \(\Delta x\). \[L_4 = (0 + 3 + 6 + 9)\cdot 1 = 18.\]</li>
+</ol><p class="final">Answer: about 18 (the exact area, a triangle with base 4 and height 12, is 24, so the left sum is too small here).</p></div></details></div>
+
+<div class="q" id="u23-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Use geometry to evaluate \(\displaystyle\int_0^6 \frac{x}{2}\,dx\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The graph of \(y = \tfrac{x}{2}\) is a line through the origin. At \(x = 6\) its height is \(\tfrac62 = 3\). It is not negative on \([0, 6]\), so the integral is the area under it.</li>
+<li>The region is a triangle with base 6 and height 3. \[\int_0^6 \frac{x}{2}\,dx = \frac12 \cdot 6 \cdot 3 = 9.\]</li>
+</ol><p class="final">Answer: 9.</p></div></details></div>
+
+<div class="q" id="u23-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Suppose \(F'(x) = f(x)\) for all \(x\), \(F(2) = 7\) and \(F(6) = 19\). Find \(\displaystyle\int_2^6 f(x)\,dx\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Since \(F\) is an antiderivative of \(f\), the integral of \(f\) from 2 to 6 is the total change in \(F\) from 2 to 6. \[\int_2^6 f(x)\,dx = F(6) - F(2).\]</li>
+<li>Substitute the given values. \[F(6) - F(2) = 19 - 7 = 12.\]</li>
+</ol><p class="final">Answer: 12.</p></div></details></div>
+</section>
+<section id="L2"><div class="lvl"><h2>Level 2: Standard</h2><span>Homework level.</span></div><div class="q" id="u23-q07"><div class="qh"><span class="qn">Problem 7</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = x^2\) on \([1, 3]\) with \(n = 4\). Find (a) the left sum, (b) the right sum, (c) the average of the two, and (d) the midpoint sum.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Compute the width. \[\Delta x = \frac{3 - 1}{4} = \frac{2}{4} = 0.5.\]</li>
+<li>The partition points are 1, 1.5, 2, 2.5, 3. Make a table of the values needed (the midpoints are 1.25, 1.75, 2.25, 2.75). \[\begin{array}{c|ccccc} x & 1 & 1.5 & 2 & 2.5 & 3 \\ \hline x^2 & 1 & 2.25 & 4 & 6.25 & 9 \end{array} \qquad \begin{array}{c|cccc} x & 1.25 & 1.75 & 2.25 & 2.75 \\ \hline x^2 & 1.5625 & 3.0625 & 5.0625 & 7.5625 \end{array}\]</li>
+<li>(a) Left endpoints 1, 1.5, 2, 2.5. \[\begin{aligned} L_4 &= 0.5\,(1 + 2.25 + 4 + 6.25) \\ &= 0.5\,(13.5) = 6.75. \end{aligned}\]</li>
+<li>(b) Right endpoints 1.5, 2, 2.5, 3. \[\begin{aligned} R_4 &= 0.5\,(2.25 + 4 + 6.25 + 9) \\ &= 0.5\,(21.5) = 10.75. \end{aligned}\]</li>
+<li>(c) Average the two. \[\frac{6.75 + 10.75}{2} = \frac{17.5}{2} = 8.75.\]</li>
+<li>(d) Midpoints 1.25, 1.75, 2.25, 2.75. \[\begin{aligned} M_4 &= 0.5\,(1.5625 + 3.0625 + 5.0625 + 7.5625) \\ &= 0.5\,(17.25) = 8.625. \end{aligned}\]</li>
+</ol><p class="final">Answer: (a) 6.75. (b) 10.75. (c) 8.75. (d) 8.625. (The exact value is \(\tfrac{26}{3} \approx 8.667\).)</p></div></details></div>
+
+<div class="q" id="u23-q08"><div class="qh"><span class="qn">Problem 8</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Write each sum in sigma notation. (a) \(4 + 9 + 14 + 19 + \cdots + 99\). (b) \(\tfrac12 + \tfrac14 + \tfrac18 + \tfrac1{16} + \tfrac1{32} + \tfrac1{64}\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Consecutive terms differ by 5, so the terms have the form \(5i + c\). With \(i = 1\) the first term is 4, so \(5 + c = 4\) and \(c = -1\). The terms are \(5i - 1\).</li>
+<li>Find the last index: \(5i - 1 = 99\) gives \(5i = 100\), so \(i = 20\). \[4 + 9 + \cdots + 99 = \sum_{i=1}^{20} (5i - 1).\]</li>
+<li>(b) The denominators are powers of 2: \(2^1, 2^2, \ldots, 2^6\). \[\frac12 + \frac14 + \cdots + \frac1{64} = \sum_{i=1}^{6} \frac{1}{2^i}.\]</li>
+</ol><p class="final">Answer: (a) \(\sum_{i=1}^{20}(5i - 1)\). (b) \(\sum_{i=1}^{6} \tfrac{1}{2^i}\). Other correct forms exist, for example \(\sum_{i=0}^{19}(5i + 4)\) for (a).</p></div></details></div>
+
+<div class="q" id="u23-q09"><div class="qh"><span class="qn">Problem 9</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Water flows into a tank. The rate of flow \(r(t)\), in gallons per hour, is measured every 2 hours:
+\[\begin{array}{c|ccccc} t \text{ (hours)} & 0 & 2 & 4 & 6 & 8 \\ \hline r(t) \text{ (gal/hr)} & 10 & 14 & 20 & 16 & 12 \end{array}\]
+Estimate the total amount of water that flows in from \(t = 0\) to \(t = 8\) using rectangles 2 hours wide with (a) left endpoints, (b) right endpoints, (c) the average of the two.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The total amount is the total change in the water, \(\int_0^8 r(t)\,dt\), and a Riemann sum estimates it. Here \(\Delta t = 2\) and there are 4 subintervals: \([0,2], [2,4], [4,6], [6,8]\).</li>
+<li>(a) Left endpoints are \(t = 0, 2, 4, 6\). \[\begin{aligned} L &= 2\,(10 + 14 + 20 + 16) \\ &= 2\,(60) = 120. \end{aligned}\]</li>
+<li>(b) Right endpoints are \(t = 2, 4, 6, 8\). \[\begin{aligned} R &= 2\,(14 + 20 + 16 + 12) \\ &= 2\,(62) = 124. \end{aligned}\]</li>
+<li>(c) Average them. \[\frac{120 + 124}{2} = 122.\]</li>
+<li>Units: gallons per hour times hours gives gallons.</li>
+</ol><p class="final">Answer: (a) 120 gallons. (b) 124 gallons. (c) 122 gallons.</p></div></details></div>
+
+<div class="q" id="u23-q10"><div class="qh"><span class="qn">Problem 10</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Use geometry to evaluate (a) \(\displaystyle\int_{-2}^{2} \sqrt{4 - x^2}\,dx\) and (b) \(\displaystyle\int_0^4 |x - 1|\,dx\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) \(y = \sqrt{4 - x^2}\) means \(y \ge 0\) and \(x^2 + y^2 = 4\): the upper half of the circle of radius 2. From \(-2\) to 2 the region is the whole half disk. \[\int_{-2}^{2}\sqrt{4 - x^2}\,dx = \frac12\pi(2)^2 = 2\pi.\]</li>
+<li>(b) The graph of \(y = |x - 1|\) is a V with its corner at \((1, 0)\). It is never negative, so the integral is the area under it, which is two triangles.</li>
+<li>Left triangle, from 0 to 1: base 1, height \(|0 - 1| = 1\). Area \(\tfrac12 \cdot 1 \cdot 1 = \tfrac12\).</li>
+<li>Right triangle, from 1 to 4: base 3, height \(|4 - 1| = 3\). Area \(\tfrac12 \cdot 3 \cdot 3 = \tfrac92\).</li>
+<li>Add. \[\int_0^4 |x - 1|\,dx = \frac12 + \frac92 = 5.\]</li>
+</ol>
+<div class="plot" data-f="Math.abs(x-1)" data-x="-0.5,4.5" data-y="0,3.5" data-pts="0,1,(0, 1)|1,0,corner (1, 0)|4,3,(4, 3)" data-cap="y = |x - 1| on [0, 4]: two triangles of areas 1/2 and 9/2."></div><p class="final">Answer: (a) \(2\pi\). (b) 5.</p></div></details></div>
+
+<div class="q" id="u23-q11"><div class="qh"><span class="qn">Problem 11</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = \dfrac{1}{x}\) on \([1, 3]\) with \(n = 4\). Find the left sum and the right sum as exact fractions, and say which one overestimates the area under the graph.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Compute the width: \(\Delta x = \tfrac{3 - 1}{4} = \tfrac12\). The partition points are \(1, \tfrac32, 2, \tfrac52, 3\).</li>
+<li>Evaluate \(f\) at each point: \(f(1) = 1\), \(f(\tfrac32) = \tfrac23\), \(f(2) = \tfrac12\), \(f(\tfrac52) = \tfrac25\), \(f(3) = \tfrac13\).</li>
+<li>Left sum, using \(1, \tfrac32, 2, \tfrac52\), with common denominator 30. \[\begin{aligned} L_4 &= \frac12\left(1 + \frac23 + \frac12 + \frac25\right) = \frac12\cdot\frac{30 + 20 + 15 + 12}{30} \\ &= \frac12\cdot\frac{77}{30} = \frac{77}{60}. \end{aligned}\]</li>
+<li>Right sum, using \(\tfrac32, 2, \tfrac52, 3\). \[\begin{aligned} R_4 &= \frac12\left(\frac23 + \frac12 + \frac25 + \frac13\right) = \frac12\cdot\frac{20 + 15 + 12 + 10}{30} \\ &= \frac12\cdot\frac{57}{30} = \frac{57}{60} = \frac{19}{20}. \end{aligned}\]</li>
+<li>Decide which is too big. \(f'(x) = -\tfrac{1}{x^2} \lt 0\), so \(f\) is decreasing. On each subinterval the left endpoint gives the largest height, so each left rectangle sticks out above the curve.</li>
+</ol><p class="final">Answer: \(L_4 = \tfrac{77}{60}\), \(R_4 = \tfrac{19}{20}\). The left sum overestimates, because \(f\) is decreasing.</p></div></details></div>
+
+<div class="q" id="u23-q12"><div class="qh"><span class="qn">Problem 12</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The marginal cost of producing \(x\) units of an item is \(C'(x) = 50 - 0.2x\) dollars per unit, for \(0 \le x \le 200\). Use geometry to find the total change in cost when production increases from 50 to 150 units.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The total change in cost is the integral of the marginal cost. \[C(150) - C(50) = \int_{50}^{150} (50 - 0.2x)\,dx.\]</li>
+<li>Find the heights at the ends. \(C'(50) = 50 - 10 = 40\) and \(C'(150) = 50 - 30 = 20\). The line is positive on \([50, 150]\).</li>
+<li>The region is a trapezoid with vertical sides 40 and 20 and width \(150 - 50 = 100\). \[\begin{aligned} \int_{50}^{150} (50 - 0.2x)\,dx &= \frac12(40 + 20)(100) \\ &= \frac12 \cdot 60 \cdot 100 = 3000. \end{aligned}\]</li>
+</ol><p class="final">Answer: the cost increases by \$3000.</p></div></details></div>
+</section>
+<section id="L3"><div class="lvl"><h2>Level 3: Harder</h2><span>Several ideas at once.</span></div><div class="q" id="u23-q13"><div class="qh"><span class="qn">Problem 13</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Use the definition of the definite integral, with right endpoints as sample points, to evaluate \(\displaystyle\int_0^4 (x + 2)\,dx\). You may use \(\sum_{i=1}^{n} i = \tfrac{n(n+1)}{2}\). Check your answer with geometry.</div>
+<details class="hint"><summary>Hint</summary><div>Start with \(\Delta x = \tfrac4n\) and \(x_i = \tfrac{4i}{n}\). Expand \(f(x_i)\,\Delta x\) into a piece with \(i\) and a piece without \(i\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Compute the width and the right endpoints. \[\Delta x = \frac{4 - 0}{n} = \frac4n, \qquad x_i = 0 + i\cdot\frac4n = \frac{4i}{n}.\]</li>
+<li>Write the \(i\)th term. \[\begin{aligned} f(x_i)\,\Delta x &= \left(\frac{4i}{n} + 2\right)\frac4n \\ &= \frac{16i}{n^2} + \frac{8}{n}. \end{aligned}\]</li>
+<li>Split the sum and pull out what does not depend on \(i\). \[\sum_{i=1}^{n}\left(\frac{16i}{n^2} + \frac8n\right) = \frac{16}{n^2}\sum_{i=1}^{n} i + \frac8n\sum_{i=1}^{n} 1.\]</li>
+<li>Apply \(\sum i = \tfrac{n(n+1)}{2}\) and \(\sum 1 = n\). \[\begin{aligned} \frac{16}{n^2}\cdot\frac{n(n+1)}{2} + \frac8n\cdot n &= \frac{8n(n+1)}{n^2} + 8 \\ &= 8\cdot\frac{n+1}{n} + 8. \end{aligned}\]</li>
+<li>Take the limit. Since \(\tfrac{n+1}{n} = 1 + \tfrac1n \to 1\), \[\int_0^4 (x + 2)\,dx = \lim_{n\to\infty}\left(8\cdot\frac{n+1}{n} + 8\right) = 8 + 8 = 16.\]</li>
+<li>Check with geometry. The line has height 2 at \(x = 0\) and 6 at \(x = 4\). Trapezoid area: \(\tfrac12(2 + 6)(4) = 16\). It matches.</li>
+</ol><p class="final">Answer: 16.</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(\tfrac8n\cdot\sum 1 = \tfrac8n\) instead of \(\tfrac8n \cdot n = 8\). Taking the limit too early, for example replacing \(\tfrac{16i}{n^2}\) by 0 before summing.</p></div></details></div>
+
+<div class="q" id="u23-q14"><div class="qh"><span class="qn">Problem 14</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) The limit \(\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n}\left(1 + \frac{2i}{n}\right)^3\frac{2}{n}\) equals \(\int_a^b f(x)\,dx\) computed with right endpoints. Find \(a\), \(b\) and \(f\). (b) Use geometry to evaluate \(\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n}\left(5 - \frac{5i}{n}\right)\frac{5}{n}\).</div>
+<details class="hint"><summary>Hint</summary><div>The factor in front is \(\Delta x = \tfrac{b-a}{n}\), and the thing inside the function is \(x_i = a + i\,\Delta x\). Read \(a\) from the constant part.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Match \(\Delta x = \tfrac2n\), so \(b - a = 2\).</li>
+<li>Match \(x_i = a + i\cdot\tfrac2n = 1 + \tfrac{2i}{n}\), so \(a = 1\), and then \(b = 1 + 2 = 3\).</li>
+<li>Replace \(1 + \tfrac{2i}{n}\) by \(x\): the function is \(f(x) = x^3\). \[\lim_{n\to\infty}\sum_{i=1}^{n}\left(1 + \frac{2i}{n}\right)^3\frac{2}{n} = \int_1^3 x^3\,dx.\]</li>
+<li>(b) Match \(\Delta x = \tfrac5n\), so \(b - a = 5\). The expression \(\tfrac{5i}{n}\) is \(x_i = a + \tfrac{5i}{n}\) with \(a = 0\), so \(b = 5\). The function takes \(x\) to \(5 - x\). \[\lim_{n\to\infty}\sum_{i=1}^{n}\left(5 - \frac{5i}{n}\right)\frac{5}{n} = \int_0^5 (5 - x)\,dx.\]</li>
+<li>Evaluate with geometry. The line \(y = 5 - x\) has height 5 at \(x = 0\) and 0 at \(x = 5\). The region is a triangle with base 5 and height 5. \[\int_0^5 (5 - x)\,dx = \frac12\cdot 5\cdot 5 = \frac{25}{2}.\]</li>
+</ol><p class="final">Answer: (a) \(a = 1\), \(b = 3\), \(f(x) = x^3\). (Also correct: \(a = 0\), \(b = 2\), \(f(x) = (1 + x)^3\).) (b) \(\tfrac{25}{2}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Taking \(b = 2\) in (a) because \(\Delta x = \tfrac2n\); the 2 is \(b - a\), not \(b\). Writing \(f(x) = (1 + x)^3\) together with \(a = 1\), which mixes two different setups.</p></div></details></div>
+
+<div class="q" id="u23-q15"><div class="qh"><span class="qn">Problem 15</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">An object moves along a line with velocity \(v(t) = 6 - 3t\) feet per second for \(0 \le t \le 4\). (a) When is it moving forward and when backward? (b) Use geometry to find its displacement. (c) Find the total distance traveled. (d) Where does it end up relative to its starting point?</div>
+<details class="hint"><summary>Hint</summary><div>Find when \(v(t) = 0\). The graph of \(v\) is a line, so each piece is a triangle; one counts as positive and one as negative for the displacement.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Solve \(6 - 3t = 0\): \(t = 2\). For \(0 \le t \lt 2\), \(v(t) \gt 0\), so it moves forward. For \(2 \lt t \le 4\), \(v(t) \lt 0\), so it moves backward.</li>
+<li>Triangle above the axis on \([0, 2]\): base 2, height \(v(0) = 6\). Area \(\tfrac12\cdot 2\cdot 6 = 6\).</li>
+<li>Triangle below the axis on \([2, 4]\): base 2, depth \(|v(4)| = |6 - 12| = 6\). Area \(\tfrac12\cdot 2\cdot 6 = 6\).</li>
+<li>(b) Displacement: the part below the axis counts as negative. \[\int_0^4 (6 - 3t)\,dt = 6 - 6 = 0.\]</li>
+<li>(c) Distance: both parts count as positive. \[\int_0^4 |6 - 3t|\,dt = 6 + 6 = 12.\]</li>
+<li>(d) The displacement is 0, so the object is back where it started.</li>
+</ol>
+<div class="plot" data-f="6-3*x" data-x="0,4.5" data-y="-7,7" data-pts="0,6,(0, 6)|2,0,turns around at t = 2|4,-6,(4, -6)" data-h="0" data-cap="v(t) = 6 - 3t. Two triangles of area 6, one above and one below the axis."></div>
+<p class="final">Answer: (a) Forward for \(0 \le t \lt 2\), backward for \(2 \lt t \le 4\). (b) 0 feet. (c) 12 feet. (d) At its starting point.</p>
+<p class="wrong"><b>Where students lose points:</b> Reporting 0 as the distance traveled. Forgetting that the object turns around, and computing one big triangle from 0 to 4.</p></div></details></div>
+
+<div class="q" id="u23-q16"><div class="qh"><span class="qn">Problem 16</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = 4 - x^2\) on \([0, 2]\) with \(n = 4\). (a) Without computing the exact area, explain which of the left sum and right sum is larger than the area. (b) Compute the left, right, and midpoint sums.</div>
+<details class="hint"><summary>Hint</summary><div>Check whether \(f\) is increasing or decreasing on \([0, 2]\) using \(f'(x)\). Then \(\Delta x = 0.5\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) \(f'(x) = -2x \le 0\) on \([0, 2]\), so \(f\) is decreasing there. On each subinterval the left endpoint is the highest point, so the left rectangles stick out above the curve and the left sum is too large. The right rectangles sit below the curve, so the right sum is too small.</li>
+<li>(b) Width: \(\Delta x = \tfrac{2 - 0}{4} = 0.5\). Points: 0, 0.5, 1, 1.5, 2. Midpoints: 0.25, 0.75, 1.25, 1.75.</li>
+<li>Values at the partition points: \(f(0) = 4\), \(f(0.5) = 3.75\), \(f(1) = 3\), \(f(1.5) = 1.75\), \(f(2) = 0\).</li>
+<li>Left sum. \[L_4 = 0.5\,(4 + 3.75 + 3 + 1.75) = 0.5\,(12.5) = 6.25.\]</li>
+<li>Right sum. \[R_4 = 0.5\,(3.75 + 3 + 1.75 + 0) = 0.5\,(8.5) = 4.25.\]</li>
+<li>Values at the midpoints: \(f(0.25) = 4 - 0.0625 = 3.9375\), \(f(0.75) = 4 - 0.5625 = 3.4375\), \(f(1.25) = 4 - 1.5625 = 2.4375\), \(f(1.75) = 4 - 3.0625 = 0.9375\).</li>
+<li>Midpoint sum. \[\begin{aligned} M_4 &= 0.5\,(3.9375 + 3.4375 + 2.4375 + 0.9375) \\ &= 0.5\,(10.75) = 5.375. \end{aligned}\]</li>
+</ol><p class="final">Answer: (a) The left sum is too large because \(f\) is decreasing on \([0, 2]\). (b) \(L_4 = 6.25\), \(R_4 = 4.25\), \(M_4 = 5.375\). (The exact area is \(\tfrac{16}{3} \approx 5.33\), between the left and right sums.)</p>
+<p class="wrong"><b>Where students lose points:</b> Saying "the right sum is always the overestimate"; that is true only for increasing functions. Adding all five heights \(f(0), \ldots, f(2)\) instead of four.</p></div></details></div>
+
+<div class="q" id="u23-q17"><div class="qh"><span class="qn">Problem 17</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Use the sum formulas to evaluate \(\displaystyle\sum_{i=1}^{20}(3i^2 - 2i)\).</div>
+<details class="hint"><summary>Hint</summary><div>Split into \(3\sum i^2 - 2\sum i\) and use \(n = 20\) in both formulas.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Split the sum and pull out the constants. \[\sum_{i=1}^{20}(3i^2 - 2i) = 3\sum_{i=1}^{20} i^2 - 2\sum_{i=1}^{20} i.\]</li>
+<li>Sum of squares with \(n = 20\). \[\sum_{i=1}^{20} i^2 = \frac{20\cdot 21\cdot 41}{6} = \frac{17220}{6} = 2870.\]</li>
+<li>Sum of the first 20 whole numbers. \[\sum_{i=1}^{20} i = \frac{20\cdot 21}{2} = 210.\]</li>
+<li>Combine. \[3(2870) - 2(210) = 8610 - 420 = 8190.\]</li>
+</ol><p class="final">Answer: 8190.</p>
+<p class="wrong"><b>Where students lose points:</b> Using \(2n - 1\) instead of \(2n + 1\) in the sum of squares formula. Computing \(\sum 3i^2\) as \((\sum 3i)^2\); the square goes on each term, not on the whole sum.</p></div></details></div>
+</section>
+<section id="L4"><div class="lvl"><h2>Level 4: Exam level</h2><span>Same style as the professor's exam questions.</span></div><div class="q" id="u23-q18"><div class="qh"><span class="qn">Problem 18</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Use the definition of the definite integral as a limit of Riemann sums, with right endpoints as sample points, to find the area of the region under \(y = x^2\) between \(x = 0\) and \(x = 3\). You may use the fact that \(\sum_{i=1}^{n} i^2 = \dfrac{n(n+1)(2n+1)}{6}\).</div>
+<details class="hint"><summary>Hint</summary><div>\(\Delta x = \tfrac3n\) and \(x_i = \tfrac{3i}{n}\). The \(i\)th term is a constant times \(\tfrac{i^2}{n^3}\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Write the definition. Since \(x^2 \ge 0\), the area is \[A = \int_0^3 x^2\,dx = \lim_{n\to\infty}\sum_{i=1}^{n} f(x_i)\,\Delta x.\]</li>
+<li>Compute the width and the right endpoints. \[\Delta x = \frac{3 - 0}{n} = \frac3n, \qquad x_i = 0 + i\cdot\frac3n = \frac{3i}{n}.\]</li>
+<li>Write the \(i\)th term. \[\begin{aligned} f(x_i)\,\Delta x &= \left(\frac{3i}{n}\right)^2\cdot\frac3n \\ &= \frac{9i^2}{n^2}\cdot\frac3n = \frac{27i^2}{n^3}. \end{aligned}\]</li>
+<li>Pull \(\tfrac{27}{n^3}\) out of the sum, since it does not depend on \(i\), and use the given formula. \[\sum_{i=1}^{n}\frac{27i^2}{n^3} = \frac{27}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}.\]</li>
+<li>Split \(n^3\) into one \(n\) under each factor. \[\begin{aligned} \frac{27}{6}\cdot\frac{n}{n}\cdot\frac{n+1}{n}\cdot\frac{2n+1}{n} &= \frac92\cdot 1\cdot\left(1 + \frac1n\right)\left(2 + \frac1n\right). \end{aligned}\]</li>
+<li>Take the limit as \(n\to\infty\). The factor \(1 + \tfrac1n\) tends to 1 and \(2 + \tfrac1n\) tends to 2. \[A = \frac92\cdot 1\cdot 1\cdot 2 = 9.\]</li>
+</ol><p class="final">Answer: the area is 9.</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(x_i = \tfrac{i}{n}\) (that is only right on \([0, 1]\)), which gives \(\tfrac13\) instead of 9. Writing \(\left(\tfrac{3i}{n}\right)^2 = \tfrac{3i^2}{n^2}\), squaring only the \(i\).</p></div></details></div>
+
+<div class="q" id="u23-q19"><div class="qh"><span class="qn">Problem 19</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">An object moves along a straight line with velocity \(v(t) = 2t - 4\) meters per second for \(0 \le t \le 5\). Its position at time \(t = 0\) is \(s(0) = 3\) meters. (a) On what time intervals does the object move in the negative direction, and in the positive direction? (b) Find the displacement of the object between \(t = 0\) and \(t = 5\). (c) Find the total distance traveled between \(t = 0\) and \(t = 5\). (d) Find the position \(s(5)\). Use geometry for the integrals.</div>
+<details class="hint"><summary>Hint</summary><div>Find where \(v(t) = 0\), sketch the line, and compute the two triangle areas. Displacement subtracts the area below the axis; distance adds it.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Solve \(v(t) = 0\): \(2t - 4 = 0\), so \(t = 2\). Test a point on each side: \(v(1) = -2 \lt 0\) and \(v(3) = 2 \gt 0\). So the object moves in the negative direction on \([0, 2)\) and in the positive direction on \((2, 5]\).</li>
+<li>Triangle below the axis on \([0, 2]\): base 2, depth \(|v(0)| = |-4| = 4\). \[\text{area} = \tfrac12\cdot 2\cdot 4 = 4.\]</li>
+<li>Triangle above the axis on \([2, 5]\): base 3, height \(v(5) = 10 - 4 = 6\). \[\text{area} = \tfrac12\cdot 3\cdot 6 = 9.\]</li>
+<li>(b) The displacement is \(\int_0^5 v(t)\,dt\). The part below the axis counts as negative. \[\int_0^5 (2t - 4)\,dt = -4 + 9 = 5.\]</li>
+<li>(c) The total distance is the integral of the speed \(|v(t)|\), so both triangles count as positive. \[\int_0^5 |2t - 4|\,dt = 4 + 9 = 13.\]</li>
+<li>(d) Displacement is the total change in position: \(s(5) - s(0) = 5\). So \[s(5) = s(0) + 5 = 3 + 5 = 8.\]</li>
+</ol>
+<div class="plot" data-f="2*x-4" data-x="0,5.5" data-y="-5,7" data-pts="0,-4,(0, -4)|2,0,v = 0 at t = 2|5,6,(5, 6)" data-h="0" data-cap="v(t) = 2t - 4. The triangle below the axis has area 4 (backward motion); the triangle above has area 9 (forward motion)."></div>
+<p class="final">Answer: (a) Negative direction for \(0 \le t \lt 2\), positive direction for \(2 \lt t \le 5\). (b) 5 meters. (c) 13 meters. (d) \(s(5) = 8\) meters.</p>
+<p class="wrong"><b>Where students lose points:</b> Giving 5 as the distance (that is the displacement). In (d), answering 5 or 13 instead of adding the displacement to the starting position 3.</p></div></details></div>
+
+<div class="q" id="u23-q20"><div class="qh"><span class="qn">Problem 20</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A car accelerates from rest. Its velocity \(v(t)\), in feet per second, is recorded every 2 seconds:
+\[\begin{array}{c|ccccc} t \text{ (sec)} & 0 & 2 & 4 & 6 & 8 \\ \hline v(t) \text{ (ft/sec)} & 0 & 12 & 20 & 26 & 30 \end{array}\]
+(a) Estimate the distance traveled from \(t = 0\) to \(t = 8\) using left endpoints and using right endpoints, with rectangles 2 seconds wide. (b) Estimate it with the midpoint rule using \(n = 2\) rectangles. (c) The velocity increases the whole time. Explain why the true distance lies between your two answers in (a).</div>
+<details class="hint"><summary>Hint</summary><div>The car never moves backward, so distance equals \(\int_0^8 v(t)\,dt\). For the midpoint rule with \(n = 2\) the subintervals are \([0, 4]\) and \([4, 8]\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Since \(v(t) \ge 0\), the distance traveled is \(\int_0^8 v(t)\,dt\), and Riemann sums estimate it.</li>
+<li>(a) With \(\Delta t = 2\), the left endpoints are \(t = 0, 2, 4, 6\). \[L = 2\,(0 + 12 + 20 + 26) = 2\,(58) = 116.\]</li>
+<li>The right endpoints are \(t = 2, 4, 6, 8\). \[R = 2\,(12 + 20 + 26 + 30) = 2\,(88) = 176.\]</li>
+<li>(b) With \(n = 2\), \(\Delta t = \tfrac{8 - 0}{2} = 4\). The subintervals are \([0, 4]\) and \([4, 8]\), with midpoints \(t = 2\) and \(t = 6\), both in the table. \[M = 4\,(v(2) + v(6)) = 4\,(12 + 26) = 4\,(38) = 152.\]</li>
+<li>(c) On each subinterval an increasing function is smallest at the left end and largest at the right end. So each left rectangle lies under the graph of \(v\) and each right rectangle lies over it. The left sum underestimates and the right sum overestimates, so \(116 \le \int_0^8 v(t)\,dt \le 176\).</li>
+</ol><p class="final">Answer: (a) Left: 116 feet. Right: 176 feet. (b) 152 feet. (c) Because \(v\) is increasing, the left sum is an underestimate and the right sum is an overestimate, so the distance is between 116 and 176 feet.</p>
+<p class="wrong"><b>Where students lose points:</b> Using all five readings in one sum. For the midpoint rule, using the readings at \(t = 1\) and \(t = 3\) (they are not in the table) or using width 2 instead of 4.</p></div></details></div>
+
+<div class="q" id="u23-q21"><div class="qh"><span class="qn">Problem 21</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) Use geometry to evaluate \(\displaystyle\int_{-3}^{3}\left(2 + \sqrt{9 - x^2}\right)dx\). (b) Write the same integral as a limit of Riemann sums using right endpoints. Do not evaluate the limit.</div>
+<details class="hint"><summary>Hint</summary><div>Split the integrand: the 2 gives a rectangle and the square root gives a half disk. For (b), \(x_i = -3 + i\,\Delta x\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Split the integral using the sum rule for integrals (it follows from splitting the Riemann sums). \[\int_{-3}^{3}\left(2 + \sqrt{9 - x^2}\right)dx = \int_{-3}^{3} 2\,dx + \int_{-3}^{3}\sqrt{9 - x^2}\,dx.\]</li>
+<li>The first integral is a rectangle with width \(3 - (-3) = 6\) and height 2. \[\int_{-3}^{3} 2\,dx = 6\cdot 2 = 12.\]</li>
+<li>The graph of \(y = \sqrt{9 - x^2}\) is the upper half of the circle of radius 3, so the second integral is a half disk. \[\int_{-3}^{3}\sqrt{9 - x^2}\,dx = \frac12\pi(3)^2 = \frac{9\pi}{2}.\]</li>
+<li>Add. \[\int_{-3}^{3}\left(2 + \sqrt{9 - x^2}\right)dx = 12 + \frac{9\pi}{2}.\]</li>
+<li>(b) Compute the width and the right endpoints. \[\Delta x = \frac{3 - (-3)}{n} = \frac6n, \qquad x_i = -3 + \frac{6i}{n}.\]</li>
+<li>Substitute into \(\lim_{n\to\infty}\sum_{i=1}^{n} f(x_i)\,\Delta x\) with \(f(x) = 2 + \sqrt{9 - x^2}\). \[\int_{-3}^{3}\left(2 + \sqrt{9 - x^2}\right)dx = \lim_{n\to\infty}\sum_{i=1}^{n}\left(2 + \sqrt{9 - \left(-3 + \frac{6i}{n}\right)^2}\right)\frac6n.\]</li>
+</ol>
+<div class="plot" data-f="2+Math.sqrt(9-x**2)" data-x="-3.5,3.5" data-y="0,5.5" data-pts="-3,2,(-3, 2)|0,5,(0, 5)|3,2,(3, 2)" data-h="2" data-cap="y = 2 + sqrt(9 - x^2): a half disk of radius 3 sitting on a 6 by 2 rectangle (the dashed line is y = 2)."></div>
+<p class="final">Answer: (a) \(12 + \tfrac{9\pi}{2}\). (b) \(\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n}\left(2 + \sqrt{9 - \left(-3 + \tfrac{6i}{n}\right)^2}\right)\frac6n\).</p>
+<p class="wrong"><b>Where students lose points:</b> Forgetting the rectangle under the half disk and answering \(\tfrac{9\pi}{2}\). In (b), writing \(x_i = \tfrac{6i}{n}\) and forgetting to start at \(a = -3\).</p></div></details></div>
+</section>
+<section id="L5"><div class="lvl"><h2>Level 5: More variations</h2><span>Every other way this section can be asked.</span></div><div class="q" id="u23-q22"><div class="qh"><span class="qn">Problem 22</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The right Riemann sum with \(n = 4\) for \(f(x) = kx\) on \([0, 4]\) equals 30. Find the constant \(k\).</div>
+<details class="hint"><summary>Hint</summary><div>Write the right sum in terms of \(k\), then set it equal to 30.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Width: \(\Delta x = \tfrac{4 - 0}{4} = 1\). Right endpoints: 1, 2, 3, 4.</li>
+<li>Write the right sum. \[\begin{aligned} R_4 &= 1\cdot[f(1) + f(2) + f(3) + f(4)] \\ &= k + 2k + 3k + 4k = 10k. \end{aligned}\]</li>
+<li>Set it equal to 30 and solve: \(10k = 30\), so \(k = 3\).</li>
+</ol><p class="final">Answer: \(k = 3\).</p>
+<p class="wrong"><b>Where students lose points:</b> Using the left endpoints 0, 1, 2, 3, which gives \(6k = 30\) and the wrong \(k = 5\).</p></div></details></div>
+
+<div class="q" id="u23-q23"><div class="qh"><span class="qn">Problem 23</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Write \(\displaystyle\int_1^4 e^x\,dx\) as a limit of Riemann sums using right endpoints. Do not evaluate it.</div>
+<details class="hint"><summary>Hint</summary><div>Compute \(\Delta x\) and \(x_i = a + i\,\Delta x\), then plug \(x_i\) into \(e^x\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Width: \(\Delta x = \tfrac{4 - 1}{n} = \tfrac3n\).</li>
+<li>Right endpoints: \(x_i = 1 + i\cdot\tfrac3n = 1 + \tfrac{3i}{n}\).</li>
+<li>Put them into the definition \(\int_a^b f(x)\,dx = \lim_{n\to\infty}\sum_{i=1}^{n} f(x_i)\,\Delta x\). \[\int_1^4 e^x\,dx = \lim_{n\to\infty}\sum_{i=1}^{n} e^{1 + 3i/n}\cdot\frac3n.\]</li>
+</ol><p class="final">Answer: \(\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n} e^{1 + 3i/n}\,\frac3n\).</p>
+<p class="wrong"><b>Where students lose points:</b> Leaving out the factor \(\tfrac3n\), or writing \(e^{3i/n}\) without the starting point 1.</p></div></details></div>
+
+<div class="q" id="u23-q24"><div class="qh"><span class="qn">Problem 24</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The function \(f(x) = \min(x,\ 2,\ 7 - x)\) on \([0, 7]\) equals \(x\) for \(0 \le x \le 2\), equals 2 for \(2 \le x \le 5\), and equals \(7 - x\) for \(5 \le x \le 7\). Use its graph to evaluate \(\displaystyle\int_0^7 f(x)\,dx\), and also find \(\displaystyle\int_0^5 f(x)\,dx\).</div>
+<details class="hint"><summary>Hint</summary><div>The region under the graph is a trapezoid; you can also cut it into two triangles and a rectangle.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Cut the region at \(x = 2\) and \(x = 5\). On \([0, 2]\) it is a triangle with base 2 and height 2: area \(\tfrac12\cdot 2\cdot 2 = 2\).</li>
+<li>On \([2, 5]\) it is a rectangle with width 3 and height 2: area \(3\cdot 2 = 6\).</li>
+<li>On \([5, 7]\) it is a triangle with base 2 and height 2: area 2.</li>
+<li>Add the pieces. \[\int_0^7 f(x)\,dx = 2 + 6 + 2 = 10.\]</li>
+<li>For \(\int_0^5 f(x)\,dx\), keep only the first two pieces: \(2 + 6 = 8\). (Check with the trapezoid formula: parallel sides 7 and 3, height 2, area \(\tfrac12(7 + 3)(2) = 10\) for the whole region.)</li>
+</ol>
+<div class="plot" data-f="Math.min(x,2,7-x)" data-x="-0.5,7.5" data-y="0,3" data-pts="0,0,(0, 0)|2,2,(2, 2)|5,2,(5, 2)|7,0,(7, 0)" data-v="2,5" data-cap="The graph of f is a trapezoid shape: up from (0, 0) to (2, 2), flat to (5, 2), down to (7, 0)."></div>
+<p class="final">Answer: \(\int_0^7 f(x)\,dx = 10\) and \(\int_0^5 f(x)\,dx = 8\).</p>
+<p class="wrong"><b>Where students lose points:</b> Using the full width 7 times the height 2 and answering 14; the sloped ends are triangles, not rectangles.</p></div></details></div>
+
+<div class="q" id="u23-q25"><div class="qh"><span class="qn">Problem 25</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Show that \(\displaystyle\sum_{i=3}^{10}(i - 2)^2 = \sum_{j=1}^{8} j^2\), and evaluate it.</div>
+<details class="hint"><summary>Hint</summary><div>Let \(j = i - 2\). When \(i = 3\), what is \(j\)? When \(i = 10\)?</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Shift the index: put \(j = i - 2\). When \(i = 3\), \(j = 1\), and when \(i = 10\), \(j = 8\). The term \((i - 2)^2\) becomes \(j^2\). Both sums are \(1^2 + 2^2 + \cdots + 8^2\).</li>
+<li>Use the sum of squares formula with \(n = 8\). \[\sum_{j=1}^{8} j^2 = \frac{8\cdot 9\cdot 17}{6} = \frac{1224}{6} = 204.\]</li>
+</ol><p class="final">Answer: both sums equal \(1^2 + 2^2 + \cdots + 8^2 = 204\).</p>
+<p class="wrong"><b>Where students lose points:</b> Keeping the limits 3 to 10 after the shift, which adds the wrong squares. Counting 7 terms instead of \(10 - 3 + 1 = 8\).</p></div></details></div>
+
+<div class="q" id="u23-q26"><div class="qh"><span class="qn">Problem 26</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Use the midpoint rule with \(n = 3\) to approximate \(\displaystyle\int_0^3 x^3\,dx\). Give the answer as a fraction.</div>
+<details class="hint"><summary>Hint</summary><div>\(\Delta x = 1\), and the midpoints are \(\tfrac12, \tfrac32, \tfrac52\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Width: \(\Delta x = \tfrac{3 - 0}{3} = 1\). Subintervals \([0,1], [1,2], [2,3]\), midpoints \(\tfrac12, \tfrac32, \tfrac52\).</li>
+<li>Cube the midpoints. \[\left(\tfrac12\right)^3 = \tfrac18, \quad \left(\tfrac32\right)^3 = \tfrac{27}{8}, \quad \left(\tfrac52\right)^3 = \tfrac{125}{8}.\]</li>
+<li>Add and multiply by \(\Delta x = 1\). \[M_3 = 1\cdot\frac{1 + 27 + 125}{8} = \frac{153}{8}.\]</li>
+</ol><p class="final">Answer: \(\tfrac{153}{8} = 19.125\). (The exact value is \(\tfrac{81}{4} = 20.25\).)</p>
+<p class="wrong"><b>Where students lose points:</b> Cubing only the numerator, for example writing \(\left(\tfrac32\right)^3 = \tfrac{27}{2}\).</p></div></details></div>
+
+<div class="q" id="u23-q27"><div class="qh"><span class="qn">Problem 27</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A town's population grows at the rate \(P'(t) = 200 + 50t\) people per year, where \(t\) is years after 2020. The population in 2020 was 5000. Use geometry to find (a) the total change in population from 2020 to 2024 and (b) the population in 2024.</div>
+<details class="hint"><summary>Hint</summary><div>The years 2020 and 2024 are \(t = 0\) and \(t = 4\). The rate graph is a line, so the region under it is a trapezoid.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) The total change is the integral of the rate. \[P(4) - P(0) = \int_0^4 (200 + 50t)\,dt.\]</li>
+<li>Heights at the ends: \(P'(0) = 200\) and \(P'(4) = 200 + 200 = 400\). The region is a trapezoid of width 4. \[\int_0^4 (200 + 50t)\,dt = \frac12(200 + 400)(4) = 1200.\]</li>
+<li>(b) Add the change to the starting population. \[P(4) = P(0) + 1200 = 5000 + 1200 = 6200.\]</li>
+</ol><p class="final">Answer: (a) The population grows by 1200 people. (b) The population in 2024 is 6200.</p>
+<p class="wrong"><b>Where students lose points:</b> Answering 1200 for part (b). Using \(t = 2020\) and \(t = 2024\) as the limits.</p></div></details></div>
+
+<div class="q" id="u23-q28"><div class="qh"><span class="qn">Problem 28</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = x - 2\) on \([0, 4]\). (a) Compute the right Riemann sum with \(n = 4\). (b) Use geometry to find \(\int_0^4 f(x)\,dx\). (c) Find the total area of the region between the graph of \(f\) and the \(x\)-axis for \(0 \le x \le 4\), and explain why it differs from (b).</div>
+<details class="hint"><summary>Hint</summary><div>Some heights are negative. Rectangles below the axis subtract in a Riemann sum and in the integral, but area is never negative.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Width \(\Delta x = 1\); right endpoints 1, 2, 3, 4. \[\begin{aligned} R_4 &= 1\cdot[f(1) + f(2) + f(3) + f(4)] \\ &= (-1) + 0 + 1 + 2 = 2. \end{aligned}\]</li>
+<li>(b) The line crosses the axis at \(x = 2\). On \([0, 2]\) it is below the axis: triangle with base 2 and depth \(|f(0)| = 2\), area 2, counted as \(-2\). On \([2, 4]\) it is above: triangle with base 2 and height \(f(4) = 2\), area 2. \[\int_0^4 (x - 2)\,dx = -2 + 2 = 0.\]</li>
+<li>(c) Area counts both triangles as positive: \(2 + 2 = 4\). The integral is 0 because the integral counts the part below the axis as negative, and here it cancels the part above exactly. The integral equals the area only when \(f \ge 0\) on the whole interval.</li>
+</ol><p class="final">Answer: (a) 2. (b) 0. (c) The area is 4; it differs from the integral because the integral subtracts the part of the region below the \(x\)-axis.</p>
+<p class="wrong"><b>Where students lose points:</b> Saying the area is 0. Treating the Riemann sum 2 as if it were exact.</p></div></details></div>
+
+<div class="q" id="u23-q29"><div class="qh"><span class="qn">Problem 29</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The expression \(0.5\left[(1.5)^2 + 2^2 + (2.5)^2 + 3^2\right]\) is a Riemann sum for \(f(x) = x^2\). (a) Find \(n\) and \(\Delta x\), and describe one interval \([a, b]\) and endpoint rule that produce this sum. (b) Give a second interval and rule that produce the same sum. (c) Evaluate the sum.</div>
+<details class="hint"><summary>Hint</summary><div>There are 4 heights and the factor in front is \(\Delta x\). The sample points are 1.5, 2, 2.5, 3. Are they the right ends or the left ends of the subintervals?</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) There are 4 terms, so \(n = 4\), and the common factor is \(\Delta x = 0.5\). The sample points are 1.5, 2, 2.5, 3, spaced 0.5 apart.</li>
+<li>If they are right endpoints, the subintervals are \([1, 1.5], [1.5, 2], [2, 2.5], [2.5, 3]\), so the interval is \([1, 3]\). Check: \(\tfrac{3 - 1}{4} = 0.5\).</li>
+<li>(b) If they are left endpoints, the subintervals are \([1.5, 2], [2, 2.5], [2.5, 3], [3, 3.5]\), so the interval is \([1.5, 3.5]\). Check: \(\tfrac{3.5 - 1.5}{4} = 0.5\).</li>
+<li>(c) Evaluate. \[\begin{aligned} 0.5\,(2.25 + 4 + 6.25 + 9) &= 0.5\,(21.5) = 10.75. \end{aligned}\]</li>
+</ol><p class="final">Answer: (a) \(n = 4\), \(\Delta x = 0.5\); the right sum on \([1, 3]\). (b) The left sum on \([1.5, 3.5]\). (c) 10.75.</p>
+<p class="wrong"><b>Where students lose points:</b> Taking the interval to be \([1.5, 3]\), which has length 1.5 and would make \(\Delta x = 0.375\) with 4 rectangles.</p></div></details></div>
+</section><div class="pager"><a href="u22.html">Back: Substitution</a><a href="u24.html">Next: The Fundamental Theorem of Calculus</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script></body></html>
