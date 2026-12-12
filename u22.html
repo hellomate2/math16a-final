@@ -234,15 +234,21 @@
 <tr><td>A power or root of a polynomial times (a multiple of) its derivative: \(\int x^2\sqrt{x^3 + 4}\,dx\) (Example 2, L1 #3, L2 #1)</td><td>The form \(\int u^r\,du\)</td><td>\(u\) = the base or what is under the root; divide \(du\) by the constant</td></tr>
 <tr><td>A negative power or a root in the denominator: \(\dfrac{x^2 + 1}{(x^3 + 3x)^4}\), \(\dfrac{6}{\sqrt{2x + 3}}\) (L2 #2, L2 #4, L3 #5)</td><td>Still \(\int u^r\,du\) with \(r\) negative</td><td>Rewrite as \(u^{-4}\) or \(u^{-1/2}\) before integrating</td></tr>
 <tr><td>A fraction whose top is the derivative of the bottom: \(\dfrac{2x + 3}{x^2 + 3x + 5}\), \(\dfrac{e^x}{e^x + 5}\) (Example 3, L1 #4, L2 #6)</td><td>\(\int \tfrac{du}{u} = \ln|u|\)</td><td>\(u\) = the whole denominator; decide if the absolute value can be dropped</td></tr>
+<tr><td>A fraction of exponentials with \(e^{-kx}\) inside: \(\dfrac{e^{2x} - e^{-2x}}{e^{2x} + e^{-2x}}\) (L2 #7)</td><td>\(\int \tfrac{du}{u}\) where the top is a multiple of \(du\)</td><td>Differentiate the bottom, with \(\tfrac{d}{dx}e^{-2x} = -2e^{-2x}\)</td></tr>
 <tr><td>\(e\) to a function times its derivative: \(x e^{x^2}\), \(\dfrac{e^{\sqrt{x}}}{\sqrt{x}}\), \(\dfrac{e^{1/x}}{x^2}\) (Example 4, L1 #5, L2 #3)</td><td>\(\int e^u\,du\)</td><td>\(u\) = the exponent; watch the sign from \(\tfrac{d}{dx}\tfrac{1}{x} = -\tfrac{1}{x^2}\)</td></tr>
 <tr><td>\(\ln x\) with \(\tfrac{1}{x}\): \(\dfrac{(\ln x)^3}{x}\), \(\dfrac{1}{x\ln x}\), \(\dfrac{(4 + \ln x)^2}{x}\), \(\dfrac{1}{x\ln(x^3)}\) (Example 5, L2 #5, L3 #2)</td><td>\(u = \ln x\) (or \(u = 4 + \ln x\)) turns \(\tfrac{dx}{x}\) into \(du\)</td><td>Use log rules first if the log has a power inside</td></tr>
+<tr><td>A constant plus a square of \(\ln x\): \(\dfrac{\ln x}{x(4 + (\ln x)^2)}\) (L3 #7)</td><td>\(u = 4 + (\ln x)^2\) gives \(\int \tfrac{du}{u}\)</td><td>\(du = \tfrac{2\ln x}{x}\,dx\) by the chain rule</td></tr>
+<tr><td>Other bases: \(x\,5^{x^2}\), \(\dfrac{10^{\sqrt{x}}}{\sqrt{x}}\), \(\dfrac{\log_2 x}{x}\), \(\dfrac{\log x}{x}\) with \(\log\) base 10 (L4 #7, L5 #9)</td><td>\(\int a^u\,du = \tfrac{a^u}{\ln a}\), and \(\log_a x = \tfrac{\ln x}{\ln a}\)</td><td>Change any log to \(\ln\) first; for \(a^u\), divide by \(\ln a\)</td></tr>
 <tr><td>A power of a linear expression times extra \(x\)'s: \(x(x - 3)^6\), \(x^2(x - 2)^9\), \(x\sqrt{x + 1}\) (Examples 6 and 7, L3 #1, L4 #1)</td><td>Back-substitution: rewrite the extra \(x\)'s in \(u\)</td><td>\(u\) = the linear base, then \(x = u + \text{const}\)</td></tr>
 <tr><td>A root of \(x^n + a\) times a higher power of \(x\): \(x^5\sqrt{x^3 + 1}\) (L4 #3)</td><td>Back-substitution for \(x^n\)</td><td>Split off the \(du\) piece, replace the rest using \(x^n = u - a\)</td></tr>
+<tr><td>An even power of \(x\) left over: \(x^5\sqrt{1 + x^2}\), the example from Lecture 21 (L4 #4)</td><td>Back-substitution with a square</td><td>\(x^5\,dx = (x^2)^2\,x\,dx\) and \((x^2)^2 = (u - 1)^2\); expand into three terms</td></tr>
 <tr><td>"Which substitution is better?" or "A student lets \(u = \sqrt{x^2 + 9}\)..." (L5 #1, L5 #3)</td><td>Judge the choice of \(u\) by the professor's two guidelines</td><td>Pick the inside whose derivative is present and which avoids expanding</td></tr>
 <tr><td>Sum of several different pieces, like the Fall 2025 final (L4 #2)</td><td>Several separate substitutions</td><td>Split into separate integrals, one \(u\) each, one \(+\,C\) at the end</td></tr>
 <tr><td>Trig inside or outside: \(e^x\cos(e^x)\), \(\cos^5 x\sin x\) (Quick check, L4 #2)</td><td>Substitution plus \(\int \cos u\,du\) or \(\int u^n\,du\)</td><td>\(u\) = the inside (\(e^x\)) or the trig function being powered (\(\cos x\))</td></tr>
 <tr><td>"Find \(f(x)\) given \(f'(x) = \ldots\) and \(f(4) = 50\)" (L3 #3)</td><td>Antiderivative by substitution, then solve for \(C\)</td><td>Integrate, plug in the given point, solve for \(C\)</td></tr>
-<tr><td>Rate word problem: marginal cost, rate of new users, debt rate, profit rate, with one known value (L3 #4, L4 #4)</td><td>The total is the antiderivative of the rate</td><td>Integrate by substitution, use the known value to find the constant, answer in units</td></tr>
+<tr><td>Rate word problem: marginal cost, rate of new users, debt rate, profit rate, with one known value (L3 #4, L4 #5)</td><td>The total is the antiderivative of the rate</td><td>Integrate by substitution, use the known value to find the constant, answer in units</td></tr>
+<tr><td>"How many years until the debt exceeds \(\dots\)?" after finding \(D(t)\) (L4 #6)</td><td>Solve \(D(t) = \text{value}\) for \(t\)</td><td>Subtract the constant, divide, then raise to the power \(\tfrac23\) to undo \(\tfrac32\)</td></tr>
+<tr><td>"What happens to the total profit in the long run?" (L3 #6)</td><td>\(\lim_{t\to\infty} P(t)\)</td><td>Find \(P\) with its constant, then use \(e^{-t^2} \to 0\)</td></tr>
 <tr><td>Velocity given, find position (L5 #7)</td><td>\(s(t) = \int v(t)\,dt\) with \(s(0)\) given</td><td>Substitute, then solve for the constant using \(s(0)\)</td></tr>
 <tr><td>"Show that two answers are both correct" or "explain why they look different" (L5 #2)</td><td>Two antiderivatives differ by a constant</td><td>Expand or subtract them; the difference is a number</td></tr>
 <tr><td>"Find the constant \(k\) so that \(\int \ldots = \dfrac{k}{(x^2 + 1)^2} + C\)" (L5 #6)</td><td>A reverse question: compute the integral and match</td><td>Integrate by substitution, or differentiate the given form and match coefficients</td></tr>
@@ -353,8 +359,17 @@
 <li>Integrate. \[\ln|u| + C.\]</li>
 <li>Back-substitute. Since \(e^x \gt 0\), \(e^x + 5 \gt 5 \gt 0\), so the absolute value can be dropped. \[\ln(e^x + 5) + C.\]</li>
 </ol><p class="final">Answer: \(\ln(e^x + 5) + C\).</p></div></details></div>
+
+<div class="q" id="u22-q13"><div class="qh"><span class="qn">Problem 13</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle \int \frac{e^{2x} - e^{-2x}}{e^{2x} + e^{-2x}}\,dx\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Differentiate the denominator. The derivative of \(e^{-2x}\) is \(-2e^{-2x}\), with a minus sign from the chain rule. \[\frac{d}{dx}\left(e^{2x} + e^{-2x}\right) = 2e^{2x} - 2e^{-2x} = 2\left(e^{2x} - e^{-2x}\right).\] That is 2 times the numerator, so the denominator is a good \(u\).</li>
+<li>Let \(u = e^{2x} + e^{-2x}\). Then \[du = 2\left(e^{2x} - e^{-2x}\right)dx, \qquad \left(e^{2x} - e^{-2x}\right)dx = \frac12\,du.\]</li>
+<li>Substitute. \[\int \frac{1}{u}\cdot\frac12\,du = \frac12\ln|u| + C.\]</li>
+<li>Substitute back. Both exponentials are positive, so \(u \gt 0\) and no absolute value is needed. \[\frac12\ln\left(e^{2x} + e^{-2x}\right) + C.\]</li>
+<li>Do not split the fraction into \(\frac{e^{2x}}{e^{2x} + e^{-2x}} - \frac{e^{-2x}}{e^{2x} + e^{-2x}}\); neither piece has its own \(du\), so that leads nowhere.</li>
+</ol><p class="final">Answer: \(\dfrac12\ln\left(e^{2x} + e^{-2x}\right) + C\).</p></div></details></div>
 </section>
-<section id="L3"><div class="lvl"><h2>Level 3: Harder</h2><span>Several ideas at once.</span></div><div class="q" id="u22-q13"><div class="qh"><span class="qn">Problem 13</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle \int x\sqrt{x + 1}\,dx\).</div>
+<section id="L3"><div class="lvl"><h2>Level 3: Harder</h2><span>Several ideas at once.</span></div><div class="q" id="u22-q14"><div class="qh"><span class="qn">Problem 14</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle \int x\sqrt{x + 1}\,dx\).</div>
 <details class="hint"><summary>Hint</summary><div>The derivative of \(x + 1\) is 1, so the leftover \(x\) is not \(du\). Use \(u = x + 1\) anyway and write \(x\) in terms of \(u\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Choose \(u\) as the expression under the root. \[u = x + 1, \qquad du = dx.\]</li>
 <li>The factor \(x\) is left over. Solve \(u = x + 1\) for \(x\). \[x = u - 1.\]</li>
@@ -365,7 +380,7 @@
 </ol><p class="final">Answer: \(\tfrac{2}{5}(x + 1)^{5/2} - \tfrac{2}{3}(x + 1)^{3/2} + C\).</p>
 <p class="wrong"><b>Where students lose points:</b> Leaving \(\int x\,u^{1/2}\,du\) with an \(x\) inside, or "pulling out" the \(x\) as if it were a constant. Also, writing \(x = u + 1\) instead of \(x = u - 1\).</p></div></details></div>
 
-<div class="q" id="u22-q14"><div class="qh"><span class="qn">Problem 14</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle \int \frac{1}{x\ln(x^3)}\,dx\) for \(x \gt 1\).</div>
+<div class="q" id="u22-q15"><div class="qh"><span class="qn">Problem 15</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle \int \frac{1}{x\ln(x^3)}\,dx\) for \(x \gt 1\).</div>
 <details class="hint"><summary>Hint</summary><div>Use a log rule on \(\ln(x^3)\) first. Then the integral looks like one of the professor's examples.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Simplify the log with the power rule for logarithms, \(\ln(x^3) = 3\ln x\). \[\int \frac{1}{x\cdot 3\ln x}\,dx = \tfrac{1}{3}\int \frac{1}{x\ln x}\,dx.\]</li>
 <li>Choose \(u = \ln x\), because its derivative \(\tfrac{1}{x}\) is a factor. \[u = \ln x, \qquad du = \frac{dx}{x}.\]</li>
@@ -375,7 +390,7 @@
 </ol><p class="final">Answer: \(\tfrac{1}{3}\ln(\ln x) + C\) (in general, \(\tfrac{1}{3}\ln|\ln x| + C\)).</p>
 <p class="wrong"><b>Where students lose points:</b> Choosing \(u = \ln(x^3)\) and then mishandling \(du = \tfrac{3}{x}dx\) (this choice does work if you divide by 3, and gives the same answer up to a constant). Also, forgetting the \(\tfrac{1}{3}\).</p></div></details></div>
 
-<div class="q" id="u22-q15"><div class="qh"><span class="qn">Problem 15</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the function \(f(x)\) such that \(f'(x) = x\sqrt{x^2 + 9}\) and \(f(4) = 50\). Then find \(f(0)\).</div>
+<div class="q" id="u22-q16"><div class="qh"><span class="qn">Problem 16</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the function \(f(x)\) such that \(f'(x) = x\sqrt{x^2 + 9}\) and \(f(4) = 50\). Then find \(f(0)\).</div>
 <details class="hint"><summary>Hint</summary><div>First find all antiderivatives with \(u = x^2 + 9\). Then plug in \(x = 4\) and solve for \(C\). Note that \(4^2 + 9 = 25\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Set up the substitution. \[u = x^2 + 9, \qquad du = 2x\,dx, \qquad x\,dx = \tfrac{1}{2}\,du.\]</li>
 <li>Integrate. \[\begin{aligned} f(x) = \int \sqrt{x^2 + 9}\;x\,dx &= \tfrac{1}{2}\int u^{1/2}\,du \\ &= \tfrac{1}{2}\cdot\tfrac{2}{3}u^{3/2} + C \\ &= \tfrac{1}{3}(x^2 + 9)^{3/2} + C. \end{aligned}\]</li>
@@ -386,7 +401,7 @@
 </ol><p class="final">Answer: \(f(x) = \tfrac{1}{3}(x^2 + 9)^{3/2} + \tfrac{25}{3}\), and \(f(0) = \tfrac{52}{3}\).</p>
 <p class="wrong"><b>Where students lose points:</b> Solving for \(C\) before integrating, or plugging \(x = 4\) into \(f'\) instead of \(f\). Also, computing \(25^{3/2}\) as \(\tfrac{75}{2}\) instead of \(125\).</p></div></details></div>
 
-<div class="q" id="u22-q16"><div class="qh"><span class="qn">Problem 16</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A new app gains users at the rate \(N'(t) = \dfrac{60t}{t^2 + 4}\) users per week, where \(t\) is the number of weeks after launch. At launch it had 200 users. Find the number of users \(N(t)\) at time \(t\), and the exact number of users after 4 weeks.</div>
+<div class="q" id="u22-q17"><div class="qh"><span class="qn">Problem 17</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A new app gains users at the rate \(N'(t) = \dfrac{60t}{t^2 + 4}\) users per week, where \(t\) is the number of weeks after launch. At launch it had 200 users. Find the number of users \(N(t)\) at time \(t\), and the exact number of users after 4 weeks.</div>
 <details class="hint"><summary>Hint</summary><div>\(N(t)\) is the antiderivative of the rate. The numerator is a multiple of the derivative of \(t^2 + 4\). "At launch" means \(t = 0\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Define the quantities. \(N(t)\) is the number of users \(t\) weeks after launch. We know \(N'(t)\) and \(N(0) = 200\).</li>
 <li>Set up the substitution. \[u = t^2 + 4, \qquad du = 2t\,dt, \qquad t\,dt = \tfrac{1}{2}\,du.\]</li>
@@ -397,7 +412,7 @@
 </ol><p class="final">Answer: \(N(t) = 200 + 30\ln\dfrac{t^2 + 4}{4}\) users, and after 4 weeks the app has \(200 + 30\ln 5\) users (about 248).</p>
 <p class="wrong"><b>Where students lose points:</b> Writing \(N(t) = 30\ln(t^2 + 4) + 200\), which forgets that \(\ln 4 \neq 0\) at \(t = 0\). Also, using 60 instead of 30 after the constant fix.</p></div></details></div>
 
-<div class="q" id="u22-q17"><div class="qh"><span class="qn">Problem 17</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle \int \frac{e^{3x}}{(2 + e^{3x})^2}\,dx\).</div>
+<div class="q" id="u22-q18"><div class="qh"><span class="qn">Problem 18</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle \int \frac{e^{3x}}{(2 + e^{3x})^2}\,dx\).</div>
 <details class="hint"><summary>Hint</summary><div>Let \(u\) be the base of the square in the denominator. Its derivative is a multiple of the numerator.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Choose \(u\) and find \(du\) with the chain rule. \[u = 2 + e^{3x}, \qquad du = 3e^{3x}\,dx.\]</li>
 <li>The integral contains \(e^{3x}\,dx\), so divide by 3. \[e^{3x}\,dx = \tfrac{1}{3}\,du.\]</li>
@@ -406,8 +421,28 @@
 <li>Back-substitute. \[-\frac{1}{3(2 + e^{3x})} + C.\]</li>
 </ol><p class="final">Answer: \(-\dfrac{1}{3(2 + e^{3x})} + C\).</p>
 <p class="wrong"><b>Where students lose points:</b> Writing \(\ln|u|\) because there is a fraction. The denominator is squared, so this is \(\int u^{-2}\,du\), not \(\int u^{-1}\,du\). Also, dropping the minus sign from the power rule.</p></div></details></div>
+
+<div class="q" id="u22-q19"><div class="qh"><span class="qn">Problem 19</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A company's profit grows at the rate \(P'(t) = 4te^{-t^2}\) million dollars per year, where \(t\) is in years. At \(t = 0\) the total profit is 1 million dollars. (a) Find \(P(t)\). (b) What happens to the total profit in the long run?</div>
+<details class="hint"><summary>Hint</summary><div>"In the long run" means find the limit of \(P(t)\) as \(t \to \infty\). Recall that \(e^{-t^2} \to 0\) as \(t \to \infty\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Choose \(u\) as the exponent. \[u = -t^2, \qquad du = -2t\,dt, \qquad t\,dt = -\tfrac12\,du.\]</li>
+<li>Rewrite and integrate. \[\int 4e^{-t^2}\,t\,dt = 4\left(-\tfrac12\right)\int e^u\,du = -2e^u + C = -2e^{-t^2} + C.\]</li>
+<li>Use \(P(0) = 1\). Since \(e^0 = 1\), \[1 = -2 + C, \qquad C = 3.\] So \(P(t) = 3 - 2e^{-t^2}\).</li>
+<li>(b) As \(t \to \infty\), \(t^2 \to \infty\), so \(e^{-t^2} = \dfrac{1}{e^{t^2}} \to 0\). \[\lim_{t\to\infty} P(t) = 3 - 0 = 3.\]</li>
+<li>So the total profit levels off. It approaches 3 million dollars and never goes above it, because \(P'(t) \gt 0\) but shrinks to 0.</li>
+</ol><p class="final">Answer: (a) \(P(t) = 3 - 2e^{-t^2}\) million dollars. (b) In the long run the total profit levels off at 3 million dollars.</p>
+<p class="wrong"><b>Where students lose points:</b> Losing the minus sign from \(du = -2t\,dt\), which gives \(+2e^{-t^2}\) and a wrong constant. Saying the profit grows forever because \(P'(t) \gt 0\): a positive rate that dies out quickly gives a total that levels off. If the rate itself keeps growing (like \((3t + 3)(t^2 + 2t + 2)^{1/3}\)), the total grows without bound.</p></div></details></div>
+
+<div class="q" id="u22-q20"><div class="qh"><span class="qn">Problem 20</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle \int \frac{\ln x}{x\left(4 + (\ln x)^2\right)}\,dx\) for \(x \gt 0\).</div>
+<details class="hint"><summary>Hint</summary><div>Take \(u\) to be the whole expression in the parentheses, \(4 + (\ln x)^2\). Its derivative uses the chain rule: \(2\ln x\cdot\tfrac1x\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Pick \(u\). The expression \(4 + (\ln x)^2\) sits in the denominator, and its derivative \(\dfrac{2\ln x}{x}\) matches the rest of the integrand up to the constant 2. Let \(u = 4 + (\ln x)^2\).</li>
+<li>Find \(du\) with the chain rule. \[du = 2\ln x\cdot\frac1x\,dx, \qquad \frac{\ln x}{x}\,dx = \frac12\,du.\]</li>
+<li>Substitute. \[\int \frac{1}{4 + (\ln x)^2}\cdot\frac{\ln x}{x}\,dx = \frac12\int \frac1u\,du = \frac12\ln|u| + C.\]</li>
+<li>Substitute back. Since \(4 + (\ln x)^2 \gt 0\), the absolute value is not needed. \[\frac12\ln\left(4 + (\ln x)^2\right) + C.\]</li>
+<li>Check by differentiating. \[\frac{d}{dx}\,\frac12\ln\left(4 + (\ln x)^2\right) = \frac12\cdot\frac{2\ln x\cdot\frac1x}{4 + (\ln x)^2} = \frac{\ln x}{x\left(4 + (\ln x)^2\right)}.\]</li>
+</ol><p class="final">Answer: \(\dfrac12\ln\left(4 + (\ln x)^2\right) + C\).</p>
+<p class="wrong"><b>Where students lose points:</b> Choosing \(u = \ln x\) and stopping at \(\int \frac{u}{4 + u^2}\,du\) (that needs a second substitution \(w = 4 + u^2\), which gives the same answer). Forgetting the factor \(\tfrac12\), or forgetting the chain rule factor \(\tfrac1x\) in \(du\).</p></div></details></div>
 </section>
-<section id="L4"><div class="lvl"><h2>Level 4: Exam level</h2><span>Same style as the professor's exam questions.</span></div><div class="q" id="u22-q18"><div class="qh"><span class="qn">Problem 18</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the indefinite integral \(\displaystyle \int x^2(x - 1)^7\,dx\).</div>
+<section id="L4"><div class="lvl"><h2>Level 4: Exam level</h2><span>Same style as the professor's exam questions.</span></div><div class="q" id="u22-q21"><div class="qh"><span class="qn">Problem 21</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the indefinite integral \(\displaystyle \int x^2(x - 1)^7\,dx\).</div>
 <details class="hint"><summary>Hint</summary><div>Let \(u\) be the base of the seventh power. Then solve for \(x\) and square it, so that \(x^2\) is written in \(u\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Choose \(u\) as the base of the big power, so you never have to expand \((x - 1)^7\). \[u = x - 1, \qquad du = dx.\]</li>
 <li>Write the leftover \(x^2\) in terms of \(u\). Solve for \(x\), then square. \[\begin{aligned} x &= u + 1, \\ x^2 &= (u + 1)^2 = u^2 + 2u + 1. \end{aligned}\]</li>
@@ -419,7 +454,7 @@
 </ol><p class="final">Answer: \(\dfrac{(x - 1)^{10}}{10} + \dfrac{2(x - 1)^9}{9} + \dfrac{(x - 1)^8}{8} + C\).</p>
 <p class="wrong"><b>Where students lose points:</b> Writing \(x^2 = u^2 + 1\) (forgetting the middle term \(2u\)), or leaving the integral as \(\int x^2 u^7\,du\). Choosing \(u = x^2\) does not work at all, since \(du = 2x\,dx\) and there is no such factor.</p></div></details></div>
 
-<div class="q" id="u22-q19"><div class="qh"><span class="qn">Problem 19</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the indefinite integral \[\int\left(\frac{e^{1/x}}{x^2} + \cos^5 x\,\sin x + \frac{x^3}{x^4 + 2}\right)dx.\]</div>
+<div class="q" id="u22-q22"><div class="qh"><span class="qn">Problem 22</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the indefinite integral \[\int\left(\frac{e^{1/x}}{x^2} + \cos^5 x\,\sin x + \frac{x^3}{x^4 + 2}\right)dx.\]</div>
 <details class="hint"><summary>Hint</summary><div>Split into three integrals. Use \(u = \tfrac{1}{x}\) for the first, \(u = \cos x\) for the second, and \(u = x^4 + 2\) for the third. Watch the two minus signs.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Split the integral into three pieces, since the integral of a sum is the sum of the integrals. \[\int \frac{e^{1/x}}{x^2}\,dx + \int \cos^5 x\,\sin x\,dx + \int \frac{x^3}{x^4 + 2}\,dx.\]</li>
 <li>First piece. Let \(u = \tfrac{1}{x} = x^{-1}\). Then \(du = -x^{-2}\,dx = -\tfrac{dx}{x^2}\), so \(\tfrac{dx}{x^2} = -du\). \[\int \frac{e^{1/x}}{x^2}\,dx = -\int e^u\,du = -e^u = -e^{1/x}.\]</li>
@@ -430,7 +465,7 @@
 </ol><p class="final">Answer: \(-e^{1/x} - \dfrac{\cos^6 x}{6} + \tfrac{1}{4}\ln(x^4 + 2) + C\).</p>
 <p class="wrong"><b>Where students lose points:</b> Losing one of the two minus signs (from \(\tfrac{d}{dx}\tfrac{1}{x} = -\tfrac{1}{x^2}\) and from \(\tfrac{d}{dx}\cos x = -\sin x\)). Also, forgetting the \(\tfrac{1}{4}\) on the log, or leaving \(u\) in one of the pieces.</p></div></details></div>
 
-<div class="q" id="u22-q20"><div class="qh"><span class="qn">Problem 20</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the indefinite integral \(\displaystyle \int x^5\sqrt{x^3 + 1}\,dx\).</div>
+<div class="q" id="u22-q23"><div class="qh"><span class="qn">Problem 23</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the indefinite integral \(\displaystyle \int x^5\sqrt{x^3 + 1}\,dx\).</div>
 <details class="hint"><summary>Hint</summary><div>Use \(u = x^3 + 1\). Split \(x^5 = x^3\cdot x^2\): the \(x^2\,dx\) goes into \(du\), and the \(x^3\) becomes \(u - 1\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Choose \(u\) as the expression under the root and find \(du\). \[u = x^3 + 1, \qquad du = 3x^2\,dx, \qquad x^2\,dx = \tfrac{1}{3}\,du.\]</li>
 <li>Split \(x^5\) so that one factor matches \(du\). \[x^5\,dx = x^3\cdot x^2\,dx.\]</li>
@@ -441,7 +476,19 @@
 </ol><p class="final">Answer: \(\tfrac{2}{15}(x^3 + 1)^{5/2} - \tfrac{2}{9}(x^3 + 1)^{3/2} + C\).</p>
 <p class="wrong"><b>Where students lose points:</b> Using \(du\) to absorb all of \(x^5\,dx\), or writing \(x^3 = u + 1\). Also, multiplying the \(\tfrac{1}{3}\) into only the first term.</p></div></details></div>
 
-<div class="q" id="u22-q21"><div class="qh"><span class="qn">Problem 21</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A company takes on debt at the rate \(D'(t) = 60(t + 4)\sqrt{t^2 + 8t}\) dollars per year, where \(t\) is the number of years since the company started. One year after it started, its total debt was \$1000. (a) Find the total debt function \(D(t)\). (b) What was the company's debt when it started? (c) How much debt did it take on during its first year?</div>
+<div class="q" id="u22-q24"><div class="qh"><span class="qn">Problem 24</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the indefinite integral \(\displaystyle \int x^5\sqrt{1 + x^2}\,dx\). (This is the example the professor started in Lecture 21 and left for you to finish.)</div>
+<details class="hint"><summary>Hint</summary><div>Use \(u = 1 + x^2\). Split \(x^5 = (x^2)^2\cdot x\): the \(x\,dx\) goes into \(du\), and \(x^2\) becomes \(u - 1\), so \((x^2)^2\) becomes \((u - 1)^2\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Choose \(u\) as the expression under the root and find \(du\). \[u = 1 + x^2, \qquad du = 2x\,dx, \qquad x\,dx = \tfrac{1}{2}\,du.\]</li>
+<li>Split \(x^5\) so that one factor of \(x\) goes with \(dx\). \[x^5\,dx = (x^2)^2\cdot x\,dx.\]</li>
+<li>Write the leftover \(x^2\) in terms of \(u\). From \(u = 1 + x^2\) you get \(x^2 = u - 1\), so \[(x^2)^2 = (u - 1)^2.\]</li>
+<li>Rewrite the whole integral in \(u\). \[\int \sqrt{1 + x^2}\,(x^2)^2\,x\,dx = \int u^{1/2}(u - 1)^2\cdot\tfrac{1}{2}\,du.\]</li>
+<li>Expand the square, then multiply each term by \(u^{1/2}\). \[(u - 1)^2 = u^2 - 2u + 1, \qquad u^{1/2}(u^2 - 2u + 1) = u^{5/2} - 2u^{3/2} + u^{1/2}.\] So the integral is \(\tfrac{1}{2}\int \left(u^{5/2} - 2u^{3/2} + u^{1/2}\right)du\).</li>
+<li>Integrate each power with the power rule. \[\tfrac{1}{2}\left(\tfrac{2}{7}u^{7/2} - 2\cdot\tfrac{2}{5}u^{5/2} + \tfrac{2}{3}u^{3/2}\right) + C = \tfrac{1}{7}u^{7/2} - \tfrac{2}{5}u^{5/2} + \tfrac{1}{3}u^{3/2} + C.\]</li>
+<li>Back-substitute \(u = 1 + x^2\), because this is an indefinite integral. \[\tfrac{1}{7}(1 + x^2)^{7/2} - \tfrac{2}{5}(1 + x^2)^{5/2} + \tfrac{1}{3}(1 + x^2)^{3/2} + C.\]</li>
+</ol><p class="final">Answer: \(\tfrac{1}{7}(1 + x^2)^{7/2} - \tfrac{2}{5}(1 + x^2)^{5/2} + \tfrac{1}{3}(1 + x^2)^{3/2} + C\).</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(x^4 = u^2 - 1\) instead of \((u - 1)^2\). Also, forgetting to multiply the \(\tfrac{1}{2}\) into all three terms, or leaving the answer in \(u\).</p></div></details></div>
+
+<div class="q" id="u22-q25"><div class="qh"><span class="qn">Problem 25</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A company takes on debt at the rate \(D'(t) = 60(t + 4)\sqrt{t^2 + 8t}\) dollars per year, where \(t\) is the number of years since the company started. One year after it started, its total debt was $1000. (a) Find the total debt function \(D(t)\). (b) What was the company's debt when it started? (c) How much debt did it take on during its first year?</div>
 <details class="hint"><summary>Hint</summary><div>\(D(t)\) is the antiderivative of the rate. The derivative of \(t^2 + 8t\) is \(2t + 8 = 2(t + 4)\). Use \(D(1) = 1000\) to find the constant.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Define the quantities. \(D(t)\) is the total debt in dollars, \(t\) years after the company started. We know \(D'(t)\) and \(D(1) = 1000\).</li>
 <li>Set up the substitution. \[u = t^2 + 8t, \qquad du = (2t + 8)\,dt = 2(t + 4)\,dt, \qquad (t + 4)\,dt = \tfrac{1}{2}\,du.\]</li>
@@ -450,10 +497,32 @@
 <li>Write the debt function. \[D(t) = 20(t^2 + 8t)^{3/2} + 460.\]</li>
 <li>(b) At the start, \(t = 0\), so \(t^2 + 8t = 0\). \[D(0) = 20(0)^{3/2} + 460 = 460.\]</li>
 <li>(c) The debt taken on during the first year is the change from \(t = 0\) to \(t = 1\). \[D(1) - D(0) = 1000 - 460 = 540.\]</li>
-</ol><p class="final">Answer: (a) \(D(t) = 20(t^2 + 8t)^{3/2} + 460\) dollars. (b) \$460. (c) \$540.</p>
-<p class="wrong"><b>Where students lose points:</b> Assuming the constant is the given \$1000 (that value is at \(t = 1\), not \(t = 0\)). Also, using \(du = (2t + 8)\,dt\) without dividing by 2, which doubles the answer.</p></div></details></div>
+</ol><p class="final">Answer: (a) \(D(t) = 20(t^2 + 8t)^{3/2} + 460\) dollars. (b) $460. (c) $540.</p>
+<p class="wrong"><b>Where students lose points:</b> Assuming the constant is the given $1000 (that value is at \(t = 1\), not \(t = 0\)). Also, using \(du = (2t + 8)\,dt\) without dividing by 2, which doubles the answer.</p></div></details></div>
+
+<div class="q" id="u22-q26"><div class="qh"><span class="qn">Problem 26</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A company takes on debt at the rate \(D'(t) = 90t\sqrt{t^2 + 36}\) dollars per year, where \(t\) is the number of years since the company started. When it started, its debt was $7000. (a) Find the total debt function \(D(t)\). (b) How many years pass before the total debt exceeds $30,520?</div>
+<details class="hint"><summary>Hint</summary><div>The derivative of \(t^2 + 36\) is \(2t\), so let \(u = t^2 + 36\). At \(t = 0\) the inside is 36, not 0, so the constant is not 7000. For (b), set \(D(t) = 30520\) and undo the power \(\tfrac32\) by raising both sides to the power \(\tfrac23\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Set up the substitution. \[u = t^2 + 36, \qquad du = 2t\,dt, \qquad t\,dt = \tfrac12\,du.\]</li>
+<li>(a) Integrate the rate. \[D(t) = \int 90\sqrt{t^2 + 36}\;t\,dt = 90\cdot\tfrac12\int u^{1/2}\,du = 45\cdot\tfrac23 u^{3/2} + C = 30(t^2 + 36)^{3/2} + C.\]</li>
+<li>Use \(D(0) = 7000\). At \(t = 0\) the inside is \(36\), and \(36^{3/2} = 6^3 = 216\). \[30(216) + C = 7000, \qquad 6480 + C = 7000, \qquad C = 520.\] So \(D(t) = 30(t^2 + 36)^{3/2} + 520\).</li>
+<li>(b) For \(t \gt 0\) the rate \(D'(t)\) is positive, so \(D\) is increasing. The debt exceeds $30,520 right after the time when \(D(t) = 30520\). Set them equal. \[30(t^2 + 36)^{3/2} + 520 = 30520, \qquad 30(t^2 + 36)^{3/2} = 30000, \qquad (t^2 + 36)^{3/2} = 1000.\]</li>
+<li>Raise both sides to the power \(\tfrac23\). Since \(1000^{1/3} = 10\), \(1000^{2/3} = 100\). \[t^2 + 36 = 100, \qquad t^2 = 64, \qquad t = 8.\] Reject \(t = -8\) because time is not negative.</li>
+</ol><p class="final">Answer: (a) \(D(t) = 30(t^2 + 36)^{3/2} + 520\) dollars. (b) The debt exceeds $30,520 after 8 years.</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(C = 7000\) because the debt was $7000 at the start (the first term is \(6480\) at \(t = 0\), not 0). In (b), raising both sides to the power \(\tfrac32\) instead of \(\tfrac23\), or forgetting to subtract the constant 520 before undoing the power.</p></div></details></div>
+
+<div class="q" id="u22-q27"><div class="qh"><span class="qn">Problem 27</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find (a) \(\displaystyle\int x\,5^{x^2}\,dx\), (b) \(\displaystyle\int \frac{\log_2 x}{x}\,dx\), and (c) \(\displaystyle\int \frac{10^{\sqrt{x}}}{\sqrt{x}}\,dx\).</div>
+<details class="hint"><summary>Hint</summary><div>Use \(\int a^u\,du = \dfrac{a^u}{\ln a} + C\). For a log with another base, change to natural log first: \(\log_a x = \dfrac{\ln x}{\ln a}\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Choose \(u\) as the exponent. \[u = x^2, \qquad du = 2x\,dx, \qquad x\,dx = \tfrac12\,du.\]</li>
+<li>Rewrite and integrate. \[\int 5^{x^2}\,x\,dx = \tfrac12\int 5^u\,du = \tfrac12\cdot\frac{5^u}{\ln 5} + C = \frac{5^{x^2}}{2\ln 5} + C.\]</li>
+<li>(b) Change the base: \(\log_2 x = \dfrac{\ln x}{\ln 2}\), and \(\tfrac{1}{\ln 2}\) is a constant. \[\int \frac{\log_2 x}{x}\,dx = \frac{1}{\ln 2}\int \frac{\ln x}{x}\,dx.\]</li>
+<li>Let \(u = \ln x\), \(du = \tfrac1x\,dx\). \[\frac{1}{\ln 2}\int u\,du = \frac{1}{\ln 2}\cdot\frac{u^2}{2} + C = \frac{(\ln x)^2}{2\ln 2} + C.\]</li>
+<li>(c) Choose \(u\) as the exponent. \[u = \sqrt{x} = x^{1/2}, \qquad du = \frac{1}{2\sqrt{x}}\,dx, \qquad \frac{dx}{\sqrt{x}} = 2\,du.\]</li>
+<li>Rewrite and integrate. \[\int 10^{\sqrt{x}}\,\frac{dx}{\sqrt{x}} = 2\int 10^u\,du = \frac{2\cdot 10^u}{\ln 10} + C = \frac{2\cdot 10^{\sqrt{x}}}{\ln 10} + C.\]</li>
+<li>Check (a): \(\dfrac{d}{dx}\dfrac{5^{x^2}}{2\ln 5} = \dfrac{5^{x^2}\ln 5\cdot 2x}{2\ln 5} = x\,5^{x^2}\).</li>
+</ol><p class="final">Answer: (a) \(\dfrac{5^{x^2}}{2\ln 5} + C\). (b) \(\dfrac{(\ln x)^2}{2\ln 2} + C\). (c) \(\dfrac{2\cdot 10^{\sqrt{x}}}{\ln 10} + C\).</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(\int 5^u\,du = \dfrac{5^{u+1}}{u+1}\) (the power rule does not apply when the variable is in the exponent), or treating \(\log_2 x\) as if it were \(\ln x\).</p></div></details></div>
 </section>
-<section id="L5"><div class="lvl"><h2>Level 5: More variations</h2><span>Every other way this section can be asked.</span></div><div class="q" id="u22-q22"><div class="qh"><span class="qn">Problem 22</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">To find \(\displaystyle \int x\sqrt{x^2 + 9}\,dx\), a student lets \(u = \sqrt{x^2 + 9}\). Which choice of \(u\) do the professor's guidelines recommend instead, and why? Find the integral with that choice. Then show that the student's choice also works and gives the same answer.</div>
+<section id="L5"><div class="lvl"><h2>Level 5: More variations</h2><span>Every other way this section can be asked.</span></div><div class="q" id="u22-q28"><div class="qh"><span class="qn">Problem 28</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">To find \(\displaystyle \int x\sqrt{x^2 + 9}\,dx\), a student lets \(u = \sqrt{x^2 + 9}\). Which choice of \(u\) do the professor's guidelines recommend instead, and why? Find the integral with that choice. Then show that the student's choice also works and gives the same answer.</div>
 <details class="hint"><summary>Hint</summary><div>The guidelines say to pick an inside expression whose derivative appears as a factor. What is inside the root? For the student's way, square both sides of \(u = \sqrt{x^2 + 9}\) before taking differentials.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>The recommended choice is what is under the root, \(u = x^2 + 9\). Its derivative is \(2x\), and \(x\) is a factor of the integrand, so \(du\) is present up to a constant. The root becomes the simple power \(u^{1/2}\).</li>
 <li>Carry it out. \[u = x^2 + 9, \qquad du = 2x\,dx, \qquad x\,dx = \tfrac{1}{2}\,du.\]</li>
@@ -464,7 +533,7 @@
 </ol><p class="final">Answer: Use \(u = x^2 + 9\) (its derivative \(2x\) is a constant times the factor \(x\)). Both ways give \(\tfrac{1}{3}(x^2 + 9)^{3/2} + C\).</p>
 <p class="wrong"><b>Where students lose points:</b> With \(u = \sqrt{x^2 + 9}\), writing \(du = \tfrac{1}{2}(x^2 + 9)^{-1/2}\,dx\) and then getting lost. Also, answering "false, it can't work" with no reason. The grader wants the reason: the derivative of the inside is present.</p></div></details></div>
 
-<div class="q" id="u22-q23"><div class="qh"><span class="qn">Problem 23</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Two students find \(\displaystyle \int 2x(x^2 + 1)\,dx\). Student A uses \(u = x^2 + 1\) and gets \(\tfrac{1}{2}(x^2 + 1)^2 + C\). Student B multiplies out first and gets \(\tfrac{1}{2}x^4 + x^2 + C\). Who is right? Explain.</div>
+<div class="q" id="u22-q29"><div class="qh"><span class="qn">Problem 29</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Two students find \(\displaystyle \int 2x(x^2 + 1)\,dx\). Student A uses \(u = x^2 + 1\) and gets \(\tfrac{1}{2}(x^2 + 1)^2 + C\). Student B multiplies out first and gets \(\tfrac{1}{2}x^4 + x^2 + C\). Who is right? Explain.</div>
 <details class="hint"><summary>Hint</summary><div>Expand Student A's answer and compare it with Student B's. Two antiderivatives of the same function can differ by a constant.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Check Student A. With \(u = x^2 + 1\), \(du = 2x\,dx\), so \[\int u\,du = \frac{u^2}{2} + C = \tfrac{1}{2}(x^2 + 1)^2 + C.\]</li>
 <li>Check Student B. Multiply out: \(2x(x^2 + 1) = 2x^3 + 2x\). Then \[\int (2x^3 + 2x)\,dx = \frac{2x^4}{4} + \frac{2x^2}{2} + C = \tfrac{1}{2}x^4 + x^2 + C.\]</li>
@@ -474,7 +543,7 @@
 </ol><p class="final">Answer: Both are right. Their functions differ by the constant \(\tfrac{1}{2}\), which is absorbed into \(+\,C\).</p>
 <p class="wrong"><b>Where students lose points:</b> Declaring one answer wrong because the formulas look different. The test is whether the difference is a constant, or whether both have the same derivative.</p></div></details></div>
 
-<div class="q" id="u22-q24"><div class="qh"><span class="qn">Problem 24</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle \int (x + 5)(x + 4)^7\,dx\). Explain why \(u = x + 4\) is a better choice than \(u = x + 5\).</div>
+<div class="q" id="u22-q30"><div class="qh"><span class="qn">Problem 30</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle \int (x + 5)(x + 4)^7\,dx\). Explain why \(u = x + 4\) is a better choice than \(u = x + 5\).</div>
 <details class="hint"><summary>Hint</summary><div>Compare what each choice does to the seventh power. One of them keeps it as a single term \(u^7\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Compare the choices. With \(u = x + 5\), the factor \((x + 4)^7\) becomes \((u - 1)^7\), which you would have to expand into 8 terms. With \(u = x + 4\), it becomes \(u^7\), and only the short factor \(x + 5\) needs rewriting. So \(u = x + 4\) is better.</li>
 <li>Set up. \[u = x + 4, \qquad du = dx, \qquad x = u - 4.\]</li>
@@ -485,7 +554,7 @@
 </ol><p class="final">Answer: \(\dfrac{(x + 4)^9}{9} + \dfrac{(x + 4)^8}{8} + C\). The choice \(u = x + 4\) keeps the seventh power as the single term \(u^7\), while \(u = x + 5\) would force you to expand \((u - 1)^7\).</p>
 <p class="wrong"><b>Where students lose points:</b> Writing \(x + 5 = u + 5\) (forgetting to replace the \(x\)). Also, giving "because it is the bigger power" as the reason, without saying that the other choice requires expanding a binomial.</p></div></details></div>
 
-<div class="q" id="u22-q25"><div class="qh"><span class="qn">Problem 25</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle \int \frac{x}{x + 1}\,dx\).</div>
+<div class="q" id="u22-q31"><div class="qh"><span class="qn">Problem 31</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle \int \frac{x}{x + 1}\,dx\).</div>
 <details class="hint"><summary>Hint</summary><div>Let \(u = x + 1\), write the numerator \(x\) as \(u - 1\), and split the fraction into two terms.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Set up. \[u = x + 1, \qquad du = dx, \qquad x = u - 1.\]</li>
 <li>Rewrite. \[\int \frac{x}{x + 1}\,dx = \int \frac{u - 1}{u}\,du.\]</li>
@@ -496,7 +565,7 @@
 </ol><p class="final">Answer: \(x - \ln|x + 1| + C\) (equivalently \(x + 1 - \ln|x + 1| + C\)).</p>
 <p class="wrong"><b>Where students lose points:</b> Writing \(\int \tfrac{x}{x + 1}\,dx = \ln|x + 1|\), as if the top were the derivative of the bottom. The top is \(x\), not 1. Also, "splitting" the fraction as \(\tfrac{x}{x} + \tfrac{x}{1}\), which is wrong algebra.</p></div></details></div>
 
-<div class="q" id="u22-q26"><div class="qh"><span class="qn">Problem 26</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">One of these integrals can be done by substitution and one cannot (with the methods of this course): \(\displaystyle \int x e^{-x^2}\,dx\) and \(\displaystyle \int e^{-x^2}\,dx\). Find the one that can be done, and explain why substitution fails for the other.</div>
+<div class="q" id="u22-q32"><div class="qh"><span class="qn">Problem 32</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">One of these integrals can be done by substitution and one cannot (with the methods of this course): \(\displaystyle \int x e^{-x^2}\,dx\) and \(\displaystyle \int e^{-x^2}\,dx\). Find the one that can be done, and explain why substitution fails for the other.</div>
 <details class="hint"><summary>Hint</summary><div>For both, the natural choice is \(u = -x^2\). Compute \(du\) and ask whether the needed factor is in each integrand.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>For both integrals the natural choice is the exponent. \[u = -x^2, \qquad du = -2x\,dx.\]</li>
 <li>In \(\int x e^{-x^2}\,dx\), the factor \(x\,dx\) is present. Divide \(du\) by \(-2\). \[x\,dx = -\tfrac{1}{2}\,du.\]</li>
@@ -505,7 +574,7 @@
 </ol><p class="final">Answer: \(\int x e^{-x^2}\,dx = -\tfrac{1}{2}e^{-x^2} + C\). For \(\int e^{-x^2}\,dx\), the derivative of the exponent, \(-2x\), is not a factor of the integrand, so substitution does not apply.</p>
 <p class="wrong"><b>Where students lose points:</b> Writing \(\int e^{-x^2}\,dx = \dfrac{e^{-x^2}}{-2x} + C\). Differentiating that does not give back \(e^{-x^2}\) (the quotient rule adds extra terms).</p></div></details></div>
 
-<div class="q" id="u22-q27"><div class="qh"><span class="qn">Problem 27</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the constant \(k\) such that \(\displaystyle \int \frac{x}{(x^2 + 1)^3}\,dx = \frac{k}{(x^2 + 1)^2} + C\).</div>
+<div class="q" id="u22-q33"><div class="qh"><span class="qn">Problem 33</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the constant \(k\) such that \(\displaystyle \int \frac{x}{(x^2 + 1)^3}\,dx = \frac{k}{(x^2 + 1)^2} + C\).</div>
 <details class="hint"><summary>Hint</summary><div>Compute the integral with \(u = x^2 + 1\) and match it to the given form. Or differentiate the given form and match it to the integrand.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Set up. \[u = x^2 + 1, \qquad du = 2x\,dx, \qquad x\,dx = \tfrac{1}{2}\,du.\]</li>
 <li>Rewrite with a negative power. \[\int \frac{1}{u^3}\cdot\tfrac{1}{2}\,du = \tfrac{1}{2}\int u^{-3}\,du.\]</li>
@@ -515,7 +584,7 @@
 </ol><p class="final">Answer: \(k = -\tfrac{1}{4}\).</p>
 <p class="wrong"><b>Where students lose points:</b> Getting \(k = \tfrac{1}{4}\) by losing the minus sign from dividing by \(-2\), or \(k = -\tfrac{1}{2}\) by skipping the constant fix \(\tfrac{1}{2}\).</p></div></details></div>
 
-<div class="q" id="u22-q28"><div class="qh"><span class="qn">Problem 28</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">An object moves along a line with velocity \(v(t) = \dfrac{t}{\sqrt{t^2 + 16}}\) feet per second. Its position at time \(t = 0\) is \(s(0) = 1\) foot. Find its position \(s(t)\), and find \(s(3)\).</div>
+<div class="q" id="u22-q34"><div class="qh"><span class="qn">Problem 34</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">An object moves along a line with velocity \(v(t) = \dfrac{t}{\sqrt{t^2 + 16}}\) feet per second. Its position at time \(t = 0\) is \(s(0) = 1\) foot. Find its position \(s(t)\), and find \(s(3)\).</div>
 <details class="hint"><summary>Hint</summary><div>Position is an antiderivative of velocity. Use \(u = t^2 + 16\), then use \(s(0) = 1\) to find the constant. Note \(\sqrt{16} = 4\) and \(\sqrt{25} = 5\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Since \(s'(t) = v(t)\), the position is \(s(t) = \int v(t)\,dt\).</li>
 <li>Set up. \[u = t^2 + 16, \qquad du = 2t\,dt, \qquad t\,dt = \tfrac{1}{2}\,du.\]</li>
@@ -526,7 +595,7 @@
 </ol><p class="final">Answer: \(s(t) = \sqrt{t^2 + 16} - 3\) feet, and \(s(3) = 2\) feet.</p>
 <p class="wrong"><b>Where students lose points:</b> Taking \(C = 1\) because \(s(0) = 1\), forgetting that \(\sqrt{16} = 4\) is not zero. Also, writing \(\tfrac{1}{2}\cdot\tfrac{u^{1/2}}{1/2}\) incorrectly as \(\tfrac{1}{4}u^{1/2}\).</p></div></details></div>
 
-<div class="q" id="u22-q29"><div class="qh"><span class="qn">Problem 29</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle \int \frac{1}{\sqrt{x}\,(1 + \sqrt{x})^2}\,dx\).</div>
+<div class="q" id="u22-q35"><div class="qh"><span class="qn">Problem 35</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle \int \frac{1}{\sqrt{x}\,(1 + \sqrt{x})^2}\,dx\).</div>
 <details class="hint"><summary>Hint</summary><div>Let \(u\) be the base of the square, \(1 + \sqrt{x}\). Its derivative is \(\tfrac{1}{2\sqrt{x}}\), and \(\tfrac{1}{\sqrt{x}}\) is in the integrand.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Choose \(u\) and find \(du\). \[u = 1 + \sqrt{x}, \qquad du = \frac{1}{2\sqrt{x}}\,dx.\]</li>
 <li>The integral contains \(\dfrac{dx}{\sqrt{x}}\), which is twice \(du\). \[\frac{dx}{\sqrt{x}} = 2\,du.\]</li>
@@ -536,6 +605,15 @@
 <li>Check: \(\tfrac{d}{dx}\left[-2(1 + \sqrt{x})^{-1}\right] = 2(1 + \sqrt{x})^{-2}\cdot\dfrac{1}{2\sqrt{x}} = \dfrac{1}{\sqrt{x}(1 + \sqrt{x})^2}\).</li>
 </ol><p class="final">Answer: \(-\dfrac{2}{1 + \sqrt{x}} + C\).</p>
 <p class="wrong"><b>Where students lose points:</b> Choosing \(u = \sqrt{x}\) and then not finishing (it works, but leaves \(\int \tfrac{2\,du}{(1 + u)^2}\), which needs a second substitution). Also, forgetting the factor 2 from \(\tfrac{dx}{\sqrt{x}} = 2\,du\).</p></div></details></div>
+
+<div class="q" id="u22-q36"><div class="qh"><span class="qn">Problem 36</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int \frac{\log x}{x}\,dx\), where \(\log x\) means the logarithm base 10 and \(x \gt 0\).</div>
+<details class="hint"><summary>Hint</summary><div>Change the base first: \(\log x = \dfrac{\ln x}{\ln 10}\). The number \(\dfrac{1}{\ln 10}\) is a constant.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Change the base so that the derivative of the inside is \(\tfrac1x\). \[\frac{\log x}{x} = \frac{1}{\ln 10}\cdot\frac{\ln x}{x}.\]</li>
+<li>Substitute \(u = \ln x\), so \(du = \tfrac{1}{x}\,dx\). \[\frac{1}{\ln 10}\int u\,du = \frac{1}{\ln 10}\cdot\frac{u^2}{2} + C.\]</li>
+<li>Substitute back. \[\frac{(\ln x)^2}{2\ln 10} + C.\] Since \(\ln x = (\ln 10)\log x\), this also equals \(\dfrac{\ln 10}{2}(\log x)^2 + C\).</li>
+<li>Check by differentiating: \(\dfrac{d}{dx}\dfrac{(\ln x)^2}{2\ln 10} = \dfrac{2\ln x}{2\ln 10}\cdot\dfrac1x = \dfrac{\log x}{x}\).</li>
+</ol><p class="final">Answer: \(\dfrac{(\ln x)^2}{2\ln 10} + C\), which equals \(\dfrac{\ln 10}{2}(\log x)^2 + C\).</p>
+<p class="wrong"><b>Where students lose points:</b> Treating \(\log x\) like \(\ln x\) and answering \(\tfrac12(\log x)^2 + C\), which is off by the factor \(\ln 10\). Differentiating that answer gives \(\dfrac{\log x}{x\ln 10}\), not \(\dfrac{\log x}{x}\).</p></div></details></div>
 </section><div class="pager"><a href="u21.html">Back: Antiderivatives</a><a href="u23.html">Next: Area and the definite integral</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="assets/app.js"></script></body></html>

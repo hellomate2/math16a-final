@@ -8,6 +8,10 @@
 
 <div class="big"><div class="rt">How to use this page</div><p>The final has no formula sheet and no calculator, so every formula here has to come out of your own head. The page is in the order of the exam's weight: integration first, because he said four or maybe five of the ten questions come from the material after Midterm 2, then derivatives, then the recipes for applications, then the Midterm 1 facts the final still uses. Read one box, cover it, write it from memory on scratch paper, and check. Repeat until every box comes out cold.</p></div>
 
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>I will give you that information so you don't have to memorize certain things because I don't want the test to be a memorization</q><span class="src">Lecture 7, 0:05:27</span></p>
+<p>Context formulas get stated in the question: profit is revenue minus cost, what a half-life means, the consumers' surplus integral, the average value formula, the volume of a cylinder. The calculus rules on this page (derivatives, antiderivatives, trig values) are never given, so those are what you memorize.</p></div>
+
 <h2>1. Integration (Chapter 7 and Section 13.3)</h2>
 
 <div class="said"><div class="rt">What Professor Gomez said</div>
@@ -36,6 +40,10 @@
 <tr><td>\(\int \dfrac{f'(x)}{f(x)}\,dx\)</td><td>\(\ln|f(x)| + C\)</td><td>Top is the derivative of the bottom.</td></tr>
 <tr><td>\(\int e^{f(x)}f'(x)\,dx\)</td><td>\(e^{f(x)} + C\)</td><td>The exponent's derivative is a factor.</td></tr>
 </table>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>So we will take a look at integrals of logarithmic functions, but we cannot do them yet</q><span class="src">Lecture 21, 0:21:00</span></p>
+<p>An integral like \(\int \ln x\,dx\) needs integration by parts, which is a Math 16B topic, so it cannot be asked as "find the integral." The most he can ask is to check a given answer by differentiating, for example that \(\tfrac{d}{dx}(x\ln x - x) = \ln x\).</p></div>
 
 <div class="mem"><div class="rt">Finding a function from its derivative</div><ul>
 <li>Initial condition: integrate and keep \(C\), substitute the given point, solve for \(C\).</li>
@@ -170,6 +178,10 @@
 <p><q>In the exam, I will give you this formula. Because this is an application, it's kind of hard to remember this thing.</q><span class="src">Lecture 26, 1:12:54</span></p>
 <p>On the Fall 2025 final the consumers' surplus formula was printed in the question; what you must do yourself is find the equilibrium point and evaluate the integral. Know both formulas anyway, since a question could ask for the producers' surplus.</p></div>
 
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>Got to be a little careful because it's easy to make mistakes when you have long computations like this</q><span class="src">Lecture 25, 0:48:31</span></p>
+<p>He said this after an area between \(\sin x\) and \(\cos x\) that needed three pieces. When an area or distance splits into several pieces, write each piece on its own line with its value, then add them in a last line.</p></div>
+
 <h3>Riemann sums and the definition of the integral</h3>
 <div class="rule"><div class="rt">Riemann sum formulas</div>
 <p>For \(n\) rectangles on \([a, b]\): \(\Delta x = \dfrac{b - a}{n}\) and the partition points are \(x_i = a + i\,\Delta x\) for \(i = 0, 1, \ldots, n\).</p>
@@ -177,6 +189,10 @@
 <p>\[\text{Riemann sum} = \sum_{i=1}^{n} f(x_i^*)\,\Delta x \qquad\qquad \int_a^b f(x)\,dx = \lim_{n\to\infty}\sum_{i=1}^{n} f(x_i^*)\,\Delta x.\]</p>
 <p>Sum formulas: \[\sum_{i=1}^{n} c = nc \qquad \sum_{i=1}^{n} i = \frac{n(n+1)}{2} \qquad \sum_{i=1}^{n} i^2 = \frac{n(n+1)(2n+1)}{6}.\]</p>
 <p>A sum from \(i = m\) to \(i = n\) has \(n - m + 1\) terms.</p></div>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>Those computations become very, very hard and luckily, we're not going to have to do them</q><span class="src">Lecture 22, 1:10:54</span></p>
+<p>Area as a limit of Riemann sums only goes as far as easy cases like \(y = x\) and \(y = x^2\) on \([0, 1]\) with the sum formulas above. Anything harder is done with the Fundamental Theorem.</p></div>
 
 <div class="mem"><div class="rt">Riemann sum facts</div><ul>
 <li>With \(n\) rectangles there are \(n + 1\) partition points but only \(n\) heights. Add the heights, then multiply by \(\Delta x\).</li>

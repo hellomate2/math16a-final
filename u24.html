@@ -22,10 +22,6 @@
 <p>For each fixed number \(x\), the right side is a definite integral, so it is just a number. But when you change \(x\), the number changes. So \(g\) is a function of \(x\), the upper limit. For example, if \(a = 0\), then \(g(1) = \int_0^1 f(t)\,dt\) and \(g(5) = \int_0^5 f(t)\,dt\).</p>
 <p>The letter \(t\) is called a <b>dummy variable</b>. It is only the name of the variable of integration, and you could call it \(u\), \(w\), or anything else. The one name you must not use is \(x\), because \(x\) already means the upper limit.</p>
 
-<div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>Just don't call it X because X already has assigned a particular meaning</q><span class="src">Lecture 23, 0:10:59</span></p>
-<p>When you write an integral-defined function, keep the letter inside the integral different from the letter in the limit.</p></div>
-
 <p>If \(f(t) \ge 0\), then \(g(x)\) is the area under the graph of \(f\) from \(t = a\) to \(t = x\). The professor calls it an "area so far" function: slide \(x\) to the right and you pick up more area. Note that \(g(a) = \int_a^a f(t)\,dt = 0\), because the region from \(a\) to \(a\) is a single vertical segment with no width.</p>
 <p><b>Why the derivative of \(g\) is \(f\).</b> Take a small number \(h \gt 0\). The difference \(g(x + h) - g(x)\) is the area from \(a\) to \(x + h\) minus the area from \(a\) to \(x\). What is left is a thin strip under the graph between \(x\) and \(x + h\). Since \(f\) is continuous, its height barely changes across that thin strip, so the strip is almost a rectangle with width \(h\) and height \(f(x)\):</p>
 \[g(x + h) - g(x) \approx h\,f(x) \qquad\text{so}\qquad \frac{g(x + h) - g(x)}{h} \approx f(x).\]
@@ -36,6 +32,11 @@
 \[g(x) = \int_a^x f(t)\,dt\]
 <p>is continuous on \([a, b]\) and differentiable on \((a, b)\), with \(g'(x) = f(x)\).</p></div>
 <p class="plain"><b>In plain words:</b> if you integrate a function from a fixed starting number up to \(x\) and then take the derivative, you get the original function back, with \(x\) written in place of \(t\). The fixed starting number does not matter.</p>
+
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>I'm gonna do more than what the book does. So you should read the book, but you should also read the notes.</q><span class="src">Lecture 23, 0:03:44</span></p>
+<p><q>And so we have two parts of the fundamental theorem of calculus, although the book only has this one.</q><span class="src">Lecture 25, 0:54:53</span></p>
+<p>Part 1 (the derivative of \(\int_a^x f(t)\,dt\)) is in his lecture notes, not in the textbook, and he still counts it as course material. His practice final uses it in Question 7, so be ready for it on the final, possibly with a chain rule upper limit.</p></div>
 
 <p><b>When the upper limit is a function of \(x\).</b> Sometimes the upper limit is not plain \(x\) but some function \(u(x)\), such as \(x^2\):</p>
 \[g(x) = \int_a^{u(x)} f(t)\,dt.\]
@@ -428,8 +429,18 @@
 </ol>
 <div class="plot" data-f="3*x**2-6*x" data-x="0,3" data-y="-4,9" data-pts="0,0,start|2,0,turns at t = 2" data-cap="v(t) = 3t^2 - 6t: the object moves back 4 ft, then forward 4 ft"></div>
 <p class="final">Answer: (a) displacement 0 ft (it ends where it started). (b) total distance 8 ft.</p></div></details></div>
+
+<div class="q" id="u24-q13"><div class="qh"><span class="qn">Problem 13</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A tree grows at the rate \(r(t) = 2 + \dfrac{6}{(t + 1)^2}\) feet per year, where \(t\) is the number of years after it was planted. How many feet does it grow (a) in the second year and (b) in the third year?</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Translate the words into intervals. The first year is \(0 \le t \le 1\), so the second year is \(1 \le t \le 2\) and the third year is \(2 \le t \le 3\). In general the \(n\)th year is \([n - 1, n]\).</li>
+<li>The growth over an interval is the integral of the growth rate over that interval.</li>
+<li>Find an antiderivative. With \(u = t + 1\) and \(du = dt\), \(\int 6(t + 1)^{-2}\,dt = 6\cdot\dfrac{(t + 1)^{-1}}{-1} = -\dfrac{6}{t + 1}\). So \[F(t) = 2t - \frac{6}{t + 1}.\]</li>
+<li>Find the values you need. \[F(1) = 2 - \tfrac62 = -1, \qquad F(2) = 4 - \tfrac63 = 2, \qquad F(3) = 6 - \tfrac64 = 4.5.\]</li>
+<li>(a) The second year. \[\int_1^2 r(t)\,dt = F(2) - F(1) = 2 - (-1) = 3.\]</li>
+<li>(b) The third year. \[\int_2^3 r(t)\,dt = F(3) - F(2) = 4.5 - 2 = 2.5.\]</li>
+</ol><p class="final">Answer: (a) 3 feet in the second year. (b) 2.5 feet in the third year. (Integrating from 0 to 2 would give the first two years together, \(F(2) - F(0) = 2 - (-6) = 8\) feet, which answers a different question.)</p></div></details></div>
 </section>
-<section id="L3"><div class="lvl"><h2>Level 3: Harder</h2><span>Several ideas at once.</span></div><div class="q" id="u24-q13"><div class="qh"><span class="qn">Problem 13</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the derivative of \(f(x) = \displaystyle\int_2^x \frac{1}{t^2 + 5}\,dt + \sin(x^2) + e^{\sqrt{x}}\).</div>
+<section id="L3"><div class="lvl"><h2>Level 3: Harder</h2><span>Several ideas at once.</span></div><div class="q" id="u24-q14"><div class="qh"><span class="qn">Problem 14</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the derivative of \(f(x) = \displaystyle\int_2^x \frac{1}{t^2 + 5}\,dt + \sin(x^2) + e^{\sqrt{x}}\).</div>
 <details class="hint"><summary>Hint</summary><div>Differentiate term by term. Only the first term needs FTC 1; the other two need the chain rule.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>First term: the upper limit is plain \(x\), so by FTC 1 its derivative is the integrand with \(t\) replaced by \(x\). \[\frac{d}{dx}\int_2^x \frac{1}{t^2 + 5}\,dt = \frac{1}{x^2 + 5}.\]</li>
 <li>Second term: chain rule with outside \(\sin(\square)\) and inside \(x^2\). The derivative of the outside is \(\cos(\square)\) and the derivative of the inside is \(2x\). \[\frac{d}{dx}\sin(x^2) = \cos(x^2)\cdot 2x = 2x\cos(x^2).\]</li>
@@ -438,7 +449,7 @@
 </ol><p class="final">Answer: \(f'(x) = \dfrac{1}{x^2 + 5} + 2x\cos(x^2) + \dfrac{e^{\sqrt{x}}}{2\sqrt{x}}\).</p>
 <p class="wrong"><b>Where students lose points:</b> Trying to find an antiderivative of \(\frac{1}{t^2 + 5}\) before differentiating (it is not needed), or writing \(\frac{1}{x^2 + 5} - \frac{1}{9}\) by subtracting the integrand at the lower limit. On the other terms, forgetting the inner derivatives \(2x\) and \(\frac{1}{2\sqrt{x}}\).</p></div></details></div>
 
-<div class="q" id="u24-q14"><div class="qh"><span class="qn">Problem 14</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \(\displaystyle\int_{-1}^{1} \left(5x^4 + x^2\sin x + \frac{x^3}{x^2 + 1} + 6x^2\right)dx\).</div>
+<div class="q" id="u24-q15"><div class="qh"><span class="qn">Problem 15</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \(\displaystyle\int_{-1}^{1} \left(5x^4 + x^2\sin x + \frac{x^3}{x^2 + 1} + 6x^2\right)dx\).</div>
 <details class="hint"><summary>Hint</summary><div>Two of the terms have no antiderivative you know. Test each term for odd or even before you try to integrate anything.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Test each term with \(-x\). \(5(-x)^4 = 5x^4\) and \(6(-x)^2 = 6x^2\): both even. \((-x)^2\sin(-x) = x^2(-\sin x) = -x^2\sin x\): odd. \(\dfrac{(-x)^3}{(-x)^2 + 1} = \dfrac{-x^3}{x^2 + 1}\): odd.</li>
 <li>Split into odd and even parts. The interval \([-1, 1]\) is symmetric, so the odd part integrates to 0 and the even part doubles. \[0 + 2\int_0^1 \left(5x^4 + 6x^2\right)dx.\]</li>
@@ -447,7 +458,7 @@
 </ol><p class="final">Answer: 6.</p>
 <p class="wrong"><b>Where students lose points:</b> Trying integration by parts or a substitution on \(x^2\sin x\) instead of seeing that it is odd. Also, forgetting the factor 2 after switching to \([0, 1]\), which gives 3.</p></div></details></div>
 
-<div class="q" id="u24-q15"><div class="qh"><span class="qn">Problem 15</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \(\displaystyle\int_0^{\ln 2} \frac{e^x}{(1 + e^x)^2}\,dx\).</div>
+<div class="q" id="u24-q16"><div class="qh"><span class="qn">Problem 16</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \(\displaystyle\int_0^{\ln 2} \frac{e^x}{(1 + e^x)^2}\,dx\).</div>
 <details class="hint"><summary>Hint</summary><div>The denominator is the square of an inside function whose derivative is the numerator.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Let \(u = 1 + e^x\). Then \(du = e^x\,dx\), which is exactly the numerator times \(dx\).</li>
 <li>Change the limits. When \(x = 0\), \(u = 1 + e^0 = 2\). When \(x = \ln 2\), \(u = 1 + e^{\ln 2} = 1 + 2 = 3\).</li>
@@ -456,7 +467,7 @@
 </ol><p class="final">Answer: \(\dfrac16\).</p>
 <p class="wrong"><b>Where students lose points:</b> Keeping the old limits 0 and \(\ln 2\) with the new variable, or writing \(e^0 = 0\) so the bottom limit becomes 1 instead of 2. Also a sign slip in \(-\frac13 - (-\frac12)\).</p></div></details></div>
 
-<div class="q" id="u24-q16"><div class="qh"><span class="qn">Problem 16</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the average value of \(f(x) = x\sqrt{x^2 + 9}\) on the interval \([0, 4]\).</div>
+<div class="q" id="u24-q17"><div class="qh"><span class="qn">Problem 17</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the average value of \(f(x) = x\sqrt{x^2 + 9}\) on the interval \([0, 4]\).</div>
 <details class="hint"><summary>Hint</summary><div>Average value is the integral divided by the width \(4 - 0\). For the integral, substitute for the expression inside the root.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Write the definition. \[f_{\text{avg}} = \frac{1}{4 - 0}\int_0^4 x\sqrt{x^2 + 9}\,dx.\]</li>
 <li>Substitute \(u = x^2 + 9\). Then \(du = 2x\,dx\), so \(x\,dx = \frac12\,du\).</li>
@@ -467,7 +478,7 @@
 </ol><p class="final">Answer: \(\dfrac{49}{6}\).</p>
 <p class="wrong"><b>Where students lose points:</b> Stopping at \(\frac{98}{3}\) (the integral, not the average), or forgetting the \(\frac12\) from \(x\,dx = \frac12\,du\), which doubles the answer.</p></div></details></div>
 
-<div class="q" id="u24-q17"><div class="qh"><span class="qn">Problem 17</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A town's population grows at the rate \(P'(t) = 200 + 60\sqrt{t}\) people per year, where \(t\) is in years. At \(t = 0\) the population is 5000. (a) What is the population at \(t = 9\)? (b) By how much does the population grow from \(t = 4\) to \(t = 9\)?</div>
+<div class="q" id="u24-q18"><div class="qh"><span class="qn">Problem 18</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A town's population grows at the rate \(P'(t) = 200 + 60\sqrt{t}\) people per year, where \(t\) is in years. At \(t = 0\) the population is 5000. (a) What is the population at \(t = 9\)? (b) By how much does the population grow from \(t = 4\) to \(t = 9\)?</div>
 <details class="hint"><summary>Hint</summary><div>The integral of a rate over an interval is the total change over that interval. A value at a time is the starting value plus the total change.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Find an antiderivative of the rate, writing \(\sqrt{t} = t^{1/2}\). \[\int \left(200 + 60t^{1/2}\right)dt = 200t + 60\cdot\frac{t^{3/2}}{3/2} = 200t + 40t^{3/2}.\] Call this \(F(t)\).</li>
 <li>(a) The change from \(t = 0\) to \(t = 9\) is \(F(9) - F(0)\). Use \(9^{3/2} = 27\). \[F(9) = 1800 + 40(27) = 1800 + 1080 = 2880, \qquad F(0) = 0.\]</li>
@@ -475,8 +486,27 @@
 <li>(b) The growth from \(t = 4\) to \(t = 9\) is \(F(9) - F(4)\). Use \(4^{3/2} = 8\). \[F(4) = 800 + 40(8) = 800 + 320 = 1120.\] \[\int_4^9 P'(t)\,dt = 2880 - 1120 = 1760.\]</li>
 </ol><p class="final">Answer: (a) 7880 people. (b) The population grows by 1760 people from year 4 to year 9.</p>
 <p class="wrong"><b>Where students lose points:</b> Answering (a) with 2880, which is the change and not the population. In (b), subtracting \(F(4) = 1120\) from \(P(9) = 7880\), which mixes a change with a population. Subtract matching quantities: \(F(9) - F(4)\), or \(P(9) - P(4) = 7880 - 6120\).</p></div></details></div>
+
+<div class="q" id="u24-q19"><div class="qh"><span class="qn">Problem 19</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \(\displaystyle\int_0^2 e^{e^x + x}\,dx\).</div>
+<details class="hint"><summary>Hint</summary><div>Use \(e^{a + b} = e^a\cdot e^b\) first. Then one factor is the derivative of the inside of the other.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Rewrite the integrand with the exponent rule. \[e^{e^x + x} = e^{e^x}\cdot e^x.\]</li>
+<li>Now the inside of \(e^{e^x}\) is \(e^x\), and its derivative \(e^x\) is the other factor. Substitute \(u = e^x\), so \(du = e^x\,dx\).</li>
+<li>Change the limits: \(x = 0\) gives \(u = e^0 = 1\), and \(x = 2\) gives \(u = e^2\).</li>
+<li>Evaluate. \[\int_0^2 e^{e^x}\,e^x\,dx = \int_1^{e^2} e^u\,du = \Big[e^u\Big]_1^{e^2} = e^{e^2} - e^1 = e^{e^2} - e.\]</li>
+</ol><p class="final">Answer: \(e^{e^2} - e\).</p>
+<p class="wrong"><b>Where students lose points:</b> Trying \(u = e^x + x\), whose \(du = (e^x + 1)\,dx\) is not in the integrand; writing \(e^{e^x + x}\) as \(e^{e^x} + e^x\); keeping the \(x\)-limits 0 and 2 after switching to \(u\), which gives \(e^2 - 1\).</p></div></details></div>
+
+<div class="q" id="u24-q20"><div class="qh"><span class="qn">Problem 20</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A pollutant leaks into a lake at the rate \(r(t) = 6te^{-t^2}\) tons per year, where \(t\) is the number of years since the leak started. (a) How much leaks during the second year? (b) Find the total amount \(L(T)\) that leaks during the first \(T\) years. (c) What happens to the total in the long run?</div>
+<details class="hint"><summary>Hint</summary><div>The second year is \(1 \le t \le 2\). For (b), integrate from 0 to \(T\). For (c), find the limit of \(L(T)\) as \(T \to \infty\), using \(e^{-T^2} = \dfrac{1}{e^{T^2}}\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find an antiderivative. Let \(u = -t^2\), so \(du = -2t\,dt\) and \(t\,dt = -\tfrac12\,du\). \[\int 6e^{-t^2}\,t\,dt = 6\left(-\tfrac12\right)\int e^u\,du = -3e^{u} = -3e^{-t^2}.\] So \(F(t) = -3e^{-t^2}\).</li>
+<li>(a) The second year is \(1 \le t \le 2\). \[\int_1^2 6te^{-t^2}\,dt = F(2) - F(1) = -3e^{-4} - \left(-3e^{-1}\right) = 3\left(e^{-1} - e^{-4}\right).\] Since \(e^{-1} \approx 0.368\) and \(e^{-4} \approx 0.018\), this is about 1.05 tons.</li>
+<li>(b) The first \(T\) years run from \(t = 0\) to \(t = T\). Use \(e^0 = 1\). \[L(T) = \int_0^T 6te^{-t^2}\,dt = F(T) - F(0) = -3e^{-T^2} - (-3) = 3 - 3e^{-T^2}.\]</li>
+<li>(c) As \(T \to \infty\), \(T^2 \to \infty\), so \(e^{-T^2} = \dfrac{1}{e^{T^2}} \to 0\). \[\lim_{T\to\infty} L(T) = 3 - 3(0) = 3.\]</li>
+<li>Interpret. The rate is positive for \(t \gt 0\), so the total keeps growing, but the rate dies out so fast that the total levels off. It approaches 3 tons and never reaches it.</li>
+</ol><p class="final">Answer: (a) \(3\left(e^{-1} - e^{-4}\right)\) tons, about 1.05 tons. (b) \(L(T) = 3 - 3e^{-T^2}\) tons. (c) In the long run the total approaches 3 tons.</p>
+<p class="wrong"><b>Where students lose points:</b> Using \([2, 3]\) or \([0, 2]\) for "the second year". In (c), saying the total grows forever because the rate is positive; a positive rate that shrinks to 0 fast enough gives a total that levels off. Compare a rate that does not die out, such as \(2 + \tfrac{6}{(t + 1)^2}\): its total is at least \(2T\) and grows without bound.</p></div></details></div>
 </section>
-<section id="L4"><div class="lvl"><h2>Level 4: Exam level</h2><span>Same style as the professor's exam questions.</span></div><div class="q" id="u24-q18"><div class="qh"><span class="qn">Problem 18</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \(\displaystyle\int_{\pi^2/36}^{\pi^2/9} \frac{\sin\sqrt{x}}{\sqrt{x}}\,dx\).</div>
+<section id="L4"><div class="lvl"><h2>Level 4: Exam level</h2><span>Same style as the professor's exam questions.</span></div><div class="q" id="u24-q21"><div class="qh"><span class="qn">Problem 21</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \(\displaystyle\int_{\pi^2/36}^{\pi^2/9} \frac{\sin\sqrt{x}}{\sqrt{x}}\,dx\).</div>
 <details class="hint"><summary>Hint</summary><div>The limits are perfect squares of \(\frac{\pi}{6}\) and \(\frac{\pi}{3}\). Choose the substitution that turns them into those angles.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>The inside of \(\sin\sqrt{x}\) is \(\sqrt{x}\), and its derivative \(\dfrac{1}{2\sqrt{x}}\) matches the factor \(\dfrac{1}{\sqrt{x}}\) up to the constant 2. Let \(u = \sqrt{x}\). Then \[du = \frac{1}{2\sqrt{x}}\,dx, \qquad\text{so}\qquad \frac{dx}{\sqrt{x}} = 2\,du.\]</li>
 <li>Change the bottom limit. When \(x = \dfrac{\pi^2}{36}\), \(u = \sqrt{\dfrac{\pi^2}{36}} = \dfrac{\pi}{6}\).</li>
@@ -487,21 +517,18 @@
 </ol><p class="final">Answer: \(\sqrt{3} - 1\).</p>
 <p class="wrong"><b>Where students lose points:</b> Forgetting the factor 2 from \(\frac{dx}{\sqrt{x}} = 2\,du\), which gives \(\frac{\sqrt3 - 1}{2}\). Also using \(+\cos u\) as the antiderivative of \(\sin u\), which flips the sign.</p></div></details></div>
 
-<div class="q" id="u24-q19"><div class="qh"><span class="qn">Problem 19</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">An object moves along a straight line with velocity \(v(t) = \cos t + \sin t\). (a) Find its displacement between \(t = 0\) and \(t = \pi\). (b) Find the total distance traveled between \(t = 0\) and \(t = \pi\). Recall that the total distance traveled is obtained by integrating the speed, which is the absolute value of the velocity.</div>
-<details class="hint"><summary>Hint</summary><div>Solve \(\cos t + \sin t = 0\) on \([0, \pi]\): it happens where \(\sin t = -\cos t\), which in this interval is in the second quadrant.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>An antiderivative of \(v\) is \(F(t) = \sin t - \cos t\), because \(\frac{d}{dt}(\sin t - \cos t) = \cos t + \sin t\).</li>
-<li>(a) Displacement is the integral of \(v\). \[\int_0^\pi v\,dt = F(\pi) - F(0) = (\sin\pi - \cos\pi) - (\sin 0 - \cos 0) = (0 + 1) - (0 - 1) = 2.\]</li>
-<li>(b) Solve \(v(t) = 0\) on \([0, \pi]\). \(\cos t + \sin t = 0\) means \(\sin t = -\cos t\), so \(\tan t = -1\). In \([0, \pi]\) the only solution is \(t = \frac{3\pi}{4}\).</li>
-<li>(b) Find the sign of \(v\) on each piece. At \(t = \frac{\pi}{2}\): \(v = 0 + 1 = 1 \gt 0\), so \(v \gt 0\) on \(\left(0, \frac{3\pi}{4}\right)\). At \(t = \pi\): \(v = -1 + 0 = -1 \lt 0\), so \(v \lt 0\) on \(\left(\frac{3\pi}{4}, \pi\right)\).</li>
-<li>(b) Evaluate \(F\) at the turning time, using \(\sin\frac{3\pi}{4} = \frac{\sqrt2}{2}\) and \(\cos\frac{3\pi}{4} = -\frac{\sqrt2}{2}\). \[F\left(\tfrac{3\pi}{4}\right) = \frac{\sqrt2}{2} - \left(-\frac{\sqrt2}{2}\right) = \sqrt2.\] Also \(F(0) = -1\) and \(F(\pi) = 1\).</li>
-<li>(b) Integrate \(v\) on the first piece and \(-v\) on the second. \[\begin{aligned} \int_0^{3\pi/4} v\,dt &= \sqrt2 - (-1) = \sqrt2 + 1, \\ \int_{3\pi/4}^{\pi} (-v)\,dt &= -\big(F(\pi) - F(\tfrac{3\pi}{4})\big) = -(1 - \sqrt2) = \sqrt2 - 1. \end{aligned}\]</li>
-<li>(b) Add. \[(\sqrt2 + 1) + (\sqrt2 - 1) = 2\sqrt2.\]</li>
-</ol>
-<div class="plot" data-f="Math.cos(x)+Math.sin(x)" data-x="0,3.1416" data-y="-1.2,1.6" data-pts="2.356194490192345,0,v = 0 at t = 3pi/4" data-cap="v(t) = cos t + sin t: positive until 3pi/4, then negative"></div>
-<p class="final">Answer: (a) displacement 2. (b) total distance \(2\sqrt{2}\).</p>
-<p class="wrong"><b>Where students lose points:</b> Integrating \(v\) over all of \([0, \pi]\) and reporting 2 as the distance. Also solving \(\tan t = -1\) as \(t = \frac{\pi}{4}\) or \(-\frac{\pi}{4}\), which are not where \(v = 0\) in \([0, \pi]\). Check: the distance \(2\sqrt2 \approx 2.83\) must be at least the displacement 2.</p></div></details></div>
+<div class="q" id="u24-q22"><div class="qh"><span class="qn">Problem 22</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate (a) \(\displaystyle\int_{-4}^{-2} \frac{1}{x}\,dx\) and (b) \(\displaystyle\int_{-e^3}^{-e} \frac{\left(\ln(-x)\right)^2}{x}\,dx\).</div>
+<details class="hint"><summary>Hint</summary><div>On a negative interval \(\ln x\) is undefined. Use \(\ln|x|\) in (a). In (b), let \(u = \ln(-x)\); by the chain rule its derivative is \(\frac{1}{-x}\cdot(-1) = \frac1x\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) An antiderivative of \(\frac1x\) is \(\ln|x|\), which works for negative \(x\). \[\int_{-4}^{-2} \frac1x\,dx = \Big[\ln|x|\Big]_{-4}^{-2} = \ln 2 - \ln 4 = \ln\frac24 = -\ln 2.\]</li>
+<li>Sign check for (a): on \([-4, -2]\) the integrand \(\frac1x\) is negative, so a negative answer makes sense.</li>
+<li>(b) Let \(u = \ln(-x)\). This is defined because \(-x \gt 0\) on the interval. By the chain rule, \[du = \frac{1}{-x}\cdot(-1)\,dx = \frac1x\,dx.\]</li>
+<li>Change the limits. When \(x = -e^3\), \(u = \ln(e^3) = 3\). When \(x = -e\), \(u = \ln e = 1\).</li>
+<li>Substitute, keeping the new limits in the same places (lower 3, upper 1). \[\int_{-e^3}^{-e} \left(\ln(-x)\right)^2\cdot\frac1x\,dx = \int_3^1 u^2\,du = \left[\frac{u^3}{3}\right]_3^1 = \frac13 - \frac{27}{3} = -\frac{26}{3}.\]</li>
+<li>Sign check for (b): \(\left(\ln(-x)\right)^2 \ge 0\) and \(x \lt 0\), so the integrand is never positive and the integral should be negative.</li>
+</ol><p class="final">Answer: (a) \(-\ln 2\). (b) \(-\dfrac{26}{3}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(\ln x\) and plugging in negative numbers (undefined), or dropping the absolute value. In (b), writing \(du = -\frac1x\,dx\) (the two minus signs cancel), or swapping the new limits to \(\int_1^3\) to "fix" the order, which flips the sign.</p></div></details></div>
 
-<div class="q" id="u24-q20"><div class="qh"><span class="qn">Problem 20</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(b \gt 1\) be any number. What is the average value of \(f(x) = \dfrac{1}{x^3}\) over the interval \([1, b]\)? Simplify your answer.</div>
+<div class="q" id="u24-q23"><div class="qh"><span class="qn">Problem 23</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(b \gt 1\) be any number. What is the average value of \(f(x) = \dfrac{1}{x^3}\) over the interval \([1, b]\)? Simplify your answer.</div>
 <details class="hint"><summary>Hint</summary><div>Write \(\frac{1}{x^3} = x^{-3}\). After integrating, put everything over \(2b^2\) and factor \(b^2 - 1\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Write the definition with \(a = 1\). \[f_{\text{avg}} = \frac{1}{b - 1}\int_1^b x^{-3}\,dx.\]</li>
 <li>Antidifferentiate with the power rule: \(\int x^{-3}\,dx = \dfrac{x^{-2}}{-2} = -\dfrac{1}{2x^2}\).</li>
@@ -512,7 +539,7 @@
 </ol><p class="final">Answer: \(f_{\text{avg}} = \dfrac{b + 1}{2b^2}\).</p>
 <p class="wrong"><b>Where students lose points:</b> Antidifferentiating \(x^{-3}\) as \(\frac{x^{-4}}{-4}\) (subtracting 1 from the exponent instead of adding). Also forgetting to divide by \(b - 1\), or dividing by \(b\).</p></div></details></div>
 
-<div class="q" id="u24-q21"><div class="qh"><span class="qn">Problem 21</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(G(x) = \displaystyle\int_x^{x^2} \ln(1 + t^2)\,dt\). (a) Find \(G'(x)\). (b) Find an equation of the tangent line to the graph of \(G\) at \(x = 1\).</div>
+<div class="q" id="u24-q24"><div class="qh"><span class="qn">Problem 24</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(G(x) = \displaystyle\int_x^{x^2} \ln(1 + t^2)\,dt\). (a) Find \(G'(x)\). (b) Find an equation of the tangent line to the graph of \(G\) at \(x = 1\).</div>
 <details class="hint"><summary>Hint</summary><div>Both limits depend on \(x\). Split the integral at 0 so each piece has a constant lower limit. For (b) you also need \(G(1)\): look at the limits when \(x = 1\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Split at 0 and flip the first piece so that \(x\) is on top. \[G(x) = \int_x^0 \ln(1 + t^2)\,dt + \int_0^{x^2} \ln(1 + t^2)\,dt = -\int_0^x \ln(1 + t^2)\,dt + \int_0^{x^2} \ln(1 + t^2)\,dt.\]</li>
 <li>Differentiate the first piece with FTC 1. \[\frac{d}{dx}\left(-\int_0^x \ln(1 + t^2)\,dt\right) = -\ln(1 + x^2).\]</li>
@@ -523,8 +550,23 @@
 <li>(b) Write the line in point-slope form. \[y - 0 = (\ln 2)(x - 1), \qquad\text{so}\qquad y = (\ln 2)(x - 1).\]</li>
 </ol><p class="final">Answer: (a) \(G'(x) = 2x\ln(1 + x^4) - \ln(1 + x^2)\). (b) \(y = (\ln 2)(x - 1)\).</p>
 <p class="wrong"><b>Where students lose points:</b> Forgetting the minus sign on the lower-limit piece, or the chain rule factor \(2x\) on the upper piece. In (b), trying to compute \(G(1)\) with an antiderivative instead of noticing that the interval \([1, 1]\) has no width.</p></div></details></div>
+
+<div class="q" id="u24-q25"><div class="qh"><span class="qn">Problem 25</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(f(x) = \begin{cases} x + 2 & \text{if } x \lt 0 \\ x^2 - 1 & \text{if } x \ge 0 \end{cases}\). (a) Evaluate \(\displaystyle\int_{-3}^{2} f(x)\,dx\). (b) Find the total area of the region between the graph of \(f\) and the \(x\)-axis from \(x = -3\) to \(x = 2\).</div>
+<details class="hint"><summary>Hint</summary><div>Split at \(x = 0\), where the formula changes, and use each formula only on its own side. For (b), also split where each piece crosses the \(x\)-axis, and count every piece of area as positive.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Antiderivatives of the two formulas: \(\int (x + 2)\,dx = \tfrac12x^2 + 2x\) and \(\int (x^2 - 1)\,dx = \tfrac13x^3 - x\).</li>
+<li>(a) Split the integral at 0. \[\int_{-3}^{2} f(x)\,dx = \int_{-3}^{0} (x + 2)\,dx + \int_{0}^{2} (x^2 - 1)\,dx.\]</li>
+<li>(a) Left piece. \[\Big[\tfrac12x^2 + 2x\Big]_{-3}^{0} = 0 - \left(\tfrac92 - 6\right) = \tfrac32.\] Right piece. \[\Big[\tfrac13x^3 - x\Big]_{0}^{2} = \left(\tfrac83 - 2\right) - 0 = \tfrac23.\] So \(\int_{-3}^{2} f(x)\,dx = \tfrac32 + \tfrac23 = \tfrac{13}{6}\).</li>
+<li>(b) Find where each piece crosses the axis. For \(x \lt 0\): \(x + 2 = 0\) at \(x = -2\). For \(x \ge 0\): \(x^2 - 1 = 0\) at \(x = 1\) (the root \(x = -1\) is not in this piece's interval). Test points: \(f(-2.5) = -0.5 \lt 0\), \(f(-1) = 1 \gt 0\), \(f(0.5) = -0.75 \lt 0\), \(f(1.5) = 1.25 \gt 0\). So \(f\) is below the axis on \([-3, -2]\) and \([0, 1]\), and above it on \([-2, 0]\) and \([1, 2]\).</li>
+<li>(b) On \([-3, -2]\): \[\int_{-3}^{-2} -(x + 2)\,dx = -\Big[\tfrac12x^2 + 2x\Big]_{-3}^{-2} = -\left((2 - 4) - \left(\tfrac92 - 6\right)\right) = -\left(-2 + \tfrac32\right) = \tfrac12.\]</li>
+<li>(b) On \([-2, 0]\): \[\int_{-2}^{0} (x + 2)\,dx = 0 - (2 - 4) = 2.\]</li>
+<li>(b) On \([0, 1]\): \[\int_{0}^{1} -(x^2 - 1)\,dx = -\Big[\tfrac13x^3 - x\Big]_{0}^{1} = -\left(\tfrac13 - 1\right) = \tfrac23.\]</li>
+<li>(b) On \([1, 2]\): \[\int_{1}^{2} (x^2 - 1)\,dx = \left(\tfrac83 - 2\right) - \left(\tfrac13 - 1\right) = \tfrac23 + \tfrac23 = \tfrac43.\]</li>
+<li>(b) Add the four areas. \[\tfrac12 + 2 + \tfrac23 + \tfrac43 = \tfrac12 + 2 + 2 = \tfrac92.\]</li>
+<li>Check: the signed integral from (a) is the same four pieces with the below-axis ones subtracted: \(-\tfrac12 + 2 - \tfrac23 + \tfrac43 = \tfrac{13}{6}\). It matches, and it is smaller than the area, as it must be when part of the graph is below the axis.</li>
+</ol><p class="final">Answer: (a) \(\dfrac{13}{6}\). (b) \(\dfrac{9}{2}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Using one formula on the whole interval, or using \(x = -1\) as a crossing of the right piece (it only applies for \(x \ge 0\)). In (b), reporting the signed integral \(\tfrac{13}{6}\) as the area, or splitting only at \(x = 0\) and missing the crossings at \(-2\) and 1.</p></div></details></div>
 </section>
-<section id="L5"><div class="lvl"><h2>Level 5: More variations</h2><span>Every other way this section can be asked.</span></div><div class="q" id="u24-q22"><div class="qh"><span class="qn">Problem 22</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the number \(b \gt 0\) such that \(\displaystyle\int_0^b \frac{2x}{x^2 + 1}\,dx = \ln 5\).</div>
+<section id="L5"><div class="lvl"><h2>Level 5: More variations</h2><span>Every other way this section can be asked.</span></div><div class="q" id="u24-q26"><div class="qh"><span class="qn">Problem 26</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the number \(b \gt 0\) such that \(\displaystyle\int_0^b \frac{2x}{x^2 + 1}\,dx = \ln 5\).</div>
 <details class="hint"><summary>Hint</summary><div>Evaluate the integral with \(b\) as the top limit (the numerator is the derivative of the denominator), then set the result equal to \(\ln 5\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Let \(u = x^2 + 1\), so \(du = 2x\,dx\). When \(x = 0\), \(u = 1\). When \(x = b\), \(u = b^2 + 1\).</li>
 <li>Rewrite and evaluate. Since \(u \gt 0\), \(\ln|u| = \ln u\). \[\int_0^b \frac{2x}{x^2 + 1}\,dx = \int_1^{b^2 + 1} \frac{1}{u}\,du = \ln u\Big|_1^{b^2 + 1} = \ln(b^2 + 1) - \ln 1 = \ln(b^2 + 1).\]</li>
@@ -533,7 +575,7 @@
 </ol><p class="final">Answer: \(b = 2\).</p>
 <p class="wrong"><b>Where students lose points:</b> Keeping \(b = -2\), which the condition \(b \gt 0\) rules out. Also writing the new top limit as \(b\) instead of \(b^2 + 1\).</p></div></details></div>
 
-<div class="q" id="u24-q23"><div class="qh"><span class="qn">Problem 23</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find all numbers \(a \gt 1\) such that \(\displaystyle\int_1^a (2x + 1)\,dx = 10\).</div>
+<div class="q" id="u24-q27"><div class="qh"><span class="qn">Problem 27</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find all numbers \(a \gt 1\) such that \(\displaystyle\int_1^a (2x + 1)\,dx = 10\).</div>
 <details class="hint"><summary>Hint</summary><div>The integral is a quadratic in \(a\). Set it equal to 10, move everything to one side, and factor.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Antidifferentiate and evaluate from 1 to \(a\). \[\Big[x^2 + x\Big]_1^a = (a^2 + a) - (1 + 1) = a^2 + a - 2.\]</li>
 <li>Set it equal to 10. \[a^2 + a - 2 = 10 \quad\Longrightarrow\quad a^2 + a - 12 = 0.\]</li>
@@ -542,7 +584,7 @@
 </ol><p class="final">Answer: \(a = 3\).</p>
 <p class="wrong"><b>Where students lose points:</b> Forgetting to subtract the value at the lower limit 1, which gives \(a^2 + a = 10\) and an answer that does not factor.</p></div></details></div>
 
-<div class="q" id="u24-q24"><div class="qh"><span class="qn">Problem 24</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(g(x) = \displaystyle\int_0^x (t^2 - 4)\,dt\). On what intervals is \(g\) increasing and decreasing? Find the \(x\)-values and the values of any local maximum and local minimum of \(g\).</div>
+<div class="q" id="u24-q28"><div class="qh"><span class="qn">Problem 28</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(g(x) = \displaystyle\int_0^x (t^2 - 4)\,dt\). On what intervals is \(g\) increasing and decreasing? Find the \(x\)-values and the values of any local maximum and local minimum of \(g\).</div>
 <details class="hint"><summary>Hint</summary><div>By FTC 1 you know \(g'(x)\) immediately. Then this is an ordinary first derivative test.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>By FTC 1, \(g'(x) = x^2 - 4\).</li>
 <li>Find the critical numbers. \[x^2 - 4 = (x - 2)(x + 2) = 0 \quad\Longrightarrow\quad x = -2 \text{ or } x = 2.\]</li>
@@ -555,7 +597,7 @@
 </ol><p class="final">Answer: \(g\) is increasing on \((-\infty, -2)\) and \((2, \infty)\) and decreasing on \((-2, 2)\). Local maximum \(g(-2) = \tfrac{16}{3}\); local minimum \(g(2) = -\tfrac{16}{3}\).</p>
 <p class="wrong"><b>Where students lose points:</b> Setting the integral itself equal to zero instead of its derivative. Also evaluating \(g(-2)\) as \(\int_{-2}^{0}\), which has the wrong sign.</p></div></details></div>
 
-<div class="q" id="u24-q25"><div class="qh"><span class="qn">Problem 25</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A classmate says \(\displaystyle\int_{-1}^{2} x^3\,dx = 0\) "because \(x^3\) is odd." Is this right? Evaluate the integral.</div>
+<div class="q" id="u24-q29"><div class="qh"><span class="qn">Problem 29</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A classmate says \(\displaystyle\int_{-1}^{2} x^3\,dx = 0\) "because \(x^3\) is odd." Is this right? Evaluate the integral.</div>
 <details class="hint"><summary>Hint</summary><div>Check what kind of interval the odd rule needs.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>The odd rule \(\int_{-a}^a f = 0\) needs an interval of the form \([-a, a]\). The interval \([-1, 2]\) is not centered at 0, so the rule does not apply.</li>
 <li>Evaluate with FTC 2. \[\int_{-1}^{2} x^3\,dx = \frac{x^4}{4}\Big|_{-1}^{2} = \frac{16}{4} - \frac{(-1)^4}{4} = 4 - \frac14 = \frac{15}{4}.\]</li>
@@ -563,7 +605,7 @@
 </ol><p class="final">Answer: No. The integral is \(\dfrac{15}{4}\), because \([-1, 2]\) is not symmetric about 0.</p>
 <p class="wrong"><b>Where students lose points:</b> Applying the symmetry rule to any interval with a negative endpoint, or writing \((-1)^4 = -1\).</p></div></details></div>
 
-<div class="q" id="u24-q26"><div class="qh"><span class="qn">Problem 26</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(K(x) = \displaystyle\int_x^{4} \sqrt{1 + t^3}\,dt\). Find \(K'(x)\) and \(K'(2)\).</div>
+<div class="q" id="u24-q30"><div class="qh"><span class="qn">Problem 30</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Let \(K(x) = \displaystyle\int_x^{4} \sqrt{1 + t^3}\,dt\). Find \(K'(x)\) and \(K'(2)\).</div>
 <details class="hint"><summary>Hint</summary><div>\(x\) is the lower limit. Flip the limits first.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Flip the limits, which puts a minus sign in front. \[K(x) = -\int_4^x \sqrt{1 + t^3}\,dt.\]</li>
 <li>Apply FTC 1 to the integral, keeping the minus sign. \[K'(x) = -\sqrt{1 + x^3}.\]</li>
@@ -571,7 +613,7 @@
 </ol><p class="final">Answer: \(K'(x) = -\sqrt{1 + x^3}\) and \(K'(2) = -3\).</p>
 <p class="wrong"><b>Where students lose points:</b> Dropping the minus sign. A quick sanity check: as \(x\) grows, the interval \([x, 4]\) shrinks and the integrand is positive, so \(K\) decreases and \(K'\) must be negative.</p></div></details></div>
 
-<div class="q" id="u24-q27"><div class="qh"><span class="qn">Problem 27</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) Evaluate \(\displaystyle\int_0^2 (x^2 - 1)\,dx\). (b) Find the area of the region between the graph of \(y = x^2 - 1\) and the \(x\)-axis from \(x = 0\) to \(x = 2\). (c) Explain why the answers are different.</div>
+<div class="q" id="u24-q31"><div class="qh"><span class="qn">Problem 31</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) Evaluate \(\displaystyle\int_0^2 (x^2 - 1)\,dx\). (b) Find the area of the region between the graph of \(y = x^2 - 1\) and the \(x\)-axis from \(x = 0\) to \(x = 2\). (c) Explain why the answers are different.</div>
 <details class="hint"><summary>Hint</summary><div>For (b), find where \(x^2 - 1 = 0\) in \([0, 2]\). Area counts the part below the axis as positive.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>(a) Use FTC 2 with \(F(x) = \frac{x^3}{3} - x\). \[F(2) = \frac83 - 2 = \frac23, \qquad F(0) = 0, \qquad \int_0^2 (x^2 - 1)\,dx = \frac23.\]</li>
 <li>(b) Solve \(x^2 - 1 = 0\): \(x = 1\) (the root \(-1\) is outside \([0, 2]\)). Test points: at \(x = \frac12\), \(\frac14 - 1 \lt 0\); at \(x = \frac32\), \(\frac94 - 1 \gt 0\). The graph is below the axis on \((0, 1)\) and above on \((1, 2)\).</li>
@@ -583,7 +625,7 @@
 <p class="final">Answer: (a) \(\tfrac23\). (b) 2. (c) The integral subtracts the area below the axis (\(\tfrac23\)) from the area above it (\(\tfrac43\)); the area adds them.</p>
 <p class="wrong"><b>Where students lose points:</b> Reporting \(\frac23\) as the area. When a question says "area," always check where the function is negative.</p></div></details></div>
 
-<div class="q" id="u24-q28"><div class="qh"><span class="qn">Problem 28</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \(\displaystyle\int_1^2 \frac{2x + 1}{x^2 + x}\,dx\) in two ways: (a) by changing the limits to \(u\), and (b) by finding the indefinite integral in terms of \(x\) and using the original limits.</div>
+<div class="q" id="u24-q32"><div class="qh"><span class="qn">Problem 32</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \(\displaystyle\int_1^2 \frac{2x + 1}{x^2 + x}\,dx\) in two ways: (a) by changing the limits to \(u\), and (b) by finding the indefinite integral in terms of \(x\) and using the original limits.</div>
 <details class="hint"><summary>Hint</summary><div>The numerator is the derivative of the denominator.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>(a) Let \(u = x^2 + x\), so \(du = (2x + 1)\,dx\). When \(x = 1\), \(u = 2\). When \(x = 2\), \(u = 6\).</li>
 <li>(a) Rewrite and evaluate (\(u \gt 0\) here). \[\int_2^6 \frac{1}{u}\,du = \ln u\Big|_2^6 = \ln 6 - \ln 2 = \ln\frac62 = \ln 3.\]</li>
@@ -592,7 +634,7 @@
 </ol><p class="final">Answer: \(\ln 3\) both ways.</p>
 <p class="wrong"><b>Where students lose points:</b> Mixing the two methods: going back to \(x\) and then plugging in the \(u\)-limits 2 and 6, which gives \(\ln 42 - \ln 6 = \ln 7\).</p></div></details></div>
 
-<div class="q" id="u24-q29"><div class="qh"><span class="qn">Problem 29</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) Find the average value of \(f(x) = \cos x\) on \(\left[0, \frac{\pi}{2}\right]\). (b) Show that your answer lies between the smallest and largest values of \(\cos x\) on that interval.</div>
+<div class="q" id="u24-q33"><div class="qh"><span class="qn">Problem 33</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) Find the average value of \(f(x) = \cos x\) on \(\left[0, \frac{\pi}{2}\right]\). (b) Show that your answer lies between the smallest and largest values of \(\cos x\) on that interval.</div>
 <details class="hint"><summary>Hint</summary><div>The width of the interval is \(\frac{\pi}{2}\), so you divide by \(\frac{\pi}{2}\), which is the same as multiplying by \(\frac{2}{\pi}\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>(a) Write the definition. \[f_{\text{avg}} = \frac{1}{\pi/2 - 0}\int_0^{\pi/2} \cos x\,dx = \frac{2}{\pi}\int_0^{\pi/2} \cos x\,dx.\]</li>
 <li>(a) An antiderivative of \(\cos x\) is \(\sin x\). \[\int_0^{\pi/2} \cos x\,dx = \sin\frac{\pi}{2} - \sin 0 = 1 - 0 = 1.\]</li>
@@ -600,6 +642,24 @@
 <li>(b) On \(\left[0, \frac{\pi}{2}\right]\), \(\cos x\) decreases from \(\cos 0 = 1\) to \(\cos\frac{\pi}{2} = 0\). Since \(\pi \gt 2\), \(0 \lt \frac{2}{\pi} \lt 1\).</li>
 </ol><p class="final">Answer: (a) \(\dfrac{2}{\pi}\). (b) \(0 \lt \dfrac{2}{\pi} \lt 1\), between the minimum 0 and the maximum 1.</p>
 <p class="wrong"><b>Where students lose points:</b> Multiplying by \(\frac{\pi}{2}\) instead of dividing by it, which gives \(\frac{\pi}{2} \gt 1\). That answer is larger than every value of \(\cos x\), so it cannot be an average.</p></div></details></div>
+
+<div class="q" id="u24-q34"><div class="qh"><span class="qn">Problem 34</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \(\displaystyle\lim_{n\to\infty}\sum_{i=1}^{n}\frac{i^2}{n^3 + i^3}\) by writing it as a definite integral.</div>
+<details class="hint"><summary>Hint</summary><div>Divide the top and the bottom of each term by \(n^3\). Then look for \(\tfrac{i}{n}\) everywhere and one leftover factor \(\tfrac{1}{n}\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The sum is not yet in the form \(f(x_i)\,\Delta x\), so rewrite each term. Divide the top and the bottom by \(n^3\). \[\frac{i^2}{n^3 + i^3} = \frac{\dfrac{i^2}{n^3}}{1 + \dfrac{i^3}{n^3}} = \frac{1}{n}\cdot\frac{\left(\dfrac{i}{n}\right)^2}{1 + \left(\dfrac{i}{n}\right)^3}.\]</li>
+<li>Match this with a right-endpoint Riemann sum. The factor \(\tfrac{1}{n}\) is \(\Delta x\), so the interval has length 1. The points \(x_i = \tfrac{i}{n}\) run from \(\tfrac{1}{n}\) up to 1, so the interval is \([0, 1]\) and \(f(x) = \dfrac{x^2}{1 + x^3}\). \[\lim_{n\to\infty}\sum_{i=1}^{n}\frac{i^2}{n^3 + i^3} = \int_0^1 \frac{x^2}{1 + x^3}\,dx.\]</li>
+<li>Substitute \(u = 1 + x^3\). Then \(du = 3x^2\,dx\), so \(x^2\,dx = \tfrac{1}{3}\,du\). Change the limits: \(x = 0\) gives \(u = 1\), and \(x = 1\) gives \(u = 2\).</li>
+<li>Evaluate. \[\int_1^2 \frac{1}{3}\cdot\frac{1}{u}\,du = \frac{1}{3}\Big[\ln u\Big]_1^2 = \frac{1}{3}(\ln 2 - \ln 1) = \frac{\ln 2}{3}.\]</li>
+</ol><p class="final">Answer: \(\dfrac{\ln 2}{3}\) (about 0.231).</p>
+<p class="wrong"><b>Where students lose points:</b> Dividing only part of the expression by \(n^3\), which gives a wrong \(f\) such as \(\frac{1}{1 + 3x^2}\) (a tutoring center review key made exactly this slip). Also, not seeing that the lone \(\tfrac{1}{n}\) is \(\Delta x\), so the interval must have length 1. Do not try to evaluate this limit with sum formulas; the professor said limits like this are done with the Fundamental Theorem.</p></div></details></div>
+
+<div class="q" id="u24-q35"><div class="qh"><span class="qn">Problem 35</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The function \(e^{x^4}\) has no antiderivative you can write down. Suppose \(\displaystyle\int_0^1 e^{x^4}\,dx = A\) and \(\displaystyle\int_0^2 e^{x^4}\,dx = B\). (a) Find \(\displaystyle\int_{-1}^{1} e^{x^4}\,dx\). (b) Find \(\displaystyle\int_1^2 e^{x^4}\,dx\). (c) Find \(\displaystyle\int_2^{-1} e^{x^4}\,dx\).</div>
+<details class="hint"><summary>Hint</summary><div>Is \(e^{x^4}\) even or odd? For (b), split \([0, 2]\) at 1. For (c), switch the limits first, then split.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) \(e^{(-x)^4} = e^{x^4}\), so the function is even, and its graph over \([-1, 0]\) is the mirror image of its graph over \([0, 1]\). \[\int_{-1}^{1} e^{x^4}\,dx = 2\int_0^1 e^{x^4}\,dx = 2A.\]</li>
+<li>(b) Split \([0, 2]\) at 1: \(\int_0^2 = \int_0^1 + \int_1^2\), so \(B = A + \int_1^2 e^{x^4}\,dx\). \[\int_1^2 e^{x^4}\,dx = B - A.\]</li>
+<li>(c) Switching the limits changes the sign. \[\int_2^{-1} e^{x^4}\,dx = -\int_{-1}^{2} e^{x^4}\,dx.\] Split \([-1, 2]\) at 0. By symmetry \(\int_{-1}^{0} e^{x^4}\,dx = \int_0^1 e^{x^4}\,dx = A\), and \(\int_0^2 e^{x^4}\,dx = B\). \[\int_{-1}^{2} e^{x^4}\,dx = A + B, \qquad \int_2^{-1} e^{x^4}\,dx = -(A + B).\]</li>
+<li>Why the splitting rule holds: if \(F\) is an antiderivative of \(f\), then \(\big(F(c) - F(a)\big) + \big(F(b) - F(c)\big) = F(b) - F(a)\), because the \(F(c)\) terms cancel. That is \(\int_a^c f + \int_c^b f = \int_a^b f\).</li>
+</ol><p class="final">Answer: (a) \(2A\). (b) \(B - A\). (c) \(-(A + B)\).</p>
+<p class="wrong"><b>Where students lose points:</b> Trying to find an antiderivative of \(e^{x^4}\) by substitution (there is no \(x^3\) factor to make it work). Only symmetry, splitting, and switching the limits work here. In (c), forgetting the minus sign from the reversed limits.</p></div></details></div>
 </section><div class="pager"><a href="u23.html">Back: Area and the definite integral</a><a href="u25.html">Next: Area between curves and surplus</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="assets/app.js"></script></body></html>

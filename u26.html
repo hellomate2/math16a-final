@@ -383,8 +383,17 @@
 <li>Substitute everything. \[\int_0^{\pi/3}(\cos x)^2\sin x\,dx = \int_1^{1/2}u^2\,(-du) = -\int_1^{1/2}u^2\,du = \int_{1/2}^{1}u^2\,du.\] (Swapping the limits changes the sign, which cancels the minus.)</li>
 <li>Evaluate. \[\int_{1/2}^{1}u^2\,du = \left[\frac{u^3}{3}\right]_{1/2}^{1} = \frac{1}{3} - \frac{(1/2)^3}{3} = \frac13 - \frac{1}{24} = \frac{8}{24} - \frac{1}{24} = \frac{7}{24}.\]</li>
 </ol><p class="final">Answer: \(\dfrac{7}{24}\).</p></div></details></div>
+
+<div class="q" id="u26-q13"><div class="qh"><span class="qn">Problem 13</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find (a) \(\displaystyle\int x^2\sec(x^3)\tan(x^3)\,dx\), (b) \(\displaystyle\int e^x\csc(e^x)\cot(e^x)\,dx\), and (c) \(\displaystyle\int -2\csc^2(8x)\,dx\).</div>
+<details class="hint"><summary>Hint</summary><div>Look for the pattern \(\sec u\tan u\,du\) or \(\csc u\cot u\,du\) with the same inside \(u\) in both factors. Remember \(\int\csc u\cot u\,du = -\csc u + C\) and \(\int\csc^2 u\,du = -\cot u + C\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Let \(u = x^3\), \(du = 3x^2\,dx\), so \(x^2\,dx = \tfrac13\,du\). \[\int\sec u\tan u\cdot\tfrac13\,du = \tfrac13\sec u + C = \tfrac13\sec(x^3) + C.\]</li>
+<li>(b) Let \(u = e^x\), \(du = e^x\,dx\). \[\int\csc u\cot u\,du = -\csc u + C = -\csc(e^x) + C.\]</li>
+<li>(c) Let \(u = 8x\), \(du = 8\,dx\), so \(dx = \tfrac18\,du\). \[-2\int\csc^2 u\cdot\tfrac18\,du = -\tfrac14\left(-\cot u\right) + C = \tfrac14\cot(8x) + C.\]</li>
+<li>Check (a): \(\dfrac{d}{dx}\tfrac13\sec(x^3) = \tfrac13\sec(x^3)\tan(x^3)\cdot 3x^2 = x^2\sec(x^3)\tan(x^3)\).</li>
+</ol><p class="final">Answer: (a) \(\tfrac13\sec(x^3) + C\). (b) \(-\csc(e^x) + C\). (c) \(\tfrac14\cot(8x) + C\).</p>
+<p class="wrong"><b>Where students lose points:</b> Dropping the minus in \(\int\csc u\cot u\,du = -\csc u\), and in (c) losing track of the two minus signs, which cancel.</p></div></details></div>
 </section>
-<section id="L3"><div class="lvl"><h2>Level 3: Harder</h2><span>Several ideas at once.</span></div><div class="q" id="u26-q13"><div class="qh"><span class="qn">Problem 13</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int\sin^3 x\,dx\).</div>
+<section id="L3"><div class="lvl"><h2>Level 3: Harder</h2><span>Several ideas at once.</span></div><div class="q" id="u26-q14"><div class="qh"><span class="qn">Problem 14</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int\sin^3 x\,dx\).</div>
 <details class="hint"><summary>Hint</summary><div>An odd power of sine alone. Split off one \(\sin x\) and rewrite \(\sin^2 x\) in terms of cosine, so that the leftover \(\sin x\,dx\) becomes your \(du\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Split off one sine. \[\sin^3 x = \sin^2 x\cdot\sin x.\]</li>
 <li>Use \(\sin^2 x = 1 - \cos^2 x\). \[\int\sin^3 x\,dx = \int\left(1 - \cos^2 x\right)\sin x\,dx.\]</li>
@@ -396,7 +405,7 @@
 </ol><p class="final">Answer: \(-\cos x + \dfrac{1}{3}\cos^3 x + C\).</p>
 <p class="wrong"><b>Where students lose points:</b> dropping the minus sign from \(du = -\sin x\,dx\), which flips both terms of the answer, and writing \(\tfrac{\sin^4 x}{4}\) by using the power rule without the derivative of the inside.</p></div></details></div>
 
-<div class="q" id="u26-q14"><div class="qh"><span class="qn">Problem 14</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int\sec^3 x\tan x\,dx\).</div>
+<div class="q" id="u26-q15"><div class="qh"><span class="qn">Problem 15</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int\sec^3 x\tan x\,dx\).</div>
 <details class="hint"><summary>Hint</summary><div>Look for \(\sec x\tan x\,dx\) inside the integrand: it is the derivative of \(\sec x\). What is left over is a power of \(\sec x\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Split the integrand so that the derivative of \(\sec x\) is visible. \[\sec^3 x\tan x = \sec^2 x\cdot\left(\sec x\tan x\right).\]</li>
 <li>Since \(\tfrac{d}{dx}\sec x = \sec x\tan x\), let \[u = \sec x,\qquad du = \sec x\tan x\,dx.\]</li>
@@ -405,7 +414,7 @@
 </ol><p class="final">Answer: \(\dfrac{1}{3}\sec^3 x + C\).</p>
 <p class="wrong"><b>Where students lose points:</b> choosing \(u = \tan x\), which needs \(\sec^2 x\,dx\) and leaves an extra \(\sec x\) that cannot be removed, and then mixing \(x\) and \(u\) in one integral.</p></div></details></div>
 
-<div class="q" id="u26-q15"><div class="qh"><span class="qn">Problem 15</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int\left(4\sec(2x) + 3\csc(3x)\right)dx\).</div>
+<div class="q" id="u26-q16"><div class="qh"><span class="qn">Problem 16</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int\left(4\sec(2x) + 3\csc(3x)\right)dx\).</div>
 <details class="hint"><summary>Hint</summary><div>These are the two formulas he said to memorize but not derive. Use them with the inside rule: divide each result by the constant multiplying \(x\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Split and pull out constants. \[4\int\sec(2x)\,dx + 3\int\csc(3x)\,dx.\]</li>
 <li>First term: \(\int\sec u\,du = \ln|\sec u + \tan u|\) with inside \(2x\), so divide by 2. \[4\cdot\frac12\ln|\sec(2x) + \tan(2x)| = 2\ln|\sec(2x) + \tan(2x)|.\]</li>
@@ -414,7 +423,7 @@
 </ol><p class="final">Answer: \(2\ln|\sec(2x) + \tan(2x)| + \ln|\csc(3x) - \cot(3x)| + C\).</p>
 <p class="wrong"><b>Where students lose points:</b> mixing up the two formulas (secant goes with a plus, cosecant with a minus and cotangent), and multiplying by 2 and 3 instead of dividing.</p></div></details></div>
 
-<div class="q" id="u26-q16"><div class="qh"><span class="qn">Problem 16</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region between the graph of \(y = \sin x\) and the \(x\)-axis from \(x = 0\) to \(x = \tfrac{3\pi}{2}\).</div>
+<div class="q" id="u26-q17"><div class="qh"><span class="qn">Problem 17</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region between the graph of \(y = \sin x\) and the \(x\)-axis from \(x = 0\) to \(x = \tfrac{3\pi}{2}\).</div>
 <details class="hint"><summary>Hint</summary><div>Sine changes sign inside the interval. Find where it crosses the axis and integrate \(-\sin x\) on the piece where the graph is below the axis.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Find where \(\sin x = 0\) inside \([0, \tfrac{3\pi}{2}]\): at \(x = 0\) and \(x = \pi\). On \([0, \pi]\), \(\sin x \ge 0\) (test \(\sin\tfrac{\pi}{2} = 1\)). On \([\pi, \tfrac{3\pi}{2}]\), \(\sin x \le 0\) (test \(\sin\tfrac{3\pi}{2} = -1\)).
 <div class="plot" data-f="Math.sin(x)" data-x="0,5" data-y="-1.3,1.3" data-pts="3.141593,0,(π, 0)|4.712389,-1,(3π/2, −1)" data-cap="y = sin x is above the axis on [0, π] and below it on [π, 3π/2]"></div></li>
@@ -425,19 +434,24 @@
 </ol><p class="final">Answer: the area is \(3\).</p>
 <p class="wrong"><b>Where students lose points:</b> computing \(\int_0^{3\pi/2}\sin x\,dx = 1\) in one step (the below-axis piece is subtracted instead of added), and evaluating \(\cos\tfrac{3\pi}{2}\) as \(-1\) instead of \(0\).</p></div></details></div>
 
-<div class="q" id="u26-q17"><div class="qh"><span class="qn">Problem 17</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region between the curves \(y = \sin x\) and \(y = \cos x\) from \(x = 0\) to \(x = \pi\).</div>
-<details class="hint"><summary>Hint</summary><div>Find where \(\sin x = \cos x\) in \([0, \pi]\). There is one crossing, so there are two pieces, and the top curve is different on each.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Find the crossing. \(\sin x = \cos x\) means \(\tan x = 1\). In \([0, \pi]\) the only solution is \(x = \tfrac{\pi}{4}\).</li>
-<li>Find the top curve on each piece. At \(x = 0\): \(\cos 0 = 1 \gt \sin 0 = 0\), so cosine is on top on \([0, \tfrac{\pi}{4}]\). At \(x = \tfrac{\pi}{2}\): \(\sin = 1 \gt \cos = 0\), so sine is on top on \([\tfrac{\pi}{4}, \pi]\).
-<div class="plot" data-f="Math.sin(x);;Math.cos(x)" data-x="0,3.3" data-y="-1.2,1.2" data-pts="0.785398,0.707107,(π/4, √2/2)" data-cap="y = sin x (blue) and y = cos x (green) on [0, π]"></div></li>
-<li>Set up the area. \[\text{Area} = \int_0^{\pi/4}(\cos x - \sin x)\,dx + \int_{\pi/4}^{\pi}(\sin x - \cos x)\,dx.\]</li>
-<li>First piece, with antiderivative \(\sin x + \cos x\). \[\Big[\sin x + \cos x\Big]_0^{\pi/4} = \left(\tfrac{\sqrt2}{2} + \tfrac{\sqrt2}{2}\right) - (0 + 1) = \sqrt2 - 1.\]</li>
-<li>Second piece, with antiderivative \(-\cos x - \sin x\). \[\Big[-\cos x - \sin x\Big]_{\pi/4}^{\pi} = \left(-(-1) - 0\right) - \left(-\tfrac{\sqrt2}{2} - \tfrac{\sqrt2}{2}\right) = 1 + \sqrt2.\]</li>
-<li>Add. \[(\sqrt2 - 1) + (1 + \sqrt2) = 2\sqrt2.\]</li>
-</ol><p class="final">Answer: the area is \(2\sqrt2\).</p>
-<p class="wrong"><b>Where students lose points:</b> integrating \(\sin x - \cos x\) over all of \([0, \pi]\) without splitting (which gives \(2\), not the area), and sign errors in \(-\cos\pi = +1\).</p></div></details></div>
+<div class="q" id="u26-q18"><div class="qh"><span class="qn">Problem 18</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the total area of the region between \(y = 2\sin x\) and \(y = 1\) from \(x = 0\) to \(x = \pi\).</div>
+<details class="hint"><summary>Hint</summary><div>Solve \(2\sin x = 1\) on \([0, \pi]\). There are two solutions, so the region has three pieces, and the top curve switches at each one.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the crossings. \(\sin x = \tfrac12\) on \([0, \pi]\) at \(x = \tfrac{\pi}{6}\) and \(x = \tfrac{5\pi}{6}\).</li>
+<li>Find the top curve on each piece. At \(x = 0\), \(2\sin 0 = 0 \lt 1\), so \(y = 1\) is on top on \(\left[0, \tfrac{\pi}{6}\right]\). At \(x = \tfrac{\pi}{2}\), \(2\sin x = 2 \gt 1\), so \(y = 2\sin x\) is on top on \(\left[\tfrac{\pi}{6}, \tfrac{5\pi}{6}\right]\). At \(x = \pi\), \(2\sin\pi = 0 \lt 1\), so \(y = 1\) is on top on \(\left[\tfrac{5\pi}{6}, \pi\right]\).</li>
+<li>Sketch. 
+<div class="plot" data-f="2*Math.sin(x);;1" data-x="0,3.3" data-y="-0.3,2.2" data-v="0.523599,2.617994" data-pts="0.523599,1,(π/6, 1)|2.617994,1,(5π/6, 1)|1.570796,2,(π/2, 2)" data-cap="y = 2 sin x (blue) and y = 1 (green) on [0, π]. The line is on top on the two outer pieces and the sine curve on the middle piece."></div></li>
+<li>Antiderivatives: \(\int(1 - 2\sin x)\,dx = x + 2\cos x\) and \(\int(2\sin x - 1)\,dx = -2\cos x - x\).</li>
+<li>First piece. \[\Big[x + 2\cos x\Big]_0^{\pi/6} = \left(\tfrac{\pi}{6} + 2\cdot\tfrac{\sqrt3}{2}\right) - (0 + 2) = \tfrac{\pi}{6} + \sqrt3 - 2.\]</li>
+<li>Middle piece. \[\Big[-2\cos x - x\Big]_{\pi/6}^{5\pi/6} = \left(\sqrt3 - \tfrac{5\pi}{6}\right) - \left(-\sqrt3 - \tfrac{\pi}{6}\right) = 2\sqrt3 - \tfrac{2\pi}{3}.\]</li>
+<li>Last piece. \[\Big[x + 2\cos x\Big]_{5\pi/6}^{\pi} = (\pi - 2) - \left(\tfrac{5\pi}{6} - \sqrt3\right) = \tfrac{\pi}{6} + \sqrt3 - 2.\]</li>
+<li>Add the three pieces. \[\left(\tfrac{\pi}{6} + \sqrt3 - 2\right) + \left(2\sqrt3 - \tfrac{2\pi}{3}\right) + \left(\tfrac{\pi}{6} + \sqrt3 - 2\right) = 4\sqrt3 - 4 - \tfrac{\pi}{3}.\]</li>
+</ol><p class="final">Answer: \(4\sqrt3 - 4 - \dfrac{\pi}{3}\) (about 1.88).</p>
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>Got to be a little careful because it's easy to make mistakes when you have long computations like this</q><span class="src">Lecture 25, 0:48:31</span></p>
+<p>On a three-piece trig area, write each piece on its own line and add them only at the end.</p></div>
+<p class="wrong"><b>Where students lose points:</b> Integrating \(2\sin x - 1\) once from 0 to \(\pi\), which gives \(4 - \pi\), because the two outer pieces are subtracted instead of added. Also using \(\cos\tfrac{5\pi}{6} = +\tfrac{\sqrt3}{2}\); it is \(-\tfrac{\sqrt3}{2}\).</p></div></details></div>
 </section>
-<section id="L4"><div class="lvl"><h2>Level 4: Exam level</h2><span>Same style as the professor's exam questions.</span></div><div class="q" id="u26-q18"><div class="qh"><span class="qn">Problem 18</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the indefinite integral \[\int\left(\sin^5 x\cos x + e^{\tan x}\sec^2 x + \frac{x}{x^2 + 4}\right)dx.\]</div>
+<section id="L4"><div class="lvl"><h2>Level 4: Exam level</h2><span>Same style as the professor's exam questions.</span></div><div class="q" id="u26-q19"><div class="qh"><span class="qn">Problem 19</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the indefinite integral \[\int\left(\sin^5 x\cos x + e^{\tan x}\sec^2 x + \frac{x}{x^2 + 4}\right)dx.\]</div>
 <details class="hint"><summary>Hint</summary><div>Split it into three integrals. Each one has its own easy substitution: find the piece whose derivative is sitting next to it.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Split into three integrals. \[\int\sin^5 x\cos x\,dx + \int e^{\tan x}\sec^2 x\,dx + \int\frac{x}{x^2 + 4}\,dx.\]</li>
 <li>First integral. Rewrite \(\sin^5 x = (\sin x)^5\). Let \(u = \sin x\), \(du = \cos x\,dx\). \[\int(\sin x)^5\cos x\,dx = \int u^5\,du = \frac{u^6}{6} = \frac{\sin^6 x}{6}.\]</li>
@@ -447,7 +461,7 @@
 </ol><p class="final">Answer: \(\dfrac{\sin^6 x}{6} + e^{\tan x} + \dfrac{1}{2}\ln\left(x^2 + 4\right) + C\).</p>
 <p class="wrong"><b>Where students lose points:</b> leaving out the \(\tfrac12\) on the log term, using the same letter \(u\) for three different substitutions and then mixing them up, and forgetting \(+\,C\).</p></div></details></div>
 
-<div class="q" id="u26-q19"><div class="qh"><span class="qn">Problem 19</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \[\int_{\ln(\pi/6)}^{\ln(\pi/2)} e^x\cot\left(e^x\right)dx.\]</div>
+<div class="q" id="u26-q20"><div class="qh"><span class="qn">Problem 20</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \[\int_{\ln(\pi/6)}^{\ln(\pi/2)} e^x\cot\left(e^x\right)dx.\]</div>
 <details class="hint"><summary>Hint</summary><div>The inside of the cotangent is \(e^x\), and its derivative is also in the integrand. Change the limits too: \(e^{\ln a} = a\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Let the inside be \(u\). \[u = e^x,\qquad du = e^x\,dx.\]</li>
 <li>Change the limits. When \(x = \ln\tfrac{\pi}{6}\), \(u = e^{\ln(\pi/6)} = \tfrac{\pi}{6}\). When \(x = \ln\tfrac{\pi}{2}\), \(u = e^{\ln(\pi/2)} = \tfrac{\pi}{2}\). (The exponential and the natural log undo each other.)</li>
@@ -457,7 +471,7 @@
 </ol><p class="final">Answer: \(\ln 2\).</p>
 <p class="wrong"><b>Where students lose points:</b> changing the variable but keeping the old limits \(\ln\tfrac{\pi}{6}\) and \(\ln\tfrac{\pi}{2}\), and dropping the \(\ln\) when plugging in (writing \(1 - \tfrac12\)).</p></div></details></div>
 
-<div class="q" id="u26-q20"><div class="qh"><span class="qn">Problem 20</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">An object moves along a straight line with velocity \(v(t) = \sin t + \cos t\) (in meters per second) for \(0 \le t \le \pi\). (a) Find the displacement of the object between \(t = 0\) and \(t = \pi\). (b) Find the total distance traveled between \(t = 0\) and \(t = \pi\). Recall that the total distance is the integral of the speed \(|v(t)|\).</div>
+<div class="q" id="u26-q21"><div class="qh"><span class="qn">Problem 21</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">An object moves along a straight line with velocity \(v(t) = \sin t + \cos t\) (in meters per second) for \(0 \le t \le \pi\). (a) Find the displacement of the object between \(t = 0\) and \(t = \pi\). (b) Find the total distance traveled between \(t = 0\) and \(t = \pi\). Recall that the total distance is the integral of the speed \(|v(t)|\).</div>
 <details class="hint"><summary>Hint</summary><div>Displacement is the plain integral of \(v\). For distance, first find where \(v(t) = 0\) in \([0, \pi]\), then integrate \(v\) where it is positive and \(-v\) where it is negative.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>(a) Displacement is \(\int_0^{\pi}v(t)\,dt\). An antiderivative of \(\sin t + \cos t\) is \(-\cos t + \sin t\). \[\Big[-\cos t + \sin t\Big]_0^{\pi} = \left(-\cos\pi + \sin\pi\right) - \left(-\cos 0 + \sin 0\right) = (1 + 0) - (-1 + 0) = 2.\]</li>
 <li>(b) Find where the velocity is zero. \(\sin t + \cos t = 0\) means \(\sin t = -\cos t\), so \(\tan t = -1\). In \([0, \pi]\) this happens at \(t = \tfrac{3\pi}{4}\) (second quadrant, reference angle \(\tfrac{\pi}{4}\)).</li>
@@ -470,7 +484,7 @@
 </ol><p class="final">Answer: (a) the displacement is \(2\) meters. (b) The total distance is \(2\sqrt2\) meters.</p>
 <p class="wrong"><b>Where students lose points:</b> giving the displacement \(2\) as the distance (no split at \(t = \tfrac{3\pi}{4}\)), and placing the zero of \(\sin t + \cos t\) at \(\tfrac{\pi}{4}\) instead of \(\tfrac{3\pi}{4}\).</p></div></details></div>
 
-<div class="q" id="u26-q21"><div class="qh"><span class="qn">Problem 21</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \(\displaystyle\int_0^{\pi/3}\tan^3 x\,dx\).</div>
+<div class="q" id="u26-q22"><div class="qh"><span class="qn">Problem 22</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \(\displaystyle\int_0^{\pi/3}\tan^3 x\,dx\).</div>
 <details class="hint"><summary>Hint</summary><div>Do the indefinite integral first, exactly as in the lecture example: split off one \(\tan x\) and use \(\tan^2 x = \sec^2 x - 1\). Then plug in the limits.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Split off one tangent and use the identity. \[\int\tan^3 x\,dx = \int\left(\sec^2 x - 1\right)\tan x\,dx = \int\tan x\sec^2 x\,dx - \int\tan x\,dx.\]</li>
 <li>First integral: \(u = \tan x\), \(du = \sec^2 x\,dx\), so \(\int u\,du = \tfrac{u^2}{2} = \tfrac12\tan^2 x\).</li>
@@ -481,7 +495,7 @@
 </ol><p class="final">Answer: \(\dfrac{3}{2} - \ln 2\).</p>
 <p class="wrong"><b>Where students lose points:</b> writing \(-\ln|\cos x|\) instead of \(+\ln|\cos x|\) (the double minus), and writing \(\tan^2\tfrac{\pi}{3} = \sqrt3\) instead of \(3\).</p></div></details></div>
 </section>
-<section id="L5"><div class="lvl"><h2>Level 5: More variations</h2><span>Every other way this section can be asked.</span></div><div class="q" id="u26-q22"><div class="qh"><span class="qn">Problem 22</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the function \(f(x)\) such that \(f'(x) = 2\cos x + \sec x\tan x\) and \(f\left(\tfrac{\pi}{3}\right) = 5\).</div>
+<section id="L5"><div class="lvl"><h2>Level 5: More variations</h2><span>Every other way this section can be asked.</span></div><div class="q" id="u26-q23"><div class="qh"><span class="qn">Problem 23</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the function \(f(x)\) such that \(f'(x) = 2\cos x + \sec x\tan x\) and \(f\left(\tfrac{\pi}{3}\right) = 5\).</div>
 <details class="hint"><summary>Hint</summary><div>Integrate to get \(f(x)\) with a \(+\,C\), then plug in \(x = \tfrac{\pi}{3}\) and solve for \(C\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Integrate \(f'\). \[f(x) = \int\left(2\cos x + \sec x\tan x\right)dx = 2\sin x + \sec x + C.\]</li>
 <li>Use the condition. \(\sin\tfrac{\pi}{3} = \tfrac{\sqrt3}{2}\) and \(\sec\tfrac{\pi}{3} = \tfrac{1}{\cos(\pi/3)} = 2\). \[f\left(\tfrac{\pi}{3}\right) = 2\cdot\frac{\sqrt3}{2} + 2 + C = \sqrt3 + 2 + C.\]</li>
@@ -489,7 +503,7 @@
 </ol><p class="final">Answer: \(f(x) = 2\sin x + \sec x + 3 - \sqrt3\).</p>
 <p class="wrong"><b>Where students lose points:</b> using \(\sec\tfrac{\pi}{3} = \tfrac12\) (that is the cosine) and stopping at "\(+\,C\)" without using the given value.</p></div></details></div>
 
-<div class="q" id="u26-q23"><div class="qh"><span class="qn">Problem 23</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the number \(k\) with \(0 \lt k \lt \tfrac{\pi}{2}\) such that \(\displaystyle\int_0^{k}\cos x\,dx = \frac12\).</div>
+<div class="q" id="u26-q24"><div class="qh"><span class="qn">Problem 24</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the number \(k\) with \(0 \lt k \lt \tfrac{\pi}{2}\) such that \(\displaystyle\int_0^{k}\cos x\,dx = \frac12\).</div>
 <details class="hint"><summary>Hint</summary><div>Compute the integral with \(k\) as the upper limit. You get an equation in \(\sin k\); solve it with the unit circle.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Evaluate the integral in terms of \(k\). \[\int_0^{k}\cos x\,dx = \Big[\sin x\Big]_0^{k} = \sin k - \sin 0 = \sin k.\]</li>
 <li>Set it equal to \(\tfrac12\): \(\sin k = \tfrac12\).</li>
@@ -497,7 +511,7 @@
 </ol><p class="final">Answer: \(k = \dfrac{\pi}{6}\).</p>
 <p class="wrong"><b>Where students lose points:</b> answering \(\tfrac{\pi}{3}\) (that is where cosine equals \(\tfrac12\)) and giving \(\tfrac{5\pi}{6}\), which is outside the allowed interval.</p></div></details></div>
 
-<div class="q" id="u26-q24"><div class="qh"><span class="qn">Problem 24</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The formula \(\displaystyle\int\sec x\,dx = \ln|\sec x + \tan x| + C\) was given in lecture without asking you to derive it. Verify it by differentiating the right side.</div>
+<div class="q" id="u26-q25"><div class="qh"><span class="qn">Problem 25</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The formula \(\displaystyle\int\sec x\,dx = \ln|\sec x + \tan x| + C\) was given in lecture without asking you to derive it. Verify it by differentiating the right side.</div>
 <details class="hint"><summary>Hint</summary><div>Use \(\tfrac{d}{dx}\ln|g(x)| = \tfrac{g'(x)}{g(x)}\) with \(g(x) = \sec x + \tan x\). Then factor \(\sec x\) out of the top.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Let \(g(x) = \sec x + \tan x\). Its derivative is \(g'(x) = \sec x\tan x + \sec^2 x\).</li>
 <li>Differentiate the log with the chain rule. \[\frac{d}{dx}\ln|\sec x + \tan x| = \frac{\sec x\tan x + \sec^2 x}{\sec x + \tan x}.\]</li>
@@ -506,7 +520,7 @@
 </ol><p class="final">Answer: \(\dfrac{d}{dx}\ln|\sec x + \tan x| = \sec x\), so the formula is correct.</p>
 <p class="wrong"><b>Where students lose points:</b> differentiating \(\ln|g|\) as \(\tfrac{1}{g}\) without the factor \(g'\), and getting the derivative of \(\tan x\) wrong (it is \(\sec^2 x\)).</p></div></details></div>
 
-<div class="q" id="u26-q25"><div class="qh"><span class="qn">Problem 25</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the average value of \(f(x) = \sin x\) on the interval \([0, \pi]\). (The average value of \(f\) on \([a, b]\) is \(\dfrac{1}{b - a}\displaystyle\int_a^b f(x)\,dx\).)</div>
+<div class="q" id="u26-q26"><div class="qh"><span class="qn">Problem 26</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the average value of \(f(x) = \sin x\) on the interval \([0, \pi]\). (The average value of \(f\) on \([a, b]\) is \(\dfrac{1}{b - a}\displaystyle\int_a^b f(x)\,dx\).)</div>
 <details class="hint"><summary>Hint</summary><div>Compute the integral of \(\sin x\) from \(0\) to \(\pi\) first, then divide by the length of the interval.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>The length of the interval is \(b - a = \pi - 0 = \pi\).</li>
 <li>Compute the integral. \[\int_0^{\pi}\sin x\,dx = \Big[-\cos x\Big]_0^{\pi} = (-\cos\pi) - (-\cos 0) = 1 + 1 = 2.\]</li>
@@ -514,7 +528,7 @@
 </ol><p class="final">Answer: the average value is \(\dfrac{2}{\pi}\).</p>
 <p class="wrong"><b>Where students lose points:</b> forgetting to divide by \(\pi\), and getting \(0\) for the integral by using \(\cos x\) instead of \(-\cos x\).</p></div></details></div>
 
-<div class="q" id="u26-q26"><div class="qh"><span class="qn">Problem 26</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Visitors arrive at a museum at a rate of \(R(t) = 300 - 200\cos\left(\tfrac{\pi t}{6}\right)\) visitors per month, where \(t\) is the time in months and \(t = 0\) is the start of January. How many visitors arrive during the first three months (from \(t = 0\) to \(t = 3\))? Give the exact answer.</div>
+<div class="q" id="u26-q27"><div class="qh"><span class="qn">Problem 27</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Visitors arrive at a museum at a rate of \(R(t) = 300 - 200\cos\left(\tfrac{\pi t}{6}\right)\) visitors per month, where \(t\) is the time in months and \(t = 0\) is the start of January. How many visitors arrive during the first three months (from \(t = 0\) to \(t = 3\))? Give the exact answer.</div>
 <details class="hint"><summary>Hint</summary><div>The total amount is the integral of the rate. The inside of the cosine is \(\tfrac{\pi}{6}t\), so its antiderivative is divided by \(\tfrac{\pi}{6}\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>The total number of visitors is the integral of the rate over the time interval. \[\text{Total} = \int_0^{3}\left(300 - 200\cos\left(\tfrac{\pi t}{6}\right)\right)dt.\]</li>
 <li>Antiderivative of \(\cos\left(\tfrac{\pi}{6}t\right)\): divide \(\sin\left(\tfrac{\pi}{6}t\right)\) by \(\tfrac{\pi}{6}\), which means multiply by \(\tfrac{6}{\pi}\). \[\int\left(300 - 200\cos\left(\tfrac{\pi t}{6}\right)\right)dt = 300t - 200\cdot\frac{6}{\pi}\sin\left(\tfrac{\pi t}{6}\right) = 300t - \frac{1200}{\pi}\sin\left(\tfrac{\pi t}{6}\right).\]</li>
@@ -524,7 +538,7 @@
 </ol><p class="final">Answer: \(900 - \dfrac{1200}{\pi}\) visitors (a bit more than 500).</p>
 <p class="wrong"><b>Where students lose points:</b> multiplying by \(\tfrac{\pi}{6}\) instead of \(\tfrac{6}{\pi}\), and evaluating \(R(3)\) (a rate) instead of integrating the rate.</p></div></details></div>
 
-<div class="q" id="u26-q27"><div class="qh"><span class="qn">Problem 27</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \(\displaystyle\int_{-\pi}^{\pi}\left(\sin x + x^3\cos x + 2\right)dx\) without finding an antiderivative of \(x^3\cos x\).</div>
+<div class="q" id="u26-q28"><div class="qh"><span class="qn">Problem 28</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \(\displaystyle\int_{-\pi}^{\pi}\left(\sin x + x^3\cos x + 2\right)dx\) without finding an antiderivative of \(x^3\cos x\).</div>
 <details class="hint"><summary>Hint</summary><div>The interval is symmetric about 0. Decide which terms are odd functions; an odd function integrates to 0 on \([-a, a]\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Split into three integrals. \[\int_{-\pi}^{\pi}\sin x\,dx + \int_{-\pi}^{\pi}x^3\cos x\,dx + \int_{-\pi}^{\pi}2\,dx.\]</li>
 <li>\(\sin x\) is odd, because \(\sin(-x) = -\sin x\). So its integral over \([-\pi, \pi]\) is 0.</li>
@@ -534,7 +548,7 @@
 </ol><p class="final">Answer: \(4\pi\).</p>
 <p class="wrong"><b>Where students lose points:</b> calling \(x^3\cos x\) even, and computing \(\int_{-\pi}^{\pi}2\,dx\) as \(2\pi\) (only half the interval).</p></div></details></div>
 
-<div class="q" id="u26-q28"><div class="qh"><span class="qn">Problem 28</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Two students find \(\displaystyle\int\sin x\cos x\,dx\). Ana gets \(\tfrac12\sin^2 x + C\). Ben gets \(-\tfrac12\cos^2 x + C\). Who is right? Explain.</div>
+<div class="q" id="u26-q29"><div class="qh"><span class="qn">Problem 29</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Two students find \(\displaystyle\int\sin x\cos x\,dx\). Ana gets \(\tfrac12\sin^2 x + C\). Ben gets \(-\tfrac12\cos^2 x + C\). Who is right? Explain.</div>
 <details class="hint"><summary>Hint</summary><div>Work it out with \(u = \sin x\) and again with \(u = \cos x\). Then compare the two answers using \(\sin^2 x + \cos^2 x = 1\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Ana's way: \(u = \sin x\), \(du = \cos x\,dx\). \[\int\sin x\cos x\,dx = \int u\,du = \frac{u^2}{2} + C = \frac12\sin^2 x + C.\]</li>
 <li>Ben's way: \(u = \cos x\), \(du = -\sin x\,dx\), so \(\sin x\,dx = -du\). \[\int\cos x\sin x\,dx = \int u\,(-du) = -\frac{u^2}{2} + C = -\frac12\cos^2 x + C.\]</li>
@@ -543,7 +557,7 @@
 </ol><p class="final">Answer: both are right. Their answers differ by the constant \(\tfrac12\), which is absorbed into \(C\).</p>
 <p class="wrong"><b>Where students lose points:</b> declaring one answer wrong because it "looks different," and losing the minus sign in Ben's method.</p></div></details></div>
 
-<div class="q" id="u26-q29"><div class="qh"><span class="qn">Problem 29</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region between the graph of \(y = \tan x\) and the \(x\)-axis from \(x = -\tfrac{\pi}{4}\) to \(x = \tfrac{\pi}{3}\).</div>
+<div class="q" id="u26-q30"><div class="qh"><span class="qn">Problem 30</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region between the graph of \(y = \tan x\) and the \(x\)-axis from \(x = -\tfrac{\pi}{4}\) to \(x = \tfrac{\pi}{3}\).</div>
 <details class="hint"><summary>Hint</summary><div>Tangent is negative to the left of 0 and positive to the right. Split at \(x = 0\) and use \(\int\tan x\,dx = -\ln|\cos x|\) on each piece.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Find the sign of \(\tan x\). It is 0 at \(x = 0\), negative on \([-\tfrac{\pi}{4}, 0]\) (test \(\tan(-\tfrac{\pi}{4}) = -1\)), and positive on \([0, \tfrac{\pi}{3}]\) (test \(\tan\tfrac{\pi}{4} = 1\)).
 <div class="plot" data-f="Math.tan(x)" data-x="-1,1.2" data-y="-1.3,2" data-pts="-0.785398,-1,(−π/4, −1)|1.047198,1.732051,(π/3, √3)" data-cap="y = tan x is below the axis on [−π/4, 0] and above it on [0, π/3]"></div></li>

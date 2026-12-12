@@ -96,6 +96,9 @@
 <p class="plain"><b>In plain words:</b> an exponential integrates to itself, divided by whatever number its derivative would have pulled out front. For \(e^{kx}\) that number is \(k\); for \(a^{x}\) it is \(\ln a\).</p>
 <p>The power rule and the exponential rule look different on purpose. In \(x^{3}\) the variable is in the base, so you use the power rule. In \(3^{x}\) the variable is in the exponent, so you use the exponential rule: \(\int 3^x\,dx = \tfrac{3^x}{\ln 3} + C\), not \(\tfrac{3^{x+1}}{x+1}\).</p>
 <p>You cannot yet integrate \(\ln x\). That also needs integration by parts, which is in Math 16B. You can still <i>check</i> a given antiderivative of \(\ln x\) by differentiating it (Level 1 has one).</p>
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>So we will take a look at integrals of logarithmic functions, but we cannot do them yet, okay?</q><span class="src">Lecture 21, 0:21:00</span></p>
+<p>Integrals that need integration by parts, such as \(\int \ln x\,dx\), are past this course. If one shows up, it will be as "check this answer by differentiating".</p></div>
 
 <table class="t">
 <tr><th>Derivative fact</th><th>Integral fact it gives</th></tr>
@@ -191,14 +194,14 @@
 <p><q>which I'm not calling C because C, in this case has a different meaning, is a cost function. So I'm calling it K.</q><span class="src">Lecture 21, 0:38:46</span></p>
 <p>When the function is already called \(C(x)\), name the constant of integration \(K\) so you do not mix up the two.</p></div>
 
-<div class="ex"><div class="et">Worked example 6</div><p class="p">The marginal cost of producing \(x\) items is \(C'(x) = 3x^2 - 12x + 20\) dollars per item, and the fixed cost is \$150. Find the cost function, and find the cost of producing 10 items.</p>
+<div class="ex"><div class="et">Worked example 6</div><p class="p">The marginal cost of producing \(x\) items is \(C'(x) = 3x^2 - 12x + 20\) dollars per item, and the fixed cost is $150. Find the cost function, and find the cost of producing 10 items.</p>
 <p class="spot"><b>How to spot this type:</b> the words "marginal cost" (that is \(C'\)) together with "fixed cost" (that is \(C(0)\)).</p>
 <ol class="steps">
 <li>The cost is an antiderivative of the marginal cost. Integrate with the power rule and name the constant \(K\). \[\begin{aligned} C(x) &= \int (3x^2 - 12x + 20)\,dx \\ &= 3\cdot\frac{x^3}{3} - 12\cdot\frac{x^2}{2} + 20x + K \\ &= x^3 - 6x^2 + 20x + K. \end{aligned}\]</li>
 <li>The fixed cost is the cost of producing 0 items, so \(C(0) = 150\). Substitute \(x = 0\). \[0 - 0 + 0 + K = 150, \qquad K = 150.\]</li>
 <li>Write the cost function. \[C(x) = x^3 - 6x^2 + 20x + 150.\]</li>
 <li>Evaluate at \(x = 10\). \[\begin{aligned} C(10) &= 10^3 - 6(10)^2 + 20(10) + 150 \\ &= 1000 - 600 + 200 + 150 \\ &= 750. \end{aligned}\]</li>
-</ol><p class="final">Answer: \(C(x) = x^3 - 6x^2 + 20x + 150\) dollars, and producing 10 items costs \$750.</p></div>
+</ol><p class="final">Answer: \(C(x) = x^3 - 6x^2 + 20x + 150\) dollars, and producing 10 items costs $750.</p></div>
 
 <h3>Acceleration to velocity to position</h3>
 <p>Velocity is the derivative of position, and acceleration is the derivative of velocity: \(s'(t) = v(t)\) and \(v'(t) = a(t)\). Read backwards, velocity is an antiderivative of acceleration, and position is an antiderivative of velocity. Each integration brings its own constant, and you need one initial condition for each.</p>
@@ -290,11 +293,14 @@
 <tr><td>"What must be true of \(F\) and \(G\) if both are antiderivatives of \(f\)?" or "explain why both work" (L5 #2, Quick check)</td><td>They differ by a constant</td><td>Show \((F - G)' = 0\), then find the constant</td></tr>
 <tr><td>"Find \(f\) if \(f'(x) = \dots\) and \(f(1) = \dots\)" or "the slope of the tangent line is \(\dots\) and the curve passes through \((a, b)\)" (Example 5, L2 #5)</td><td>An initial value problem</td><td>Integrate with \(C\), substitute the point, solve for \(C\)</td></tr>
 <tr><td>"Find \(f\) if \(f''(x) = \dots\), \(f'(1) = \dots\), \(f(0) = \dots\)" or "the tangent line at \((1, 2)\) is \(y = 7x - 5\)" (L3 #2, L4 #3)</td><td>Two integrations, two constants</td><td>Integrate once, find \(C_1\) from the slope fact, then integrate again and find \(C_2\)</td></tr>
+<tr><td>"Find all functions with \(f''(x) = \tfrac{2}{x^2}\)" (L3 #7)</td><td>Two integrations where the second one meets \(\tfrac{1}{x}\)</td><td>Integrate to \(-\tfrac{2}{x} + C_1\), then use \(\ln x\) and write \(C_1 x + C_2\)</td></tr>
 <tr><td>"The graph of \(f'\) is shown; \(f(0) = 1\). Find \(f\)." (L5 #4)</td><td>Read a formula for \(f'\) off the graph, then integrate</td><td>Find the equation of the line from two points on it</td></tr>
 <tr><td>"The marginal cost is \(\dots\) and the fixed cost is \(\dots\). Find the cost function." (Example 6, L4 #4)</td><td>\(C(x) = \int C'(x)\,dx\) with \(C(0)\) = fixed cost</td><td>Integrate, name the constant \(K\), set \(C(0)\) equal to the fixed cost</td></tr>
 <tr><td>"Find the demand function for the marginal revenue \(R'(x) = \dots\)" (L2 #6)</td><td>Revenue from marginal revenue, then price \(= \tfrac{R}{x}\)</td><td>Integrate, use \(R(0) = 0\), then divide by \(x\)</td></tr>
 <tr><td>"The marginal profit is \(\dots\); the profit is \(-\$1600\) when nothing is sold. Find the profit and the break-even points." (L3 #5)</td><td>Profit from marginal profit with a negative starting value</td><td>Integrate, use \(P(0)\), then solve \(P(x) = 0\)</td></tr>
+<tr><td>"\(x\) is in thousands of loaves and \(P\) in thousands of dollars; the profit is \(-\$2000\) when nothing is sold" (L3 #6)</td><td>A units trap inside a marginal profit problem</td><td>Convert every given number into the units of the formula before using it</td></tr>
 <tr><td>"The population grows at a rate \(N'(t) = Ae^{kt}\); \(N(0) = \dots\). Find \(N(t)\) and when it reaches \(\dots\)" (L5 #7)</td><td>An \(e^{kt}\) antiderivative with an initial value, then a log equation</td><td>Integrate dividing by \(k\), find \(C\), solve with \(\ln\)</td></tr>
+<tr><td>"The rate is \(N'(t) = 20e^{kt}\); after 3 days it is growing at 160 per day" (L4 #5)</td><td>Find \(k\) from a value of the rate, then integrate</td><td>Set \(N'(3) = 160\), solve with \(\ln\), and only then integrate and find \(C\)</td></tr>
 <tr><td>"Given \(a(t)\), \(v(0)\), \(s(0)\), find \(s(t)\)" (L3 #4)</td><td>Acceleration to velocity to position</td><td>Integrate \(a\), use \(v(0)\); integrate \(v\), use \(s(0)\)</td></tr>
 <tr><td>"A ball is thrown up from a building ... find \(h(t)\), the maximum height, when it hits the ground" (Example 7, L4 #2)</td><td>Free fall with \(g = -32\)</td><td>\(h(t) = -16t^2 + v_0 t + h_0\); max where \(v = 0\); landing where \(h = 0\)</td></tr>
 <tr><td>"With what initial velocity must it be thrown to reach a maximum height of \(\dots\)?" (L4 #2)</td><td>A reverse free fall question with unknown \(v_0\)</td><td>Peak time \(t = \tfrac{v_0}{32}\); set \(h\) there equal to the given height</td></tr>
@@ -437,10 +443,31 @@
 <li>(b) Break-even points are where the profit is zero. Multiply by \(-4\) and factor. \[\begin{aligned} 50x - \tfrac{1}{4}x^2 - 1600 &= 0 \\ x^2 - 200x + 6400 &= 0 \\ (x - 40)(x - 160) &= 0. \end{aligned}\] So \(x = 40\) or \(x = 160\). Check the factoring: \(40 + 160 = 200\) and \(40 \cdot 160 = 6400\).</li>
 <li>(c) The profit is largest where the marginal profit is zero. \[50 - \tfrac{1}{2}x = 0 \quad\Longrightarrow\quad x = 100.\] Since \(P''(x) = -\tfrac{1}{2} \lt 0\), the graph is concave down everywhere, so \(x = 100\) gives the absolute maximum.</li>
 <li>Compute the maximum profit. \[\begin{aligned} P(100) &= 50(100) - \tfrac{1}{4}(100)^2 - 1600 \\ &= 5000 - 2500 - 1600 = 900. \end{aligned}\]</li>
-</ol><p class="final">Answer: (a) \(P(x) = 50x - \tfrac{1}{4}x^2 - 1600\) dollars. (b) The truck breaks even at 40 meals and at 160 meals. (c) Selling 100 meals gives the maximum daily profit of \$900.</p>
+</ol><p class="final">Answer: (a) \(P(x) = 50x - \tfrac{1}{4}x^2 - 1600\) dollars. (b) The truck breaks even at 40 meals and at 160 meals. (c) Selling 100 meals gives the maximum daily profit of $900.</p>
 <p class="wrong"><b>Where students lose points:</b> Setting \(K = 0\) or \(K = 1600\) instead of \(-1600\). Integrating \(\tfrac{1}{2}x\) as \(\tfrac{1}{2}x^2\) (forgetting to divide by 2), which moves every later answer.</p></div></details></div>
+
+<div class="q" id="u21-q18"><div class="qh"><span class="qn">Problem 18</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The marginal profit of a bakery is \(P'(x) = 3\sqrt{x} + \tfrac12\), where \(x\) is the number of loaves sold, in thousands, and \(P\) is in thousands of dollars. The profit is \(-\$2000\) when no loaves are sold. Find the profit function, and find the profit when 4000 loaves are sold.</div>
+<details class="hint"><summary>Hint</summary><div>Both the money and the quantity are measured in thousands. Convert \(-\$2000\) and 4000 loaves into those units before you use them.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Integrate with the power rule. \[P(x) = \int\left(3x^{1/2} + \tfrac12\right)dx = 3\cdot\tfrac23x^{3/2} + \tfrac12x + C = 2x^{3/2} + \tfrac12x + C.\]</li>
+<li>Convert the starting profit. \(P\) is in thousands of dollars, so \(-\$2000\) is \(P(0) = -2\).</li>
+<li>Use it to find \(C\). \[P(0) = 0 + 0 + C = -2, \qquad C = -2.\]</li>
+<li>So \(P(x) = 2x^{3/2} + \tfrac12x - 2\) thousand dollars.</li>
+<li>Convert the quantity. \(x\) is in thousands of loaves, so 4000 loaves is \(x = 4\). Since \(4^{3/2} = 8\), \[P(4) = 2(8) + \tfrac12(4) - 2 = 16 + 2 - 2 = 16.\]</li>
+<li>Convert back: 16 thousand dollars is $16,000.</li>
+</ol><p class="final">Answer: \(P(x) = 2x^{3/2} + \tfrac12x - 2\) thousand dollars, and selling 4000 loaves gives a profit of $16,000.</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(C = -2000\) or plugging in \(x = 4000\). Every number must be in the units of the formula. The same trap shows up with other units: if \(x\) is in hundreds of pounds, then 200 pounds means \(x = 2\).</p></div></details></div>
+
+<div class="q" id="u21-q19"><div class="qh"><span class="qn">Problem 19</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) Find all functions \(f\) defined for \(x \gt 0\) with \(f''(x) = \dfrac{2}{x^2}\). (b) Find the one with \(f'(1) = 0\) and \(f(1) = 3\).</div>
+<details class="hint"><summary>Hint</summary><div>Integrate twice, and add a new constant each time. The second integration meets \(\tfrac{1}{x}\), which needs the logarithm, not the power rule.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) First antiderivative. Write \(\tfrac{2}{x^2} = 2x^{-2}\) and use the power rule. \[f'(x) = \int 2x^{-2}\,dx = 2\cdot\frac{x^{-1}}{-1} + C_1 = -\frac{2}{x} + C_1.\]</li>
+<li>Second antiderivative. The power rule does not apply to \(x^{-1}\); use \(\int \tfrac{1}{x}\,dx = \ln|x|\), and \(|x| = x\) because \(x \gt 0\). The constant \(C_1\) integrates to \(C_1 x\). \[f(x) = \int \left(-\frac{2}{x} + C_1\right)dx = -2\ln x + C_1 x + C_2.\]</li>
+<li>Every such function has this form, with \(C_1\) and \(C_2\) any constants. Check: \(f'(x) = -\tfrac{2}{x} + C_1\) and \(f''(x) = \tfrac{2}{x^2}\).</li>
+<li>(b) Use \(f'(1) = 0\). \[-\frac{2}{1} + C_1 = 0 \quad\Longrightarrow\quad C_1 = 2.\]</li>
+<li>Use \(f(1) = 3\), with \(\ln 1 = 0\). \[-2\ln 1 + 2(1) + C_2 = 3 \quad\Longrightarrow\quad 2 + C_2 = 3 \quad\Longrightarrow\quad C_2 = 1.\]</li>
+</ol><p class="final">Answer: (a) \(f(x) = -2\ln x + C_1 x + C_2\) for any constants \(C_1, C_2\). (b) \(f(x) = -2\ln x + 2x + 1\).</p>
+<p class="wrong"><b>Where students lose points:</b> Using the power rule on \(x^{-1}\), which divides by 0. Writing the second constant as just \(C_1\) instead of \(C_1 x\), or using one constant for both integrations, which loses half of the family in (a).</p></div></details></div>
 </section>
-<section id="L4"><div class="lvl"><h2>Level 4: Exam level</h2><span>Same style as the professor's exam questions.</span></div><div class="q" id="u21-q18"><div class="qh"><span class="qn">Problem 18</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the indefinite integral \[\int \left(\frac{e^{2x} - 3}{e^{x}} + \frac{2}{5x} + \left(\sqrt{x} - 1\right)^2\right)dx.\]</div>
+<section id="L4"><div class="lvl"><h2>Level 4: Exam level</h2><span>Same style as the professor's exam questions.</span></div><div class="q" id="u21-q20"><div class="qh"><span class="qn">Problem 20</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the indefinite integral \[\int \left(\frac{e^{2x} - 3}{e^{x}} + \frac{2}{5x} + \left(\sqrt{x} - 1\right)^2\right)dx.\]</div>
 <details class="hint"><summary>Hint</summary><div>Handle the three pieces separately. Divide the first by \(e^x\) with exponent laws, pull \(\tfrac{2}{5}\) out of the second, and expand the third.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Rewrite the first piece by dividing each term of the top by \(e^{x}\). \[\frac{e^{2x} - 3}{e^{x}} = \frac{e^{2x}}{e^{x}} - \frac{3}{e^{x}} = e^{x} - 3e^{-x}.\]</li>
 <li>Rewrite the second piece as a constant times \(\tfrac{1}{x}\). \[\frac{2}{5x} = \frac{2}{5}\cdot\frac{1}{x}.\]</li>
@@ -454,7 +481,7 @@
 </ol><p class="final">Answer: \(e^{x} + 3e^{-x} + \dfrac{2}{5}\ln|x| + \dfrac{1}{2}x^2 - \dfrac{4}{3}x^{3/2} + x + C\).</p>
 <p class="wrong"><b>Where students lose points:</b> Writing \(\int \tfrac{2}{5x}\,dx = 2\ln|5x|\), which loses the factor \(\tfrac{1}{5}\) (its derivative is \(\tfrac{2}{x}\), not \(\tfrac{2}{5x}\)). Expanding \((\sqrt{x} - 1)^2\) as \(x - 1\), and losing the sign when integrating \(-3e^{-x}\).</p></div></details></div>
 
-<div class="q" id="u21-q19"><div class="qh"><span class="qn">Problem 19</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A ball is thrown straight up from the top of a building 112 feet tall. It reaches a maximum height of 256 feet above the ground. Use \(a(t) = -32\) ft/sec<sup>2</sup>. (a) Find the initial velocity \(v_0\). (b) When does the ball hit the ground, and how fast is it moving then?</div>
+<div class="q" id="u21-q21"><div class="qh"><span class="qn">Problem 21</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A ball is thrown straight up from the top of a building 112 feet tall. It reaches a maximum height of 256 feet above the ground. Use \(a(t) = -32\) ft/sec<sup>2</sup>. (a) Find the initial velocity \(v_0\). (b) When does the ball hit the ground, and how fast is it moving then?</div>
 <details class="hint"><summary>Hint</summary><div>Derive \(h(t) = -16t^2 + v_0 t + 112\) with \(v_0\) still unknown. The top happens when \(v(t) = 0\), at \(t = \tfrac{v_0}{32}\); set the height there equal to 256.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Name the variables. Let \(t\) be the time in seconds after the throw, \(v(t)\) the velocity in ft/sec (up is positive), and \(h(t)\) the height in feet. We know \(h(0) = 112\) and \(v(0) = v_0\), which is unknown.</li>
 <li>Integrate the acceleration. \[v(t) = \int (-32)\,dt = -32t + C, \qquad v(0) = C = v_0, \qquad v(t) = -32t + v_0.\]</li>
@@ -469,7 +496,7 @@
 <p class="final">Answer: (a) \(v_0 = 96\) ft/sec. (b) The ball hits the ground after 7 seconds, moving downward at 128 ft/sec (velocity \(-128\) ft/sec).</p>
 <p class="wrong"><b>Where students lose points:</b> Setting \(v_0^2/64\) equal to 256 instead of \(256 - 112 = 144\) (forgetting the building's height). Reporting the impact speed as \(-128\) when the question asks how fast, or using \(h(t) = -32t^2 + \dots\).</p></div></details></div>
 
-<div class="q" id="u21-q20"><div class="qh"><span class="qn">Problem 20</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The function \(f\) satisfies \(f''(x) = 6x + 2\). The tangent line to the graph of \(f\) at the point \((1, 2)\) is \(y = 7x - 5\). Find \(f(x)\).</div>
+<div class="q" id="u21-q22"><div class="qh"><span class="qn">Problem 22</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The function \(f\) satisfies \(f''(x) = 6x + 2\). The tangent line to the graph of \(f\) at the point \((1, 2)\) is \(y = 7x - 5\). Find \(f(x)\).</div>
 <details class="hint"><summary>Hint</summary><div>The tangent line gives two facts: its slope is \(f'(1)\), and the point gives \(f(1)\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Translate the tangent line into conditions. Its slope is 7, so \(f'(1) = 7\). The point of tangency is \((1, 2)\), so \(f(1) = 2\). (Check that the point is on the line: \(7(1) - 5 = 2\).)</li>
 <li>Integrate \(f''\) to get \(f'\). \[f'(x) = \int (6x + 2)\,dx = 3x^2 + 2x + C_1.\]</li>
@@ -480,7 +507,7 @@
 </ol><p class="final">Answer: \(f(x) = x^3 + x^2 + 2x - 2\).</p>
 <p class="wrong"><b>Where students lose points:</b> Using the line's \(y\)-intercept \(-5\) as \(f(0)\) or as a constant of integration. Using the slope condition on \(f\) instead of \(f'\).</p></div></details></div>
 
-<div class="q" id="u21-q21"><div class="qh"><span class="qn">Problem 21</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The marginal cost of producing \(x\) units of a product is \[C'(x) = 3\sqrt{x} + \frac{20}{x + 1}\] dollars per unit, and the fixed cost is \$500. (a) Find the cost function \(C(x)\). (b) Find the cost of producing 100 units. Leave your answer exact.</div>
+<div class="q" id="u21-q23"><div class="qh"><span class="qn">Problem 23</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The marginal cost of producing \(x\) units of a product is \[C'(x) = 3\sqrt{x} + \frac{20}{x + 1}\] dollars per unit, and the fixed cost is $500. (a) Find the cost function \(C(x)\). (b) Find the cost of producing 100 units. Leave your answer exact.</div>
 <details class="hint"><summary>Hint</summary><div>\(\tfrac{d}{dx}\ln(x + 1) = \tfrac{1}{x + 1}\). Name the constant of integration \(K\), and use \(C(0) = 500\) with \(\ln 1 = 0\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>(a) The cost is an antiderivative of the marginal cost. Write \(\sqrt{x} = x^{1/2}\). \[C(x) = \int \left(3x^{1/2} + \frac{20}{x + 1}\right)dx.\]</li>
 <li>Integrate the power term. \[\int 3x^{1/2}\,dx = 3\cdot\frac{x^{3/2}}{3/2} = 2x^{3/2}.\]</li>
@@ -491,8 +518,19 @@
 <li>Check: \(C'(x) = 2\cdot\tfrac{3}{2}x^{1/2} + \tfrac{20}{x + 1} = 3\sqrt{x} + \tfrac{20}{x + 1}\).</li>
 </ol><p class="final">Answer: (a) \(C(x) = 2x^{3/2} + 20\ln(x + 1) + 500\) dollars. (b) \(C(100) = 2500 + 20\ln 101\) dollars.</p>
 <p class="wrong"><b>Where students lose points:</b> Writing \(\int \tfrac{20}{x + 1}\,dx = 20\ln x\) (the inside must stay \(x + 1\)). Setting \(K = 500\) without checking that the other terms vanish at \(x = 0\); here they do because \(\ln 1 = 0\), but with \(\ln(x + 2)\) they would not.</p></div></details></div>
+
+<div class="q" id="u21-q24"><div class="qh"><span class="qn">Problem 24</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A culture of cells grows at the rate \(N'(t) = 20e^{kt}\) cells per day, where \(t\) is in days and \(k\) is a constant. After 3 days the culture is growing at 160 cells per day, and at \(t = 0\) there are 50 cells. (a) Find \(k\). (b) Find \(N(t)\). (c) Find the exact number of cells after 6 days.</div>
+<details class="hint"><summary>Hint</summary><div>The number 160 is a value of \(N'\), not of \(N\). Use it on the rate formula first to find \(k\), and only then integrate.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Put \(t = 3\) into the rate. \[N'(3) = 20e^{3k} = 160, \qquad e^{3k} = 8.\]</li>
+<li>Take the natural log of both sides. \[3k = \ln 8 = 3\ln 2, \qquad k = \ln 2.\]</li>
+<li>(b) Integrate the rate. Dividing by the constant \(k\) in the exponent gives \[N(t) = \int 20e^{kt}\,dt = \frac{20}{k}e^{kt} + C = \frac{20}{\ln 2}e^{(\ln 2)t} + C.\] Since \(e^{(\ln 2)t} = 2^t\), this is \(N(t) = \dfrac{20}{\ln 2}\,2^t + C\).</li>
+<li>Use \(N(0) = 50\). Since \(2^0 = 1\), \[50 = \frac{20}{\ln 2} + C, \qquad C = 50 - \frac{20}{\ln 2}.\]</li>
+<li>So \[N(t) = \frac{20}{\ln 2}\,2^t + 50 - \frac{20}{\ln 2}.\]</li>
+<li>(c) Put in \(t = 6\), with \(2^6 = 64\). \[N(6) = \frac{20\cdot 64}{\ln 2} + 50 - \frac{20}{\ln 2} = 50 + \frac{1260}{\ln 2}.\] The exact form is the answer on the exam (no calculator). For checking only, it is about 1868 cells.</li>
+</ol><p class="final">Answer: (a) \(k = \ln 2\). (b) \(N(t) = \dfrac{20}{\ln 2}\,2^t + 50 - \dfrac{20}{\ln 2}\). (c) \(50 + \dfrac{1260}{\ln 2}\) cells.</p>
+<p class="wrong"><b>Where students lose points:</b> Using 160 as a value of \(N\), or forgetting that \(e^0 = 1\) adds \(\tfrac{20}{\ln 2}\) at \(t = 0\), which gives the wrong \(C = 50\).</p></div></details></div>
 </section>
-<section id="L5"><div class="lvl"><h2>Level 5: More variations</h2><span>Every other way this section can be asked.</span></div><div class="q" id="u21-q22"><div class="qh"><span class="qn">Problem 22</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the constant \(k\) so that \(F(x) = kx^{4/3}\) is an antiderivative of \(f(x) = \sqrt[3]{x}\).</div>
+<section id="L5"><div class="lvl"><h2>Level 5: More variations</h2><span>Every other way this section can be asked.</span></div><div class="q" id="u21-q25"><div class="qh"><span class="qn">Problem 25</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the constant \(k\) so that \(F(x) = kx^{4/3}\) is an antiderivative of \(f(x) = \sqrt[3]{x}\).</div>
 <details class="hint"><summary>Hint</summary><div>"Antiderivative" means \(F'(x) = f(x)\). Differentiate \(F\) and match it with \(x^{1/3}\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Write the root as a power: \(\sqrt[3]{x} = x^{1/3}\). We need \(F'(x) = x^{1/3}\).</li>
 <li>Differentiate \(F\) with the power rule. \[F'(x) = k\cdot\frac{4}{3}x^{4/3 - 1} = \frac{4k}{3}x^{1/3}.\]</li>
@@ -501,7 +539,7 @@
 </ol><p class="final">Answer: \(k = \dfrac{3}{4}\).</p>
 <p class="wrong"><b>Where students lose points:</b> Answering \(k = \tfrac{4}{3}\), which is the number you divide by, not the coefficient that results.</p></div></details></div>
 
-<div class="q" id="u21-q23"><div class="qh"><span class="qn">Problem 23</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">For \(x \gt 0\), explain why both \(F(x) = \ln(5x)\) and \(G(x) = \ln x\) are antiderivatives of \(f(x) = \dfrac{1}{x}\). Then find the constant \(F(x) - G(x)\).</div>
+<div class="q" id="u21-q26"><div class="qh"><span class="qn">Problem 26</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">For \(x \gt 0\), explain why both \(F(x) = \ln(5x)\) and \(G(x) = \ln x\) are antiderivatives of \(f(x) = \dfrac{1}{x}\). Then find the constant \(F(x) - G(x)\).</div>
 <details class="hint"><summary>Hint</summary><div>Differentiate each one. For the difference, use the log law \(\ln(ab) = \ln a + \ln b\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Differentiate \(F\) with the chain rule: the outside is \(\ln u\), the inside is \(u = 5x\) with \(u' = 5\). \[F'(x) = \frac{1}{5x}\cdot 5 = \frac{1}{x}.\]</li>
 <li>Differentiate \(G\). \[G'(x) = \frac{1}{x}.\] Both derivatives equal \(f(x)\), so both are antiderivatives of \(\tfrac{1}{x}\).</li>
@@ -509,7 +547,7 @@
 </ol><p class="final">Answer: \(F'(x) = G'(x) = \tfrac{1}{x}\), so both are antiderivatives, and \(F(x) - G(x) = \ln 5\), a constant.</p>
 <p class="wrong"><b>Where students lose points:</b> Differentiating \(\ln(5x)\) as \(\tfrac{1}{5x}\) (forgetting the chain rule factor 5) and concluding that \(F\) is not an antiderivative.</p></div></details></div>
 
-<div class="q" id="u21-q24"><div class="qh"><span class="qn">Problem 24</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int \left(e^{2} + x^{e} + \pi^{x}\right)dx\).</div>
+<div class="q" id="u21-q27"><div class="qh"><span class="qn">Problem 27</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\displaystyle\int \left(e^{2} + x^{e} + \pi^{x}\right)dx\).</div>
 <details class="hint"><summary>Hint</summary><div>Decide for each term where the variable is: nowhere (a constant), in the base (power rule), or in the exponent (exponential rule).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>The first term \(e^{2}\) has no \(x\). It is a constant (about 7.39), so its integral is that constant times \(x\). \[\int e^{2}\,dx = e^{2}x.\]</li>
 <li>The second term \(x^{e}\) has \(x\) in the base and the constant \(e\) as the power. Since \(e \neq -1\), use the power rule. \[\int x^{e}\,dx = \frac{x^{e + 1}}{e + 1}.\]</li>
@@ -519,7 +557,7 @@
 </ol><p class="final">Answer: \(e^{2}x + \dfrac{x^{e + 1}}{e + 1} + \dfrac{\pi^{x}}{\ln \pi} + C\).</p>
 <p class="wrong"><b>Where students lose points:</b> Writing \(\int e^{2}\,dx = \tfrac{e^{3}}{3}\) or \(\tfrac{e^{2}}{2}\), treating the constant as if it contained the variable. Using the power rule on \(\pi^{x}\).</p></div></details></div>
 
-<div class="q" id="u21-q25"><div class="qh"><span class="qn">Problem 25</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The graph of \(f'\) is the straight line shown below, passing through \((0, -2)\) and \((2, 2)\). Also \(f(0) = 1\). Find \(f(x)\) and \(f(4)\). At what \(x\) does \(f\) have a local minimum?
+<div class="q" id="u21-q28"><div class="qh"><span class="qn">Problem 28</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The graph of \(f'\) is the straight line shown below, passing through \((0, -2)\) and \((2, 2)\). Also \(f(0) = 1\). Find \(f(x)\) and \(f(4)\). At what \(x\) does \(f\) have a local minimum?
 <div class="plot" data-f="2*x-2" data-x="-1,4" data-y="-4,6" data-pts="0,-2,(0, -2)|2,2,(2, 2)|1,0,(1, 0)" data-cap="Graph of y = f'(x), a straight line."></div></div>
 <details class="hint"><summary>Hint</summary><div>First find the equation of the line from the two points: slope, then intercept. That equation is \(f'(x)\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Find the slope of the line through \((0, -2)\) and \((2, 2)\). \[m = \frac{2 - (-2)}{2 - 0} = \frac{4}{2} = 2.\] The \(y\)-intercept is \(-2\), so \(f'(x) = 2x - 2\).</li>
@@ -532,7 +570,7 @@
 <p class="final">Answer: \(f(x) = x^2 - 2x + 1\), \(f(4) = 9\), and \(f\) has a local minimum at \(x = 1\).</p>
 <p class="wrong"><b>Where students lose points:</b> Reading the line's value \(-2\) at \(x = 0\) as \(f(0)\) instead of \(f'(0)\). Forgetting \(C\) and getting \(f(4) = 8\).</p></div></details></div>
 
-<div class="q" id="u21-q26"><div class="qh"><span class="qn">Problem 26</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">On a certain planet the acceleration due to gravity is \(-12\) ft/sec<sup>2</sup>. An astronaut drops a rock (initial velocity 0) from a cliff 150 feet high. Find the rock's height \(h(t)\), the time it takes to reach the ground, and its speed when it lands.</div>
+<div class="q" id="u21-q29"><div class="qh"><span class="qn">Problem 29</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">On a certain planet the acceleration due to gravity is \(-12\) ft/sec<sup>2</sup>. An astronaut drops a rock (initial velocity 0) from a cliff 150 feet high. Find the rock's height \(h(t)\), the time it takes to reach the ground, and its speed when it lands.</div>
 <details class="hint"><summary>Hint</summary><div>Same derivation as on Earth with \(-12\) in place of \(-32\). "Dropped" means \(v(0) = 0\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Write the conditions: \(a(t) = -12\), \(v(0) = 0\), \(h(0) = 150\).</li>
 <li>Integrate the acceleration. \[v(t) = \int (-12)\,dt = -12t + C, \qquad v(0) = C = 0, \qquad v(t) = -12t.\]</li>
@@ -542,7 +580,7 @@
 </ol><p class="final">Answer: \(h(t) = -6t^2 + 150\) ft; the rock lands after 5 seconds at a speed of 60 ft/sec.</p>
 <p class="wrong"><b>Where students lose points:</b> Using \(-16t^2\) out of habit (that is half of Earth's \(-32\), not of \(-12\)). Giving the speed as \(-60\).</p></div></details></div>
 
-<div class="q" id="u21-q27"><div class="qh"><span class="qn">Problem 27</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A ball is thrown straight down from a ledge 96 feet above the ground with an initial speed of 16 ft/sec. Use \(a(t) = -32\) ft/sec<sup>2</sup>. When does it hit the ground, and what is its velocity then?</div>
+<div class="q" id="u21-q30"><div class="qh"><span class="qn">Problem 30</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A ball is thrown straight down from a ledge 96 feet above the ground with an initial speed of 16 ft/sec. Use \(a(t) = -32\) ft/sec<sup>2</sup>. When does it hit the ground, and what is its velocity then?</div>
 <details class="hint"><summary>Hint</summary><div>"Thrown down" makes the initial velocity negative: \(v(0) = -16\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Write the conditions with signs (up is positive): \(v(0) = -16\), \(h(0) = 96\).</li>
 <li>Integrate the acceleration and use \(v(0) = -16\). \[v(t) = -32t + C, \quad C = -16, \quad v(t) = -32t - 16.\]</li>
@@ -552,7 +590,7 @@
 </ol><p class="final">Answer: The ball hits the ground after 2 seconds with velocity \(-80\) ft/sec (speed 80 ft/sec, moving down).</p>
 <p class="wrong"><b>Where students lose points:</b> Using \(v(0) = +16\), which gives \(t^2 - t - 6 = 0\) and the wrong time \(t = 3\).</p></div></details></div>
 
-<div class="q" id="u21-q28"><div class="qh"><span class="qn">Problem 28</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A bacteria population grows at a rate of \(N'(t) = 40e^{t/2}\) bacteria per hour, where \(t\) is in hours. At \(t = 0\) there are 100 bacteria. Find \(N(t)\), and find the exact time when the population reaches 340.</div>
+<div class="q" id="u21-q31"><div class="qh"><span class="qn">Problem 31</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A bacteria population grows at a rate of \(N'(t) = 40e^{t/2}\) bacteria per hour, where \(t\) is in hours. At \(t = 0\) there are 100 bacteria. Find \(N(t)\), and find the exact time when the population reaches 340.</div>
 <details class="hint"><summary>Hint</summary><div>\(e^{t/2} = e^{kt}\) with \(k = \tfrac{1}{2}\), so dividing by \(k\) means multiplying by 2. Then solve an exponential equation with \(\ln\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Integrate the rate, dividing by \(k = \tfrac{1}{2}\). \[N(t) = \int 40e^{t/2}\,dt = 40\cdot\frac{e^{t/2}}{1/2} + C = 80e^{t/2} + C.\]</li>
 <li>Use \(N(0) = 100\) with \(e^0 = 1\). \[80 + C = 100, \qquad C = 20.\] So \(N(t) = 80e^{t/2} + 20\).</li>
@@ -561,7 +599,7 @@
 </ol><p class="final">Answer: \(N(t) = 80e^{t/2} + 20\); the population reaches 340 at \(t = 2\ln 4 = 4\ln 2\) hours (about 2.8 hours).</p>
 <p class="wrong"><b>Where students lose points:</b> Writing \(20e^{t/2}\) (multiplying by \(\tfrac{1}{2}\) instead of dividing). Taking \(C = 100\) without noticing that \(80e^{0} = 80\) is already part of \(N(0)\).</p></div></details></div>
 
-<div class="q" id="u21-q29"><div class="qh"><span class="qn">Problem 29</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A student wrote \[\int (x^2 + 1)^2\,dx = \frac{(x^2 + 1)^3}{3} + C.\] Show that this is wrong by differentiating, then find the correct answer.</div>
+<div class="q" id="u21-q32"><div class="qh"><span class="qn">Problem 32</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A student wrote \[\int (x^2 + 1)^2\,dx = \frac{(x^2 + 1)^3}{3} + C.\] Show that this is wrong by differentiating, then find the correct answer.</div>
 <details class="hint"><summary>Hint</summary><div>Differentiate the student's answer with the chain rule. Then expand \((x^2 + 1)^2\) and integrate term by term.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
 <li>Differentiate the student's answer with the chain rule (outside \(\tfrac{u^3}{3}\), inside \(u = x^2 + 1\), \(u' = 2x\)). \[\frac{d}{dx}\frac{(x^2 + 1)^3}{3} = \frac{3(x^2 + 1)^2}{3}\cdot 2x = 2x(x^2 + 1)^2.\]</li>
 <li>This is not \((x^2 + 1)^2\); there is an extra factor \(2x\). So the answer is wrong. The power rule works on \(x^{r}\), not on (something)\(^{r}\) unless the derivative of the something is also there.</li>

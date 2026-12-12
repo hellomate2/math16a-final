@@ -854,6 +854,24 @@ So \(q = -7\) or \(q = 4\). Demand cannot be negative, so \(q = 4\), which is 40
 so revenue decreases when the price increases. To increase revenue, decrease the price.</li>
 </ol><p class="final">Answer: (a) \(q = 4\) (400 units). (b) \(\dfrac{dq}{dp} = -2\). (c) \(E = \dfrac{3}{2} \gt 1\), so demand is elastic and the price should be decreased to increase revenue, because \(\dfrac{dR}{dp} = q(1 - E) \lt 0\) at \(p = 3\).</p>
 <p class="wrong"><b>Where students lose points:</b> forgetting the product rule on \(pq\), or answering "increase the price" for elastic demand. A written reason is required, so state \(E \gt 1\) and what that means for revenue.</p></div></details></div>
+
+<div class="q" id="u11-q30"><div class="qh"><span class="qn">Problem 30</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the slope of the tangent line to the curve \((2x)^x = y^{y^2}\) at the point \((2, 2)\). Then write the equation of the tangent line.</div>
+<details class="hint"><summary>Hint</summary><div>The variable is in both a base and an exponent on each side. Take \(\ln\) of both sides first, then differentiate implicitly.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Check the point: \((2 \cdot 2)^2 = 16\) and \(2^{2^2} = 2^4 = 16\). So \((2, 2)\) is on the curve.</li>
+<li>Take \(\ln\) of both sides and bring the exponents down.
+\[x\ln(2x) = y^2\ln y\]</li>
+<li>Differentiate the left side with the product rule. The derivative of \(\ln(2x)\) is \(\frac{2}{2x} = \frac1x\).
+\[\frac{d}{dx}\big[x\ln(2x)\big] = \ln(2x) + x\cdot\frac1x = \ln(2x) + 1\]</li>
+<li>Differentiate the right side with the product rule, remembering that \(y\) is a function of \(x\).
+\[\frac{d}{dx}\big[y^2\ln y\big] = \left(2y\ln y + y^2\cdot\frac1y\right)y' = (2y\ln y + y)\,y'\]</li>
+<li>Set the two sides equal and solve for \(y'\).
+\[y' = \frac{\ln(2x) + 1}{2y\ln y + y}\]</li>
+<li>At \((2, 2)\), using \(\ln 4 = 2\ln 2\):
+\[y' = \frac{\ln 4 + 1}{4\ln 2 + 2} = \frac{2\ln 2 + 1}{2(2\ln 2 + 1)} = \frac12\]</li>
+<li>Tangent line through \((2, 2)\) with slope \(\tfrac12\): \(y - 2 = \tfrac12(x - 2)\), so \(y = \tfrac12 x + 1\).</li>
+</ol>
+<p class="final">Answer: the slope is \(\tfrac12\), and the tangent line is \(y = \tfrac12 x + 1\).</p>
+<p class="wrong"><b>Where students lose points:</b> using the power rule on \(y^{y^2}\) as if the exponent were a constant, forgetting \(y'\) on the right side, or writing \(\ln 4 = 4\ln 2\).</p></div></details></div>
 </section><div class="pager"><a href="u10.html">Back: Elasticity of demand and economic order quantity</a><a href="u12.html">Next: Related rates</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="assets/app.js"></script></body></html>

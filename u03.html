@@ -799,6 +799,17 @@ Sales approach 50 thousand units but never reach it. Past a certain point, more 
 <div class="plot" data-f="50-40*Math.exp(-x/10)" data-x="0,60" data-y="0,55"
      data-pts="0,10,(0, 10)|13.862943611198906,40,(20 ln 2, 40)"
      data-h="50" data-cap="Sales S(A) = 50 - 40e^(-A/10). The curve rises from 10 and levels off under the dashed line S = 50. At A = 20 ln 2 the slope is 1."></div></div></details></div>
+
+<div class="q" id="u03-q30"><div class="qh"><span class="qn">Problem 30</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) Show that \(y = 4 - 4e^{-3x}\) satisfies \(y' = 3(4 - y)\). (b) Find the constant \(k\) for which \(y = 5\sqrt{e^{6x}}\) satisfies \(y' = ky\).</div>
+<details class="hint"><summary>Hint</summary><div>Differentiate, then rewrite the exponential part of \(y'\) using the formula for \(y\). In (b), simplify the square root before differentiating.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Differentiate with the rule \(\tfrac{d}{dx}e^{kx} = ke^{kx}\). \[y' = -4\cdot(-3)e^{-3x} = 12e^{-3x}.\]</li>
+<li>Compute the right side from the formula for \(y\). \[4 - y = 4 - (4 - 4e^{-3x}) = 4e^{-3x}, \qquad 3(4 - y) = 12e^{-3x}.\]</li>
+<li>The two sides agree, so \(y' = 3(4 - y)\).</li>
+<li>(b) Simplify first: \(\sqrt{e^{6x}} = (e^{6x})^{1/2} = e^{3x}\), so \(y = 5e^{3x}\).</li>
+<li>Differentiate. \[y' = 15e^{3x} = 3\cdot 5e^{3x} = 3y.\]</li>
+<li>So \(k = 3\). A common wrong answer is \(k = 6\), from reading the exponent before taking the square root.</li>
+</ol><p class="final">Answer: (a) Both sides equal \(12e^{-3x}\). (b) \(k = 3\).</p>
+<p class="wrong"><b>Where students lose points:</b> In (b), answering \(k = 6\) by reading the exponent under the square root before simplifying. In (a), dropping the factor \(-3\) from the chain rule, or checking only one side of the equation instead of computing both and comparing.</p></div></details></div>
 </section><div class="pager"><a href="u02.html">Back: The chain rule</a><a href="u04.html">Next: Trig derivatives and L&#x27;Hospital&#x27;s rule</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="assets/app.js"></script></body></html>
