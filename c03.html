@@ -1,0 +1,127 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Definite integrals: new limits, exact trig values, distance, average value | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"><script data-goatcounter="https://devstudy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Cram, Q4, Q10, 65 min</p><h1>Definite integrals: new limits, exact trig values, distance, average value</h1><p class="sub">Substitution with changed limits, exact trig values, total distance versus displacement, average value, even and odd.</p><div class="toc"><a href="#learn">Cram card</a><a href="#L1">Drill</a></div><section id="learn"><div class="say"><b>Time box: 65 minutes.</b> Card: 5 min. Drill: 60 min.</div>
+
+<div class="recipe"><div class="rt">The recipe</div><ol>
+<li>Substitution with new limits. Let \(u\) be the inside function, write \(du\), and fix any constant or minus sign.</li>
+<li>Change both limits by plugging each old limit into \(u = g(x)\). Simplify right away: \(e^{\ln a} = a\), \(\cos 0 = 1\).</li>
+<li>Integrate in \(u\) and evaluate upper minus lower at the new limits. Do not go back to \(x\).</li>
+<li>Use exact trig values from the table, then simplify logs: \(\ln a - \ln b = \ln\tfrac{a}{b}\), \(\ln 1 = 0\), \(-\ln\tfrac12 = \ln 2\), \(\ln\sqrt3 = \tfrac12\ln 3\).</li>
+<li>Total distance. Solve \(v(t) = 0\) inside the interval, find the sign of \(v\) on each piece with a test point, integrate \(v\) where it is positive and \(-v\) where it is negative, and add. Displacement is \(\int_a^b v\,dt\) with no split.</li>
+<li>Average value. Compute \(\int_a^b f(x)\,dx\), multiply by \(\tfrac{1}{b-a}\), and simplify (cancel \(b - 1\) when the endpoint is a letter).</li>
+<li>Even and odd. On an interval \([-a, a]\), replace \(x\) by \(-x\) in each term. Odd terms give 0. Even terms give \(2\int_0^a\).</li>
+</ol></div>
+
+<div class="mem"><div class="rt">Formulas to know cold</div><ul>
+<li>FTC: \(\int_a^b f(x)\,dx = F(b) - F(a)\) for any antiderivative \(F\).</li>
+<li>\(\int\tan u\,du = \ln|\sec u| + C\), \(\int\cot u\,du = \ln|\sin u| + C\), \(\int\sec u\,du = \ln|\sec u + \tan u| + C\), \(\int\csc u\,du = \ln|\csc u - \cot u| + C\).</li>
+<li>Displacement \(= \int_a^b v(t)\,dt\). Total distance \(= \int_a^b |v(t)|\,dt\).</li>
+<li>Average value of \(f\) on \([a, b]\): \(\dfrac{1}{b-a}\displaystyle\int_a^b f(x)\,dx\) (he gives this formula on the exam).</li>
+<li>Odd (\(f(-x) = -f(x)\)): \(\int_{-a}^a f = 0\). Even (\(f(-x) = f(x)\)): \(\int_{-a}^a f = 2\int_0^a f\).</li>
+</ul>
+<table class="t">
+<tr><th>\(x\)</th><th>\(0\)</th><th>\(\tfrac{\pi}{6}\)</th><th>\(\tfrac{\pi}{4}\)</th><th>\(\tfrac{\pi}{3}\)</th><th>\(\tfrac{\pi}{2}\)</th><th>\(\tfrac{3\pi}{4}\)</th><th>\(\pi\)</th></tr>
+<tr><td>\(\sin x\)</td><td>\(0\)</td><td>\(\tfrac12\)</td><td>\(\tfrac{\sqrt2}{2}\)</td><td>\(\tfrac{\sqrt3}{2}\)</td><td>\(1\)</td><td>\(\tfrac{\sqrt2}{2}\)</td><td>\(0\)</td></tr>
+<tr><td>\(\cos x\)</td><td>\(1\)</td><td>\(\tfrac{\sqrt3}{2}\)</td><td>\(\tfrac{\sqrt2}{2}\)</td><td>\(\tfrac12\)</td><td>\(0\)</td><td>\(-\tfrac{\sqrt2}{2}\)</td><td>\(-1\)</td></tr>
+<tr><td>\(\sec x\)</td><td>\(1\)</td><td>\(\tfrac{2}{\sqrt3}\)</td><td>\(\sqrt2\)</td><td>\(2\)</td><td>undefined</td><td>\(-\sqrt2\)</td><td>\(-1\)</td></tr>
+</table></div>
+
+<div class="ex"><div class="et">Worked example (Fall 2025 final, question 4)</div><p class="p">Evaluate \[\int_{\ln(\pi/6)}^{\ln(\pi/3)} e^x\tan\left(e^x\right)dx.\]</p>
+<ol class="steps">
+<li>The inside of the tangent is \(e^x\), and its derivative is also in the integrand. \[u = e^x, \qquad du = e^x\,dx.\]</li>
+<li>Change the limits. \[x = \ln(\pi/6) \text{ gives } u = e^{\ln(\pi/6)} = \frac{\pi}{6}, \qquad x = \ln(\pi/3) \text{ gives } u = e^{\ln(\pi/3)} = \frac{\pi}{3}.\]</li>
+<li>Rewrite the whole integral in \(u\). \[\int_{\pi/6}^{\pi/3}\tan u\,du.\]</li>
+<li>Integrate and evaluate. \[\Big[\ln|\sec u|\Big]_{\pi/6}^{\pi/3} = \ln\left(\sec\tfrac{\pi}{3}\right) - \ln\left(\sec\tfrac{\pi}{6}\right) = \ln 2 - \ln\frac{2}{\sqrt3}.\]</li>
+<li>Simplify with \(\ln a - \ln b = \ln\tfrac{a}{b}\). \[\ln\left(\frac{2}{2/\sqrt3}\right) = \ln\sqrt3 = \frac12\ln 3.\]</li>
+</ol><p class="final">Answer: \(\dfrac12\ln 3\)</p></div>
+
+<div class="trap"><b>Trap.</b> Writing \(\sec\tfrac{\pi}{3} - \sec\tfrac{\pi}{6}\) with no logarithm. A student made this slip at the board in the review lecture, and every line after it was wrong.</div>
+<div class="trap"><b>Trap.</b> Keeping the old \(x\)-limits after switching to \(u\).</div>
+<div class="trap"><b>Trap.</b> Integrating \(v\) over the whole interval without splitting where \(v = 0\), which gives the displacement instead of the distance.</div>
+<div class="trap"><b>Trap.</b> Forgetting the factor \(\tfrac{1}{b-a}\) in an average value, or using the odd shortcut on an interval that is not symmetric about 0.</div>
+
+<div class="say"><b>What to write on the exam.</b> For total distance, write where \(v(t) = 0\) and the sign of \(v\) on each piece, for example "\(v \gt 0\) on \((0, \tfrac{\pi}{4})\) and \(v \lt 0\) on \((\tfrac{\pi}{4}, \pi)\), so distance \(= \int_0^{\pi/4} v\,dt + \int_{\pi/4}^{\pi}(-v)\,dt\)."</div>
+</section>
+<section id="L1"><div class="lvl"><h2>Drill</h2><span>Set a timer for the minutes shown on each problem. Work it on paper, then compare with the full solution.</span></div><div class="q" id="c03-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[5 min]</b> Evaluate \(\displaystyle\int_{-1}^{1} \left(5x^4 + x^2\sin x + \frac{x^3}{x^2 + 1} + 6x^2\right)dx\).</div>
+<details class="hint"><summary>Hint</summary><div>Two of the terms have no antiderivative you know. Test each term for odd or even before you try to integrate anything.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Test each term with \(-x\). \(5(-x)^4 = 5x^4\) and \(6(-x)^2 = 6x^2\): both even. \((-x)^2\sin(-x) = x^2(-\sin x) = -x^2\sin x\): odd. \(\dfrac{(-x)^3}{(-x)^2 + 1} = \dfrac{-x^3}{x^2 + 1}\): odd.</li>
+<li>Split into odd and even parts. The interval \([-1, 1]\) is symmetric, so the odd part integrates to 0 and the even part doubles. \[0 + 2\int_0^1 \left(5x^4 + 6x^2\right)dx.\]</li>
+<li>Antidifferentiate with the power rule. \[2\Big[x^5 + 2x^3\Big]_0^1.\]</li>
+<li>Evaluate. \[2\big[(1 + 2) - (0 + 0)\big] = 2(3) = 6.\]</li>
+</ol><p class="final">Answer: 6.</p>
+<p class="wrong"><b>Where students lose points:</b> Trying integration by parts or a substitution on \(x^2\sin x\) instead of seeing that it is odd. Also, forgetting the factor 2 after switching to \([0, 1]\), which gives 3.</p></div></details></div>
+
+<div class="q" id="c03-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[7 min]</b> Evaluate \(\displaystyle\int_0^{\ln 2} \frac{e^x}{(1 + e^x)^2}\,dx\).</div>
+<details class="hint"><summary>Hint</summary><div>The denominator is the square of an inside function whose derivative is the numerator.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Let \(u = 1 + e^x\). Then \(du = e^x\,dx\), which is exactly the numerator times \(dx\).</li>
+<li>Change the limits. When \(x = 0\), \(u = 1 + e^0 = 2\). When \(x = \ln 2\), \(u = 1 + e^{\ln 2} = 1 + 2 = 3\).</li>
+<li>Rewrite in \(u\). \[\int_0^{\ln 2} \frac{e^x}{(1 + e^x)^2}\,dx = \int_2^3 u^{-2}\,du.\]</li>
+<li>Antidifferentiate with the power rule: \(\int u^{-2}\,du = \dfrac{u^{-1}}{-1} = -\dfrac1u\). \[-\frac1u\Big|_2^3 = \left(-\frac13\right) - \left(-\frac12\right) = -\frac13 + \frac12 = \frac16.\]</li>
+</ol><p class="final">Answer: \(\dfrac16\).</p>
+<p class="wrong"><b>Where students lose points:</b> Keeping the old limits 0 and \(\ln 2\) with the new variable, or writing \(e^0 = 0\) so the bottom limit becomes 1 instead of 2. Also a sign slip in \(-\frac13 - (-\frac12)\).</p></div></details></div>
+
+<div class="q" id="c03-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[9 min]</b> Evaluate \[\int_0^{\pi/3} \frac{\sin x}{\cos^3 x}\,dx.\]</div>
+<details class="hint"><summary>Hint</summary><div>Let \(u = \cos x\). Remember the minus sign in \(du\), and change the limits of integration to \(u\)-values.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Choose the substitution. The derivative of \(\cos x\) is \(-\sin x\), and \(\sin x\) sits in the numerator. Let \[u = \cos x, \qquad du = -\sin x\,dx, \qquad \text{so } \sin x\,dx = -du.\]</li>
+<li>Change the limits of integration to values of \(u\). \[x = 0: \ u = \cos 0 = 1. \qquad x = \tfrac{\pi}{3}: \ u = \cos\tfrac{\pi}{3} = \tfrac{1}{2}.\]</li>
+<li>Rewrite the whole integral in \(u\), limits included. \[\int_0^{\pi/3} \frac{\sin x}{\cos^3 x}\,dx = \int_1^{1/2} \frac{-du}{u^3} = -\int_1^{1/2} u^{-3}\,du.\]</li>
+<li>Use the minus sign to swap the limits, since \(-\int_a^b g = \int_b^a g\). \[-\int_1^{1/2} u^{-3}\,du = \int_{1/2}^{1} u^{-3}\,du.\]</li>
+<li>Find an antiderivative with the power rule. \[\int u^{-3}\,du = \frac{u^{-2}}{-2} = -\frac{1}{2u^2}.\]</li>
+<li>Evaluate at the limits (upper minus lower). \[\begin{aligned} \left[-\frac{1}{2u^2}\right]_{1/2}^{1} &= -\frac{1}{2(1)^2} - \left(-\frac{1}{2\left(\tfrac{1}{2}\right)^2}\right) \\ &= -\frac{1}{2} + \frac{1}{2 \cdot \tfrac{1}{4}} \\ &= -\frac{1}{2} + 2 = \frac{3}{2}. \end{aligned}\]</li>
+<li>Sanity check by another route. \(\dfrac{\sin x}{\cos^3 x} = \tan x \sec^2 x\). With \(w = \tan x\), \(dw = \sec^2 x\,dx\), and limits \(\tan 0 = 0\), \(\tan\tfrac{\pi}{3} = \sqrt{3}\): \[\int_0^{\sqrt{3}} w\,dw = \left[\frac{w^2}{2}\right]_0^{\sqrt3} = \frac{3}{2} - 0 = \frac{3}{2}.\] The two routes agree. Also the integrand is positive on \([0, \tfrac{\pi}{3}]\), so a positive answer makes sense.</li>
+</ol><p class="final">Answer: \(\dfrac{3}{2}\)</p>
+<p class="wrong"><b>Where students lose points:</b> Dropping the minus sign in \(du = -\sin x\,dx\) and getting \(-\tfrac{3}{2}\), or swapping the limits and also keeping the minus sign. Keeping the old limits \(0\) and \(\tfrac{\pi}{3}\) after switching to \(u\).</p>
+<p class="plain"><b>Partial credit:</b> In review he called the substitution and new limits "the most important thing, by far", so about 5 points for \(u\), \(du\) with its sign, and the new limits, 2 for the antiderivative, and 3 for evaluating to \(\tfrac{3}{2}\). An unsimplified but correct number costs at most 1 point.</p></div></details></div>
+
+<div class="q" id="c03-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[10 min]</b> <b>Twin of Fall 2025, question 4.</b> Evaluate \[\int_{\ln(\pi/6)}^{\ln(\pi/2)} e^x\cot\left(e^x\right)dx.\]</div>
+<details class="hint"><summary>Hint</summary><div>Same substitution, \(u = e^x\). You need \(\int\cot u\,du = \ln|\sin u| + C\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Let \(u = e^x\), \(du = e^x\,dx\).</li>
+<li>New limits: \(x = \ln(\pi/6)\) gives \(u = \tfrac{\pi}{6}\); \(x = \ln(\pi/2)\) gives \(u = \tfrac{\pi}{2}\). \[\int_{\pi/6}^{\pi/2}\cot u\,du.\]</li>
+<li>Integrate: \(\int\cot u\,du = \int\dfrac{\cos u}{\sin u}\,du = \ln|\sin u| + C\). \[\Big[\ln|\sin u|\Big]_{\pi/6}^{\pi/2} = \ln\left(\sin\tfrac{\pi}{2}\right) - \ln\left(\sin\tfrac{\pi}{6}\right) = \ln 1 - \ln\tfrac12.\]</li>
+<li>Simplify: \(\ln 1 = 0\) and \(-\ln\tfrac12 = \ln 2\).</li>
+</ol><p class="final">Answer: \(\ln 2\)</p>
+<p class="wrong"><b>Where students lose points:</b> Using \(\ln|\sec u|\) (that is for tangent). Forgetting that \(-\ln\tfrac12 = \ln 2\) is positive.</p></div></details></div>
+
+<div class="q" id="c03-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> <b>Practice final, question 6.</b> The average value of a function \(f\) over the interval \([a, b]\) is defined by \[\frac{1}{b - a}\int_a^b f(x)\,dx.\] Let \(b \gt 1\) be any number (that is, any real number larger than 1). What is the average value of the function \(f(x) = \dfrac{1}{x^2}\) over the interval \([1, b]\)?</div>
+<details class="hint"><summary>Hint</summary><div>Write \(\tfrac{1}{x^2} = x^{-2}\) and integrate with the power rule. The answer depends on \(b\). Simplify \(1 - \tfrac1b\) to one fraction and cancel.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Write the definition with \(a = 1\). \[\text{average} = \frac{1}{b - 1}\int_1^b x^{-2}\,dx.\]</li>
+<li>Integrate with the power rule: \(\int x^{-2}\,dx = \dfrac{x^{-1}}{-1} = -\dfrac1x\). \[\int_1^b x^{-2}\,dx = \left[-\frac1x\right]_1^b = -\frac1b - \left(-\frac11\right) = 1 - \frac1b.\]</li>
+<li>Write \(1 - \tfrac1b\) as one fraction. \[1 - \frac1b = \frac{b - 1}{b}.\]</li>
+<li>Divide by \(b - 1\) and cancel (allowed since \(b \gt 1\), so \(b - 1 \ne 0\)). \[\frac{1}{b - 1}\cdot\frac{b - 1}{b} = \frac1b.\]</li>
+</ol><p class="final">Answer: The average value is \(\dfrac1b\).</p>
+<div class="said"><div class="rt">His own solution (posted Dec 11)</div>
+<p>His steps are the same as above, line for line, ending with \(\dfrac{1}{b - 1}\cdot\dfrac{b - 1}{b} = \dfrac1b\).</p>
+</div>
+<p class="wrong"><b>Where students lose points:</b> Integrating \(x^{-2}\) as \(\tfrac{x^{-1}}{1}\) or as \(\ln x^2\). Forgetting the factor \(\tfrac{1}{b - 1}\) (that gives the integral, not the average). Not simplifying \(\tfrac{1 - 1/b}{b - 1}\).</p></div></details></div>
+
+<div class="q" id="c03-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[11 min]</b> <b>Fall 2025 final, question 10.</b> An object moves along a straight line with velocity \(v(t) = \cos t - \sin t\). Find the total distance traveled by the object between \(t = 0\) and \(t = \pi\). Recall that the total distance traveled is obtained by integrating the speed, which is the absolute value of the velocity.</div>
+<details class="hint"><summary>Hint</summary><div>Find where \(v(t) = 0\) on \([0, \pi]\) (where \(\cos t = \sin t\)). Split the integral there, and integrate \(v\) where it is positive and \(-v\) where it is negative.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find where the velocity is 0 on \([0, \pi]\). \(\cos t - \sin t = 0\) means \(\sin t = \cos t\), so \(\tan t = 1\). The only solution in \([0, \pi]\) is \(t = \tfrac{\pi}{4}\).</li>
+<li>Find the sign of \(v\) on each piece with a test point. At \(t = 0\): \(v(0) = 1 - 0 = 1 \gt 0\). At \(t = \tfrac{\pi}{2}\): \(v = 0 - 1 = -1 \lt 0\). So \(v \gt 0\) on \(\left(0, \tfrac{\pi}{4}\right)\) and \(v \lt 0\) on \(\left(\tfrac{\pi}{4}, \pi\right)\).
+<div class="plot" data-f="Math.cos(x)-Math.sin(x)" data-x="0,3.3" data-y="-1.6,1.6" data-pts="0.7853981633974483,0,t = pi/4|0,1,v(0) = 1|3.141592653589793,-1,v(pi) = -1" data-cap="Velocity v(t) = cos t - sin t on [0, pi]. It is positive before pi/4 and negative after."></div></li>
+<li>Write the distance as the integral of \(|v|\), split at \(\tfrac{\pi}{4}\). \[\int_0^{\pi}|v(t)|\,dt = \int_0^{\pi/4}\left(\cos t - \sin t\right)dt + \int_{\pi/4}^{\pi}\left(\sin t - \cos t\right)dt.\]</li>
+<li>First piece. An antiderivative of \(\cos t - \sin t\) is \(\sin t + \cos t\). \[\Big[\sin t + \cos t\Big]_0^{\pi/4} = \left(\tfrac{\sqrt2}{2} + \tfrac{\sqrt2}{2}\right) - (0 + 1) = \sqrt2 - 1.\]</li>
+<li>Second piece. An antiderivative of \(\sin t - \cos t\) is \(-\cos t - \sin t\). \[\Big[-\cos t - \sin t\Big]_{\pi/4}^{\pi} = \left(-(-1) - 0\right) - \left(-\tfrac{\sqrt2}{2} - \tfrac{\sqrt2}{2}\right) = 1 + \sqrt2.\]</li>
+<li>Add the two pieces. \[(\sqrt2 - 1) + (1 + \sqrt2) = 2\sqrt2.\] (For comparison, the displacement \(\int_0^\pi v\,dt = (\sqrt2 - 1) - (1 + \sqrt2) = -2\) is a different number; the question asks for distance.)</li>
+</ol><p class="final">Answer: The total distance traveled is \(2\sqrt2\).</p>
+<p class="wrong"><b>Where students lose points:</b> Integrating \(v\) from 0 to \(\pi\) without splitting, which gives the displacement \(-2\) instead of the distance. Sign errors in the antiderivative of \(\cos t\) and \(\sin t\) (\(\int\sin t\,dt = -\cos t\)). Not knowing \(\sin\tfrac{\pi}{4} = \cos\tfrac{\pi}{4} = \tfrac{\sqrt2}{2}\). He did not reach this question in the review lecture and his posted solutions stop at question 8; this solution follows his method for total distance from Section 7.4.</p></div></details></div>
+
+<div class="q" id="c03-q07"><div class="qh"><span class="qn">Problem 7</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[12 min]</b> An object moves along a straight line with velocity \(v(t) = \sin t + \cos t\) (in meters per second) for \(0 \le t \le \pi\). (a) Find the displacement of the object between \(t = 0\) and \(t = \pi\). (b) Find the total distance traveled between \(t = 0\) and \(t = \pi\). Recall that the total distance is the integral of the speed \(|v(t)|\).</div>
+<details class="hint"><summary>Hint</summary><div>Displacement is the plain integral of \(v\). For distance, first find where \(v(t) = 0\) in \([0, \pi]\), then integrate \(v\) where it is positive and \(-v\) where it is negative.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Displacement is \(\int_0^{\pi}v(t)\,dt\). An antiderivative of \(\sin t + \cos t\) is \(-\cos t + \sin t\). \[\Big[-\cos t + \sin t\Big]_0^{\pi} = \left(-\cos\pi + \sin\pi\right) - \left(-\cos 0 + \sin 0\right) = (1 + 0) - (-1 + 0) = 2.\]</li>
+<li>(b) Find where the velocity is zero. \(\sin t + \cos t = 0\) means \(\sin t = -\cos t\), so \(\tan t = -1\). In \([0, \pi]\) this happens at \(t = \tfrac{3\pi}{4}\) (second quadrant, reference angle \(\tfrac{\pi}{4}\)).</li>
+<li>Find the sign of \(v\) on each piece. At \(t = \tfrac{\pi}{2}\): \(v = 1 + 0 = 1 \gt 0\). At \(t = \pi\): \(v = 0 + (-1) = -1 \lt 0\). So \(|v| = v\) on \([0, \tfrac{3\pi}{4}]\) and \(|v| = -v\) on \([\tfrac{3\pi}{4}, \pi]\).
+<div class="plot" data-f="Math.sin(x)+Math.cos(x)" data-x="0,3.3" data-y="-1.3,1.6" data-pts="2.356194,0,t = 3π/4|0,1,(0, 1)" data-cap="v(t) = sin t + cos t is positive before 3π/4 and negative after"></div></li>
+<li>Set up the distance. \[\text{Distance} = \int_0^{3\pi/4}(\sin t + \cos t)\,dt + \int_{3\pi/4}^{\pi}\left(-\sin t - \cos t\right)dt.\]</li>
+<li>First piece. At \(\tfrac{3\pi}{4}\): \(\sin = \tfrac{\sqrt2}{2}\) and \(\cos = -\tfrac{\sqrt2}{2}\). \[\Big[-\cos t + \sin t\Big]_0^{3\pi/4} = \left(\tfrac{\sqrt2}{2} + \tfrac{\sqrt2}{2}\right) - (-1 + 0) = \sqrt2 + 1.\]</li>
+<li>Second piece, with antiderivative \(\cos t - \sin t\). \[\Big[\cos t - \sin t\Big]_{3\pi/4}^{\pi} = (-1 - 0) - \left(-\tfrac{\sqrt2}{2} - \tfrac{\sqrt2}{2}\right) = -1 + \sqrt2.\]</li>
+<li>Add the two positive pieces. \[(\sqrt2 + 1) + (\sqrt2 - 1) = 2\sqrt2.\]</li>
+</ol><p class="final">Answer: (a) the displacement is \(2\) meters. (b) The total distance is \(2\sqrt2\) meters.</p>
+<p class="wrong"><b>Where students lose points:</b> giving the displacement \(2\) as the distance (no split at \(t = \tfrac{3\pi}{4}\)), and placing the zero of \(\sin t + \cos t\) at \(\tfrac{\pi}{4}\) instead of \(\tfrac{3\pi}{4}\).</p></div></details></div>
+</section><div class="pager"><a href="cram.html">Back to the 10-hour plan</a><a href="c02.html">Back: Indefinite integrals: three substitutions in one problem</a><a href="c04.html">Next: Area between curves and surplus</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script></body></html>

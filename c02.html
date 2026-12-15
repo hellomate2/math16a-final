@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indefinite integrals: three substitutions in one problem | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"><script data-goatcounter="https://devstudy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Cram, Q2, 70 min</p><h1>Indefinite integrals: three substitutions in one problem</h1><p class="sub">Power rule, e to the x, 1/x, u-substitution with fixed constants, f&#x27;/f gives ln, powers of sine times cosine, and the six trig integrals.</p><div class="toc"><a href="#learn">Cram card</a><a href="#L1">Drill</a></div><section id="learn"><div class="say"><b>Time box: 70 minutes.</b> Card: 5 min. Drill: 65 min.</div>
+
+<div class="recipe"><div class="rt">The recipe</div><ol>
+<li>Split the integral into one integral per term.</li>
+<li>Clean up each piece with algebra first: divide each term of a fraction by the bottom, expand squares, write roots as powers.</li>
+<li>For each piece that is not a basic formula, let \(u\) be the inside function whose derivative is also a factor, up to a constant: the exponent of \(e\), the base of a power, the denominator, or the inside of a trig function.</li>
+<li>Write \(du\). If it is off by a constant, divide by that constant (\(du = 3x^2\,dx\) gives \(x^2\,dx = \tfrac13\,du\)). If \(du\) has a minus sign, carry it.</li>
+<li>If an \(x\) is left over, as in \(\int x^2(x-2)^9\,dx\), solve \(u = x - 2\) for \(x = u + 2\), replace every \(x\), expand, and use the power rule.</li>
+<li>Integrate, put \(x\) back in, and end with a single \(+\,C\).</li>
+<li>Check each piece by differentiating it. It takes 30 seconds.</li>
+</ol></div>
+
+<div class="mem"><div class="rt">Formulas to know cold</div><ul>
+<li>\(\int x^n\,dx = \dfrac{x^{n+1}}{n+1} + C\) for \(n \ne -1\), and \(\int \dfrac{1}{x}\,dx = \ln|x| + C\).</li>
+<li>\(\int e^{kx}\,dx = \dfrac{1}{k}e^{kx} + C\) and \(\int a^x\,dx = \dfrac{a^x}{\ln a} + C\).</li>
+<li>\(\int \dfrac{f'(x)}{f(x)}\,dx = \ln|f(x)| + C\) and \(\int [f(x)]^n f'(x)\,dx = \dfrac{[f(x)]^{n+1}}{n+1} + C\).</li>
+<li>\(\int \sin^n x\cos x\,dx = \dfrac{\sin^{n+1} x}{n+1} + C\) and \(\int \cos^n x\sin x\,dx = -\dfrac{\cos^{n+1} x}{n+1} + C\).</li>
+<li>\(\int\cos x\,dx = \sin x + C\), \(\int\sin x\,dx = -\cos x + C\), \(\int\sec^2 x\,dx = \tan x + C\), \(\int\csc^2 x\,dx = -\cot x + C\).</li>
+<li>\(\int\sec x\tan x\,dx = \sec x + C\) and \(\int\csc x\cot x\,dx = -\csc x + C\).</li>
+<li>\(\int\tan x\,dx = \ln|\sec x| + C\) and \(\int\cot x\,dx = \ln|\sin x| + C\).</li>
+<li>\(\int\sec x\,dx = \ln|\sec x + \tan x| + C\) and \(\int\csc x\,dx = \ln|\csc x - \cot x| + C\).</li>
+<li>Inside \(ax + b\): integrate as usual and divide by \(a\).</li>
+</ul></div>
+
+<div class="ex"><div class="et">Worked example (Fall 2025 final, question 2)</div><p class="p">Find the indefinite integral \[\int\left(\frac{e^{\sqrt{x}}}{2\sqrt{x}} + \sin^4 x\cos x + \frac{x^2}{x^3+1}\right)dx.\]</p>
+<ol class="steps">
+<li>Split into three integrals. \[\int\frac{e^{\sqrt{x}}}{2\sqrt{x}}\,dx + \int \sin^4 x\cos x\,dx + \int\frac{x^2}{x^3+1}\,dx.\]</li>
+<li>First integral. Let \(u = \sqrt{x}\). Then \(du = \dfrac{1}{2\sqrt{x}}\,dx\), which is exactly the rest of the integrand. \[\int e^{u}\,du = e^{u} + C = e^{\sqrt{x}} + C.\]</li>
+<li>Second integral. Let \(u = \sin x\). Then \(du = \cos x\,dx\). \[\int u^4\,du = \frac{u^5}{5} + C = \frac{\sin^5 x}{5} + C.\]</li>
+<li>Third integral. Let \(u = x^3 + 1\). Then \(du = 3x^2\,dx\), so \(x^2\,dx = \tfrac13\,du\). \[\frac13\int\frac{du}{u} = \frac13\ln|u| + C = \frac13\ln\left|x^3+1\right| + C.\]</li>
+<li>Add the three results and combine the constants into one \(C\). \[e^{\sqrt{x}} + \frac{\sin^5 x}{5} + \frac13\ln\left|x^3+1\right| + C.\]</li>
+</ol><p class="final">Answer: \(e^{\sqrt{x}} + \dfrac{\sin^5 x}{5} + \dfrac13\ln\left|x^3+1\right| + C\)</p></div>
+
+<div class="trap"><b>Trap.</b> Dropping the minus sign from \(du = -\sin x\,dx\) when \(u = \cos x\), which flips the sign of that whole piece.</div>
+<div class="trap"><b>Trap.</b> Multiplying by the constant instead of dividing: \(\int\sec(2x)\,dx\) is \(\tfrac12\ln|\sec(2x) + \tan(2x)| + C\), not \(2\ln|\cdots|\).</div>
+<div class="trap"><b>Trap.</b> Writing \(\int\tan x\,dx = \sec^2 x\) or \(\sec x\) with no logarithm, or giving cosecant the plus sign that belongs to secant.</div>
+<div class="trap"><b>Trap.</b> Leaving the answer in \(u\), leaving an \(x\) inside a \(u\)-integral, or forgetting \(+\,C\).</div>
+</section>
+<section id="L1"><div class="lvl"><h2>Drill</h2><span>Set a timer for the minutes shown on each problem. Work it on paper, then compare with the full solution.</span></div><div class="q" id="c02-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[7 min]</b> Find the indefinite integral \[\int \left(\frac{e^{2x} - 3}{e^{x}} + \frac{2}{5x} + \left(\sqrt{x} - 1\right)^2\right)dx.\]</div>
+<details class="hint"><summary>Hint</summary><div>Handle the three pieces separately. Divide the first by \(e^x\) with exponent laws, pull \(\tfrac{2}{5}\) out of the second, and expand the third.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Rewrite the first piece by dividing each term of the top by \(e^{x}\). \[\frac{e^{2x} - 3}{e^{x}} = \frac{e^{2x}}{e^{x}} - \frac{3}{e^{x}} = e^{x} - 3e^{-x}.\]</li>
+<li>Rewrite the second piece as a constant times \(\tfrac{1}{x}\). \[\frac{2}{5x} = \frac{2}{5}\cdot\frac{1}{x}.\]</li>
+<li>Expand the third piece with \((a - b)^2 = a^2 - 2ab + b^2\), using \((\sqrt{x})^2 = x\). \[\left(\sqrt{x} - 1\right)^2 = x - 2\sqrt{x} + 1 = x - 2x^{1/2} + 1.\]</li>
+<li>The integral is now a sum of basic terms. \[\int \left(e^{x} - 3e^{-x} + \frac{2}{5}\cdot\frac{1}{x} + x - 2x^{1/2} + 1\right)dx.\]</li>
+<li>Integrate the exponentials. For \(e^{-x}\), \(k = -1\). \[\int e^{x}\,dx = e^{x}, \qquad \int -3e^{-x}\,dx = -3\cdot\frac{e^{-x}}{-1} = 3e^{-x}.\]</li>
+<li>Integrate the logarithm term. \[\int \frac{2}{5}\cdot\frac{1}{x}\,dx = \frac{2}{5}\ln|x|.\]</li>
+<li>Integrate the powers. \[\int x\,dx = \frac{x^2}{2}, \qquad \int -2x^{1/2}\,dx = -2\cdot\frac{x^{3/2}}{3/2} = -\frac{4}{3}x^{3/2}, \qquad \int 1\,dx = x.\]</li>
+<li>Combine everything with one constant. \[e^{x} + 3e^{-x} + \frac{2}{5}\ln|x| + \frac{1}{2}x^2 - \frac{4}{3}x^{3/2} + x + C.\]</li>
+<li>Check by differentiating: \(e^{x} - 3e^{-x} + \tfrac{2}{5x} + x - 2x^{1/2} + 1\), which is the rewritten integrand.</li>
+</ol><p class="final">Answer: \(e^{x} + 3e^{-x} + \dfrac{2}{5}\ln|x| + \dfrac{1}{2}x^2 - \dfrac{4}{3}x^{3/2} + x + C\).</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(\int \tfrac{2}{5x}\,dx = 2\ln|5x|\), which loses the factor \(\tfrac{1}{5}\) (its derivative is \(\tfrac{2}{x}\), not \(\tfrac{2}{5x}\)). Expanding \((\sqrt{x} - 1)^2\) as \(x - 1\), and losing the sign when integrating \(-3e^{-x}\).</p></div></details></div>
+
+<div class="q" id="c02-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> Find each indefinite integral. (a) \(\displaystyle\int \sqrt{2x - 1}\,dx\) (b) \(\displaystyle\int \frac{2^x}{2^x + 1}\,dx\)</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 3, Question 2(a) and 2(b).</p>
+<details class="hint"><summary>Hint</summary><div>In (a), let \(u\) be what is under the root. In (b), let \(u\) be the denominator; its derivative is \(2^x\ln 2\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Let \(u = 2x - 1\). Then \(du = 2\,dx\), so \(dx = \tfrac{1}{2}\,du\).</li>
+<li>Substitute and use the power rule. \[\int u^{1/2}\cdot\frac{1}{2}\,du = \frac{1}{2}\cdot\frac{u^{3/2}}{3/2} = \frac{1}{2}\cdot\frac{2}{3}u^{3/2} = \frac{1}{3}u^{3/2}.\]</li>
+<li>Put \(x\) back in. \[\int \sqrt{2x - 1}\,dx = \frac{1}{3}(2x - 1)^{3/2} + C.\]</li>
+<li>(b) Let \(u = 2^x + 1\). The derivative of \(2^x\) is \(2^x\ln 2\), so \(du = 2^x\ln 2\,dx\), which gives \(2^x\,dx = \tfrac{1}{\ln 2}\,du\).</li>
+<li>Substitute. \[\int \frac{2^x}{2^x + 1}\,dx = \int \frac{1}{u}\cdot\frac{1}{\ln 2}\,du = \frac{1}{\ln 2}\ln|u| + C.\]</li>
+<li>Put \(x\) back in. Since \(2^x + 1 \gt 0\) for every \(x\), the absolute value can be dropped. \[\int \frac{2^x}{2^x + 1}\,dx = \frac{\ln(2^x + 1)}{\ln 2} + C.\]</li>
+</ol><p class="final">Answer: (a) \(\tfrac{1}{3}(2x - 1)^{3/2} + C\). (b) \(\tfrac{\ln(2^x + 1)}{\ln 2} + C\).</p></div></details></div>
+
+<div class="q" id="c02-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[5 min]</b> Find \(\displaystyle\int\cot(5x)\,dx\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Write cotangent as a quotient: \(\cot(5x) = \dfrac{\cos(5x)}{\sin(5x)}\). The derivative of the bottom is \(5\cos(5x)\), which is the top times 5. Let \[u = \sin(5x),\qquad du = 5\cos(5x)\,dx,\qquad \cos(5x)\,dx = \frac15 du.\]</li>
+<li>Substitute. \[\int\frac{\cos(5x)}{\sin(5x)}\,dx = \int\frac{1}{u}\cdot\frac15\,du = \frac15\ln|u| + C.\]</li>
+<li>Go back to \(x\). This agrees with the formula \(\int\cot x\,dx = \ln|\sin x|\) divided by the inside constant 5.</li>
+</ol><p class="final">Answer: \(\dfrac{1}{5}\ln|\sin(5x)| + C\).</p></div></details></div>
+
+<div class="q" id="c02-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[7 min]</b> Find \(\displaystyle\int\left(4\sec(2x) + 3\csc(3x)\right)dx\).</div>
+<details class="hint"><summary>Hint</summary><div>These are the two formulas he said to memorize but not derive. Use them with the inside rule: divide each result by the constant multiplying \(x\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Split and pull out constants. \[4\int\sec(2x)\,dx + 3\int\csc(3x)\,dx.\]</li>
+<li>First term: \(\int\sec u\,du = \ln|\sec u + \tan u|\) with inside \(2x\), so divide by 2. \[4\cdot\frac12\ln|\sec(2x) + \tan(2x)| = 2\ln|\sec(2x) + \tan(2x)|.\]</li>
+<li>Second term: \(\int\csc u\,du = \ln|\csc u - \cot u|\) with inside \(3x\), so divide by 3. \[3\cdot\frac13\ln|\csc(3x) - \cot(3x)| = \ln|\csc(3x) - \cot(3x)|.\]</li>
+<li>Add the pieces and one constant.</li>
+</ol><p class="final">Answer: \(2\ln|\sec(2x) + \tan(2x)| + \ln|\csc(3x) - \cot(3x)| + C\).</p>
+<p class="wrong"><b>Where students lose points:</b> mixing up the two formulas (secant goes with a plus, cosecant with a minus and cotangent), and multiplying by 2 and 3 instead of dividing.</p></div></details></div>
+
+<div class="q" id="c02-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[12 min]</b> <b>Practice final, question 4.</b> Find the indefinite integral \[\int x^2(x - 2)^9\,dx.\]</div>
+<details class="hint"><summary>Hint</summary><div>Let \(u = x - 2\). Then \(x = u + 2\), so \(x^2 = (u + 2)^2\). Expand and integrate the polynomial in \(u\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Choose the substitution. Expanding \((x - 2)^9\) would take far too long, so let the inside be \(u\). \[u = x - 2, \qquad du = dx, \qquad x = u + 2.\]</li>
+<li>Rewrite \(x^2\) in terms of \(u\). \[x^2 = (u + 2)^2 = u^2 + 4u + 4.\]</li>
+<li>Rewrite the integral and multiply out. \[\int (u^2 + 4u + 4)u^9\,du = \int\left(u^{11} + 4u^{10} + 4u^9\right)du.\]</li>
+<li>Integrate term by term with the power rule. \[\frac{u^{12}}{12} + \frac{4u^{11}}{11} + \frac{4u^{10}}{10} + C = \frac{u^{12}}{12} + \frac{4u^{11}}{11} + \frac{2u^{10}}{5} + C.\]</li>
+<li>Substitute back \(u = x - 2\) (indefinite integral, so the answer must be in \(x\)). \[\frac{(x - 2)^{12}}{12} + \frac{4(x - 2)^{11}}{11} + \frac{2(x - 2)^{10}}{5} + C.\]</li>
+<li>Check by differentiating: \((x - 2)^{11} + 4(x - 2)^{10} + 4(x - 2)^9 = (x - 2)^9\left[(x - 2)^2 + 4(x - 2) + 4\right] = (x - 2)^9\left[(x - 2) + 2\right]^2 = (x - 2)^9 x^2\). It matches.</li>
+</ol><p class="final">Answer: \(\dfrac{(x - 2)^{12}}{12} + \dfrac{4(x - 2)^{11}}{11} + \dfrac{2(x - 2)^{10}}{5} + C\)</p>
+<div class="said"><div class="rt">His own solution (posted Dec 11)</div>
+<p>He uses the same substitution, \(u = x - 2\) and \(x = u + 2\), expands \((u + 2)^2 = u^2 + 4u + 4\), and leaves the last term as \(\dfrac{4(x - 2)^{10}}{10}\) without reducing it to \(\dfrac{2(x - 2)^{10}}{5}\). Either form is full credit.</p>
+</div>
+<p class="wrong"><b>Where students lose points:</b> Leaving an \(x^2\) inside a \(u\)-integral (every \(x\) must be replaced, using \(x = u + 2\)). Writing \((u + 2)^2 = u^2 + 4\). Pulling \(x^2\) outside the integral as if it were a constant.</p></div></details></div>
+
+<div class="q" id="c02-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[14 min]</b> <b>Twin of Fall 2025, question 2.</b> Find the indefinite integral \[\int\left(\frac{e^{2\sqrt{x}}}{\sqrt{x}} + \cos^3 x\sin x + \frac{x}{x^2 + 4}\right)dx.\]</div>
+<details class="hint"><summary>Hint</summary><div>Split into three. Use \(u = 2\sqrt{x}\), then \(u = \cos x\) (watch the sign of \(du\)), then \(u = x^2 + 4\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Split into three integrals. \[\int\frac{e^{2\sqrt{x}}}{\sqrt{x}}\,dx + \int\cos^3 x\sin x\,dx + \int\frac{x}{x^2 + 4}\,dx.\]</li>
+<li>First. Let \(u = 2\sqrt{x} = 2x^{1/2}\). Then \(du = 2\cdot\tfrac12 x^{-1/2}\,dx = \dfrac{1}{\sqrt{x}}\,dx\). \[\int\frac{e^{2\sqrt{x}}}{\sqrt{x}}\,dx = \int e^{u}\,du = e^{u} + C = e^{2\sqrt{x}} + C.\]</li>
+<li>Second. Let \(u = \cos x\). Then \(du = -\sin x\,dx\), so \(\sin x\,dx = -du\). \[\int\cos^3 x\sin x\,dx = -\int u^3\,du = -\frac{u^4}{4} + C = -\frac{\cos^4 x}{4} + C.\]</li>
+<li>Third. Let \(u = x^2 + 4\). Then \(du = 2x\,dx\), so \(x\,dx = \tfrac12\,du\). \(x^2 + 4 \gt 0\), so no absolute value is needed. \[\int\frac{x}{x^2 + 4}\,dx = \frac12\int\frac{du}{u} = \frac12\ln\left(x^2 + 4\right) + C.\]</li>
+<li>Add, with one constant. \[e^{2\sqrt{x}} - \frac{\cos^4 x}{4} + \frac12\ln\left(x^2 + 4\right) + C.\]</li>
+</ol><p class="final">Answer: \(e^{2\sqrt{x}} - \dfrac{\cos^4 x}{4} + \dfrac12\ln\left(x^2 + 4\right) + C\)</p>
+<p class="wrong"><b>Where students lose points:</b> Missing the minus sign from \(du = -\sin x\,dx\). Choosing \(u = \sqrt{x}\) in the first integral and then mishandling the 2 in the exponent.</p></div></details></div>
+
+<div class="q" id="c02-q07"><div class="qh"><span class="qn">Problem 7</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[14 min]</b> Find the indefinite integral \[\int\left(e^{\tan x}\sec^2 x + \frac{x+1}{x^2+2x+5} + \frac{1}{x\ln x}\right)dx.\]</div>
+<details class="hint"><summary>Hint</summary><div>Split it into three integrals. Good choices for \(u\) are \(\tan x\), the denominator \(x^2+2x+5\), and \(\ln x\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Split the integral into three integrals. \[\int e^{\tan x}\sec^2 x\,dx + \int\frac{x+1}{x^2+2x+5}\,dx + \int\frac{1}{x\ln x}\,dx.\]</li>
+<li>First integral. Let \(u = \tan x\). Then \(du = \sec^2 x\,dx\). \[\int e^{\tan x}\sec^2 x\,dx = \int e^u\,du = e^u + C_1 = e^{\tan x} + C_1.\]</li>
+<li>Second integral. Let \(u = x^2 + 2x + 5\). Then \(du = (2x + 2)\,dx = 2(x+1)\,dx\), so \((x+1)\,dx = \tfrac12\,du\). \[\int\frac{x+1}{x^2+2x+5}\,dx = \int\frac1u\cdot\tfrac12\,du = \tfrac12\ln|u| + C_2 = \tfrac12\ln(x^2+2x+5) + C_2.\] The absolute value can be dropped because \(x^2 + 2x + 5 = (x+1)^2 + 4\) is always positive.</li>
+<li>Third integral. Rewrite it as \(\displaystyle\int\frac{1}{\ln x}\cdot\frac1x\,dx\). Let \(u = \ln x\). Then \(du = \tfrac1x\,dx\). \[\int\frac{1}{x\ln x}\,dx = \int\frac1u\,du = \ln|u| + C_3 = \ln|\ln x| + C_3.\] Keep the absolute value here, because \(\ln x\) is negative for \(0 \lt x \lt 1\).</li>
+<li>Add the three answers and combine the constants. \[e^{\tan x} + \tfrac12\ln(x^2+2x+5) + \ln|\ln x| + C.\]</li>
+<li>Check by differentiating. \(\tfrac{d}{dx}e^{\tan x} = e^{\tan x}\sec^2 x\). \(\tfrac{d}{dx}\tfrac12\ln(x^2+2x+5) = \tfrac12\cdot\tfrac{2x+2}{x^2+2x+5} = \tfrac{x+1}{x^2+2x+5}\). \(\tfrac{d}{dx}\ln|\ln x| = \tfrac{1}{\ln x}\cdot\tfrac1x\). All three match.</li>
+</ol><p class="final">Answer: \(e^{\tan x} + \tfrac12\ln(x^2+2x+5) + \ln|\ln x| + C\)</p>
+<p class="wrong"><b>Where students lose points:</b> Missing the \(\tfrac12\) in the middle piece, and on the third piece trying \(u = x\ln x\) (its derivative is \(\ln x + 1\), which is not in the integrand) instead of \(u = \ln x\).</p>
+<p class="plain"><b>Partial credit:</b> About 3 points for each of the three pieces (the substitution and \(du\) is most of each), and 1 point for an answer in terms of \(x\) with \(+C\).</p></div></details></div>
+</section><div class="pager"><a href="cram.html">Back to the 10-hour plan</a><span></span><a href="c03.html">Next: Definite integrals: new limits, exact trig values, distance, average value</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script></body></html>

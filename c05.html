@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Implicit differentiation and the tangent line | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"><script data-goatcounter="https://devstudy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Cram, Q7, 35 min</p><h1>Implicit differentiation and the tangent line</h1><p class="sub">dy/dx without solving for y, then the tangent line at the given point.</p><div class="toc"><a href="#learn">Cram card</a><a href="#L1">Drill</a></div><section id="learn"><div class="say"><b>Time box: 35 minutes.</b> Card: 5 min. Drill: 30 min.</div>
+
+<div class="recipe"><div class="rt">The recipe</div><ol>
+<li>If you are given only \(x\), plug it into the equation and solve for \(y\) to get the point.</li>
+<li>Differentiate both sides with respect to \(x\), treating \(y\) as a function of \(x\). Every term with \(y\) gets a factor \(y'\) by the chain rule. Every term with both \(x\) and \(y\) multiplied together needs the product rule. A constant on either side becomes 0.</li>
+<li>If the question asks for \(\dfrac{dy}{dx}\): move all \(y'\) terms to one side, everything else to the other, factor out \(y'\), and divide.</li>
+<li>If the question asks for the tangent line: you may plug in the point right after differentiating, then solve the resulting linear equation for the slope \(m = y'\).</li>
+<li>Write the line in point-slope form \(y - y_1 = m(x - x_1)\), then in slope-intercept form.</li>
+</ol></div>
+
+<div class="mem"><div class="rt">Know cold</div><ul>
+<li>\(\dfrac{d}{dx}[y^n] = ny^{n-1}y'\) and \(\dfrac{d}{dx}\sqrt{y} = \dfrac{y'}{2\sqrt{y}}\).</li>
+<li>\(\dfrac{d}{dx}[xy] = y + xy'\) and \(\dfrac{d}{dx}[xy^2] = y^2 + 2xy\,y'\).</li>
+<li>\(\dfrac{d}{dx}e^{y} = e^{y}y'\), \(\dfrac{d}{dx}\ln(x + y) = \dfrac{1 + y'}{x + y}\), \(\dfrac{d}{dx}\sin y = \cos y\cdot y'\).</li>
+<li>\(\dfrac{d}{dx}(x^2 + y^2)^2 = 2(x^2 + y^2)(2x + 2yy')\).</li>
+<li>Tangent line at \((x_1, y_1)\) with slope \(m\): \(y - y_1 = m(x - x_1)\).</li>
+</ul></div>
+
+<div class="ex"><div class="et">Worked example: Fall 2025 final, question 7</div><p class="p">Find an equation for the tangent line to the curve \(x^2 - 2xy + y^3 = 1\) at the point \((2, 1)\).</p>
+<ol class="steps">
+<li>Differentiate both sides with respect to \(x\). For \(-2xy\) use the product rule with \(u = -2x\), \(v = y\), \(u' = -2\), \(v' = y'\), so its derivative is \(-2y - 2xy'\). The chain rule gives \(\frac{d}{dx}[y^3] = 3y^2y'\). The derivative of 1 is 0. \[2x - 2y - 2xy' + 3y^2y' = 0.\]</li>
+<li>Move the terms without \(y'\) to the right side and factor out \(y'\). \[y'\left(3y^2 - 2x\right) = 2y - 2x.\]</li>
+<li>Divide. \[y' = \frac{2y - 2x}{3y^2 - 2x}.\]</li>
+<li>Plug in \(x = 2\), \(y = 1\) to get the slope. \[m = \frac{2(1) - 2(2)}{3(1)^2 - 2(2)} = \frac{2 - 4}{3 - 4} = \frac{-2}{-1} = 2.\]</li>
+<li>Write the line in point-slope form and solve for \(y\). \[y - 1 = 2(x - 2) \quad\Longrightarrow\quad y = 2x - 4 + 1 = 2x - 3.\]</li>
+</ol><p class="final">Answer: \(y - 1 = 2(x - 2)\), or \(y = 2x - 3\).</p></div>
+
+<div class="trap"><b>Trap.</b> Differentiating \(-2xy\) as \(-2y'\) or \(-2y\): a product of \(x\) and \(y\) always gives two terms.</div>
+<div class="trap"><b>Trap.</b> Writing \(3y^2\) instead of \(3y^2y'\) for the derivative of \(y^3\).</div>
+<div class="trap"><b>Trap.</b> Factoring \(y' + 3y^2y'\) as \(y'(3y^2)\) instead of \(y'(1 + 3y^2)\).</div>
+<div class="trap"><b>Trap.</b> Stopping at the slope: the question asks for an equation of the line.</div>
+
+<div class="say"><b>What to write on the exam.</b> No sentences are needed. Do not try to solve the equation for \(y\) first; he said that would take longer than the whole exam. You do not need to check that a given point is on the curve.</div>
+</section>
+<section id="L1"><div class="lvl"><h2>Drill</h2><span>Set a timer for the minutes shown on each problem. Work it on paper, then compare with the full solution.</span></div><div class="q" id="c05-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[4 min]</b> <b>Practice final, question 10.</b> Find \(\dfrac{dy}{dx}\) if \(x^3 + y + y^3 = e^x\).</div>
+<details class="hint"><summary>Hint</summary><div>Differentiate both sides with respect to \(x\), writing \(y'\) every time you differentiate something with \(y\). Then factor \(y'\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Differentiate both sides with respect to \(x\). The derivative of \(y\) is \(y'\), and by the chain rule the derivative of \(y^3\) is \(3y^2 y'\). \[3x^2 + y' + 3y^2 y' = e^x.\]</li>
+<li>Keep the \(y'\) terms on the left and move \(3x^2\) to the right. \[y' + 3y^2 y' = e^x - 3x^2.\]</li>
+<li>Factor out \(y'\) and divide. \(1 + 3y^2\) is never 0, so the division is always allowed. \[y'\left(1 + 3y^2\right) = e^x - 3x^2 \;\Longrightarrow\; y' = \frac{e^x - 3x^2}{1 + 3y^2}.\]</li>
+</ol><p class="final">Answer: \(\dfrac{dy}{dx} = \dfrac{e^x - 3x^2}{1 + 3y^2}\)</p>
+<p class="wrong"><b>Where students lose points:</b> Factoring \(y' + 3y^2 y'\) as \(y'(3y^2)\), dropping the 1. Writing the derivative of \(y^3\) as \(3y^2\) without \(y'\).</p></div></details></div>
+
+<div class="q" id="c05-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[5 min]</b> <b>Twin of Fall 2025, question 7.</b> Find an equation for the tangent line to the curve \(x^2 - 3xy + y^3 = -1\) at the point \((2, 1)\).</div>
+<details class="hint"><summary>Hint</summary><div>Implicit differentiation, with the product rule on \(-3xy\) and the chain rule on \(y^3\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Differentiate. Product rule on \(-3xy\): \(-3y - 3xy'\). Chain rule on \(y^3\): \(3y^2 y'\). \[2x - 3y - 3xy' + 3y^2 y' = 0.\]</li>
+<li>Collect \(y'\) and solve. \[y'\left(3y^2 - 3x\right) = 3y - 2x \;\Longrightarrow\; y' = \frac{3y - 2x}{3y^2 - 3x}.\]</li>
+<li>At \((2, 1)\): \[y' = \frac{3 - 4}{3 - 6} = \frac{-1}{-3} = \frac13.\]</li>
+<li>Line: \[y - 1 = \tfrac13(x - 2) \;\Longrightarrow\; y = \tfrac13 x + \tfrac13.\]</li>
+</ol><p class="final">Answer: \(y - 1 = \tfrac13(x - 2)\), or \(y = \tfrac13 x + \tfrac13\).</p>
+<p class="wrong"><b>Where students lose points:</b> Dropping the \(-3y\) piece of the product rule. Flipping numerator and denominator when solving for \(y'\).</p></div></details></div>
+
+<div class="q" id="c05-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[5 min]</b> Find an equation for the tangent line to the curve \(x^3 + xy^2 - 4y = 8\) at the point \((2, 2)\).</div>
+<details class="hint"><summary>Hint</summary><div>Differentiate both sides with respect to \(x\), treating \(y\) as a function of \(x\). The term \(xy^2\) needs the product rule, and \(y^2\) inside it needs the chain rule.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Check the point (optional, since a given point is on the curve). \(2^3 + 2(2)^2 - 4(2) = 8 + 8 - 8 = 8\). It checks.</li>
+<li>Differentiate each term with respect to \(x\). For \(xy^2\) use the product rule with \(u = x\), \(v = y^2\), \(u' = 1\), \(v' = 2y\,y'\) (chain rule). \[\begin{aligned}\frac{d}{dx}[x^3] &= 3x^2,\\ \frac{d}{dx}[xy^2] &= 1\cdot y^2 + x\cdot 2y\,y' = y^2 + 2xy\,y',\\ \frac{d}{dx}[-4y] &= -4y',\\ \frac{d}{dx}[8] &= 0.\end{aligned}\]</li>
+<li>Put the pieces together. \[3x^2 + y^2 + 2xy\,y' - 4y' = 0.\]</li>
+<li>Move the terms without \(y'\) to the right side, factor out \(y'\), and solve. \[\begin{aligned} 2xy\,y' - 4y' &= -3x^2 - y^2\\ y'(2xy - 4) &= -(3x^2 + y^2)\\ y' &= -\frac{3x^2 + y^2}{2xy - 4}.\end{aligned}\]</li>
+<li>Substitute the point \((2, 2)\) to get the slope. \[y' = -\frac{3(4) + 4}{2(2)(2) - 4} = -\frac{16}{4} = -4.\]</li>
+<li>Write the tangent line with point-slope form \(y - y_1 = m(x - x_1)\). \[\begin{aligned} y - 2 &= -4(x - 2)\\ y - 2 &= -4x + 8\\ y &= -4x + 10.\end{aligned}\]</li>
+</ol><p class="final">Answer: \(y = -4x + 10\)</p>
+<p class="wrong"><b>Where students lose points:</b> Differentiating \(xy^2\) as \(2xy\,y'\) only (no product rule, so the \(y^2\) term is lost), and writing \(-4\) instead of \(-4y'\) for the derivative of \(-4y\).</p>
+<p class="plain"><b>Partial credit:</b> About 5 points for differentiating every term correctly, 2 for solving for \(y'\), 2 for the slope at \((2,2)\), and 1 for the equation of the line.</p></div></details></div>
+
+<div class="q" id="c05-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[5 min]</b> Find the equation of the tangent line to the curve \(2y^3(x - 3) + x\sqrt{y} = 3\) at the point where \(x = 3\).</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 1, Question 5.</p>
+<details class="hint"><summary>Hint</summary><div>You are only given \(x\). Put \(x = 3\) into the equation first to find \(y\); the first term vanishes.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find \(y\) when \(x = 3\). The first term has the factor \(x - 3 = 0\). \[0 + 3\sqrt{y} = 3 \;\Longrightarrow\; \sqrt{y} = 1 \;\Longrightarrow\; y = 1.\] The point is \((3, 1)\).</li>
+<li>Differentiate the first term with the product rule (\(u = 2y^3\), \(v = x - 3\), \(u' = 6y^2y'\), \(v' = 1\)). \[\frac{d}{dx}\left[2y^3(x - 3)\right] = 6y^2y'(x - 3) + 2y^3.\]</li>
+<li>Differentiate the second term with the product rule (\(u = x\), \(v = y^{1/2}\), \(u' = 1\), \(v' = \tfrac{1}{2}y^{-1/2}y'\)). \[\frac{d}{dx}\left[x\sqrt{y}\right] = \sqrt{y} + \frac{x\,y'}{2\sqrt{y}}.\]</li>
+<li>The right side 3 has derivative 0. So \[6y^2y'(x - 3) + 2y^3 + \sqrt{y} + \frac{x\,y'}{2\sqrt{y}} = 0.\]</li>
+<li>Substitute \(x = 3\), \(y = 1\). \[0 + 2 + 1 + \frac{3y'}{2} = 0 \;\Longrightarrow\; \frac{3}{2}y' = -3 \;\Longrightarrow\; y' = -2.\]</li>
+<li>Point-slope form. \[y - 1 = -2(x - 3) \;\Longrightarrow\; y = -2x + 7.\]</li>
+</ol><p class="final">Answer: \(y = -2x + 7\).</p></div></details></div>
+
+<div class="q" id="c05-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[5 min]</b> Use implicit differentiation to find \(\dfrac{dy}{dx}\) if \(\ln(x + y) = x^2y + 2x\). Then find an equation of the tangent line to the curve at the point \((0, 1)\).</div>
+<details class="hint"><summary>Hint</summary><div>The derivative of \(\ln(x + y)\) is \(\dfrac{1 + y'}{x + y}\). Multiply both sides by \(x + y\) to clear the fraction before collecting.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Check that \((0, 1)\) is on the curve. The left side is \(\ln(0 + 1) = \ln 1 = 0\). The right side is \(0^2\cdot 1 + 2\cdot 0 = 0\). Both sides are equal.</li>
+<li>Differentiate the left side with the chain rule. The outside function is \(\ln\), whose derivative is \(\frac{1}{\text{inside}}\), and the inside is \(x + y\), whose derivative is \(1 + y'\).
+\[\frac{d}{dx}[\ln(x + y)] = \frac{1}{x + y}\cdot(1 + y') = \frac{1 + y'}{x + y}\]</li>
+<li>Differentiate the right side. The term \(x^2y\) is a product with \(u = x^2\), \(v = y\), \(u' = 2x\), \(v' = y'\), so its derivative is \(2xy + x^2\,y'\). The derivative of \(2x\) is 2. Set the two derivatives equal.
+\[\frac{1 + y'}{x + y} = 2xy + x^2\,y' + 2\]</li>
+<li>Clear the fraction by multiplying both sides by \(x + y\). On the right, group the terms without \(y'\) as \(2xy + 2\), then distribute \(x + y\) over the two groups.
+\[\begin{aligned} 1 + y' &= (x + y)\big(2xy + 2 + x^2\,y'\big) \\ 1 + y' &= (x + y)(2xy + 2) + x^2(x + y)\,y' \end{aligned}\]</li>
+<li>Collect. Subtract \(x^2(x + y)\,y'\) from both sides and subtract 1 from both sides.
+\[y' - x^2(x + y)\,y' = (x + y)(2xy + 2) - 1\]</li>
+<li>Factor \(y'\) out of the left side and divide.
+\[\begin{aligned} y'\,\big(1 - x^2(x + y)\big) &= (x + y)(2xy + 2) - 1 \\ y' &= \frac{(x + y)(2xy + 2) - 1}{1 - x^2(x + y)} \end{aligned}\]</li>
+<li>Substitute \(x = 0\), \(y = 1\). Then \(x + y = 1\) and \(2xy + 2 = 0 + 2 = 2\).
+\[m = \frac{(1)(2) - 1}{1 - 0^2\cdot 1} = \frac{2 - 1}{1 - 0} = 1\]</li>
+<li>Write the tangent line in point-slope form and solve for \(y\).
+\[\begin{aligned} y - 1 &= 1\cdot(x - 0) \\ y &= x + 1 \end{aligned}\]</li>
+</ol><p class="final">Answer: \(\dfrac{dy}{dx} = \dfrac{(x + y)(2xy + 2) - 1}{1 - x^2(x + y)}\), and the tangent line at \((0, 1)\) is \(y = x + 1\).</p>
+<p class="wrong"><b>Where students lose points:</b> writing the derivative of \(\ln(x + y)\) as \(\dfrac{1}{x + y}\) with no \(1 + y'\) on top. Another is forgetting the product rule on \(x^2y\), which loses the \(x^2\,y'\) term.</p></div></details></div>
+
+<div class="q" id="c05-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> Find the equation of the tangent line to the curve \(3(x^2 + y^2)^2 = 25(x^2 - y^2)\) at the point \((2, 1)\).</div>
+<p class="sub">Source: Fall 2017 Paulin practice final 3, Question 5.</p>
+<details class="hint"><summary>Hint</summary><div>On the left, use the chain rule on the square: the inside \(x^2 + y^2\) has derivative \(2x + 2yy'\). Substitute \(x = 2\), \(y = 1\) right after differentiating.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Check the point: left side \(3(4 + 1)^2 = 75\), right side \(25(4 - 1) = 75\). Yes.</li>
+<li>Differentiate both sides with respect to \(x\). Left side by the chain rule (outer \(3w^2\), inner \(w = x^2 + y^2\)). \[6(x^2 + y^2)(2x + 2yy') = 25(2x - 2yy').\]</li>
+<li>Substitute \(x = 2\), \(y = 1\), so \(x^2 + y^2 = 5\). \[6(5)(4 + 2y') = 25(4 - 2y') \;\Longrightarrow\; 120 + 60y' = 100 - 50y'.\]</li>
+<li>Solve. \[110y' = -20 \;\Longrightarrow\; y' = -\frac{2}{11}.\]</li>
+<li>Point-slope form. \[y - 1 = -\frac{2}{11}(x - 2) \;\Longrightarrow\; y = -\frac{2}{11}x + \frac{4}{11} + 1 = -\frac{2}{11}x + \frac{15}{11}.\]</li>
+</ol><p class="final">Answer: \(y = -\tfrac{2}{11}x + \tfrac{15}{11}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(6(x^2 + y^2)\) without multiplying by the inside derivative \(2x + 2yy'\). Forgetting the \(y'\) on \(-25y^2\), which gives \(-50yy'\).</p></div></details></div>
+</section><div class="pager"><a href="cram.html">Back to the 10-hour plan</a><a href="c01.html">Back: Derivatives: the chain rule through every layer</a><a href="c07.html">Next: Related rates</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script></body></html>

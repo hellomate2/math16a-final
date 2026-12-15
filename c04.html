@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Area between curves and surplus | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"><script data-goatcounter="https://devstudy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Cram, Q6, Q8, 50 min</p><h1>Area between curves and surplus</h1><p class="sub">Intersections, top minus bottom, splitting where curves cross, the triangle problem, consumers&#x27; and producers&#x27; surplus.</p><div class="toc"><a href="#learn">Cram card</a><a href="#L1">Drill</a></div><section id="learn"><div class="say"><b>Time box: 50 minutes.</b> Card: 5 min. Drill: 45 min.</div>
+
+<div class="recipe"><div class="rt">The recipe</div><ol>
+<li>Find the intersections. Set the two formulas equal, move everything to one side, and factor completely. Factor out \(x\); never divide by it, or you lose the crossing at \(x = 0\).</li>
+<li>Decide which curve is on top. Plug a test point between each pair of neighboring intersections into both formulas. The larger value is the top curve on that piece.</li>
+<li>Write \(\int (\text{top} - \text{bottom})\,dx\) on each piece. If the curves cross inside the region, split the integral at the crossing and switch top and bottom.</li>
+<li>Integrate term by term, evaluate \(F(b) - F(a)\) with parentheses, and add the pieces. Every piece must come out positive.</li>
+<li>Triangle that says "use calculus": find the three sides with the point-slope formula, draw it, and split at the \(x\)-value of the vertex where the top side or the bottom side changes.</li>
+<li>Surplus: set \(D(q) = S(q)\), clear the denominator, factor, and keep the positive root \(q_0\). Get \(p_0 = S(q_0)\) and check it with \(D(q_0)\). Put both into the formula he gives you, integrate, and combine the logs.</li>
+</ol></div>
+
+<div class="mem"><div class="rt">Know cold</div><ul>
+<li>Area between curves: \(A = \displaystyle\int_a^b \big[f(x) - g(x)\big]\,dx\) where \(f(x) \ge g(x)\) on \([a, b]\).</li>
+<li>Point-slope: \(m = \dfrac{y_2 - y_1}{x_2 - x_1}\), then \(y - y_1 = m(x - x_1)\).</li>
+<li>\(\displaystyle\int \frac{k}{q + a}\,dq = k\ln|q + a| + C\) and \(\displaystyle\int (q + a)^{-2}\,dq = -\frac{1}{q + a} + C\).</li>
+<li>\(\ln A - \ln B = \ln\dfrac{A}{B}\), so for example \(\ln 20 - \ln 10 = \ln 2\).</li>
+<li>Consumers' surplus \(\displaystyle\int_0^{q_0}\big[D(q) - p_0\big]\,dq\) and producers' surplus \(\displaystyle\int_0^{q_0}\big[p_0 - S(q)\big]\,dq\). He gives these on the exam; know what \(q_0\) and \(p_0\) are.</li>
+</ul></div>
+
+<div class="ex"><div class="et">Worked example (twin of practice final, question 2)</div><p class="p">Use calculus to find the area of the triangle with vertices \((0, 0)\), \((4, 2)\), and \((6, -3)\).</p>
+<ol class="steps">
+<li>Find the side from \((0, 0)\) to \((4, 2)\). The slope is \(\tfrac{2 - 0}{4 - 0} = \tfrac12\), so \(y = \tfrac12 x\).</li>
+<li>Find the side from \((0, 0)\) to \((6, -3)\). The slope is \(\tfrac{-3 - 0}{6 - 0} = -\tfrac12\), so \(y = -\tfrac12 x\).</li>
+<li>Find the side from \((4, 2)\) to \((6, -3)\). The slope is \(\tfrac{-3 - 2}{6 - 4} = -\tfrac52\). Use point-slope at \((4, 2)\). \[\begin{aligned} y - 2 &= -\tfrac52(x - 4) \\ y &= -\tfrac52 x + 10 + 2 = 12 - \tfrac52 x. \end{aligned}\]</li>
+<li>Decide top and bottom from the picture. The bottom is \(y = -\tfrac12 x\) for all \(x\) in \([0, 6]\). The top is \(y = \tfrac12 x\) on \([0, 4]\) and \(y = 12 - \tfrac52 x\) on \([4, 6]\), so split at \(x = 4\).
+<div class="plot" data-f="Math.min(x/2,12-5*x/2);;0-x/2" data-x="0,6" data-y="-3.5,2.5" data-pts="0,0,(0, 0)|4,2,(4, 2)|6,-3,(6, -3)" data-cap="The triangle with vertices (0, 0), (4, 2), (6, -3)."></div></li>
+<li>Write the area as two integrals of top minus bottom. \[A = \int_0^4\left[\tfrac12 x - \left(-\tfrac12 x\right)\right]dx + \int_4^6\left[\left(12 - \tfrac52 x\right) - \left(-\tfrac12 x\right)\right]dx.\]</li>
+<li>Simplify the integrands. \(\tfrac12 x + \tfrac12 x = x\) and \(12 - \tfrac52 x + \tfrac12 x = 12 - 2x\). \[A = \int_0^4 x\,dx + \int_4^6 (12 - 2x)\,dx.\]</li>
+<li>First integral. \[\left[\tfrac{x^2}{2}\right]_0^4 = \tfrac{16}{2} - 0 = 8.\]</li>
+<li>Second integral. \[\Big[12x - x^2\Big]_4^6 = (72 - 36) - (48 - 16) = 36 - 32 = 4.\]</li>
+<li>Add. \(A = 8 + 4 = 12\). Check without calculus: the rectangle \([0, 6] \times [-3, 2]\) has area 30, and the three right triangles outside have areas \(4\), \(5\), and \(9\), so \(30 - 18 = 12\).</li>
+</ol><p class="final">Answer: The area of the triangle is 12.</p></div>
+
+<div class="trap"><b>Common mistake.</b> One integral across a crossing lets the pieces cancel (for \(x^3 - x^2\) and \(2x\) it gives \(-\tfrac94\) instead of \(\tfrac{37}{12}\)), so split at every crossing.</div>
+<div class="trap"><b>Common mistake.</b> A negative area means you put the bottom curve first; swap them instead of dropping the minus sign at the end.</div>
+<div class="trap"><b>Common mistake.</b> In a surplus problem, keeping the negative root, or using \(q_0\) where \(p_0\) belongs, ruins everything after the first step.</div>
+<div class="trap"><b>Common mistake.</b> \(\tfrac{400}{q + 10}\) integrates to \(400\ln|q + 10|\), not to a power rule answer.</div>
+
+<div class="say"><b>What to write on the exam.</b> When the question says "use calculus", write the integrals; a geometry answer alone is not full credit, though it is a good check. Leave surplus answers exact, like \(400\ln 2 - 200\) dollars.</div>
+</section>
+<section id="L1"><div class="lvl"><h2>Drill</h2><span>Set a timer for the minutes shown on each problem. Work it on paper, then compare with the full solution.</span></div><div class="q" id="c04-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> <b>Fall 2025 final, question 6.</b> Find the area of the region bounded by the curves \(y = x\) and \(y = 2 - x^2\).</div>
+<details class="hint"><summary>Hint</summary><div>Set \(x = 2 - x^2\) and factor to find where the curves meet. Then integrate the top curve minus the bottom curve between those \(x\)-values.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find where the curves intersect. Set them equal and move everything to one side. \[\begin{aligned} x &= 2 - x^2, \\ x^2 + x - 2 &= 0. \end{aligned}\]</li>
+<li>Factor. You need two numbers whose product is \(-2\) and whose sum is \(1\): they are \(2\) and \(-1\). \[(x + 2)(x - 1) = 0, \qquad x = -2 \text{ or } x = 1.\]</li>
+<li>Decide which curve is on top. Test \(x = 0\), between \(-2\) and \(1\): \(2 - 0^2 = 2\) and \(y = 0\). So \(y = 2 - x^2\) (the downward parabola) is on top and \(y = x\) is on the bottom.
+<div class="plot" data-f="x;;2-(x**2)" data-x="-3,2.5" data-y="-3,3" data-pts="-2,-2,(-2, -2)|1,1,(1, 1)" data-cap="The region between y = 2 - x^2 (top) and y = x (bottom), from x = -2 to x = 1."></div></li>
+<li>Write the area as top minus bottom, and put the terms in order of power. \[A = \int_{-2}^{1}\left[(2 - x^2) - x\right]dx = \int_{-2}^{1}\left(-x^2 - x + 2\right)dx.\]</li>
+<li>Find an antiderivative term by term. \[\left[-\tfrac13 x^3 - \tfrac12 x^2 + 2x\right]_{-2}^{1}.\]</li>
+<li>Evaluate at \(x = 1\) and at \(x = -2\). At \(x = -2\): \(-\tfrac13(-8) = \tfrac83\), \(-\tfrac12(4) = -2\), \(2(-2) = -4\). \[\left(-\tfrac13 - \tfrac12 + 2\right) - \left(\tfrac83 - 2 - 4\right).\]</li>
+<li>Combine the thirds first, as he did: \(-\tfrac13 - \tfrac83 = -\tfrac93 = -3\). \[-3 - \tfrac12 + 2 + 6 = 5 - \tfrac12 = \tfrac92.\]</li>
+</ol><p class="final">Answer: The area is \(\dfrac92\).</p>
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>I mean, if you get to here, this is the most important part. The rest wouldn't carry too many points</q><span class="src">Lecture 26, 1:06:24</span></p>
+<p><q>That means that your answer better be a positive number.</q><span class="src">Lecture 26, 1:06:33</span></p>
+<p>The integral \(\int_{-2}^{1}[(2 - x^2) - x]\,dx\) with the right limits is most of the credit. If you get a negative area, look for a sign error or the curves in the wrong order.</p></div>
+<p class="wrong"><b>Where students lose points:</b> Sign errors when plugging in \(x = -2\) (especially \(-\tfrac13(-2)^3 = +\tfrac83\)). Using bottom minus top and reporting a negative area. Factoring \(x^2 + x - 2\) as \((x - 2)(x + 1)\).</p></div></details></div>
+
+<div class="q" id="c04-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[5 min]</b> <b>Practice final, question 8.</b> Find the area of the region bounded by the curves \(y = x^3\) and \(y = \sqrt{x}\).</div>
+<details class="hint"><summary>Hint</summary><div>\(\sqrt{x}\) only exists for \(x \ge 0\). Set \(x^3 = \sqrt{x}\) to find the two intersection points, then test a point between them to see which curve is on top.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the intersection points. \(\sqrt{x}\) is defined only for \(x \ge 0\). Square both sides of \(x^3 = \sqrt{x}\). \[x^6 = x \;\Longrightarrow\; x^6 - x = 0 \;\Longrightarrow\; x\left(x^5 - 1\right) = 0.\] So \(x = 0\) or \(x^5 = 1\), that is \(x = 1\). Both work in the original equation (\(0 = 0\) and \(1 = 1\)).</li>
+<li>Decide which curve is on top. Test \(x = \tfrac14\): \(\sqrt{1/4} = \tfrac12\) and \(\left(\tfrac14\right)^3 = \tfrac{1}{64}\). So \(y = \sqrt{x}\) is on top on \([0, 1]\).
+<div class="plot" data-f="x**3;;Math.sqrt(x)" data-x="0,1.3" data-y="0,1.4" data-pts="0,0,(0, 0)|1,1,(1, 1)" data-cap="The region between y = sqrt(x) (top) and y = x^3 (bottom), from x = 0 to x = 1."></div></li>
+<li>Set up top minus bottom. \[A = \int_0^1\left(x^{1/2} - x^3\right)dx.\]</li>
+<li>Integrate with the power rule: \(\int x^{1/2}\,dx = \tfrac{x^{3/2}}{3/2} = \tfrac23 x^{3/2}\). \[\left[\tfrac23 x^{3/2} - \tfrac14 x^4\right]_0^1 = \left(\tfrac23 - \tfrac14\right) - 0 = \tfrac{8}{12} - \tfrac{3}{12} = \tfrac{5}{12}.\]</li>
+</ol><p class="final">Answer: The area is \(\dfrac{5}{12}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Missing the intersection \(x = 0\) by dividing both sides by \(x\). Putting \(x^3\) on top and getting \(-\tfrac{5}{12}\). Integrating \(x^{1/2}\) as \(\tfrac12 x^{-1/2}\) (that is the derivative).</p></div></details></div>
+
+<div class="q" id="c04-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[9 min]</b> Find the area of the region enclosed by the curves \(y = x^3 - x^2\) and \(y = 2x\).</div>
+<details class="hint"><summary>Hint</summary><div>The curves cross three times. Find all three crossings, then check which curve is on top between each pair. One single integral from the leftmost to the rightmost crossing gives the wrong answer.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the intersection points by setting the two formulas equal. \[\begin{aligned} x^3 - x^2 &= 2x \\ x^3 - x^2 - 2x &= 0 \\ x(x^2 - x - 2) &= 0 \\ x(x - 2)(x + 1) &= 0. \end{aligned}\] So \(x = -1\), \(x = 0\), and \(x = 2\). The points are \((-1, -2)\), \((0, 0)\), and \((2, 4)\).</li>
+<li>Decide which curve is on top on \([-1, 0]\) with a test point. At \(x = -\tfrac12\): the cubic gives \(-\tfrac18 - \tfrac14 = -\tfrac38\), and the line gives \(-1\). Since \(-\tfrac38 \gt -1\), the cubic is on top on \([-1, 0]\).</li>
+<li>Decide which curve is on top on \([0, 2]\). At \(x = 1\): the cubic gives \(1 - 1 = 0\), and the line gives \(2\). So the line is on top on \([0, 2]\).</li>
+<li>Set up the area as two integrals of (top minus bottom). \[A = \int_{-1}^{0} \left[(x^3 - x^2) - 2x\right] dx + \int_{0}^{2} \left[2x - (x^3 - x^2)\right] dx.\]</li>
+<li>Compute the first integral. An antiderivative of \(x^3 - x^2 - 2x\) is \(F(x) = \tfrac{x^4}{4} - \tfrac{x^3}{3} - x^2\). \[\begin{aligned} F(0) - F(-1) &= 0 - \left(\frac{1}{4} - \frac{-1}{3} - 1\right) = -\left(\frac14 + \frac13 - 1\right) \\ &= -\left(\frac{3}{12} + \frac{4}{12} - \frac{12}{12}\right) = -\left(-\frac{5}{12}\right) = \frac{5}{12}. \end{aligned}\]</li>
+<li>Compute the second integral. The integrand is \(-x^3 + x^2 + 2x\), with antiderivative \(G(x) = -\tfrac{x^4}{4} + \tfrac{x^3}{3} + x^2\). \[G(2) - G(0) = \left(-\frac{16}{4} + \frac{8}{3} + 4\right) - 0 = -4 + \frac83 + 4 = \frac{8}{3}.\]</li>
+<li>Add the two pieces. \[A = \frac{5}{12} + \frac{8}{3} = \frac{5}{12} + \frac{32}{12} = \frac{37}{12}.\] Both pieces are positive, as areas must be.
+<div class="plot" data-f="x**3-x**2;;2*x" data-x="-1.6,2.6" data-y="-4,6" data-pts="-1,-2,(-1, -2)|0,0,(0, 0)|2,4,(2, 4)" data-cap="y = x^3 - x^2 (blue) and y = 2x (green). The cubic is on top on [-1, 0]; the line is on top on [0, 2]."></div></li>
+</ol><p class="final">Answer: \(\dfrac{37}{12}\)</p>
+<p class="wrong"><b>Where students lose points:</b> Writing one integral \(\int_{-1}^{2}\left[(x^3 - x^2) - 2x\right]dx\), which gives \(\tfrac{5}{12} - \tfrac{8}{3} = -\tfrac{9}{4}\) because the two pieces partly cancel. Missing the crossing at \(x = 0\) by dividing both sides by \(x\) instead of factoring it out.</p>
+<p class="plain"><b>Partial credit:</b> 2 points for all three intersection points, 4 for the correct setup (top minus bottom on each piece, split at \(x = 0\)), which he called the most important part of an area problem, 2 for the antiderivatives, and 2 for the arithmetic to a positive final number.</p></div></details></div>
+
+<div class="q" id="c04-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[9 min]</b> <b>Practice final, question 2.</b> Use calculus to find the area of the triangle with vertices \((0, 0)\), \((3, -2)\), and \((7, 2)\).</div>
+<details class="hint"><summary>Hint</summary><div>Find the equations of the three sides. The top side is the same line for every \(x\) from 0 to 7, but the bottom side changes at \(x = 3\), so split the integral there.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the equation of each side. From \((0, 0)\) to \((7, 2)\): slope \(\tfrac27\), so \(y = \tfrac27 x\). From \((0, 0)\) to \((3, -2)\): slope \(-\tfrac23\), so \(y = -\tfrac23 x\). From \((3, -2)\) to \((7, 2)\): slope \(\tfrac{2 - (-2)}{7 - 3} = 1\), so \(y - 2 = 1(x - 7)\), that is \(y = x - 5\).</li>
+<li>Decide top and bottom. Draw the triangle. For every \(x\) in \([0, 7]\) the top is \(y = \tfrac27 x\). The bottom is \(y = -\tfrac23 x\) for \(0 \le x \le 3\) and \(y = x - 5\) for \(3 \le x \le 7\).
+<div class="plot" data-f="2*x/7;;Math.max(-2*x/3,x-5)" data-x="0,7" data-y="-3,3" data-pts="0,0,(0, 0)|3,-2,(3, -2)|7,2,(7, 2)" data-cap="The triangle: top side y = 2x/7, bottom sides y = -2x/3 (from 0 to 3) and y = x - 5 (from 3 to 7)."></div></li>
+<li>Write the area as two integrals of top minus bottom. \[A = \int_0^3\left[\tfrac27 x - \left(-\tfrac23 x\right)\right]dx + \int_3^7\left[\tfrac27 x - (x - 5)\right]dx.\]</li>
+<li>Simplify each integrand. \(\tfrac27 + \tfrac23 = \tfrac{6}{21} + \tfrac{14}{21} = \tfrac{20}{21}\), and \(\tfrac27 x - x + 5 = 5 - \tfrac57 x\). \[A = \int_0^3 \tfrac{20}{21}x\,dx + \int_3^7\left(5 - \tfrac57 x\right)dx.\]</li>
+<li>First integral. \[\tfrac{20}{21}\left[\tfrac{x^2}{2}\right]_0^3 = \tfrac{20}{21}\cdot\tfrac92 = \tfrac{90}{21} = \tfrac{30}{7}.\]</li>
+<li>Second integral. \[\begin{aligned} \left[5x - \tfrac{5}{14}x^2\right]_3^7 &= \left(35 - \tfrac{245}{14}\right) - \left(15 - \tfrac{45}{14}\right) \\ &= 20 - \tfrac{200}{14} = \tfrac{280}{14} - \tfrac{200}{14} = \tfrac{80}{14} = \tfrac{40}{7}. \end{aligned}\]</li>
+<li>Add. \[A = \tfrac{30}{7} + \tfrac{40}{7} = \tfrac{70}{7} = 10.\]</li>
+<li>Check without calculus. The rectangle \(0 \le x \le 7\), \(-2 \le y \le 2\) has area 28. The three right triangles outside our triangle have areas \(\tfrac12(7)(2) = 7\), \(\tfrac12(3)(2) = 3\), and \(\tfrac12(4)(4) = 8\). So the area is \(28 - 18 = 10\).</li>
+</ol><p class="final">Answer: The area of the triangle is 10.</p>
+<div class="said"><div class="rt">His own solution (posted Dec 11)</div>
+<p>He only sets this one up. The top side is \(y = f(x)\), the bottom is \(y = g_1(x)\) on \([0, 3]\) and \(y = g_2(x)\) on \([3, 7]\), and \[A = \int_0^3 \big(f(x) - g_1(x)\big)\,dx + \int_3^7 \big(f(x) - g_2(x)\big)\,dx,\] with the three lines found by the point-slope formula. That setup, split at \(x = 3\), is the part he cares about; the computation above finishes it.</p>
+</div>
+<p class="wrong"><b>Where students lose points:</b> Using one integral from 0 to 7 with a single bottom line. Slope errors, especially the side \(y = x - 5\). Not using calculus at all: the question says "use calculus", so the geometry check alone would not be full credit.</p></div></details></div>
+
+<div class="q" id="c04-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[8 min]</b> <b>Fall 2025 final, question 8.</b> The demand for a product is \(p = D(q) = \dfrac{400}{q+10}\) and the supply is \(p = S(q) = 2q\), where \(p\) is the price (in dollars) and \(q\) is the quantity. Recall that the consumers' surplus is given by \[\int_0^{q_0}\left[D(q) - p_0\right]dq\] where \((q_0, p_0)\) is the equilibrium point (the point where the demand and supply curves intersect). Find the consumers' surplus.</div>
+<details class="hint"><summary>Hint</summary><div>First find the equilibrium: set \(\tfrac{400}{q+10} = 2q\), clear the denominator, and factor the quadratic. Then integrate \(\tfrac{400}{q+10} - p_0\) from 0 to \(q_0\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the equilibrium point by setting demand equal to supply. \[\frac{400}{q + 10} = 2q.\]</li>
+<li>Multiply both sides by \(q + 10\), move everything to one side, and divide by 2. \[\begin{aligned} 400 &= 2q(q + 10) = 2q^2 + 20q, \\ 2q^2 + 20q - 400 &= 0, \\ q^2 + 10q - 200 &= 0. \end{aligned}\]</li>
+<li>Factor: you need two numbers with product \(-200\) and sum \(10\), which are \(20\) and \(-10\). \[(q + 20)(q - 10) = 0, \qquad q = -20 \text{ or } q = 10.\] A quantity must be positive, so \(q_0 = 10\).</li>
+<li>Find the equilibrium price from either curve: \(p_0 = S(10) = 2(10) = 20\). (Check: \(D(10) = \tfrac{400}{20} = 20\).)</li>
+<li>Set up the consumers' surplus with the given formula and split it into two integrals. \[\int_0^{10}\left[\frac{400}{q + 10} - 20\right]dq = 400\int_0^{10}\frac{1}{q + 10}\,dq - \int_0^{10} 20\,dq.\]</li>
+<li>Integrate. An antiderivative of \(\tfrac{1}{q + 10}\) is \(\ln|q + 10|\), and an antiderivative of 20 is \(20q\). \[400\Big[\ln|q + 10|\Big]_0^{10} - \Big[20q\Big]_0^{10} = 400\left(\ln 20 - \ln 10\right) - (200 - 0).\]</li>
+<li>Simplify with \(\ln 20 - \ln 10 = \ln\tfrac{20}{10} = \ln 2\). \[400\ln 2 - 200.\] This is positive, as a surplus should be: \(\ln 2 \gt \tfrac12\) because \(e^{1/2} \lt 2\) (since \(e \lt 4\)), so \(400\ln 2 \gt 200\).</li>
+</ol><p class="final">Answer: The consumers' surplus is \(400\ln 2 - 200\) dollars. He leaves it as this exact expression. (The decimal, about $77.26, is for checking only.)</p>
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>In the exam, I will give you this formula.</q><span class="src">Lecture 26, 1:12:54</span></p>
+<p>The formula is given, so the points are in finding \((q_0, p_0)\) correctly (rejecting the negative root) and integrating \(\tfrac{400}{q+10}\) to \(400\ln|q + 10|\).</p></div>
+<p class="wrong"><b>Where students lose points:</b> Using \(q_0\) as the price or forgetting to find \(p_0\). Integrating \(\tfrac{400}{q + 10}\) with the power rule instead of the natural log. Keeping \(q = -20\).</p></div></details></div>
+
+<div class="q" id="c04-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[8 min]</b> The demand for a product is \(p = D(q) = \dfrac{128}{(q + 2)^2}\) and the supply is \(p = S(q) = 2q + 4\), where \(p\) is the price in dollars and \(q\) is the quantity. Recall that the consumers' surplus and the producers' surplus are \[\int_0^{q_0} \left[D(q) - p_0\right] dq \qquad \text{and} \qquad \int_0^{q_0} \left[p_0 - S(q)\right] dq,\] where \((q_0, p_0)\) is the equilibrium point. Find the consumers' surplus and the producers' surplus.</div>
+<details class="hint"><summary>Hint</summary><div>Set \(D(q) = S(q)\) and notice that \(2q + 4 = 2(q + 2)\). For the consumers' surplus, integrate \((q+2)^{-2}\) with the substitution \(u = q + 2\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the equilibrium by setting demand equal to supply. Factor the supply as \(2q + 4 = 2(q + 2)\). \[\begin{aligned} \frac{128}{(q + 2)^2} &= 2(q + 2) \\ 128 &= 2(q + 2)^3 \\ (q + 2)^3 &= 64 \\ q + 2 &= 4 \\ q_0 &= 2. \end{aligned}\]</li>
+<li>Find the equilibrium price, and check it with both formulas. \[p_0 = S(2) = 2(2) + 4 = 8, \qquad D(2) = \frac{128}{4^2} = \frac{128}{16} = 8.\] The equilibrium point is \((q_0, p_0) = (2, 8)\).</li>
+<li>Set up the consumers' surplus and split it into two integrals. \[CS = \int_0^2 \left[\frac{128}{(q + 2)^2} - 8\right] dq = 128\int_0^2 (q + 2)^{-2}\,dq - \int_0^2 8\,dq.\]</li>
+<li>Compute the first integral with \(u = q + 2\), \(du = dq\). The limits change: \(q = 0\) gives \(u = 2\), and \(q = 2\) gives \(u = 4\). \[\begin{aligned} 128\int_2^4 u^{-2}\,du &= 128\left[-\frac{1}{u}\right]_2^4 \\ &= 128\left(-\frac14 - \left(-\frac12\right)\right) \\ &= 128 \cdot \frac14 = 32. \end{aligned}\]</li>
+<li>Compute the second integral. It is the area of a rectangle with width 2 and height 8: \(\int_0^2 8\,dq = 8q\Big|_0^2 = 16\). So \[CS = 32 - 16 = 16.\]</li>
+<li>Set up and compute the producers' surplus. \[\begin{aligned} PS &= \int_0^2 \left[8 - (2q + 4)\right] dq = \int_0^2 (4 - 2q)\,dq \\ &= \left[4q - q^2\right]_0^2 = (8 - 4) - 0 = 4. \end{aligned}\] (Geometric check: \(4 - 2q\) is a line from height 4 down to 0, a triangle with area \(\tfrac12 \cdot 2 \cdot 4 = 4\).)
+<div class="plot" data-f="128/(x+2)**2;;2*x+4" data-x="0,5" data-y="0,34" data-h="8" data-pts="2,8,equilibrium (2, 8)" data-cap="Demand p = 128/(q+2)^2 (blue), supply p = 2q + 4 (green), and the equilibrium price p = 8 (dashed). Consumers' surplus lies between the demand curve and p = 8; producers' surplus lies between p = 8 and the supply line."></div></li>
+</ol><p class="final">Answer: Consumers' surplus = $16. Producers' surplus = $4.</p>
+<p class="wrong"><b>Where students lose points:</b> Integrating \(\tfrac{1}{(q+2)^2}\) as \(\ln(q + 2)\); the logarithm is only for the power \(-1\). Expanding \(2(q+2)^3 = 128\) into a cubic polynomial instead of taking the cube root of 64.</p>
+<p class="plain"><b>Partial credit:</b> 3 points for the equilibrium point \((2, 8)\), 4 for the consumers' surplus (2 for the setup with \(q_0\) and \(p_0\) in place, 2 for the integration), and 3 for the producers' surplus.</p></div></details></div>
+</section><div class="pager"><a href="cram.html">Back to the 10-hour plan</a><a href="c03.html">Back: Definite integrals: new limits, exact trig values, distance, average value</a><a href="c01.html">Next: Derivatives: the chain rule through every layer</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script></body></html>
