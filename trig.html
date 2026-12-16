@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trig to memorize | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"><script data-goatcounter="https://devstudy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+.tbl{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:1rem}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 8px;text-align:center}
+.tbl th{background:var(--soft);font:600 .9rem system-ui}
+.scroll{overflow-x:auto}
+.drill{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.dtop{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;font:500 .9rem system-ui;color:var(--muted)}
+.dbar{height:6px;background:var(--soft);border-radius:4px;margin:8px 0 14px;overflow:hidden}.dbar i{display:block;height:100%;background:var(--green);width:0}
+.front{font-size:1.35rem;min-height:70px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px}
+.back{display:none;text-align:center;font-size:1.3rem;padding:12px;border-top:1px dashed var(--line)}
+.back.on{display:block}.back .tip{font-size:.95rem;color:var(--muted);margin-top:8px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.btns button{font:600 1rem system-ui;min-height:46px;padding:0 20px;border-radius:10px;border:2px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.btns .ok{border-color:var(--green);color:var(--green)}.btns .no{border-color:var(--red);color:var(--red)}.btns .show{border-color:var(--pen);color:var(--pen)}
+.decks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.decks label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:500 .9rem system-ui;cursor:pointer}
+.small{font:500 .85rem system-ui;color:var(--muted)}
+</style></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><a href="run.html" style="font:500 .9rem system-ui">10-hour run</a></header>
+<main>
+<p class="sub">Closed book on Thursday: all of this has to be in your head.</p>
+<h1>Trig to memorize</h1>
+<p>Read the tables once with the memory tricks, then drill the flashcards until every card is green. Say the answer out loud (or write it) before you flip. Cards you miss come back a few cards later. Your progress saves in this browser.</p>
+
+<h2>1. Exact values</h2>
+<div class="mem"><div class="rt">The trick</div><ul>
+<li>Angles in order: \(0, \tfrac{\pi}{6}, \tfrac{\pi}{4}, \tfrac{\pi}{3}, \tfrac{\pi}{2}\) are \(0^\circ, 30^\circ, 45^\circ, 60^\circ, 90^\circ\).</li>
+<li>\(\sin\) counts up: \(\tfrac{\sqrt0}{2}, \tfrac{\sqrt1}{2}, \tfrac{\sqrt2}{2}, \tfrac{\sqrt3}{2}, \tfrac{\sqrt4}{2}\), which is \(0, \tfrac12, \tfrac{\sqrt2}{2}, \tfrac{\sqrt3}{2}, 1\).</li>
+<li>\(\cos\) is the same list backwards: \(1, \tfrac{\sqrt3}{2}, \tfrac{\sqrt2}{2}, \tfrac12, 0\).</li>
+<li>\(\tan = \dfrac{\sin}{\cos}\). Divide the two rows. \(\sec = \dfrac{1}{\cos}\): flip the cos row. \(\csc = \dfrac{1}{\sin}\): flip the sin row.</li>
+<li>At \(\pi\) (180°): \(\sin\pi = 0\), \(\cos\pi = -1\).</li>
+</ul></div>
+<div class="scroll"><table class="tbl">
+<tr><th></th><th>\(0\)</th><th>\(\tfrac{\pi}{6}\)</th><th>\(\tfrac{\pi}{4}\)</th><th>\(\tfrac{\pi}{3}\)</th><th>\(\tfrac{\pi}{2}\)</th><th>\(\pi\)</th></tr>
+<tr><th>\(\sin\)</th><td>\(0\)</td><td>\(\tfrac12\)</td><td>\(\tfrac{\sqrt2}{2}\)</td><td>\(\tfrac{\sqrt3}{2}\)</td><td>\(1\)</td><td>\(0\)</td></tr>
+<tr><th>\(\cos\)</th><td>\(1\)</td><td>\(\tfrac{\sqrt3}{2}\)</td><td>\(\tfrac{\sqrt2}{2}\)</td><td>\(\tfrac12\)</td><td>\(0\)</td><td>\(-1\)</td></tr>
+<tr><th>\(\tan\)</th><td>\(0\)</td><td>\(\tfrac{1}{\sqrt3} = \tfrac{\sqrt3}{3}\)</td><td>\(1\)</td><td>\(\sqrt3\)</td><td>undefined</td><td>\(0\)</td></tr>
+<tr><th>\(\sec\)</th><td>\(1\)</td><td>\(\tfrac{2}{\sqrt3}\)</td><td>\(\sqrt2\)</td><td>\(2\)</td><td>undefined</td><td>\(-1\)</td></tr>
+<tr><th>\(\csc\)</th><td>undefined</td><td>\(2\)</td><td>\(\sqrt2\)</td><td>\(\tfrac{2}{\sqrt3}\)</td><td>\(1\)</td><td>undefined</td></tr>
+<tr><th>\(\cot\)</th><td>undefined</td><td>\(\sqrt3\)</td><td>\(1\)</td><td>\(\tfrac{1}{\sqrt3}\)</td><td>\(0\)</td><td>undefined</td></tr>
+</table></div>
+
+<h2>2. What the other four mean</h2>
+<div class="mem"><div class="rt">Know cold</div><ul>
+<li>\(\tan x = \dfrac{\sin x}{\cos x}\) and \(\cot x = \dfrac{\cos x}{\sin x}\).</li>
+<li>\(\sec x = \dfrac{1}{\cos x}\) and \(\csc x = \dfrac{1}{\sin x}\). Trick: each "co" pairs with a "non-co": secant goes with cosine, cosecant goes with sine.</li>
+<li>\(\sin^2 x + \cos^2 x = 1\), and dividing it by \(\cos^2 x\) gives \(\tan^2 x + 1 = \sec^2 x\).</li>
+</ul></div>
+
+<h2>3. Derivatives</h2>
+<div class="mem"><div class="rt">The trick</div><ul>
+<li>Every function that starts with "co" (\(\cos, \cot, \csc\)) has a minus sign in its derivative. The others do not.</li>
+<li>They come in pairs. \(\sin \leftrightarrow \cos\). \(\tan \to \sec^2\) and \(\cot \to -\csc^2\). \(\sec \to \sec\tan\) and \(\csc \to -\csc\cot\).</li>
+</ul></div>
+<div class="scroll"><table class="tbl">
+<tr><th>\(f(x)\)</th><th>\(f'(x)\)</th><th>\(f(x)\)</th><th>\(f'(x)\)</th></tr>
+<tr><td>\(\sin x\)</td><td>\(\cos x\)</td><td>\(\cos x\)</td><td>\(-\sin x\)</td></tr>
+<tr><td>\(\tan x\)</td><td>\(\sec^2 x\)</td><td>\(\cot x\)</td><td>\(-\csc^2 x\)</td></tr>
+<tr><td>\(\sec x\)</td><td>\(\sec x\tan x\)</td><td>\(\csc x\)</td><td>\(-\csc x\cot x\)</td></tr>
+</table></div>
+<p>With something inside, multiply by the derivative of the inside: \(\dfrac{d}{dx}\sin(x^2) = \cos(x^2)\cdot 2x\).</p>
+
+<h2>4. Integrals</h2>
+<div class="mem"><div class="rt">The trick</div><ul>
+<li>The first six are the derivative table read backwards. Flip the sign for sine: \(\int\sin x\,dx = -\cos x\), because the derivative of \(-\cos x\) is \(\sin x\).</li>
+<li>The last four have a \(\ln\). tan and cot: write as \(\tfrac{\sin}{\cos}\) or \(\tfrac{\cos}{\sin}\); the answer is \(\ln\) of the bottom (minus sign for tan, since the derivative of \(\cos\) is \(-\sin\)).</li>
+<li>sec and csc: just memorize. "sec plus tan, csc minus cot."</li>
+</ul></div>
+<div class="scroll"><table class="tbl">
+<tr><th>\(\int \ldots\,dx\)</th><th>answer \(+\,C\)</th><th>\(\int \ldots\,dx\)</th><th>answer \(+\,C\)</th></tr>
+<tr><td>\(\cos x\)</td><td>\(\sin x\)</td><td>\(\sin x\)</td><td>\(-\cos x\)</td></tr>
+<tr><td>\(\sec^2 x\)</td><td>\(\tan x\)</td><td>\(\csc^2 x\)</td><td>\(-\cot x\)</td></tr>
+<tr><td>\(\sec x\tan x\)</td><td>\(\sec x\)</td><td>\(\csc x\cot x\)</td><td>\(-\csc x\)</td></tr>
+<tr><td>\(\tan x\)</td><td>\(\ln|\sec x|\) (same as \(-\ln|\cos x|\))</td><td>\(\cot x\)</td><td>\(\ln|\sin x|\)</td></tr>
+<tr><td>\(\sec x\)</td><td>\(\ln|\sec x + \tan x|\)</td><td>\(\csc x\)</td><td>\(\ln|\csc x - \cot x|\)</td></tr>
+</table></div>
+<p>With \(kx\) inside, divide by \(k\): \(\int\cos(3x)\,dx = \tfrac13\sin(3x) + C\). Powers: \(\int\sin^n x\cos x\,dx = \dfrac{\sin^{n+1}x}{n+1}\) and \(\int\cos^n x\sin x\,dx = -\dfrac{\cos^{n+1}x}{n+1}\).</p>
+
+<h2>5. Flashcards</h2>
+<div class="decks" id="decks"></div>
+<div class="drill">
+<div class="dtop"><span id="dcount"></span><span id="dmiss"></span></div>
+<div class="dbar"><i id="dfill"></i></div>
+<div class="front" id="front"></div>
+<div class="back" id="back"></div>
+<div class="btns" id="btns"></div>
+</div>
+<div class="btns"><button id="restart">Start the deck over</button></div>
+<p class="small" id="saved">Progress saves in this browser.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const C=[
+["Exact values","\\(\\sin\\frac{\\pi}{6}\\)","\\(\\frac12\\)","sin counts up: 0, 1/2, root2/2, root3/2, 1"],
+["Exact values","\\(\\sin\\frac{\\pi}{4}\\)","\\(\\frac{\\sqrt2}{2}\\)",""],
+["Exact values","\\(\\sin\\frac{\\pi}{3}\\)","\\(\\frac{\\sqrt3}{2}\\)",""],
+["Exact values","\\(\\sin\\frac{\\pi}{2}\\)","\\(1\\)",""],
+["Exact values","\\(\\cos\\frac{\\pi}{6}\\)","\\(\\frac{\\sqrt3}{2}\\)","cos is the sin list backwards"],
+["Exact values","\\(\\cos\\frac{\\pi}{4}\\)","\\(\\frac{\\sqrt2}{2}\\)",""],
+["Exact values","\\(\\cos\\frac{\\pi}{3}\\)","\\(\\frac12\\)",""],
+["Exact values","\\(\\cos\\frac{\\pi}{2}\\)","\\(0\\)",""],
+["Exact values","\\(\\cos\\pi\\)","\\(-1\\)","180 degrees: the point (-1, 0)"],
+["Exact values","\\(\\sin\\pi\\)","\\(0\\)",""],
+["Exact values","\\(\\tan\\frac{\\pi}{4}\\)","\\(1\\)","sin and cos are equal there"],
+["Exact values","\\(\\tan\\frac{\\pi}{3}\\)","\\(\\sqrt3\\)","(root3/2) / (1/2) = root3"],
+["Exact values","\\(\\tan\\frac{\\pi}{6}\\)","\\(\\frac{1}{\\sqrt3} = \\frac{\\sqrt3}{3}\\)","(1/2) / (root3/2)"],
+["Exact values","\\(\\tan 0\\)","\\(0\\)",""],
+["Exact values","\\(\\sec\\frac{\\pi}{3}\\)","\\(2\\)","1 / cos = 1 / (1/2)"],
+["Exact values","\\(\\sec\\frac{\\pi}{4}\\)","\\(\\sqrt2\\)","1 / (root2/2) = 2/root2 = root2"],
+["Exact values","\\(\\sec 0\\)","\\(1\\)",""],
+["Exact values","\\(\\sec\\frac{\\pi}{6}\\)","\\(\\frac{2}{\\sqrt3}\\)",""],
+["Exact values","\\(\\csc\\frac{\\pi}{6}\\)","\\(2\\)","1 / sin = 1 / (1/2)"],
+["Exact values","\\(\\csc\\frac{\\pi}{4}\\)","\\(\\sqrt2\\)",""],
+["Exact values","\\(\\cot\\frac{\\pi}{4}\\)","\\(1\\)",""],
+["Exact values","\\(\\frac{\\pi}{6}\\) radians is how many degrees?","\\(30^\\circ\\)","pi/6 = 30, pi/4 = 45, pi/3 = 60, pi/2 = 90"],
+["Meanings","\\(\\tan x = \\ ?\\)","\\(\\frac{\\sin x}{\\cos x}\\)",""],
+["Meanings","\\(\\cot x = \\ ?\\)","\\(\\frac{\\cos x}{\\sin x}\\)",""],
+["Meanings","\\(\\sec x = \\ ?\\)","\\(\\frac{1}{\\cos x}\\)","sec goes with cos"],
+["Meanings","\\(\\csc x = \\ ?\\)","\\(\\frac{1}{\\sin x}\\)","csc goes with sin"],
+["Meanings","\\(\\sin^2 x + \\cos^2 x = \\ ?\\)","\\(1\\)",""],
+["Meanings","\\(1 + \\tan^2 x = \\ ?\\)","\\(\\sec^2 x\\)","divide sin^2 + cos^2 = 1 by cos^2"],
+["Derivatives","\\(\\frac{d}{dx}\\sin x\\)","\\(\\cos x\\)",""],
+["Derivatives","\\(\\frac{d}{dx}\\cos x\\)","\\(-\\sin x\\)","co means minus"],
+["Derivatives","\\(\\frac{d}{dx}\\tan x\\)","\\(\\sec^2 x\\)",""],
+["Derivatives","\\(\\frac{d}{dx}\\cot x\\)","\\(-\\csc^2 x\\)","co means minus"],
+["Derivatives","\\(\\frac{d}{dx}\\sec x\\)","\\(\\sec x\\tan x\\)",""],
+["Derivatives","\\(\\frac{d}{dx}\\csc x\\)","\\(-\\csc x\\cot x\\)","co means minus"],
+["Derivatives","\\(\\frac{d}{dx}\\sin(5x)\\)","\\(5\\cos(5x)\\)","times the derivative of the inside"],
+["Derivatives","\\(\\frac{d}{dx}\\tan(x^2)\\)","\\(\\sec^2(x^2)\\cdot 2x\\)",""],
+["Derivatives","\\(\\frac{d}{dx}\\cos(e^x)\\)","\\(-\\sin(e^x)\\cdot e^x\\)",""],
+["Integrals","\\(\\int\\cos x\\,dx\\)","\\(\\sin x + C\\)",""],
+["Integrals","\\(\\int\\sin x\\,dx\\)","\\(-\\cos x + C\\)","derivative of -cos x is sin x"],
+["Integrals","\\(\\int\\sec^2 x\\,dx\\)","\\(\\tan x + C\\)",""],
+["Integrals","\\(\\int\\csc^2 x\\,dx\\)","\\(-\\cot x + C\\)",""],
+["Integrals","\\(\\int\\sec x\\tan x\\,dx\\)","\\(\\sec x + C\\)",""],
+["Integrals","\\(\\int\\csc x\\cot x\\,dx\\)","\\(-\\csc x + C\\)",""],
+["Integrals","\\(\\int\\tan x\\,dx\\)","\\(\\ln|\\sec x| + C\\)","same as -ln|cos x|: tan = sin/cos, ln of the bottom with a minus"],
+["Integrals","\\(\\int\\cot x\\,dx\\)","\\(\\ln|\\sin x| + C\\)","cot = cos/sin, ln of the bottom"],
+["Integrals","\\(\\int\\sec x\\,dx\\)","\\(\\ln|\\sec x + \\tan x| + C\\)","sec plus tan"],
+["Integrals","\\(\\int\\csc x\\,dx\\)","\\(\\ln|\\csc x - \\cot x| + C\\)","csc minus cot"],
+["Integrals","\\(\\int\\cos(3x)\\,dx\\)","\\(\\frac13\\sin(3x) + C\\)","divide by the 3 inside"],
+["Integrals","\\(\\int\\sec^2(4x)\\,dx\\)","\\(\\frac14\\tan(4x) + C\\)",""],
+["Integrals","\\(\\int\\sin^4 x\\cos x\\,dx\\)","\\(\\frac{\\sin^5 x}{5} + C\\)","u = sin x, du = cos x dx"],
+["Integrals","\\(\\int\\cos^3 x\\sin x\\,dx\\)","\\(-\\frac{\\cos^4 x}{4} + C\\)","u = cos x, du = -sin x dx: the minus"]
+];
+const K="m16a-trig";let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+st.k=st.k||{};st.d=st.d||{"Exact values":1,"Meanings":1,"Derivatives":1,"Integrals":1};
+const decks=[...new Set(C.map(c=>c[0]))];
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(st));document.getElementById("saved").textContent="Progress saved in this browser at "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})+"."}catch(e){}};
+const R=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}]})};
+const dk=document.getElementById("decks");
+dk.innerHTML=decks.map(d=>`<label><input type="checkbox" data-d="${d}" ${st.d[d]?"checked":""}> ${d}</label>`).join("");
+let q=[],cur=null,miss=0;
+const active=()=>C.map((c,i)=>i).filter(i=>st.d[C[i][0]]);
+function build(){q=active().filter(i=>!st.k[i]);for(let i=q.length-1;i>0;i--){const j=(i*7+3)%(i+1);[q[i],q[j]]=[q[j],q[i]]}next()}
+function next(){const a=active(),done=a.filter(i=>st.k[i]).length;
+ document.getElementById("dcount").textContent=done+" of "+a.length+" cards known";
+ document.getElementById("dfill").style.width=(a.length?100*done/a.length:0)+"%";
+ document.getElementById("dmiss").textContent=miss?miss+" missed so far this round":"";
+ const f=document.getElementById("front"),b=document.getElementById("back"),bt=document.getElementById("btns");
+ cur=q.shift();b.classList.remove("on");
+ if(cur===undefined){f.textContent=a.length?"Every card is known. Press Start the deck over to drill again.":"Pick at least one deck above.";b.innerHTML="";bt.innerHTML="";return}
+ f.innerHTML=C[cur][1];b.innerHTML=C[cur][2]+(C[cur][3]?`<div class="tip">${C[cur][3]}</div>`:"");
+ bt.innerHTML='<button class="show" id="sh">Show answer</button>';R(f);R(b);
+ document.getElementById("sh").onclick=()=>{b.classList.add("on");bt.innerHTML='<button class="no" id="no">Missed it</button><button class="ok" id="ok">Knew it</button>';
+  document.getElementById("ok").onclick=()=>{st.k[cur]=1;sv();next()};
+  document.getElementById("no").onclick=()=>{miss++;q.splice(Math.min(3,q.length),0,cur);next()}}}
+dk.addEventListener("change",e=>{const d=e.target.dataset.d;st.d[d]=e.target.checked?1:0;sv();build()});
+document.getElementById("restart").onclick=()=>{st.k={};miss=0;sv();build()};
+document.addEventListener("keydown",e=>{if(e.key===" "){const s=document.getElementById("sh");if(s){e.preventDefault();s.click()}}});
+R(document.querySelector("main"));build();
+}
+</script></body></html>
