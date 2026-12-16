@@ -1,0 +1,305 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Answer keys: his two finals | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"><script data-goatcounter="https://devstudy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+.k{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:6px 18px 12px;margin:18px 0;page-break-inside:avoid}
+.k h3{font-size:1.08rem;line-height:1.5;border-bottom:1px solid var(--line);padding-bottom:8px}
+.k .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.sg{border-collapse:collapse;margin:8px auto;font-size:.95rem}.sg td{border:1px solid var(--line);padding:5px 10px;text-align:center}.sg tr td:first-child{background:var(--soft);font-weight:600}
+.ans{font-weight:600}.small{font:500 .9rem system-ui;color:var(--muted)}
+@media print{header.top,.toc,.small{display:none}body,main,.k{background:#fff!important;color:#000!important}.k{border-color:#999}}
+</style></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><a href="run.html" style="font:500 .9rem system-ui">10-hour run</a></header>
+<main>
+<p class="sub">Written the way you would write it on the exam: every line of work, the few words a grader wants, and the answer boxed.</p>
+<h1>Answer keys: his two finals</h1>
+<div class="toc"><a href="#f25">Fall 2025 final (real)</a><a href="#pf">Practice final</a></div>
+<p class="small">Cover the work, try the problem on paper, then compare line by line. To print: Cmd+P.</p>
+
+<section id="f25"><h2>Fall 2025 Final</h2>
+
+<div class="k"><h3>1. Find \(f'(x)\) for \(f(x) = \ln\big(\ln(e^{\sin x} + 2)\big)\).</h3>
+<p>Outer layer: \(\dfrac{d}{dx}\ln(\text{stuff}) = \dfrac{1}{\text{stuff}}\cdot(\text{stuff})'\).</p>
+\[\begin{aligned}
+f'(x) &= \frac{1}{\ln(e^{\sin x}+2)}\cdot \frac{d}{dx}\Big[\ln(e^{\sin x}+2)\Big]\\[4pt]
+&= \frac{1}{\ln(e^{\sin x}+2)}\cdot \frac{1}{e^{\sin x}+2}\cdot \frac{d}{dx}\Big[e^{\sin x}+2\Big]\\[4pt]
+&= \frac{1}{\ln(e^{\sin x}+2)}\cdot \frac{1}{e^{\sin x}+2}\cdot e^{\sin x}\cdot \cos x
+\end{aligned}\]
+\[\boxed{f'(x) = \frac{e^{\sin x}\cos x}{(e^{\sin x}+2)\,\ln(e^{\sin x}+2)}}\]
+</div>
+
+<div class="k"><h3>2. \(\displaystyle\int\Big(\frac{e^{\sqrt x}}{2\sqrt x} + \sin^4 x\cos x + \frac{x^2}{x^3+1}\Big)dx\)</h3>
+<p>Split into three integrals and substitute in each.</p>
+<p><b>(a)</b> \(u = \sqrt x = x^{1/2}\), so \(\dfrac{du}{dx} = \tfrac12 x^{-1/2} = \dfrac{1}{2\sqrt x}\), so \(du = \dfrac{dx}{2\sqrt x}\).</p>
+\[\int \frac{e^{\sqrt x}}{2\sqrt x}\,dx = \int e^u\,du = e^u = e^{\sqrt x}\]
+<p><b>(b)</b> \(u = \sin x\), so \(du = \cos x\,dx\).</p>
+\[\int \sin^4 x\cos x\,dx = \int u^4\,du = \frac{u^{4+1}}{4+1} = \frac{u^5}{5} = \frac{\sin^5 x}{5}\]
+<p><b>(c)</b> \(u = x^3+1\), so \(du = 3x^2\,dx\), so \(x^2\,dx = \tfrac13\,du\).</p>
+\[\int \frac{x^2}{x^3+1}\,dx = \int \frac{1}{u}\cdot\frac13\,du = \frac13\ln|u| = \frac13\ln|x^3+1|\]
+\[\boxed{e^{\sqrt x} + \frac{\sin^5 x}{5} + \frac13\ln|x^3+1| + C}\]
+</div>
+
+<div class="k"><h3>3. Open-top box, volume 10 m³, length = 2 × width, base $10/m², sides $6/m². Find the width that minimizes cost and explain why.</h3>
+<p>Let \(w\) = width, \(2w\) = length, \(h\) = height (meters), \(w \gt 0\).</p>
+<p>Volume: \(V = (2w)(w)h = 2w^2h = 10\), so \(h = \dfrac{10}{2w^2} = \dfrac{5}{w^2}\).</p>
+<p>Areas: base \(= 2w\cdot w = 2w^2\). Sides: two are \(w \times h\), two are \(2w \times h\), total \(2wh + 4wh = 6wh\). No top.</p>
+\[\begin{aligned}
+C &= 10(2w^2) + 6(6wh) = 20w^2 + 36wh\\
+&= 20w^2 + 36w\cdot\frac{5}{w^2} = 20w^2 + \frac{180}{w} = 20w^2 + 180w^{-1}
+\end{aligned}\]
+\[\begin{aligned}
+C'(w) &= 40w - 180w^{-2} = 40w - \frac{180}{w^2}\\
+0 &= 40w - \frac{180}{w^2}\\
+40w &= \frac{180}{w^2}\\
+40w^3 &= 180\\
+w^3 &= \frac{180}{40} = \frac92\\
+w &= \sqrt[3]{9/2}
+\end{aligned}\]
+<p>Why it is the minimum: \(C''(w) = 40 + 360w^{-3} = 40 + \dfrac{360}{w^3} \gt 0\) for every \(w \gt 0\). So \(C\) is concave up on the whole domain \((0,\infty)\), and its only critical point is an absolute minimum.</p>
+\[\boxed{w = \sqrt[3]{9/2}\ \text{m}}\]
+</div>
+
+<div class="k"><h3>4. \(\displaystyle\int_{\ln(\pi/6)}^{\ln(\pi/3)} e^x\tan(e^x)\,dx\)</h3>
+<p>\(u = e^x\), so \(du = e^x\,dx\).</p>
+<p>New limits: \(x = \ln(\pi/6) \Rightarrow u = e^{\ln(\pi/6)} = \pi/6\). \(x = \ln(\pi/3) \Rightarrow u = \pi/3\).</p>
+\[\begin{aligned}
+\int_{\pi/6}^{\pi/3}\tan u\,du &= \Big[-\ln|\cos u|\Big]_{\pi/6}^{\pi/3}\\
+&= -\ln\big(\cos\tfrac{\pi}{3}\big) + \ln\big(\cos\tfrac{\pi}{6}\big)\\
+&= -\ln\tfrac12 + \ln\tfrac{\sqrt3}{2}\\
+&= \ln\left(\frac{\sqrt3/2}{1/2}\right) = \ln\sqrt3 = \ln 3^{1/2}
+\end{aligned}\]
+\[\boxed{\tfrac12\ln 3}\]
+</div>
+
+<div class="k"><h3>5. Given the graph of \(f'\) and \(f(0) = -2\), sketch \(f\).</h3>
+<div class="plot" data-f="x*(x-3)**2/4" data-x="-2,5" data-y="-3,3" data-pts="0,0,(0, 0)|1,1,(1, 1)|3,0,(3, 0)|4,1,(4, 1)" data-cap="The given graph of y = f'(x)."></div>
+<p><b>Sign of \(f'\) (above or below the axis) gives increasing/decreasing:</b></p>
+<table class="sg"><tr><td>\(x\)</td><td>\(x\lt 0\)</td><td>\(0\lt x\lt 3\)</td><td>\(x\gt 3\)</td></tr>
+<tr><td>\(f'\)</td><td>\(-\)</td><td>\(+\)</td><td>\(+\)</td></tr>
+<tr><td>\(f\)</td><td>decreasing</td><td>increasing</td><td>increasing</td></tr></table>
+<p>\(f'\) changes from \(-\) to \(+\) at \(x=0\): relative minimum at \((0,-2)\). At \(x=3\), \(f'=0\) but does not change sign: not an extremum (flat spot).</p>
+<p><b>Direction of \(f'\) (rising or falling) gives concavity, since \(f'' = (f')'\):</b></p>
+<table class="sg"><tr><td>\(x\)</td><td>\(x\lt 1\)</td><td>\(1\lt x\lt 3\)</td><td>\(x\gt 3\)</td></tr>
+<tr><td>\(f'\)</td><td>rising</td><td>falling</td><td>rising</td></tr>
+<tr><td>\(f''\)</td><td>\(+\)</td><td>\(-\)</td><td>\(+\)</td></tr>
+<tr><td>\(f\)</td><td>concave up</td><td>concave down</td><td>concave up</td></tr></table>
+<p>Concavity changes at \(x=1\) and \(x=3\): inflection points there.</p>
+<div class="plot" data-f="x*(x-3)**2/4;;-2+x**4/16-(x**3)/2+9*x**2/8" data-x="-2,5" data-y="-3,3" data-pts="0,-2,rel min (0, -2)|1,-1.3125,inflection x = 1|3,-0.3125,inflection x = 3 (flat)" data-cap="Sketch of f on the same axes as f'. Heights at x = 1 and x = 3 are just reasonable guesses."></div>
+<p class="ans">Rel. min at \((0,-2)\). Inflection points at \(x=1\) and \(x=3\) (flat tangent at \(x = 3\)). Decreasing on \((-\infty,0)\), increasing on \((0,\infty)\). Concave up on \((-\infty,1)\) and \((3,\infty)\), down on \((1,3)\).</p>
+</div>
+
+<div class="k"><h3>6. Area between \(y = x\) and \(y = 2 - x^2\).</h3>
+<p>Intersections:</p>
+\[\begin{aligned}
+x &= 2 - x^2\\
+x^2 + x - 2 &= 0\\
+(x+2)(x-1) &= 0 \ \Rightarrow\ x = -2,\ x = 1
+\end{aligned}\]
+<p>Which is on top? Test \(x=0\): \(2 - 0^2 = 2\) and \(x = 0\). So \(2 - x^2\) is on top.</p>
+\[\begin{aligned}
+A &= \int_{-2}^{1}\big[(2 - x^2) - x\big]dx = \Big[2x - \frac{x^3}{3} - \frac{x^2}{2}\Big]_{-2}^{1}\\
+&= \Big(2 - \frac13 - \frac12\Big) - \Big(-4 - \frac{-8}{3} - \frac{4}{2}\Big)\\
+&= \Big(\frac{12}{6} - \frac26 - \frac36\Big) - \Big(-4 + \frac83 - 2\Big)\\
+&= \frac76 - \Big(-\frac{18}{3} + \frac83\Big) = \frac76 - \Big(-\frac{10}{3}\Big) = \frac76 + \frac{20}{6} = \frac{27}{6}
+\end{aligned}\]
+\[\boxed{A = \tfrac92}\]
+</div>
+
+<div class="k"><h3>7. Tangent line to \(x^2 - 2xy + y^3 = 1\) at \((2,1)\).</h3>
+<p>Differentiate both sides with respect to \(x\). Product rule on \(2xy\); chain rule on \(y^3\).</p>
+\[\begin{aligned}
+2x - 2\big(1\cdot y + x\,y'\big) + 3y^2\,y' &= 0\\
+\text{plug in } (2,1):\quad 2(2) - 2\big(1 + 2y'\big) + 3(1)^2y' &= 0\\
+4 - 2 - 4y' + 3y' &= 0\\
+2 - y' &= 0\\
+y' &= 2
+\end{aligned}\]
+\[\boxed{y - 1 = 2(x - 2),\ \text{ i.e. } y = 2x - 3}\]
+</div>
+
+<div class="k"><h3>8. Demand \(D(q) = \dfrac{400}{q+10}\), supply \(S(q) = 2q\). Find the consumers' surplus.</h3>
+<p>Equilibrium: \(D = S\).</p>
+\[\begin{aligned}
+\frac{400}{q+10} &= 2q\\
+400 &= 2q(q+10) = 2q^2 + 20q\\
+0 &= q^2 + 10q - 200 = (q+20)(q-10)
+\end{aligned}\]
+<p>\(q \ge 0\), so \(q_0 = 10\) and \(p_0 = S(10) = 2(10) = 20\).</p>
+\[\begin{aligned}
+CS &= \int_0^{10}\Big(\frac{400}{q+10} - 20\Big)dq = \Big[400\ln(q+10) - 20q\Big]_0^{10}\\
+&= \big(400\ln 20 - 200\big) - \big(400\ln 10 - 0\big)\\
+&= 400(\ln 20 - \ln 10) - 200 = 400\ln\tfrac{20}{10} - 200
+\end{aligned}\]
+\[\boxed{CS = 400\ln 2 - 200 \text{ dollars}}\]
+</div>
+
+<div class="k"><h3>9. Cylinder, \(V = 300\pi\) constant, \(\frac{dr}{dt} = -1\) cm/s. Find \(\frac{dh}{dt}\) when \(r = 10\).</h3>
+\[\pi r^2 h = 300\pi \ \Rightarrow\ r^2h = 300\]
+<p>Height when \(r = 10\): \(100h = 300\), so \(h = 3\).</p>
+<p>Differentiate with respect to \(t\) (product rule):</p>
+\[\begin{aligned}
+2r\frac{dr}{dt}\,h + r^2\frac{dh}{dt} &= 0\\
+2(10)(-1)(3) + (10)^2\frac{dh}{dt} &= 0\\
+-60 + 100\frac{dh}{dt} &= 0\\
+\frac{dh}{dt} &= \frac{60}{100} = \frac35
+\end{aligned}\]
+\[\boxed{\text{The height increases at } \tfrac35 \text{ cm/sec.}}\]
+</div>
+
+<div class="k"><h3>10. \(v(t) = \cos t - \sin t\). Total distance from \(t=0\) to \(t=\pi\).</h3>
+<p>Where is \(v = 0\)? \(\cos t = \sin t \Rightarrow \tan t = 1 \Rightarrow t = \tfrac{\pi}{4}\) in \([0,\pi]\).</p>
+<p>Signs: \(v(0) = 1 - 0 = 1 \gt 0\), so \(v \ge 0\) on \([0,\tfrac\pi4]\). \(v(\pi) = -1 - 0 = -1 \lt 0\), so \(v \le 0\) on \([\tfrac\pi4,\pi]\).</p>
+<p>Antiderivative of \(v\): \(\int(\cos t - \sin t)\,dt = \sin t + \cos t\).</p>
+\[\begin{aligned}
+\int_0^{\pi/4} v\,dt &= \Big(\tfrac{\sqrt2}{2} + \tfrac{\sqrt2}{2}\Big) - (0 + 1) = \sqrt2 - 1\\
+\int_{\pi/4}^{\pi} v\,dt &= (0 + (-1)) - \Big(\tfrac{\sqrt2}{2} + \tfrac{\sqrt2}{2}\Big) = -1 - \sqrt2\\
+\text{distance} &= \int_0^{\pi}|v|\,dt = (\sqrt2 - 1) - (-1 - \sqrt2) = \sqrt2 - 1 + 1 + \sqrt2
+\end{aligned}\]
+\[\boxed{2\sqrt2}\]
+</div>
+</section>
+
+<section id="pf"><h2>Practice Final</h2>
+
+<div class="k"><h3>1. Absolute max and min of \(f(x) = \sin x + \cos x\) on \([0,\pi]\).</h3>
+\[\begin{aligned}
+f'(x) &= \cos x - \sin x = 0\\
+\cos x &= \sin x \ \Rightarrow\ \tan x = 1 \ \Rightarrow\ x = \tfrac\pi4 \ \text{(only one in } [0,\pi])
+\end{aligned}\]
+<p>Check the critical point and both endpoints:</p>
+<table class="sg"><tr><td>\(x\)</td><td>\(0\)</td><td>\(\pi/4\)</td><td>\(\pi\)</td></tr>
+<tr><td>\(f(x)\)</td><td>\(0 + 1 = 1\)</td><td>\(\frac{\sqrt2}{2}+\frac{\sqrt2}{2} = \sqrt2\)</td><td>\(0 + (-1) = -1\)</td></tr></table>
+\[\boxed{\text{Abs. max } \sqrt2 \text{ at } x = \tfrac\pi4;\quad \text{abs. min } -1 \text{ at } x = \pi}\]
+</div>
+
+<div class="k"><h3>2. Use calculus: area of the triangle with vertices \((0,0), (3,-2), (7,2)\).</h3>
+<div class="plot" data-f="2*x/7;;Math.max(-2*x/3,x-5)" data-x="0,7" data-y="-3,3" data-pts="0,0,(0, 0)|3,-2,(3, -2)|7,2,(7, 2)" data-cap="Top side y = 2x/7; bottom sides y = -2x/3 and y = x - 5."></div>
+<p>Lines through each pair of vertices (slope, then point-slope):</p>
+<ul><li>\((0,0)\) to \((7,2)\): slope \(\frac27\), so \(y = \frac27x\). This is the top for all \(0 \le x \le 7\).</li>
+<li>\((0,0)\) to \((3,-2)\): slope \(-\frac23\), so \(y = -\frac23x\). Bottom for \(0\le x\le 3\).</li>
+<li>\((3,-2)\) to \((7,2)\): slope \(\frac{2-(-2)}{7-3} = 1\), so \(y + 2 = x - 3\), \(y = x - 5\). Bottom for \(3\le x\le 7\).</li></ul>
+\[\begin{aligned}
+A_1 &= \int_0^3\Big(\tfrac27x + \tfrac23x\Big)dx = \int_0^3 \tfrac{20}{21}x\,dx = \tfrac{20}{21}\cdot\Big[\tfrac{x^2}{2}\Big]_0^3 = \tfrac{20}{21}\cdot\tfrac92 = \tfrac{180}{42} = \tfrac{30}{7}\\[4pt]
+A_2 &= \int_3^7\Big(\tfrac27x - (x - 5)\Big)dx = \int_3^7\Big(5 - \tfrac57x\Big)dx = \Big[5x - \tfrac{5x^2}{14}\Big]_3^7\\
+&= \Big(35 - \tfrac{245}{14}\Big) - \Big(15 - \tfrac{45}{14}\Big) = 20 - \tfrac{200}{14} = \tfrac{280}{14} - \tfrac{200}{14} = \tfrac{80}{14} = \tfrac{40}{7}\\[4pt]
+A &= \tfrac{30}{7} + \tfrac{40}{7} = \tfrac{70}{7}
+\end{aligned}\]
+\[\boxed{A = 10}\]
+</div>
+
+<div class="k"><h3>3. \(f(x) = \dfrac{e^x}{x^e}\), \(x \gt 0\). (a) Range. (b) Which is bigger, \(e^\pi\) or \(\pi^e\)?</h3>
+<p><b>(a)</b> Quotient rule. Note \(e\) is a constant, so \((x^e)' = e\,x^{e-1}\).</p>
+\[\begin{aligned}
+f'(x) &= \frac{e^x\cdot x^e - e^x\cdot e\,x^{e-1}}{(x^e)^2}\\
+&= \frac{e^x x^{e-1}\,(x - e)}{x^{2e}}\qquad\text{(factor out } e^x x^{e-1}\text{)}\\
+&= \frac{e^x\,(x - e)}{x^{e+1}}\qquad\text{(}x^{e-1}/x^{2e} = x^{-e-1}\text{)}
+\end{aligned}\]
+<p>\(e^x \gt 0\) and \(x^{e+1}\gt 0\), so the sign of \(f'\) is the sign of \(x - e\):</p>
+<table class="sg"><tr><td>\(x\)</td><td>\(0\lt x\lt e\)</td><td>\(x\gt e\)</td></tr>
+<tr><td>\(f'\)</td><td>\(-\)</td><td>\(+\)</td></tr>
+<tr><td>\(f\)</td><td>decreasing</td><td>increasing</td></tr></table>
+<p>So \(f\) has an absolute minimum at \(x = e\): \(f(e) = \dfrac{e^e}{e^e} = 1\).</p>
+<p>No maximum: as \(x\to\infty\), \(e^x\) grows faster than any power \(x^e\), so \(f\to\infty\). (Also as \(x\to0^+\), top \(\to 1\), bottom \(\to 0^+\), so \(f\to\infty\).)</p>
+<p class="ans">Range \(= [1, \infty)\).</p>
+<p><b>(b)</b> \(\pi \ne e\) and the minimum value 1 is reached only at \(x=e\), so \(f(\pi) \gt 1\):</p>
+\[\frac{e^\pi}{\pi^e} \gt 1 \ \Rightarrow\ e^\pi \gt \pi^e\]
+\[\boxed{e^\pi \text{ is bigger}}\]
+</div>
+
+<div class="k"><h3>4. \(\displaystyle\int x^2(x-2)^9\,dx\)</h3>
+<p>\(u = x - 2\), so \(du = dx\) and \(x = u + 2\).</p>
+\[\begin{aligned}
+x^2 &= (u+2)^2 = u^2 + 4u + 4\\
+\int x^2(x-2)^9\,dx &= \int (u^2 + 4u + 4)\,u^9\,du = \int\big(u^{11} + 4u^{10} + 4u^9\big)du\\
+&= \frac{u^{12}}{12} + 4\cdot\frac{u^{11}}{11} + 4\cdot\frac{u^{10}}{10} + C\\
+&= \frac{u^{12}}{12} + \frac{4u^{11}}{11} + \frac{2u^{10}}{5} + C
+\end{aligned}\]
+\[\boxed{\frac{(x-2)^{12}}{12} + \frac{4(x-2)^{11}}{11} + \frac{2(x-2)^{10}}{5} + C}\]
+</div>
+
+<div class="k"><h3>5. Sketch \(f(x) = \dfrac{x^2}{x+2}\).</h3>
+<p>Domain: \(x \ne -2\).</p>
+<p><b>First derivative</b> (quotient rule):</p>
+\[f'(x) = \frac{2x(x+2) - x^2(1)}{(x+2)^2} = \frac{2x^2 + 4x - x^2}{(x+2)^2} = \frac{x^2 + 4x}{(x+2)^2} = \frac{x(x+4)}{(x+2)^2}\]
+<p>\(f' = 0\) at \(x = 0, -4\); undefined at \(x=-2\) (not in domain). Bottom is always \(\gt 0\).</p>
+<table class="sg"><tr><td>\(x\)</td><td>\(x\lt -4\)</td><td>\(-4\lt x\lt -2\)</td><td>\(-2\lt x\lt 0\)</td><td>\(x\gt 0\)</td></tr>
+<tr><td>\(x(x+4)\)</td><td>\((-)(-)=+\)</td><td>\((-)(+)=-\)</td><td>\((-)(+)=-\)</td><td>\((+)(+)=+\)</td></tr>
+<tr><td>\(f\)</td><td>increasing</td><td>decreasing</td><td>decreasing</td><td>increasing</td></tr></table>
+<p>Local max at \(x=-4\): \(f(-4) = \frac{16}{-2} = -8\). Local min at \(x = 0\): \(f(0) = 0\).</p>
+<p><b>Second derivative</b> (quotient rule on \(f'\), then cancel one \((x+2)\)):</p>
+\[\begin{aligned}
+f''(x) &= \frac{(2x+4)(x+2)^2 - (x^2+4x)\cdot 2(x+2)}{(x+2)^4}\\
+&= \frac{(x+2)\big[(2x+4)(x+2) - 2(x^2+4x)\big]}{(x+2)^4}\\
+&= \frac{2x^2 + 8x + 8 - 2x^2 - 8x}{(x+2)^3} = \frac{8}{(x+2)^3}
+\end{aligned}\]
+<p>\(x \lt -2\): \(f''\lt 0\), concave down. \(x\gt -2\): \(f''\gt0\), concave up. No inflection point (concavity changes only at \(x=-2\), which is not in the domain).</p>
+<p><b>Asymptotes.</b> Vertical: \(x = -2\). As \(x\to-2^+\): \(\frac{4}{0^+}\to+\infty\). As \(x\to-2^-\): \(\frac{4}{0^-}\to-\infty\).</p>
+<p>End behavior (long division): \(\dfrac{x^2}{x+2} = x - 2 + \dfrac{4}{x+2}\), so the graph approaches the slant line \(y = x - 2\) as \(x\to\pm\infty\).</p>
+<div class="plot" data-f="x**2/(x+2);;x-2" data-x="-10,6" data-y="-18,10" data-v="-2" data-pts="-4,-8,local max (-4, -8)|0,0,local min (0, 0)" data-cap="f(x) = x^2/(x+2), vertical asymptote x = -2, slant asymptote y = x - 2."></div>
+</div>
+
+<div class="k"><h3>6. Average value of \(f(x) = \dfrac{1}{x^2}\) on \([1,b]\), \(b\gt1\).</h3>
+\[\begin{aligned}
+\text{avg} &= \frac{1}{b-1}\int_1^b x^{-2}\,dx = \frac{1}{b-1}\Big[\frac{x^{-1}}{-1}\Big]_1^b = \frac{1}{b-1}\Big[-\frac1x\Big]_1^b\\
+&= \frac{1}{b-1}\Big(-\frac1b + 1\Big) = \frac{1}{b-1}\cdot\frac{b-1}{b}
+\end{aligned}\]
+\[\boxed{\text{avg} = \frac1b}\]
+</div>
+
+<div class="k"><h3>7. \(f(x) = \displaystyle\int_1^x\frac{1}{t^3+2}\,dt + \tan(\sqrt x) + e^{x^2}\). Find \(f'(x)\).</h3>
+<ul><li>FTC: \(\dfrac{d}{dx}\displaystyle\int_1^x\frac{1}{t^3+2}\,dt = \frac{1}{x^3+2}\) (plug \(x\) in for \(t\)).</li>
+<li>Chain rule: \(\dfrac{d}{dx}\tan(\sqrt x) = \sec^2(\sqrt x)\cdot\dfrac{d}{dx}x^{1/2} = \sec^2(\sqrt x)\cdot\tfrac12x^{-1/2} = \dfrac{\sec^2(\sqrt x)}{2\sqrt x}\).</li>
+<li>Chain rule: \(\dfrac{d}{dx}e^{x^2} = e^{x^2}\cdot 2x\).</li></ul>
+\[\boxed{f'(x) = \frac{1}{x^3+2} + \frac{\sec^2(\sqrt x)}{2\sqrt x} + 2xe^{x^2}}\]
+</div>
+
+<div class="k"><h3>8. Area between \(y = x^3\) and \(y = \sqrt x\).</h3>
+\[\begin{aligned}
+x^3 &= \sqrt x\\
+x^6 &= x \qquad\text{(square both sides)}\\
+x^6 - x = x(x^5 - 1) &= 0 \ \Rightarrow\ x = 0,\ x = 1
+\end{aligned}\]
+<p>Top? Test \(x = \tfrac14\): \(\sqrt{1/4} = \tfrac12\), \((\tfrac14)^3 = \tfrac1{64}\). So \(\sqrt x\) is on top.</p>
+\[\begin{aligned}
+A &= \int_0^1\big(x^{1/2} - x^3\big)dx = \Big[\frac{x^{3/2}}{3/2} - \frac{x^4}{4}\Big]_0^1 = \Big[\tfrac23x^{3/2} - \tfrac14x^4\Big]_0^1\\
+&= \Big(\tfrac23 - \tfrac14\Big) - 0 = \tfrac{8}{12} - \tfrac{3}{12}
+\end{aligned}\]
+\[\boxed{A = \tfrac{5}{12}}\]
+</div>
+
+<div class="k"><h3>9. \(y = M + (C_0 - M)e^{-kt}\). Peas: \(C_0 = 25\), \(M = 75\), 60°F at \(t = 2\). When is it 68°F?</h3>
+\[y = 75 + (25 - 75)e^{-kt} = 75 - 50e^{-kt}\]
+<p>Find \(k\) from \(y(2) = 60\):</p>
+\[\begin{aligned}
+60 &= 75 - 50e^{-2k}\\
+50e^{-2k} &= 15\\
+e^{-2k} &= \tfrac{15}{50} = \tfrac{3}{10}\\
+-2k &= \ln\tfrac{3}{10}\\
+k &= -\tfrac12\ln\tfrac{3}{10} = \tfrac12\ln\tfrac{10}{3}
+\end{aligned}\]
+<p>Solve \(y = 68\):</p>
+\[\begin{aligned}
+68 &= 75 - 50e^{-kt}\\
+50e^{-kt} &= 7\\
+e^{-kt} &= \tfrac{7}{50}\\
+-kt &= \ln\tfrac{7}{50}\\
+t &= \frac{-\ln(7/50)}{k} = \frac{\ln(50/7)}{\tfrac12\ln(10/3)}
+\end{aligned}\]
+\[\boxed{t = \frac{2\ln(50/7)}{\ln(10/3)} \text{ hours}}\]
+</div>
+
+<div class="k"><h3>10. Find \(\dfrac{dy}{dx}\) if \(x^3 + y + y^3 = e^x\).</h3>
+\[\begin{aligned}
+3x^2 + \frac{dy}{dx} + 3y^2\frac{dy}{dx} &= e^x\\
+\frac{dy}{dx}\big(1 + 3y^2\big) &= e^x - 3x^2
+\end{aligned}\]
+\[\boxed{\frac{dy}{dx} = \frac{e^x - 3x^2}{1 + 3y^2}}\]
+</div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script></body></html>
