@@ -4,23 +4,24 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="assets/style.css"><script data-goatcounter="https://devstudy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
-<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Cram, Q3, 50 min</p><h1>Optimization with &quot;explain why&quot; and closed-interval extrema</h1><p class="sub">The open box cost problem, fences, and the closed interval method with trig and exponentials.</p><div class="toc"><a href="#learn">Cram card</a><a href="#L1">Drill</a></div><section id="learn"><div class="say"><b>Time box: 50 minutes.</b> Card: 5 min. Drill: 43 min.</div>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Cram, Q3, 50 min</p><h1>Optimization with &quot;explain why&quot; and closed-interval extrema</h1><p class="sub">The open box cost problem, fences, and the closed interval method with trig and exponentials.</p><div class="toc"><a href="#learn">Cram card</a><a href="#L1">Drill</a></div><section id="learn"><div class="say"><b>Time box: 50 minutes.</b> Card: 5 min. Drill: 45 min.</div>
 
 <div class="recipe"><div class="rt">The recipe</div><ol>
 <li>Optimization. Draw the box or pen and name every variable with units.</li>
 <li>Write the cost as price times area for each face. An open box has no top; with base \(w\) by \(L\), the sides are two \(w \times h\) and two \(L \times h\) rectangles. A divider fence gets its own price.</li>
-<li>Solve the constraint (volume or area) for the other variable and substitute. State the domain, usually \((0, \infty)\).</li>
-<li>Set \(C' = 0\), solve, and keep the critical number in the domain.</li>
-<li>Justify with \(C'' \gt 0\) plus the "only critical number" sentence below.</li>
+<li>Solve the constraint (volume or area) for the other variable by dividing both sides, and substitute it into the cost. State the domain, usually \((0, \infty)\).</li>
+<li>Rewrite \(\tfrac{k}{w}\) as \(kw^{-1}\). Differentiate each term: bring the exponent down in front, then subtract 1 from the exponent.</li>
+<li>Set \(C' = 0\), multiply both sides by \(w^2\), divide, take the root. Keep only the positive critical number.</li>
+<li>Find \(C''\), show it is positive, then write the full "explain why" sentence below.</li>
 <li>Answer what was asked, with units, in exact form like \(\sqrt[3]{9/2}\) m.</li>
 <li>Closed interval \([a, b]\). Say \(f\) is continuous on \([a, b]\). Find where \(f'(x) = 0\) or \(f'\) does not exist, keeping only numbers inside \((a, b)\).</li>
-<li>Table \(f\) at those numbers and both endpoints. Largest is the absolute maximum, smallest the absolute minimum; give each value and its \(x\).</li>
+<li>Table \(f\) at those numbers and both endpoints, with the arithmetic. Largest is the absolute maximum, smallest the absolute minimum; give each value and its \(x\).</li>
 </ol></div>
 
 <div class="mem"><div class="rt">Know cold</div><ul>
 <li>Second derivative test: \(f'(c) = 0\) and \(f''(c) \gt 0\) means local minimum; \(f''(c) \lt 0\) means local maximum.</li>
 <li>Critical point theorem: if \(f\) is continuous on an interval with only one critical number, and it is a local minimum (maximum), then it is the absolute minimum (maximum) there.</li>
-<li>\(\dfrac{d}{dx}\sin x = \cos x\), \(\dfrac{d}{dx}\cos x = -\sin x\), and \(\dfrac{d}{dx}\dfrac{k}{w} = -\dfrac{k}{w^2}\).</li>
+<li>\(\dfrac{d}{dx}\sin x = \cos x\), \(\dfrac{d}{dx}\cos x = -\sin x\), and \(\dfrac{d}{dx}\dfrac{k}{w} = \dfrac{d}{dx}kw^{-1} = -kw^{-2} = -\dfrac{k}{w^2}\).</li>
 <li>Values: \(\sin 0 = 0\), \(\cos 0 = 1\); \(\sin\tfrac{\pi}{4} = \cos\tfrac{\pi}{4} = \tfrac{\sqrt2}{2}\); \(\sin\tfrac{\pi}{2} = 1\), \(\cos\tfrac{\pi}{2} = 0\); \(\sin\pi = 0\), \(\cos\pi = -1\). On \((0, \pi)\), \(\tan x = 1\) only at \(x = \tfrac{\pi}{4}\).</li>
 <li>No calculator comparisons: \(e \gt 2\), so \(e^2 \gt 4\) and \(e^3 \gt 8\); \(e^x\) is never 0.</li>
 </ul></div>
@@ -28,13 +29,19 @@
 <div class="ex"><div class="et">Worked example (twin of Fall 2025 final, question 3)</div><p class="p">A rectangular box with an open top must hold 12 m<sup>3</sup>. The length of the base must be three times its width. Material for the base costs $4 per square meter, and material for the sides costs $6 per square meter. What width minimizes the cost? Explain why that width indeed minimizes the cost, and find the minimum cost.</p>
 <ol class="steps">
 <li>Name the variables. Width \(w\) m, length \(3w\) m, height \(h\) m, cost \(C\) dollars.</li>
-<li>Use the volume to write \(h\) in terms of \(w\). \[\begin{aligned} (3w)(w)(h) &= 3w^2 h = 12, \\ h &= \frac{12}{3w^2} = \frac{4}{w^2}. \end{aligned}\]</li>
-<li>Cost face by face. Base area \(3w^2\) at $4. Sides: two \(w \times h\) and two \(3w \times h\), total \(2wh + 6wh = 8wh\), at $6. \[C = 4(3w^2) + 6(8wh) = 12w^2 + 48wh.\]</li>
-<li>Substitute \(h = \tfrac{4}{w^2}\). The domain is \(w \gt 0\). \[C(w) = 12w^2 + 48w\cdot\frac{4}{w^2} = 12w^2 + \frac{192}{w}, \qquad w \gt 0.\]</li>
-<li>Differentiate and set the derivative equal to 0. Multiply by \(w^2\), which is allowed since \(w \gt 0\). \[\begin{aligned} C'(w) &= 24w - \frac{192}{w^2} = 0, \\ 24w^3 &= 192, \\ w^3 &= 8, \qquad w = 2. \end{aligned}\]</li>
-<li>Second derivative test. \[C''(w) = 24 + \frac{384}{w^3} \gt 0 \quad \text{for all } w \gt 0,\] so \(C\) has a local minimum at \(w = 2\).</li>
-<li>Local to absolute. \(w = 2\) is the only critical number of \(C\) in \((0, \infty)\), so by the critical point theorem it gives the absolute minimum of the cost.</li>
-<li>Minimum cost. \[C(2) = 12(4) + \frac{192}{2} = 48 + 96 = 144.\] The box is 2 m by 6 m with height \(h = \tfrac{4}{4} = 1\) m.</li>
+<li>Volume is length times width times height: \((3w)(w)(h) = 3w^2 h\). Set it equal to 12: \(3w^2 h = 12\).</li>
+<li>Divide both sides by \(3w^2\) to get \(h\) alone: \(h = \dfrac{12}{3w^2} = \dfrac{4}{w^2}\) (12 divided by 3 is 4).</li>
+<li>Base cost. The base is \(3w\) by \(w\), area \(3w \cdot w = 3w^2\). Times $4: \(4 \cdot 3w^2 = 12w^2\).</li>
+<li>Side areas. Two long sides, each \(3w\) by \(h\): \(2 \cdot 3wh = 6wh\). Two short sides, each \(w\) by \(h\): \(2wh\). Total: \(6wh + 2wh = 8wh\). No top.</li>
+<li>Side cost: \(6 \cdot 8wh = 48wh\). Total cost: \(C = 12w^2 + 48wh\).</li>
+<li>Substitute \(h = \tfrac{4}{w^2}\): \(48w \cdot \dfrac{4}{w^2} = \dfrac{192w}{w^2} = \dfrac{192}{w}\) (one \(w\) cancels). So \[C(w) = 12w^2 + \frac{192}{w} = 12w^2 + 192w^{-1}, \qquad w \gt 0.\]</li>
+<li>Differentiate \(12w^2\): bring the 2 down, \(2 \cdot 12 = 24\), and \(2 - 1 = 1\), giving \(24w\).</li>
+<li>Differentiate \(192w^{-1}\): bring the \(-1\) down, \(-1 \cdot 192 = -192\), and \(-1 - 1 = -2\), giving \(-192w^{-2} = -\dfrac{192}{w^2}\). So \(C'(w) = 24w - \dfrac{192}{w^2}\).</li>
+<li>Set \(C'(w) = 0\) and move the fraction to the other side: \(24w = \dfrac{192}{w^2}\).</li>
+<li>Multiply both sides by \(w^2\) (allowed, \(w \gt 0\)): \(24w^3 = 192\). Divide both sides by 24: \(w^3 = 8\). Cube root: \(w = 2\), since \(2 \cdot 2 \cdot 2 = 8\). \(C'\) exists for every \(w \gt 0\), so \(w = 2\) is the only critical number.</li>
+<li>Second derivative. \(24w\) gives \(24\). For \(-192w^{-2}\): bring the \(-2\) down, \((-2)(-192) = 384\), and \(-2 - 1 = -3\), giving \(384w^{-3}\). So \(C''(w) = 24 + \dfrac{384}{w^3}\), and \(C''(2) = 24 + \dfrac{384}{8} = 24 + 48 = 72 \gt 0\).</li>
+<li>Explain why, written in full: "\(C''(w) = 24 + \tfrac{384}{w^3} \gt 0\) for all \(w \gt 0\), so by the second derivative test \(C\) has a local minimum at \(w = 2\). Since \(C\) is continuous on \((0, \infty)\) and \(w = 2\) is its only critical number there, by the critical point theorem \(w = 2\) gives the absolute minimum cost."</li>
+<li>Minimum cost: \(C(2) = 12(2^2) + \dfrac{192}{2} = 12 \cdot 4 + 96 = 48 + 96 = 144\). The box is 2 m by 6 m with height \(h = \tfrac{4}{2^2} = \tfrac44 = 1\) m.</li>
 </ol><p class="final">Answer: The width should be 2 m, and the minimum cost is $144.</p></div>
 
 <div class="trap"><b>Common mistake.</b> Adding a top to an open box, or writing the side area as \(4wh\) when the base is \(w\) by \(L\) with \(L \ne w\).</div>
@@ -43,35 +50,52 @@
 
 <div class="say"><b>What to write on the exam.</b> Optimization: "\(C''(w) = 24 + \tfrac{384}{w^3} \gt 0\) for all \(w \gt 0\), so by the second derivative test \(C\) has a local minimum at \(w = 2\). Since \(w = 2\) is the only critical number of \(C\) on \((0, \infty)\), by the critical point theorem it gives the absolute minimum cost." Closed interval: "\(f\) is continuous on \([0, \pi]\), so its absolute extrema occur at critical numbers or endpoints," then the table.</div>
 </section>
-<section id="L1"><div class="lvl"><h2>Drill</h2><span>Set a timer for the minutes shown on each problem. Work it on paper, then compare with the full solution.</span></div><div class="q" id="c08-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[7 min]</b> <b>Practice final, question 1.</b> Find the absolute maximum and minimum values of \(f(x) = \sin x + \cos x\) on the interval \([0, \pi]\).</div>
-<details class="hint"><summary>Hint</summary><div>Closed interval method: find the critical numbers inside \((0, \pi)\), then compare \(f\) at those numbers and at both endpoints.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>The function is continuous on the closed interval \([0, \pi]\), so it has an absolute maximum and minimum there, and they occur at critical numbers or at endpoints (closed interval method).</li>
-<li>Differentiate. \[f'(x) = \cos x - \sin x.\]</li>
-<li>Find the critical numbers in \((0, \pi)\). \(f'\) exists everywhere, so solve \(f'(x) = 0\). \[\cos x - \sin x = 0 \;\Longrightarrow\; \sin x = \cos x \;\Longrightarrow\; \tan x = 1.\] In \((0, \pi)\) the only solution is \(x = \tfrac{\pi}{4}\). (Dividing by \(\cos x\) is safe: at \(x = \tfrac{\pi}{2}\), \(\cos x = 0\) but \(\sin x = 1\), so it is not a solution.)</li>
-<li>Evaluate \(f\) at the critical number and at the endpoints.
-<table class="t"><tr><th>\(x\)</th><th>\(0\)</th><th>\(\tfrac{\pi}{4}\)</th><th>\(\pi\)</th></tr>
-<tr><td>\(\sin x + \cos x\)</td><td>\(0 + 1 = 1\)</td><td>\(\tfrac{\sqrt2}{2} + \tfrac{\sqrt2}{2} = \sqrt2\)</td><td>\(0 + (-1) = -1\)</td></tr></table></li>
-<li>Compare the three values: the largest is \(\sqrt2\) and the smallest is \(-1\).
-<div class="plot" data-f="Math.sin(x)+Math.cos(x)" data-x="0,3.3" data-y="-1.6,1.8" data-pts="0.7853981633974483,1.4142135623730951,abs max (pi/4, sqrt 2)|3.141592653589793,-1,abs min (pi, -1)|0,1,(0, 1)" data-cap="f(x) = sin x + cos x on [0, pi]."></div></li>
-</ol><p class="final">Answer: The absolute maximum value is \(\sqrt2\), at \(x = \tfrac{\pi}{4}\). The absolute minimum value is \(-1\), at \(x = \pi\).</p>
-<p class="wrong"><b>Where students lose points:</b> Forgetting to check the endpoints (the minimum is at the endpoint \(x = \pi\), not at a critical number). Giving the \(x\)-values when the question asks for the maximum and minimum values. Including \(x = \tfrac{5\pi}{4}\), which is outside the interval.</p></div></details></div>
+<section id="L1"><div class="lvl"><h2>Drill</h2><span>Set a timer for the minutes shown on each problem. Work it on paper, then compare with the full solution.</span></div><div class="q" id="c08-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[9 min]</b> <b>Fall 2025 final, question 3.</b> You need to design a container with a volume of 10 m<sup>3</sup>. The shape must be a rectangular box with an open top (that is, there is no top). The length of the base needs to be twice its width. Material for the base costs $10 per square meter, and material for the sides costs $6 per square meter. What should be the width of the base if you want to minimize the cost of the container? Explain why that width indeed minimizes the cost.</div>
+<details class="hint"><summary>Hint</summary><div>Call the width \(w\), so the length is \(2w\), and call the height \(h\). Use the volume to write \(h\) in terms of \(w\). The cost is 10 times the base area plus 6 times the area of the four sides.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Draw and label the box. Let \(w\) be the width of the base in meters, so the length is \(2w\) meters, and let \(h\) be the height in meters. Let \(C\) be the cost in dollars. There are five faces: the base and four sides (no top).
+<svg class="dia" viewBox="0 0 320 200"><path d="M60 80 L200 80 L200 170 L60 170 Z" stroke="currentColor" fill="none"/><path d="M60 80 L110 40 L250 40 L200 80" stroke="currentColor" fill="none"/><path d="M200 170 L250 130 L250 40" stroke="currentColor" fill="none"/><path d="M60 170 L110 130 L250 130 M110 130 L110 40" stroke="currentColor" fill="none" stroke-dasharray="4 3"/><text x="120" y="190" fill="currentColor" font-size="14">2w</text><text x="232" y="168" fill="currentColor" font-size="14">w</text><text x="262" y="90" fill="currentColor" font-size="14">h</text><text x="120" y="30" fill="currentColor" font-size="12">open top</text></svg></li>
+<li>Write the volume. Volume is length times width times height: \((2w)(w)(h) = 2w^2 h\). It must equal 10: \(2w^2 h = 10\).</li>
+<li>Get \(h\) alone. Divide both sides by \(2w^2\): \(h = \dfrac{10}{2w^2}\). Then 10 divided by 2 is 5, so \(h = \dfrac{5}{w^2}\).</li>
+<li>Base cost. The base is \(2w\) by \(w\), so its area is \(2w \cdot w = 2w^2\). At $10 per square meter it costs \(10 \cdot 2w^2 = 20w^2\).</li>
+<li>Side areas. The two short sides are each \(w\) by \(h\), area \(wh\) each, so \(2wh\) together. The two long sides are each \(2w\) by \(h\), area \(2wh\) each, so \(2 \cdot 2wh = 4wh\) together. All four sides: \(2wh + 4wh = 6wh\).</li>
+<li>Side cost. At $6 per square meter: \(6 \cdot 6wh = 36wh\). Total cost: \[C = 20w^2 + 36wh.\]</li>
+<li>Substitute \(h = \dfrac{5}{w^2}\) into the side cost: \(36w \cdot \dfrac{5}{w^2} = \dfrac{180w}{w^2}\). One \(w\) on top cancels one \(w\) on the bottom, leaving \(\dfrac{180}{w}\).</li>
+<li>Write the cost in one variable with its domain. A width must be positive, so \[C(w) = 20w^2 + \frac{180}{w}, \qquad w \gt 0.\]</li>
+<li>Rewrite the fraction as a power so it can be differentiated: \(\dfrac{180}{w} = 180w^{-1}\). So \(C(w) = 20w^2 + 180w^{-1}\).</li>
+<li>Differentiate \(20w^2\). Bring the exponent 2 down and multiply: \(2 \cdot 20 = 40\). Subtract 1 from the exponent: \(2 - 1 = 1\). Result: \(40w\).</li>
+<li>Differentiate \(180w^{-1}\). Bring the exponent \(-1\) down and multiply: \(-1 \cdot 180 = -180\). Subtract 1 from the exponent: \(-1 - 1 = -2\). Result: \(-180w^{-2} = -\dfrac{180}{w^2}\).</li>
+<li>Put the pieces together: \[C'(w) = 40w - \frac{180}{w^2}.\]</li>
+<li>Set the derivative equal to 0 and move the fraction to the other side by adding \(\dfrac{180}{w^2}\) to both sides: \[40w = \frac{180}{w^2}.\]</li>
+<li>Multiply both sides by \(w^2\) (allowed, since \(w \gt 0\) means \(w^2 \ne 0\)). On the left, \(w \cdot w^2 = w^3\): \[40w^3 = 180.\]</li>
+<li>Divide both sides by 40: \(w^3 = \dfrac{180}{40}\). Divide top and bottom by 20: \(\dfrac{180}{40} = \dfrac{9}{2}\). So \(w^3 = \dfrac92\).</li>
+<li>Take the cube root of both sides: \(w = \sqrt[3]{\tfrac92}\). This is positive, so it is in the domain. \(C'(w)\) exists for every \(w \gt 0\) (the only bad point is \(w = 0\), which is not in the domain), so \(w = \sqrt[3]{9/2}\) is the only critical number.</li>
+<li>Second derivative. The derivative of \(40w\) is \(40\). For \(-180w^{-2}\): bring the \(-2\) down, \((-2)(-180) = 360\), and \(-2 - 1 = -3\), giving \(360w^{-3} = \dfrac{360}{w^3}\). So \[C''(w) = 40 + \frac{360}{w^3}.\]</li>
+<li>Sign of \(C''\). For \(w \gt 0\), \(w^3 \gt 0\), so \(\dfrac{360}{w^3} \gt 0\). Adding the positive number 40 keeps it positive: \(C''(w) \gt 0\) for every \(w \gt 0\), in particular at \(w = \sqrt[3]{9/2}\).</li>
+<li>Explain why, written in full: "\(C''(w) = 40 + \tfrac{360}{w^3} \gt 0\) for all \(w \gt 0\), so by the second derivative test \(C\) has a local minimum at \(w = \sqrt[3]{9/2}\). Since \(C\) is continuous on \((0, \infty)\) and \(w = \sqrt[3]{9/2}\) is the only critical number of \(C\) there, by the critical point theorem this local minimum is the absolute minimum. So this width indeed minimizes the cost."</li>
+</ol><p class="final">Answer: The width should be \(w = \sqrt[3]{9/2}\) meters (leave it exact; about 1.65 m is for checking only). It minimizes the cost because \(C''(w) = 40 + \tfrac{360}{w^3} \gt 0\) for all \(w \gt 0\), so it is a local minimum, and it is the only critical number in \((0, \infty)\), so it is the absolute minimum.</p>
+<div class="said"><div class="rt">What Professor Gomez said</div>
+<p><q>So you have a local minimum by the second derivative test and by the critical point theorem, this is actually the absolute minimum</q><span class="src">Lecture 26, 0:35:07</span></p>
+<p>The "explain why" part is graded. Write the test you used and the "only critical number" sentence.</p></div>
+<p class="wrong"><b>Where students lose points:</b> Counting the sides wrong (there are two \(w \times h\) sides and two \(2w \times h\) sides, total area \(6wh\)), or adding a top that does not exist. Stopping at the critical number without the justification the question asks for.</p></div></details></div>
 
-<div class="q" id="c08-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[8 min]</b> Find the absolute maximum and absolute minimum values of \(f(x) = (x^2 - 3)e^x\) on the interval \([-4, 2]\).</div>
-<details class="hint"><summary>Hint</summary><div>Use the product rule, then factor out \(e^x\). Compare the values at the critical numbers and at both endpoints, using \(e \gt 2\) to compare without a calculator.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Differentiate with the product rule. Let \(u = x^2 - 3\), \(v = e^x\), \(u' = 2x\), \(v' = e^x\). \[\begin{aligned} f'(x) &= 2x\,e^x + (x^2 - 3)e^x\\ &= e^x(x^2 + 2x - 3)\\ &= e^x(x + 3)(x - 1).\end{aligned}\]</li>
-<li>Find the critical numbers. \(e^x\) is never 0, so \(f'(x) = 0\) only when \(x = -3\) or \(x = 1\). \(f'\) exists everywhere. Both \(-3\) and \(1\) lie in \([-4, 2]\), so we keep both.</li>
-<li>Evaluate \(f\) at the critical numbers and at the endpoints.
-<table class="t"><tr><th>\(x\)</th><th>\(f(x) = (x^2 - 3)e^x\)</th></tr>
-<tr><td>\(-4\) (endpoint)</td><td>\((16 - 3)e^{-4} = 13e^{-4}\)</td></tr>
-<tr><td>\(-3\) (critical)</td><td>\((9 - 3)e^{-3} = 6e^{-3}\)</td></tr>
-<tr><td>\(1\) (critical)</td><td>\((1 - 3)e^{1} = -2e\)</td></tr>
-<tr><td>\(2\) (endpoint)</td><td>\((4 - 3)e^{2} = e^2\)</td></tr></table></li>
-<li>Compare without a calculator. Only \(-2e\) is negative, so it is the smallest. For the largest: since \(e \gt 2\), we have \(e^4 \gt 16\) and \(e^3 \gt 8\), so \[13e^{-4} = \frac{13}{e^4} \lt \frac{13}{16} \lt 1, \qquad 6e^{-3} = \frac{6}{e^3} \lt \frac{6}{8} \lt 1,\] while \(e^2 \gt 4 \gt 1\). So \(e^2\) is the largest.</li>
-</ol><p class="final">Answer: The absolute maximum value is \(e^2\), at \(x = 2\). The absolute minimum value is \(-2e\), at \(x = 1\).</p>
-<p class="wrong"><b>Where students lose points:</b> Forgetting the endpoints (the maximum here is at an endpoint), and dropping \(e^x\) when it is factored out so the values in the table come out wrong.</p>
-<p class="plain"><b>Partial credit:</b> About 3 points for the derivative, 2 for the critical numbers, 3 for evaluating \(f\) at all four points, and 2 for correctly naming the maximum and minimum values.</p></div></details></div>
+<div class="q" id="c08-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[8 min]</b> A closed shipping crate with a square base must have a volume of 128 ft<sup>3</sup>. The material for the bottom costs $5 per square foot, the material for the top costs $3 per square foot, and the material for the four sides costs $2 per square foot. Find the dimensions of the crate with the smallest possible cost, find that cost, and explain why your answer gives you the smallest possible cost.</div>
+<details class="hint"><summary>Hint</summary><div>Give each face its own price: the bottom at $5, the top at $3, and each of the four sides at $2 per square foot. Then use the volume to remove \(h\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Define the variables. Let \(x\) be the side of the square base, in feet, \(h\) the height, in feet, and \(C\) the cost, in dollars.</li>
+<li>Volume: \(x \cdot x \cdot h = x^2 h = 128\). Divide both sides by \(x^2\): \(h = \dfrac{128}{x^2}\).</li>
+<li>Bottom: area \(x \cdot x = x^2\), at $5, costs \(5x^2\). Top: area \(x^2\), at $3, costs \(3x^2\).</li>
+<li>Sides: each of the four sides is \(x\) by \(h\), area \(xh\), so together \(4xh\). At $2: \(2 \cdot 4xh = 8xh\).</li>
+<li>Add the pieces: \(C = 5x^2 + 3x^2 + 8xh\). Combine \(5x^2 + 3x^2 = 8x^2\): \(C = 8x^2 + 8xh\).</li>
+<li>Substitute \(h = \dfrac{128}{x^2}\): \(8x \cdot \dfrac{128}{x^2} = \dfrac{1024x}{x^2} = \dfrac{1024}{x}\) (since \(8 \cdot 128 = 1024\), and one \(x\) cancels). So \[C(x) = 8x^2 + \frac{1024}{x} = 8x^2 + 1024x^{-1}, \qquad x \gt 0.\]</li>
+<li>Differentiate \(8x^2\): \(2 \cdot 8 = 16\), exponent \(2 - 1 = 1\), giving \(16x\). Differentiate \(1024x^{-1}\): \(-1 \cdot 1024 = -1024\), exponent \(-1 - 1 = -2\), giving \(-\dfrac{1024}{x^2}\). So \(C'(x) = 16x - \dfrac{1024}{x^2}\).</li>
+<li>Set \(C'(x) = 0\) and move the fraction over: \(16x = \dfrac{1024}{x^2}\). Multiply both sides by \(x^2\): \(16x^3 = 1024\). Divide both sides by 16: \(x^3 = 64\). Cube root: \(x = 4\), since \(4 \cdot 4 \cdot 4 = 64\).</li>
+<li>\(C'\) exists for every \(x \gt 0\), so \(x = 4\) is the only critical number in \((0, \infty)\).</li>
+<li>Second derivative. \(16x\) gives \(16\). For \(-1024x^{-2}\): \((-2)(-1024) = 2048\), exponent \(-3\), giving \(\dfrac{2048}{x^3}\). So \(C''(x) = 16 + \dfrac{2048}{x^3}\), and \(C''(4) = 16 + \dfrac{2048}{64} = 16 + 32 = 48 \gt 0\).</li>
+<li>Explain why, written in full: "\(C''(4) = 48 \gt 0\), so by the second derivative test \(C\) has a local minimum at \(x = 4\). Since \(C\) is continuous on \((0, \infty)\) and \(x = 4\) is its only critical number there, by the critical point theorem \(C(4)\) is the absolute minimum cost."</li>
+<li>Height: \(h = \dfrac{128}{4^2} = \dfrac{128}{16} = 8\). Cost: \(C(4) = 8(4^2) + \dfrac{1024}{4} = 8 \cdot 16 + 256 = 128 + 256 = 384\).</li>
+</ol><p class="final">Answer: The base is 4 ft by 4 ft and the height is 8 ft, for a smallest cost of $384. It is the smallest because \(C''(4) = 48 \gt 0\) gives a local minimum and \(x = 4\) is the only critical number of \(C\) on \((0, \infty)\).</p>
+<p class="wrong"><b>Where students lose points:</b> Pricing the top and the bottom both at $5, or adding the prices before multiplying by the areas. Forgetting to compute the smallest cost, which the problem asks for, is the other common loss.</p></div></details></div>
 
-<div class="q" id="c08-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[8 min]</b> A farmer wants to fence a rectangular pen with an area of 500 square meters and then divide it into two smaller pens with one more fence parallel to one pair of sides. The outside fence costs $10 per meter and the dividing fence costs $5 per meter. What dimensions of the pen minimize the total cost of the fencing? Explain why your answer gives the smallest possible cost.</div>
+<div class="q" id="c08-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[7 min]</b> A farmer wants to fence a rectangular pen with an area of 500 square meters and then divide it into two smaller pens with one more fence parallel to one pair of sides. The outside fence costs $10 per meter and the dividing fence costs $5 per meter. What dimensions of the pen minimize the total cost of the fencing? Explain why your answer gives the smallest possible cost.</div>
 <details class="hint"><summary>Hint</summary><div>Call \(x\) the length of the sides parallel to the divider and \(y\) the other side. The divider has length \(x\). Use the area to write \(y\) in terms of \(x\) before you differentiate.</div></details><details class="sol"><summary>Show full solution</summary><div>
 <svg class="dia" viewBox="0 0 320 200">
 <rect x="60" y="40" width="200" height="120" stroke="currentColor" fill="none"/>
@@ -84,48 +108,73 @@
 <text x="96" y="196" fill="currentColor" stroke="none">divider (dashed) costs $5 per meter</text>
 </svg>
 <ol class="steps">
-<li>Name the variables with units. Let \(x\) be the length in meters of the two outside sides that are parallel to the divider, and let \(y\) be the length in meters of the other two outside sides. The divider also has length \(x\) meters. The cost \(C\) is in dollars.</li>
-<li>Write the cost. The outside fence is two sides of length \(x\) and two of length \(y\), at $10 per meter. The divider is one length \(x\) at $5 per meter. \[\begin{aligned} C &= 10(2x + 2y) + 5x\\ &= 20x + 20y + 5x\\ &= 25x + 20y.\end{aligned}\]</li>
-<li>Use the area to remove \(y\). The area is \(xy = 500\), so \(y = \dfrac{500}{x}\). Substitute. \[\begin{aligned} C(x) &= 25x + 20\cdot\frac{500}{x}\\ &= 25x + \frac{10000}{x}.\end{aligned}\]</li>
-<li>State the domain. Lengths must be positive, so the domain is \(x \gt 0\), that is, the interval \((0,\infty)\).</li>
-<li>Differentiate. Write \(\tfrac{10000}{x} = 10000x^{-1}\). \[C'(x) = 25 - 10000x^{-2} = 25 - \frac{10000}{x^2}.\]</li>
-<li>Set the derivative equal to 0 and solve. \[\begin{aligned} 25 - \frac{10000}{x^2} &= 0\\ 25 &= \frac{10000}{x^2}\\ 25x^2 &= 10000\\ x^2 &= 400\\ x &= 20.\end{aligned}\] We keep only \(x = 20\) because \(x = -20\) is not in the domain.</li>
-<li>Justify the minimum with the second derivative. \[C''(x) = 20000x^{-3} = \frac{20000}{x^3}.\] For every \(x \gt 0\) this is positive, so \(C\) is concave up on its whole domain. By the second derivative test, \(C\) has a local minimum at \(x = 20\). Since \(x = 20\) is the only critical number in \((0,\infty)\), this local minimum is the absolute minimum of the cost.</li>
-<li>Find the other side and the cost. \[y = \frac{500}{20} = 25, \qquad C(20) = 25(20) + \frac{10000}{20} = 500 + 500 = 1000.\]</li>
-</ol><p class="final">Answer: The pen should be 20 m (the sides parallel to the divider) by 25 m. This gives a minimum cost of $1000, and it is the minimum because \(C''(x) = 20000/x^3 \gt 0\) for all \(x \gt 0\) and \(x = 20\) is the only critical number.</p>
-<p class="wrong"><b>Where students lose points:</b> Forgetting the divider or charging it at $10, and skipping the explanation. The question says "Explain why", so the second derivative test plus "only critical number on \((0,\infty)\)" must be written.</p>
-<p class="plain"><b>Partial credit:</b> About 4 points for a correct cost function in one variable, 3 for the derivative and the critical number, 2 for the justification that it is the absolute minimum, and 1 for stating both dimensions.</p></div></details></div>
+<li>Name the variables. Let \(x\) be the length in meters of the two outside sides parallel to the divider, and \(y\) the length in meters of the other two outside sides. The divider also has length \(x\). The cost \(C\) is in dollars.</li>
+<li>Outside fence: \(x + x + y + y = 2x + 2y\) meters, at $10: \(10(2x + 2y) = 20x + 20y\).</li>
+<li>Divider: \(x\) meters at $5: \(5x\). Total: \(C = 20x + 20y + 5x\). Combine \(20x + 5x = 25x\): \(C = 25x + 20y\).</li>
+<li>Area: \(xy = 500\). Divide both sides by \(x\): \(y = \dfrac{500}{x}\).</li>
+<li>Substitute: \(20 \cdot \dfrac{500}{x} = \dfrac{10000}{x}\). So \(C(x) = 25x + \dfrac{10000}{x} = 25x + 10000x^{-1}\), with domain \(x \gt 0\) since lengths are positive.</li>
+<li>Differentiate. \(25x\) gives \(25\). For \(10000x^{-1}\): \(-1 \cdot 10000 = -10000\), exponent \(-1 - 1 = -2\), giving \(-\dfrac{10000}{x^2}\). So \(C'(x) = 25 - \dfrac{10000}{x^2}\).</li>
+<li>Set \(C'(x) = 0\) and move the fraction over: \(25 = \dfrac{10000}{x^2}\). Multiply both sides by \(x^2\): \(25x^2 = 10000\). Divide both sides by 25: \(x^2 = 400\).</li>
+<li>Take the square root: \(x = 20\) or \(x = -20\). Only \(x = 20\) is in the domain \(x \gt 0\). \(C'\) exists for every \(x \gt 0\), so \(x = 20\) is the only critical number.</li>
+<li>Second derivative. \(25\) gives \(0\). For \(-10000x^{-2}\): \((-2)(-10000) = 20000\), exponent \(-3\), giving \(\dfrac{20000}{x^3}\). So \(C''(x) = \dfrac{20000}{x^3}\), which is positive for every \(x \gt 0\) because \(x^3 \gt 0\).</li>
+<li>Explain why, written in full: "\(C''(x) = \tfrac{20000}{x^3} \gt 0\) for all \(x \gt 0\), so by the second derivative test \(C\) has a local minimum at \(x = 20\). Since \(C\) is continuous on \((0, \infty)\) and \(x = 20\) is its only critical number there, by the critical point theorem it gives the absolute minimum cost."</li>
+<li>Other side and cost: \(y = \dfrac{500}{20} = 25\). \(C(20) = 25 \cdot 20 + \dfrac{10000}{20} = 500 + 500 = 1000\).</li>
+</ol><p class="final">Answer: The pen should be 20 m (the sides parallel to the divider) by 25 m, for a minimum cost of $1000. It is the minimum because \(C''(x) = 20000/x^3 \gt 0\) for all \(x \gt 0\) and \(x = 20\) is the only critical number.</p>
+<p class="wrong"><b>Where students lose points:</b> Forgetting the divider or charging it at $10, and skipping the explanation. The question says "Explain why", so the second derivative test plus "only critical number on \((0,\infty)\)" must be written.</p></div></details></div>
 
-<div class="q" id="c08-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[10 min]</b> <b>Fall 2025 final, question 3.</b> You need to design a container with a volume of 10 m<sup>3</sup>. The shape must be a rectangular box with an open top (that is, there is no top). The length of the base needs to be twice its width. Material for the base costs $10 per square meter, and material for the sides costs $6 per square meter. What should be the width of the base if you want to minimize the cost of the container? Explain why that width indeed minimizes the cost.</div>
-<details class="hint"><summary>Hint</summary><div>Call the width \(w\), so the length is \(2w\), and call the height \(h\). Use the volume to write \(h\) in terms of \(w\). The cost is 10 times the base area plus 6 times the area of the four sides.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Draw and label the box. Let \(w\) be the width of the base in meters, so the length is \(2w\), and let \(h\) be the height in meters. There are five faces: the base and four sides.
-<svg class="dia" viewBox="0 0 320 200"><path d="M60 80 L200 80 L200 170 L60 170 Z" stroke="currentColor" fill="none"/><path d="M60 80 L110 40 L250 40 L200 80" stroke="currentColor" fill="none"/><path d="M200 170 L250 130 L250 40" stroke="currentColor" fill="none"/><path d="M60 170 L110 130 L250 130 M110 130 L110 40" stroke="currentColor" fill="none" stroke-dasharray="4 3"/><text x="120" y="190" fill="currentColor" font-size="14">2w</text><text x="232" y="168" fill="currentColor" font-size="14">w</text><text x="262" y="90" fill="currentColor" font-size="14">h</text><text x="120" y="30" fill="currentColor" font-size="12">open top</text></svg></li>
-<li>Use the volume to write \(h\) in terms of \(w\). The volume is length times width times height. \[\begin{aligned} V &= (2w)(w)(h) = 2w^2 h = 10, \\ h &= \frac{10}{2w^2} = \frac{5}{w^2}. \end{aligned}\]</li>
-<li>Write the cost. The base has area \((2w)(w) = 2w^2\) and costs $10 per square meter. Two sides are \(w\) by \(h\) and two sides are \(2w\) by \(h\); they cost $6 per square meter. \[\begin{aligned} C &= 10(2w^2) + 6\left[2wh + 2(2wh)\right] \\ &= 20w^2 + 6(6wh) = 20w^2 + 36wh. \end{aligned}\]</li>
-<li>Substitute \(h = \dfrac{5}{w^2}\) to get the cost as a function of \(w\) alone. The domain is \(w \gt 0\), since a width must be positive. \[C(w) = 20w^2 + 36w\cdot\frac{5}{w^2} = 20w^2 + \frac{180}{w}, \qquad w \gt 0.\]</li>
-<li>Differentiate and set the derivative equal to 0. Write \(\tfrac{180}{w} = 180w^{-1}\), so its derivative is \(-180w^{-2}\). \[C'(w) = 40w - \frac{180}{w^2} = 0.\]</li>
-<li>Solve. Multiply both sides by \(w^2\) (allowed since \(w \gt 0\)). \[\begin{aligned} 40w^3 &= 180, \\ w^3 &= \frac{180}{40} = \frac92, \\ w &= \sqrt[3]{\tfrac92}. \end{aligned}\]</li>
-<li>Explain why this is a minimum: use the second derivative test. \[C''(w) = 40 + \frac{360}{w^3} \gt 0 \quad\text{for all } w \gt 0.\] So \(C\) has a local minimum at \(w = \sqrt[3]{9/2}\).</li>
-<li>Go from local to absolute. \(w = \sqrt[3]{9/2}\) is the only critical number of \(C\) in the domain \((0, \infty)\), so by the critical point theorem (one critical number, and it is a local minimum) it gives the absolute minimum of the cost. (Another way: \(C'(w) \lt 0\) for \(0 \lt w \lt \sqrt[3]{9/2}\) and \(C'(w) \gt 0\) after, so \(C\) decreases and then increases.)</li>
-</ol><p class="final">Answer: The width should be \(w = \sqrt[3]{9/2}\) meters. He leaves it exactly like this; the decimal, about 1.65 m, is for checking only. It minimizes the cost because \(C''(w) = 40 + \tfrac{360}{w^3} \gt 0\) for all \(w \gt 0\), so it is a local minimum, and it is the only critical number in \((0, \infty)\), so it is the absolute minimum.</p>
-<div class="said"><div class="rt">What Professor Gomez said</div>
-<p><q>So you have a local minimum by the second derivative test and by the critical point theorem, this is actually the absolute minimum</q><span class="src">Lecture 26, 0:35:07</span></p>
-<p>The "explain why" part is graded. Write the test you used and the "only critical number" sentence. He said the second derivative is the easier test here because \(C''\) is positive for every \(w \gt 0\).</p></div>
-<p class="wrong"><b>Where students lose points:</b> Counting the sides wrong (there are two \(w \times h\) sides and two \(2w \times h\) sides, total area \(6wh\)), or adding a top that does not exist. Stopping at the critical number without the justification the question asks for.</p></div></details></div>
+<div class="q" id="c08-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> <b>Practice final, question 1.</b> Find the absolute maximum and minimum values of \(f(x) = \sin x + \cos x\) on the interval \([0, \pi]\).</div>
+<details class="hint"><summary>Hint</summary><div>Closed interval method: find the critical numbers inside \((0, \pi)\), then compare \(f\) at those numbers and at both endpoints.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Say why the method works. \(f\) is continuous on the closed interval \([0, \pi]\), so it has an absolute maximum and minimum there, and they occur at critical numbers or at endpoints.</li>
+<li>Differentiate each term. The derivative of \(\sin x\) is \(\cos x\). The derivative of \(\cos x\) is \(-\sin x\). So \(f'(x) = \cos x - \sin x\).</li>
+<li>\(f'\) exists for every \(x\), so the only critical numbers come from \(f'(x) = 0\): \(\cos x - \sin x = 0\). Add \(\sin x\) to both sides: \(\cos x = \sin x\).</li>
+<li>Check whether \(\cos x = 0\) could work. In \((0, \pi)\), \(\cos x = 0\) only at \(x = \tfrac{\pi}{2}\), where \(\sin\tfrac{\pi}{2} = 1 \ne 0\). So \(\cos x \ne 0\) at any solution, and we may divide both sides by \(\cos x\): \(1 = \dfrac{\sin x}{\cos x} = \tan x\).</li>
+<li>Solve \(\tan x = 1\) in \((0, \pi)\). Since \(\sin\tfrac{\pi}{4} = \cos\tfrac{\pi}{4} = \tfrac{\sqrt2}{2}\), \(x = \tfrac{\pi}{4}\) works. On \((\tfrac{\pi}{2}, \pi)\), \(\sin x \gt 0\) and \(\cos x \lt 0\), so they cannot be equal there. The only critical number is \(x = \tfrac{\pi}{4}\).</li>
+<li>Evaluate \(f\) at the critical number and both endpoints.
+<table class="t"><tr><th>\(x\)</th><th>\(0\)</th><th>\(\tfrac{\pi}{4}\)</th><th>\(\pi\)</th></tr>
+<tr><td>\(\sin x + \cos x\)</td><td>\(0 + 1 = 1\)</td><td>\(\tfrac{\sqrt2}{2} + \tfrac{\sqrt2}{2} = \tfrac{2\sqrt2}{2} = \sqrt2\)</td><td>\(0 + (-1) = -1\)</td></tr></table></li>
+<li>Compare. \(\sqrt2\) is about 1.41, which is bigger than 1, and 1 is bigger than \(-1\). So the largest value is \(\sqrt2\) and the smallest is \(-1\).
+<div class="plot" data-f="Math.sin(x)+Math.cos(x)" data-x="0,3.3" data-y="-1.6,1.8" data-pts="0.7853981633974483,1.4142135623730951,abs max (pi/4, sqrt 2)|3.141592653589793,-1,abs min (pi, -1)|0,1,(0, 1)" data-cap="f(x) = sin x + cos x on [0, pi]."></div></li>
+</ol><p class="final">Answer: The absolute maximum value is \(\sqrt2\), at \(x = \tfrac{\pi}{4}\). The absolute minimum value is \(-1\), at \(x = \pi\).</p>
+<p class="wrong"><b>Where students lose points:</b> Forgetting to check the endpoints (the minimum is at the endpoint \(x = \pi\), not at a critical number). Giving the \(x\)-values when the question asks for the maximum and minimum values. Including \(x = \tfrac{5\pi}{4}\), which is outside the interval.</p></div></details></div>
 
-<div class="q" id="c08-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[10 min]</b> A closed shipping crate with a square base must have a volume of 128 ft<sup>3</sup>. The material for the bottom costs $5 per square foot, the material for the top costs $3 per square foot, and the material for the four sides costs $2 per square foot. Find the dimensions of the crate with the smallest possible cost, find that cost, and explain why your answer gives you the smallest possible cost.</div>
-<details class="hint"><summary>Hint</summary><div>Give each face its own price: the bottom at $5, the top at $3, and each of the four sides at $2 per square foot. Then use the volume to remove \(h\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Define the variables. Let \(x\) be the side of the square base, in feet, and let \(h\) be the height, in feet.</li>
-<li>Write the cost face by face. The bottom costs \(5x^2\), the top costs \(3x^2\), and the four sides cost \(2 \cdot 4xh = 8xh\). \[C = 5x^2 + 3x^2 + 8xh = 8x^2 + 8xh.\]</li>
-<li>Use the volume constraint to remove \(h\). \[x^2 h = 128, \qquad h = \frac{128}{x^2}, \qquad C(x) = 8x^2 + 8x\cdot\frac{128}{x^2} = 8x^2 + \frac{1024}{x}.\]</li>
-<li>State the domain. The base side must be positive and we divide by \(x\), so the domain is \((0, \infty)\).</li>
-<li>Differentiate and combine over a common denominator. \[C'(x) = 16x - \frac{1024}{x^2} = \frac{16x^3 - 1024}{x^2} = \frac{16(x^3 - 64)}{x^2}.\]</li>
-<li>Find the critical number. \(C'(x) = 0\) when \(x^3 = 64\), so \(x = 4\). It is the only critical number in \((0, \infty)\).</li>
-<li>Use the second derivative test. \[C''(x) = 16 + \frac{2048}{x^3}, \qquad C''(4) = 16 + \frac{2048}{64} = 16 + 32 = 48 \gt 0,\] so \(C\) has a local minimum at \(x = 4\).</li>
-<li>Explain why this is the smallest possible cost. \(C\) is continuous on \((0, \infty)\), \(x = 4\) is its only critical number there, and it is a local minimum. By the critical point theorem, \(C(4)\) is the absolute minimum of \(C\), so every other crate with volume 128 ft<sup>3</sup> costs more.</li>
-<li>Compute the height and the cost. \[h = \frac{128}{16} = 8, \qquad C(4) = 8(16) + \frac{1024}{4} = 128 + 256 = 384.\]</li>
-</ol><p class="final">Answer: The base is 4 ft by 4 ft and the height is 8 ft, for a smallest cost of $384. It is the smallest because \(x = 4\) is the only critical number of \(C\) on \((0, \infty)\) and \(C''(4) = 48 \gt 0\).</p>
-<p class="wrong"><b>Where students lose points:</b> Pricing the top and the bottom both at $5, or adding the prices before multiplying by the areas. Forgetting to compute the smallest cost, which the problem asks for, is the other common loss.</p></div></details></div>
+<div class="q" id="c08-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[7 min]</b> Find the absolute maximum and absolute minimum values of \(f(x) = (x^2 - 3)e^x\) on the interval \([-4, 2]\).</div>
+<details class="hint"><summary>Hint</summary><div>Use the product rule, then factor out \(e^x\). Compare the values at the critical numbers and at both endpoints, using \(e \gt 2\) to compare without a calculator.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>\(f\) is continuous on \([-4, 2]\), so its absolute extrema occur at critical numbers or endpoints.</li>
+<li>Product rule pieces. First factor \(u = x^2 - 3\), its derivative \(u' = 2x\). Second factor \(v = e^x\), its derivative \(v' = e^x\).</li>
+<li>Product rule \(f' = u'v + uv'\): \(f'(x) = 2x\,e^x + (x^2 - 3)e^x\).</li>
+<li>Factor \(e^x\) out of both terms: \(f'(x) = e^x(2x + x^2 - 3) = e^x(x^2 + 2x - 3)\).</li>
+<li>Factor the quadratic. Two numbers that multiply to \(-3\) and add to \(2\) are \(3\) and \(-1\). So \(x^2 + 2x - 3 = (x + 3)(x - 1)\) and \(f'(x) = e^x(x + 3)(x - 1)\).</li>
+<li>Critical numbers. \(e^x\) is never 0, so \(f'(x) = 0\) only when \(x + 3 = 0\) or \(x - 1 = 0\), that is \(x = -3\) or \(x = 1\). \(f'\) exists everywhere. Both lie in \([-4, 2]\), so keep both.</li>
+<li>Evaluate \(f\) at the critical numbers and the endpoints.
+<table class="t"><tr><th>\(x\)</th><th>\(f(x) = (x^2 - 3)e^x\)</th></tr>
+<tr><td>\(-4\) (endpoint)</td><td>\(((-4)^2 - 3)e^{-4} = (16 - 3)e^{-4} = 13e^{-4}\)</td></tr>
+<tr><td>\(-3\) (critical)</td><td>\(((-3)^2 - 3)e^{-3} = (9 - 3)e^{-3} = 6e^{-3}\)</td></tr>
+<tr><td>\(1\) (critical)</td><td>\((1^2 - 3)e^{1} = (1 - 3)e = -2e\)</td></tr>
+<tr><td>\(2\) (endpoint)</td><td>\((2^2 - 3)e^{2} = (4 - 3)e^2 = e^2\)</td></tr></table></li>
+<li>Smallest. Only \(-2e\) is negative, so it is the smallest value.</li>
+<li>Largest, without a calculator. Since \(e \gt 2\), \(e^4 \gt 2^4 = 16\), so \(13e^{-4} = \dfrac{13}{e^4} \lt \dfrac{13}{16} \lt 1\). Also \(e^3 \gt 2^3 = 8\), so \(6e^{-3} = \dfrac{6}{e^3} \lt \dfrac{6}{8} \lt 1\). But \(e^2 \gt 2^2 = 4 \gt 1\). So \(e^2\) is the largest.</li>
+</ol><p class="final">Answer: The absolute maximum value is \(e^2\), at \(x = 2\). The absolute minimum value is \(-2e\), at \(x = 1\).</p>
+<p class="wrong"><b>Where students lose points:</b> Forgetting the endpoints (the maximum here is at an endpoint), and dropping \(e^x\) when it is factored out so the values in the table come out wrong.</p></div></details></div>
+
+<div class="q" id="c08-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[8 min]</b> <b>Practice final, question 3.</b> Let \(f(x) = \dfrac{e^x}{x^e}\) for \(x \gt 0\). Note that by definition, the domain of \(f(x)\) is \((0, \infty)\).<br>(a) Find the range of \(f(x)\). Hint: Does \(f\) achieve an absolute maximum value? An absolute minimum value?<br>(b) Use part (a) to decide which is bigger, \(e^\pi\) or \(\pi^e\).</div>
+<details class="hint"><summary>Hint</summary><div>Here \(e\) in the exponent is just the number \(e \approx 2.718\), so \(x^e\) is a power of \(x\): its derivative is \(e x^{e-1}\). Find the one critical number, then look at what happens as \(x \to 0^+\) and \(x \to \infty\). For (b), plug \(x = \pi\) into \(f\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Quotient rule pieces. Top \(T = e^x\), so \(T' = e^x\). Bottom \(B = x^e\). Here \(e\) is a constant, so bring it down and subtract 1 from the exponent: \(B' = e\,x^{e-1}\).</li>
+<li>Quotient rule \(f' = \dfrac{T'B - TB'}{B^2}\). The bottom squared is \((x^e)^2 = x^{2e}\) (multiply the exponents). \[f'(x) = \frac{e^x \cdot x^e - e^x \cdot e\,x^{e-1}}{x^{2e}}.\]</li>
+<li>Factor \(e^x x^{e-1}\) out of the top. The first term is \(e^x x^{e} = e^x x^{e-1}\cdot x\) (because \(x^{e-1}\cdot x = x^{e}\)). The second term is \(e^x \cdot e\,x^{e-1} = e^x x^{e-1}\cdot e\). So the top is \(e^x x^{e-1}(x - e)\).</li>
+<li>Simplify the powers of \(x\): \(\dfrac{x^{e-1}}{x^{2e}} = x^{(e-1) - 2e} = x^{-e-1} = \dfrac{1}{x^{e+1}}\). So \[f'(x) = \frac{e^x (x - e)}{x^{e+1}}.\]</li>
+<li>Sign of \(f'\). For \(x \gt 0\), \(e^x \gt 0\) and \(x^{e+1} \gt 0\), so \(f'\) has the sign of \(x - e\). The only critical number is \(x = e\).
+<table class="t"><tr><th>Interval</th><th>\((0, e)\)</th><th>\((e, \infty)\)</th></tr>
+<tr><td>Sign of \(x - e\), so of \(f'\)</td><td>negative</td><td>positive</td></tr>
+<tr><td>\(f\) is</td><td>decreasing</td><td>increasing</td></tr></table></li>
+<li>Absolute minimum. \(f\) decreases on \((0, e)\) and increases on \((e, \infty)\), so its absolute minimum on \((0, \infty)\) is at \(x = e\): \(f(e) = \dfrac{e^e}{e^e} = 1\).</li>
+<li>Left end. As \(x \to 0^+\), the top \(e^x \to e^0 = 1\) and the bottom \(x^e \to 0\) through positive numbers. 1 divided by a tiny positive number is huge, so \(f(x) \to +\infty\).</li>
+<li>Right end. As \(x \to \infty\), \(e^x\) grows much faster than any power of \(x\), including \(x^e\), so \(f(x) \to \infty\). So \(f\) has no absolute maximum.</li>
+<li>Range. \(f\) is continuous on \((0, \infty)\), its smallest value is 1, and it takes arbitrarily large values, so it takes every value from 1 up. The range is \([1, \infty)\).
+<div class="plot" data-f="Math.exp(x)/x**Math.E" data-x="0,6" data-y="0,5" data-h="1" data-pts="2.718281828459045,1,abs min (e, 1)" data-cap="f(x) = e^x / x^e. Its lowest point is (e, 1)."></div></li>
+<li>(b) \(\pi \approx 3.14\) is bigger than \(e \approx 2.72\), so \(\pi\) is in \((e, \infty)\), where \(f\) is increasing. So \(f(\pi) \gt f(e) = 1\), that is, \(\dfrac{e^\pi}{\pi^e} \gt 1\).</li>
+<li>Multiply both sides by \(\pi^e\), which is positive, so the inequality keeps its direction: \(e^\pi \gt \pi^e\).</li>
+</ol><p class="final">Answer: (a) The range of \(f\) is \([1, \infty)\): the absolute minimum value is \(f(e) = 1\), and there is no absolute maximum. (b) \(e^\pi\) is bigger than \(\pi^e\).</p>
+<p class="wrong"><b>Where students lose points:</b> Treating \(x^e\) like an exponential (\(e\) is a constant power, so its derivative is \(e x^{e-1}\)). Finding the minimum but not explaining why there is no maximum. In (b), not using \(f(\pi) \gt 1\) and trying to estimate with numbers, which needs a calculator.</p></div></details></div>
 </section><div class="pager"><a href="cram.html">Back to the 10-hour plan</a><a href="c07.html">Back: Related rates</a><a href="c06.html">Next: The graph question</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="assets/app.js"></script></body></html>

@@ -7,114 +7,136 @@
 <header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Cram, Q1, 50 min</p><h1>Derivatives: the chain rule through every layer</h1><p class="sub">ln, exp, trig and roots stacked 3 or 4 deep, product and quotient inside, and the derivative of an integral.</p><div class="toc"><a href="#learn">Cram card</a><a href="#L1">Drill</a></div><section id="learn"><div class="say"><b>Time box: 50 minutes.</b> Card: 5 min. Drill: 44 min.</div>
 
 <div class="recipe"><div class="rt">The recipe</div><ol>
-<li>If the function is a sum, split it and differentiate each term on its own.</li>
-<li>For each term, name the outermost operation: a power, a root, \(\ln\), \(e^{\,\cdot}\), a trig function, a product, a quotient, or an integral with \(x\) in a limit.</li>
-<li>Peel one layer at a time from the outside in. Each layer gives one factor: the derivative of the outer function with the inside left alone, times the derivative of the inside.</li>
-<li>When a layer is a product or a quotient, write \(u\), \(v\), \(u'\), \(v'\) first, then use the product or quotient rule.</li>
-<li>For \(\int_a^{g(x)} f(t)\,dt\), do not integrate. Plug the upper limit into \(f\) and multiply by \(g'(x)\).</li>
-<li>Multiply all the factors from one term into one line, add the terms, and simplify only as far as is safe.</li>
+<li>If the function is a sum, split it into terms and do each term on its own line.</li>
+<li>For each term, name the layers from the outside in: a power, a root, \(\ln\), \(e^{\,\cdot}\), a trig function, a product, a quotient, or an integral with \(x\) in a limit.</li>
+<li>For each layer write two things: the derivative of the outside function with the inside copied unchanged, and then "times the derivative of the inside". Then go one layer deeper and find that inside derivative the same way.</li>
+<li>For a power \(x^n\): bring \(n\) down in front and subtract 1 from the exponent, writing the subtraction out (for example \(\tfrac12 - 1 = -\tfrac12\)).</li>
+<li>When a layer is a product or a quotient, write \(u\), \(v\), \(u'\), \(v'\) on their own lines first, then plug into the rule.</li>
+<li>For \(\int_a^{g(x)} f(t)\,dt\), do not integrate. Replace \(t\) with the upper limit \(g(x)\), then multiply by \(g'(x)\).</li>
+<li>Multiply the factors of each term into one fraction, then add the terms.</li>
 </ol></div>
 
 <div class="mem"><div class="rt">Know cold</div><ul>
-<li>\(\dfrac{d}{dx}[u^n] = nu^{n-1}u'\) and \(\dfrac{d}{dx}\sqrt{u} = \dfrac{u'}{2\sqrt{u}}\).</li>
-<li>\(\dfrac{d}{dx}e^{u} = e^{u}u'\) and \(\dfrac{d}{dx}a^{u} = a^{u}(\ln a)\,u'\).</li>
-<li>\(\dfrac{d}{dx}\ln u = \dfrac{u'}{u}\) and \(\dfrac{d}{dx}\log_a u = \dfrac{u'}{u\ln a}\).</li>
+<li>\(\dfrac{d}{dx}x^n = nx^{n-1}\). \(\sqrt{x} = x^{1/2}\), so \(\dfrac{d}{dx}\sqrt{x} = \tfrac12 x^{-1/2} = \dfrac{1}{2\sqrt{x}}\).</li>
+<li>\(\dfrac{d}{dx}e^{u} = e^{u}\cdot u'\) and \(\dfrac{d}{dx}\ln u = \dfrac{1}{u}\cdot u'\).</li>
 <li>\((\sin u)' = \cos u\cdot u'\), \((\cos u)' = -\sin u\cdot u'\), \((\tan u)' = \sec^2 u\cdot u'\).</li>
 <li>\((\cot u)' = -\csc^2 u\cdot u'\), \((\sec u)' = \sec u\tan u\cdot u'\), \((\csc u)' = -\csc u\cot u\cdot u'\).</li>
 <li>Product rule: \((uv)' = u'v + uv'\). Quotient rule: \(\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}\).</li>
-<li>FTC 1: \(\dfrac{d}{dx}\displaystyle\int_a^x f(t)\,dt = f(x)\). With the chain rule: \(\dfrac{d}{dx}\displaystyle\int_a^{g(x)} f(t)\,dt = f(g(x))\,g'(x)\).</li>
-<li>\(x\) in the lower limit: \(\dfrac{d}{dx}\displaystyle\int_x^b f(t)\,dt = -f(x)\).</li>
+<li>FTC 1 with the chain rule: \(\dfrac{d}{dx}\displaystyle\int_a^{g(x)} f(t)\,dt = f(g(x))\cdot g'(x)\).</li>
+<li>\(x\) in the lower limit: flip the limits first, \(\displaystyle\int_{g(x)}^b f(t)\,dt = -\int_b^{g(x)} f(t)\,dt\), so the derivative is \(-f(g(x))\cdot g'(x)\).</li>
 <li>\(\sin^n u\) means \((\sin u)^n\): the power is the outermost layer.</li>
 </ul></div>
 
 <div class="ex"><div class="et">Worked example: Fall 2025 final, question 1</div><p class="p">Find the derivative of the function \(f(x) = \ln\left[\ln\left(e^{\sin x} + 2\right)\right]\).</p>
 <ol class="steps">
-<li>Name the layers from the outside in: an outer \(\ln\), a middle \(\ln\), and the inside \(e^{\sin x} + 2\).</li>
-<li>Outer layer. By \((\ln u)' = \dfrac{u'}{u}\) with \(u = \ln\left(e^{\sin x}+2\right)\), \[f'(x) = \frac{1}{\ln\left(e^{\sin x}+2\right)}\cdot\frac{d}{dx}\left[\ln\left(e^{\sin x}+2\right)\right].\]</li>
-<li>Middle layer. The same rule with \(u = e^{\sin x}+2\) gives \[\frac{d}{dx}\left[\ln\left(e^{\sin x}+2\right)\right] = \frac{1}{e^{\sin x}+2}\cdot\frac{d}{dx}\left[e^{\sin x}+2\right].\]</li>
-<li>Inner layer. By \((e^{u})' = e^{u}u'\) with \(u = \sin x\), and since the derivative of 2 is 0, \[\frac{d}{dx}\left[e^{\sin x}+2\right] = e^{\sin x}\cos x.\]</li>
-<li>Multiply the three factors. \[f'(x) = \frac{1}{\ln\left(e^{\sin x}+2\right)}\cdot\frac{1}{e^{\sin x}+2}\cdot e^{\sin x}\cos x = \frac{e^{\sin x}\cos x}{\left(e^{\sin x}+2\right)\ln\left(e^{\sin x}+2\right)}.\]</li>
-</ol><p class="final">Answer: \(f'(x) = \dfrac{e^{\sin x}\cos x}{\left(e^{\sin x}+2\right)\ln\left(e^{\sin x}+2\right)}\)</p></div>
+<li>Name the layers from the outside in. Layer 1 is the outer \(\ln\). Layer 2 is the inner \(\ln\). Layer 3 is \(e^{\sin x} + 2\). Layer 4 is \(\sin x\), sitting in the exponent.</li>
+<li>Layer 1. The outside function is \(\ln(\text{stuff})\) with stuff \(= \ln\left(e^{\sin x}+2\right)\). The derivative of \(\ln(\text{stuff})\) is \(\dfrac{1}{\text{stuff}}\). Copy the stuff unchanged: \[\frac{1}{\ln\left(e^{\sin x}+2\right)}.\]</li>
+<li>Multiply by the derivative of the inside, which we still have to find: \[f'(x) = \frac{1}{\ln\left(e^{\sin x}+2\right)}\cdot\frac{d}{dx}\left[\ln\left(e^{\sin x}+2\right)\right].\]</li>
+<li>Layer 2. Again \(\ln(\text{stuff})\), now with stuff \(= e^{\sin x}+2\). Outside derivative: \(\dfrac{1}{e^{\sin x}+2}\). So \[\frac{d}{dx}\left[\ln\left(e^{\sin x}+2\right)\right] = \frac{1}{e^{\sin x}+2}\cdot\frac{d}{dx}\left[e^{\sin x}+2\right].\]</li>
+<li>Layer 3. This is a sum, so take the derivative of each piece. The derivative of the constant 2 is 0. \[\frac{d}{dx}\left[e^{\sin x}+2\right] = \frac{d}{dx}\left[e^{\sin x}\right] + 0.\]</li>
+<li>Layer 4. The outside is \(e^{(\text{stuff})}\) with stuff \(= \sin x\). The derivative of \(e^{(\text{stuff})}\) is \(e^{(\text{stuff})}\) itself, so the outside derivative is \(e^{\sin x}\). The inside derivative is \(\dfrac{d}{dx}\sin x = \cos x\). Multiply them: \[\frac{d}{dx}\left[e^{\sin x}\right] = e^{\sin x}\cdot\cos x.\]</li>
+<li>Collect the three factors (one from layer 1, one from layer 2, one from layers 3 and 4): \[f'(x) = \frac{1}{\ln\left(e^{\sin x}+2\right)}\cdot\frac{1}{e^{\sin x}+2}\cdot e^{\sin x}\cos x.\]</li>
+<li>Write it as one fraction: the tops multiply to \(1\cdot 1\cdot e^{\sin x}\cos x\) and the bottoms multiply to \(\left(e^{\sin x}+2\right)\ln\left(e^{\sin x}+2\right)\). \[f'(x) = \frac{e^{\sin x}\cos x}{\left(e^{\sin x}+2\right)\ln\left(e^{\sin x}+2\right)}.\]</li>
+</ol><p class="final">Answer: \(f'(x) = \dfrac{e^{\sin x}\cos x}{\left(e^{\sin x}+2\right)\ln\left(e^{\sin x}+2\right)}\)</p>
+<p class="wrong"><b>Where students lose points:</b> Stopping after layer 1 or 2, and writing \(e^{\sin x}\) for the derivative of \(e^{\sin x}\) without the factor \(\cos x\).</p></div>
 
 <div class="trap"><b>Trap.</b> Stopping a layer early: every \(\ln\), \(e\), trig function, power and root needs the derivative of its inside multiplied on.</div>
 <div class="trap"><b>Trap.</b> In FTC 1 with upper limit \(x^3\), writing \(f(x^3)\) and forgetting the factor \(3x^2\), or trying to find an antiderivative of the integrand.</div>
-<div class="trap"><b>Trap.</b> Dropping the minus sign in \((\cos u)' = -\sin u\cdot u'\).</div>
+<div class="trap"><b>Trap.</b> Dropping a minus sign: \((\cos u)' = -\sin u\cdot u'\), and \(x\) in the lower limit of an integral gives a minus.</div>
 <div class="trap"><b>Trap.</b> In the quotient rule, writing \(uv' - u'v\) on top, or forgetting to square the bottom.</div>
 
 <div class="say"><b>What to write on the exam.</b> No sentences are needed. He said a correct one-line product of factors gets 10 out of 10. Show each factor so a slip in one layer still earns partial credit.</div>
 </section>
-<section id="L1"><div class="lvl"><h2>Drill</h2><span>Set a timer for the minutes shown on each problem. Work it on paper, then compare with the full solution.</span></div><div class="q" id="c01-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[3 min]</b> Let \(g(x) = \displaystyle\int_3^x (t^2 + 1)^5\,dt\). Find \(g'(x)\) and \(g'(1)\).</div>
-<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>The upper limit is plain \(x\) and the integrand is \(f(t) = (t^2 + 1)^5\). By FTC 1, \(g'(x) = f(x)\): replace \(t\) with \(x\). \[g'(x) = (x^2 + 1)^5.\]</li>
-<li>Plug in \(x = 1\). \[g'(1) = (1^2 + 1)^5 = 2^5 = 32.\]</li>
-</ol><p class="final">Answer: \(g'(x) = (x^2 + 1)^5\) and \(g'(1) = 32\).</p></div></details></div>
-
-<div class="q" id="c01-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> <b>Practice final, question 7.</b> Find the derivative of the function \[f(x) = \int_1^x \frac{1}{t^3 + 2}\,dt + \tan\left(\sqrt{x}\right) + e^{x^2}.\]</div>
-<details class="hint"><summary>Hint</summary><div>Differentiate the three terms separately. The first is the Fundamental Theorem of Calculus, Part 1: you do not compute the integral. The other two use the chain rule.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>First term. By the Fundamental Theorem of Calculus (Part 1), the derivative of \(\int_1^x g(t)\,dt\) is \(g(x)\). Replace \(t\) by \(x\). \[\frac{d}{dx}\int_1^x \frac{1}{t^3 + 2}\,dt = \frac{1}{x^3 + 2}.\]</li>
-<li>Second term. Chain rule with outer \(\tan u\) (derivative \(\sec^2 u\)) and inner \(u = \sqrt{x}\) (derivative \(\tfrac{1}{2\sqrt{x}}\)). \[\frac{d}{dx}\tan\left(\sqrt{x}\right) = \sec^2\left(\sqrt{x}\right)\cdot\frac{1}{2\sqrt{x}}.\]</li>
-<li>Third term. Chain rule with outer \(e^u\) and inner \(u = x^2\) (derivative \(2x\)). \[\frac{d}{dx}e^{x^2} = e^{x^2}\cdot 2x.\]</li>
-<li>Add the three derivatives. \[f'(x) = \frac{1}{x^3 + 2} + \frac{\sec^2\left(\sqrt{x}\right)}{2\sqrt{x}} + 2x e^{x^2}.\]</li>
+<section id="L1"><div class="lvl"><h2>Drill</h2><span>Set a timer for the minutes shown on each problem. Work it on paper, then compare with the full solution.</span></div><div class="q" id="c01-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> <b>Practice final, question 7.</b> Find the derivative of the function \[f(x) = \int_1^x \frac{1}{t^3 + 2}\,dt + \tan\left(\sqrt{x}\right) + e^{x^2}.\]</div>
+<details class="hint"><summary>Hint</summary><div>Differentiate the three terms separately. The first is the Fundamental Theorem of Calculus, Part 1: you do not compute the integral. The other two have an outside function and an inside function.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The derivative of a sum is the sum of the derivatives, so do the three terms one at a time and add at the end.</li>
+<li><b>Term 1.</b> FTC Part 1 says \(\dfrac{d}{dx}\displaystyle\int_a^x g(t)\,dt = g(x)\) when the upper limit is plain \(x\). Here \(g(t) = \dfrac{1}{t^3+2}\).</li>
+<li>Replace every \(t\) with \(x\). The upper limit \(x\) has derivative 1, so there is nothing extra to multiply. \[\frac{d}{dx}\int_1^x \frac{1}{t^3 + 2}\,dt = \frac{1}{x^3 + 2}.\]</li>
+<li><b>Term 2.</b> The outside function is \(\tan(\text{stuff})\) with stuff \(= \sqrt{x}\). The derivative of \(\tan(\text{stuff})\) is \(\sec^2(\text{stuff})\). Copy the stuff: \(\sec^2\left(\sqrt{x}\right)\).</li>
+<li>Inside derivative. Write \(\sqrt{x} = x^{1/2}\). Bring the \(\tfrac12\) down and subtract 1 from the exponent: \(\tfrac12 - 1 = -\tfrac12\). \[\frac{d}{dx}x^{1/2} = \tfrac12 x^{-1/2}.\]</li>
+<li>A negative exponent moves to the bottom: \(x^{-1/2} = \dfrac{1}{x^{1/2}} = \dfrac{1}{\sqrt{x}}\). So the inside derivative is \(\dfrac{1}{2\sqrt{x}}\).</li>
+<li>Multiply outside times inside: \[\frac{d}{dx}\tan\left(\sqrt{x}\right) = \sec^2\left(\sqrt{x}\right)\cdot\frac{1}{2\sqrt{x}} = \frac{\sec^2\left(\sqrt{x}\right)}{2\sqrt{x}}.\]</li>
+<li><b>Term 3.</b> The outside function is \(e^{(\text{stuff})}\) with stuff \(= x^2\). Its derivative is itself: \(e^{x^2}\).</li>
+<li>Inside derivative: bring the 2 down and subtract 1 from the exponent, \(2 - 1 = 1\), so \(\dfrac{d}{dx}x^2 = 2x^1 = 2x\).</li>
+<li>Multiply outside times inside: \(e^{x^2}\cdot 2x = 2xe^{x^2}\).</li>
+<li>Add the three results: \[f'(x) = \frac{1}{x^3 + 2} + \frac{\sec^2\left(\sqrt{x}\right)}{2\sqrt{x}} + 2x e^{x^2}.\]</li>
 </ol><p class="final">Answer: \(f'(x) = \dfrac{1}{x^3 + 2} + \dfrac{\sec^2\left(\sqrt{x}\right)}{2\sqrt{x}} + 2x e^{x^2}\)</p>
 <p class="wrong"><b>Where students lose points:</b> Trying to find an antiderivative of \(\tfrac{1}{t^3 + 2}\) (there is no need, and it cannot be done with this course's rules). Writing \(\tfrac{1}{t^3 + 2}\) with \(t\) instead of \(x\). Forgetting the inner derivatives \(\tfrac{1}{2\sqrt{x}}\) and \(2x\).</p></div></details></div>
 
-<div class="q" id="c01-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> Find the derivative of the function \(f(x) = \sin^3\!\big(\ln(x^2+1)\big)\).</div>
-<details class="hint"><summary>Hint</summary><div>Write the function as \(\big[\sin(\ln(x^2+1))\big]^3\). There are four layers: a cube, a sine, a natural log, and \(x^2+1\). Peel them from the outside in with the chain rule.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Rewrite the power so the outermost layer is visible. The notation \(\sin^3(\text{stuff})\) means the whole sine is cubed. \[f(x) = \big[\sin(\ln(x^2+1))\big]^3.\]</li>
-<li>Outer layer: the cube. By the chain rule, the derivative of \([g(x)]^3\) is \(3[g(x)]^2 g'(x)\), with \(g(x) = \sin(\ln(x^2+1))\). \[f'(x) = 3\sin^2\!\big(\ln(x^2+1)\big)\cdot \frac{d}{dx}\Big[\sin\big(\ln(x^2+1)\big)\Big].\]</li>
-<li>Next layer: the sine. The derivative of \(\sin(h(x))\) is \(\cos(h(x))\,h'(x)\), with \(h(x) = \ln(x^2+1)\). \[\frac{d}{dx}\Big[\sin\big(\ln(x^2+1)\big)\Big] = \cos\big(\ln(x^2+1)\big)\cdot\frac{d}{dx}\big[\ln(x^2+1)\big].\]</li>
-<li>Next layer: the natural log. The derivative of \(\ln(k(x))\) is \(\dfrac{k'(x)}{k(x)}\), with \(k(x) = x^2+1\) and \(k'(x) = 2x\). \[\frac{d}{dx}\big[\ln(x^2+1)\big] = \frac{2x}{x^2+1}.\]</li>
-<li>Multiply the three pieces together and put the constants in front. \[\begin{aligned} f'(x) &= 3\sin^2\!\big(\ln(x^2+1)\big)\cdot\cos\big(\ln(x^2+1)\big)\cdot\frac{2x}{x^2+1}\\ &= \frac{6x\,\sin^2\!\big(\ln(x^2+1)\big)\cos\big(\ln(x^2+1)\big)}{x^2+1}.\end{aligned}\]</li>
+<div class="q" id="c01-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[7 min]</b> <b>Twin of Fall 2025, question 1.</b> Find the derivative of \(f(x) = \ln\left[\ln\left(e^{\cos x} + 3\right)\right]\).</div>
+<details class="hint"><summary>Hint</summary><div>Four layers: outer \(\ln\), inner \(\ln\), the sum \(e^{\cos x} + 3\), and \(\cos x\) in the exponent. The derivative of \(\cos x\) is \(-\sin x\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Name the layers from the outside in: the outer \(\ln\), the inner \(\ln\), the sum \(e^{\cos x} + 3\), and \(\cos x\) in the exponent.</li>
+<li><b>Layer 1.</b> The outside is \(\ln(\text{stuff})\) with stuff \(= \ln\left(e^{\cos x}+3\right)\). The derivative of \(\ln(\text{stuff})\) is \(\dfrac{1}{\text{stuff}}\), times the derivative of the stuff: \[f'(x) = \frac{1}{\ln\left(e^{\cos x} + 3\right)}\cdot\frac{d}{dx}\left[\ln\left(e^{\cos x}+3\right)\right].\]</li>
+<li><b>Layer 2.</b> Again \(\ln(\text{stuff})\), now with stuff \(= e^{\cos x} + 3\): \[\frac{d}{dx}\left[\ln\left(e^{\cos x}+3\right)\right] = \frac{1}{e^{\cos x} + 3}\cdot\frac{d}{dx}\left[e^{\cos x} + 3\right].\]</li>
+<li><b>Layer 3.</b> The derivative of the constant 3 is 0, so only \(\dfrac{d}{dx}e^{\cos x}\) is left.</li>
+<li><b>Layer 4.</b> The outside is \(e^{(\text{stuff})}\) with stuff \(= \cos x\); its derivative is itself, \(e^{\cos x}\). The inside derivative is \(\dfrac{d}{dx}\cos x = -\sin x\). Multiply: \[\frac{d}{dx}e^{\cos x} = e^{\cos x}\cdot(-\sin x) = -e^{\cos x}\sin x.\]</li>
+<li>Collect the three factors: \[f'(x) = \frac{1}{\ln\left(e^{\cos x} + 3\right)}\cdot\frac{1}{e^{\cos x} + 3}\cdot\left(-e^{\cos x}\sin x\right).\]</li>
+<li>Write as one fraction. The tops multiply to \(-e^{\cos x}\sin x\); the bottoms multiply to \(\left(e^{\cos x} + 3\right)\ln\left(e^{\cos x} + 3\right)\). \[f'(x) = -\frac{e^{\cos x}\sin x}{\left(e^{\cos x} + 3\right)\ln\left(e^{\cos x} + 3\right)}.\]</li>
+</ol><p class="final">Answer: \(f'(x) = -\dfrac{e^{\cos x}\sin x}{\left(e^{\cos x} + 3\right)\ln\left(e^{\cos x} + 3\right)}\)</p>
+<p class="wrong"><b>Where students lose points:</b> Losing the minus sign from \((\cos x)' = -\sin x\). Stopping after the outer layer.</p></div></details></div>
+
+<div class="q" id="c01-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[7 min]</b> <b>Mock Final A, question 1.</b> Find the derivative of the function \(f(x) = \sin^3\!\big(\ln(x^2+1)\big)\).</div>
+<details class="hint"><summary>Hint</summary><div>Write the function as \(\big[\sin(\ln(x^2+1))\big]^3\). There are four layers: a cube, a sine, a natural log, and \(x^2+1\). Peel them from the outside in.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Rewrite the power so the outermost layer is visible. \(\sin^3(\text{stuff})\) means the whole sine is cubed: \[f(x) = \big[\sin(\ln(x^2+1))\big]^3.\]</li>
+<li><b>Layer 1: the cube.</b> The outside is \((\text{stuff})^3\) with stuff \(= \sin(\ln(x^2+1))\). Bring the 3 down and subtract 1 from the exponent, \(3 - 1 = 2\): the outside derivative is \(3(\text{stuff})^2 = 3\sin^2\!\big(\ln(x^2+1)\big)\).</li>
+<li>Multiply by the derivative of the stuff: \[f'(x) = 3\sin^2\!\big(\ln(x^2+1)\big)\cdot \frac{d}{dx}\Big[\sin\big(\ln(x^2+1)\big)\Big].\]</li>
+<li><b>Layer 2: the sine.</b> The derivative of \(\sin(\text{stuff})\) is \(\cos(\text{stuff})\), with stuff \(= \ln(x^2+1)\): \[\frac{d}{dx}\Big[\sin\big(\ln(x^2+1)\big)\Big] = \cos\big(\ln(x^2+1)\big)\cdot\frac{d}{dx}\big[\ln(x^2+1)\big].\]</li>
+<li><b>Layer 3: the log.</b> The derivative of \(\ln(\text{stuff})\) is \(\dfrac{1}{\text{stuff}}\), with stuff \(= x^2+1\): \[\frac{d}{dx}\big[\ln(x^2+1)\big] = \frac{1}{x^2+1}\cdot\frac{d}{dx}\big[x^2+1\big].\]</li>
+<li><b>Layer 4: \(x^2+1\).</b> For \(x^2\), bring the 2 down and subtract 1, \(2 - 1 = 1\), giving \(2x\). The constant 1 gives 0. So \(\dfrac{d}{dx}\big[x^2+1\big] = 2x\), and layer 3 is \(\dfrac{2x}{x^2+1}\).</li>
+<li>Collect the three factors: \[f'(x) = 3\sin^2\!\big(\ln(x^2+1)\big)\cdot\cos\big(\ln(x^2+1)\big)\cdot\frac{2x}{x^2+1}.\]</li>
+<li>Multiply the numbers in front: \(3\cdot 2x = 6x\). Put everything over \(x^2+1\): \[f'(x) = \frac{6x\,\sin^2\!\big(\ln(x^2+1)\big)\cos\big(\ln(x^2+1)\big)}{x^2+1}.\]</li>
 </ol><p class="final">Answer: \(f'(x) = \dfrac{6x\,\sin^2\!\big(\ln(x^2+1)\big)\cos\big(\ln(x^2+1)\big)}{x^2+1}\)</p>
 <p class="wrong"><b>Where students lose points:</b> Stopping one layer early (writing \(3\sin^2(\ldots)\cos(\ldots)\) and forgetting the factor \(\tfrac{2x}{x^2+1}\)), or treating \(\sin^3(u)\) as \(\sin(u^3)\) and differentiating the wrong thing.</p>
 <p class="plain"><b>Partial credit:</b> In the review he said a correct derivative needs no explanation and gets 10 out of 10. With a mistake, expect roughly 3 points for each chain-rule layer done correctly (cube, sine, log with its \(2x\)) plus 1 for putting it together, so one missing layer costs about 3 points.</p></div></details></div>
 
-<div class="q" id="c01-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> <b>Twin of Fall 2025, question 1.</b> Find the derivative of \(f(x) = \ln\left[\ln\left(e^{\cos x} + 3\right)\right]\).</div>
-<details class="hint"><summary>Hint</summary><div>Three layers again. The innermost derivative is \(\left(e^{\cos x}\right)' = e^{\cos x}\cdot(-\sin x)\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Name the layers: \(h(x) = e^{\cos x} + 3\), \(g(x) = \ln h(x)\), \(f(x) = \ln g(x)\).</li>
-<li>Outer layer: \(f'(x) = \dfrac{g'(x)}{g(x)} = \dfrac{1}{\ln\left(e^{\cos x} + 3\right)}\cdot g'(x)\).</li>
-<li>Middle layer: \(g'(x) = \dfrac{h'(x)}{h(x)} = \dfrac{1}{e^{\cos x} + 3}\cdot h'(x)\).</li>
-<li>Inner layer: the chain rule with \(u = \cos x\), \(u' = -\sin x\); the derivative of 3 is 0. \[h'(x) = e^{\cos x}\cdot(-\sin x) = -e^{\cos x}\sin x.\]</li>
-<li>Multiply. \[f'(x) = \frac{1}{\ln\left(e^{\cos x} + 3\right)}\cdot\frac{1}{e^{\cos x} + 3}\cdot\left(-e^{\cos x}\sin x\right) = -\frac{e^{\cos x}\sin x}{\left(e^{\cos x} + 3\right)\ln\left(e^{\cos x} + 3\right)}.\]</li>
-</ol><p class="final">Answer: \(f'(x) = -\dfrac{e^{\cos x}\sin x}{\left(e^{\cos x} + 3\right)\ln\left(e^{\cos x} + 3\right)}\)</p>
-<p class="wrong"><b>Where students lose points:</b> Losing the minus sign from \((\cos x)' = -\sin x\). Stopping after the outer layer.</p></div></details></div>
-
-<div class="q" id="c01-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[7 min]</b> Find the derivative of the function \(f(x) = \ln\left[\sin\left(x^2 e^{3x}\right)\right]\).</div>
-<details class="hint"><summary>Hint</summary><div>There are three layers: \(\ln\) on the outside, then \(\sin\), then the product \(x^2e^{3x}\). Peel them from the outside in, one derivative per layer.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Identify the layers from the outside in. The outside function is \(\ln u\). Inside it is \(u = \sin w\). Inside that is \(w = x^2 e^{3x}\), which is a product. The chain rule will be used twice and the product rule once.</li>
-<li>Differentiate the outside layer: \(\dfrac{d}{dx}\ln u = \dfrac{u'}{u}\) with \(u = \sin\left(x^2e^{3x}\right)\). \[f'(x) = \frac{\dfrac{d}{dx}\sin\left(x^2e^{3x}\right)}{\sin\left(x^2e^{3x}\right)}.\]</li>
-<li>Differentiate the middle layer with the chain rule: \(\dfrac{d}{dx}\sin w = \cos w\cdot w'\). \[\frac{d}{dx}\sin\left(x^2e^{3x}\right) = \cos\left(x^2e^{3x}\right)\cdot\frac{d}{dx}\left(x^2e^{3x}\right).\]</li>
-<li>Differentiate the inside \(w = x^2e^{3x}\) with the product rule, using \[p = x^2,\quad q = e^{3x},\quad p' = 2x,\quad q' = 3e^{3x}\] (the last one by the chain rule, since the inside \(3x\) has derivative 3). \[w' = 2x\cdot e^{3x} + x^2\cdot 3e^{3x} = 2xe^{3x} + 3x^2e^{3x} = xe^{3x}(2 + 3x).\]</li>
-<li>Put the pieces together. \[f'(x) = \frac{\cos\left(x^2e^{3x}\right)\cdot xe^{3x}(2 + 3x)}{\sin\left(x^2e^{3x}\right)}.\]</li>
-<li>Simplify with \(\dfrac{\cos\theta}{\sin\theta} = \cot\theta\) for \(\theta = x^2e^{3x}\). \[f'(x) = xe^{3x}(2 + 3x)\cot\left(x^2e^{3x}\right).\]</li>
+<div class="q" id="c01-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[7 min]</b> Find the derivative of the function \(f(x) = \ln\left[\sin\left(x^2 e^{3x}\right)\right]\).</div>
+<details class="hint"><summary>Hint</summary><div>Three layers: \(\ln\) on the outside, then \(\sin\), then the product \(x^2e^{3x}\). The product needs the product rule, and \(e^{3x}\) itself has an inside \(3x\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Name the layers from the outside in: \(\ln(\text{stuff})\), then \(\sin(\text{stuff})\), then the product \(x^2e^{3x}\).</li>
+<li><b>Layer 1: the log.</b> The derivative of \(\ln(\text{stuff})\) is \(\dfrac{1}{\text{stuff}}\), with stuff \(= \sin\left(x^2e^{3x}\right)\): \[f'(x) = \frac{1}{\sin\left(x^2e^{3x}\right)}\cdot\frac{d}{dx}\sin\left(x^2e^{3x}\right).\]</li>
+<li><b>Layer 2: the sine.</b> The derivative of \(\sin(\text{stuff})\) is \(\cos(\text{stuff})\), with stuff \(= x^2e^{3x}\): \[\frac{d}{dx}\sin\left(x^2e^{3x}\right) = \cos\left(x^2e^{3x}\right)\cdot\frac{d}{dx}\left(x^2e^{3x}\right).\]</li>
+<li><b>Layer 3: the product.</b> Name the two factors: \(u = x^2\) and \(v = e^{3x}\).</li>
+<li>\(u' \): bring the 2 down and subtract 1, \(2 - 1 = 1\), so \(u' = 2x\).</li>
+<li>\(v'\): the outside is \(e^{(\text{stuff})}\) with stuff \(= 3x\), so the outside derivative is \(e^{3x}\); the inside derivative is \(\dfrac{d}{dx}3x = 3\). So \(v' = 3e^{3x}\).</li>
+<li>Product rule \(u'v + uv'\): \[\frac{d}{dx}\left(x^2e^{3x}\right) = 2x\cdot e^{3x} + x^2\cdot 3e^{3x} = 2xe^{3x} + 3x^2e^{3x}.\]</li>
+<li>Both terms contain \(xe^{3x}\). Factor it out: \(2xe^{3x} = xe^{3x}\cdot 2\) and \(3x^2e^{3x} = xe^{3x}\cdot 3x\), so the sum is \(xe^{3x}(2 + 3x)\).</li>
+<li>Collect the factors: \[f'(x) = \frac{1}{\sin\left(x^2e^{3x}\right)}\cdot\cos\left(x^2e^{3x}\right)\cdot xe^{3x}(2 + 3x).\]</li>
+<li>Use \(\dfrac{\cos(\text{stuff})}{\sin(\text{stuff})} = \cot(\text{stuff})\) with stuff \(= x^2e^{3x}\): \[f'(x) = xe^{3x}(2 + 3x)\cot\left(x^2e^{3x}\right).\]</li>
 </ol><p class="final">Answer: \(f'(x) = \left(2xe^{3x} + 3x^2e^{3x}\right)\cot\left(x^2e^{3x}\right) = xe^{3x}(2 + 3x)\cot\left(x^2e^{3x}\right)\).</p>
-<p class="wrong"><b>Where students lose points:</b> stopping after one layer (writing \(\tfrac{\cos(x^2e^{3x})}{\sin(x^2e^{3x})}\) with no inside derivative), and writing \(q' = e^{3x}\) instead of \(3e^{3x}\) in the product rule.</p></div></details></div>
+<p class="wrong"><b>Where students lose points:</b> Stopping after one layer (writing \(\tfrac{\cos(x^2e^{3x})}{\sin(x^2e^{3x})}\) with no inside derivative), and writing \(v' = e^{3x}\) instead of \(3e^{3x}\) in the product rule.</p></div></details></div>
 
-<div class="q" id="c01-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[8 min]</b> Find the derivative of \(y = \dfrac{(3x - 1)^4}{(x^2 + 1)^2}\) and simplify it to a single fraction in factored form.</div>
-<details class="hint"><summary>Hint</summary><div>This is a quotient of two powers. Set up the quotient rule, use the generalized power rule for both \(u'\) and \(v'\), and then pull the lowest power of each common factor out of the numerator.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>This is a quotient, so set up the quotient rule. Both the top and the bottom are powers of functions, so each derivative uses the generalized power rule.
-\[\begin{aligned} u &= (3x - 1)^4, & u' &= 4(3x - 1)^3\cdot 3 = 12(3x - 1)^3 \\ v &= (x^2 + 1)^2, & v' &= 2(x^2 + 1)\cdot 2x = 4x(x^2 + 1) \end{aligned}\]
-Also \(v^2 = \big[(x^2 + 1)^2\big]^2 = (x^2 + 1)^4\).</li>
-<li>Apply the quotient rule \(y' = \dfrac{u'v - uv'}{v^2}\).
-\[y' = \frac{12(3x - 1)^3(x^2 + 1)^2 - (3x - 1)^4\cdot 4x(x^2 + 1)}{(x^2 + 1)^4}\]</li>
-<li>Factor the numerator. The common number is 4, the lowest power of \((3x - 1)\) is 3, and the lowest power of \((x^2 + 1)\) is 1. Pull out \(4(3x - 1)^3(x^2 + 1)\). The first term leaves \(3(x^2 + 1)\), because \(12 = 4\cdot 3\) and \((x^2 + 1)^2 = (x^2 + 1)\cdot(x^2 + 1)\). The second term leaves \(x(3x - 1)\), because \((3x - 1)^4 = (3x - 1)^3\cdot(3x - 1)\) and \(4x = 4\cdot x\).
-\[\text{numerator} = 4(3x - 1)^3(x^2 + 1)\big[3(x^2 + 1) - x(3x - 1)\big]\]</li>
-<li>Simplify the bracket.
-\[3(x^2 + 1) - x(3x - 1) = 3x^2 + 3 - 3x^2 + x = x + 3\]</li>
-<li>Put the numerator over the denominator and cancel one factor of \((x^2 + 1)\), which leaves \((x^2 + 1)^{4 - 1} = (x^2 + 1)^3\) in the denominator.
-\[y' = \frac{4(3x - 1)^3(x^2 + 1)(x + 3)}{(x^2 + 1)^4} = \frac{4(x + 3)(3x - 1)^3}{(x^2 + 1)^3}\]</li>
-</ol><p class="final">Answer: \(y' = \dfrac{4(x + 3)(3x - 1)^3}{(x^2 + 1)^3}\)</p>
-<p class="wrong"><b>Where students lose points:</b> Writing the denominator as \((x^2 + 1)^2\) or \((x^2 + 1)^3\) instead of \(\big[(x^2 + 1)^2\big]^2 = (x^2 + 1)^4\). Also common: forgetting the inside derivative 3 in \(u'\) or \(2x\) in \(v'\).</p></div></details></div>
-
-<div class="q" id="c01-q07"><div class="qh"><span class="qn">Problem 7</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[8 min]</b> Find the derivative of the function \[F(x) = \int_1^{x^3}\frac{1}{1+t^4}\,dt + \cos^2(5x).\]</div>
-<details class="hint"><summary>Hint</summary><div>For the integral, use the Fundamental Theorem of Calculus Part 1: plug the upper limit into \(\tfrac{1}{1+t^4}\), then multiply by the derivative of the upper limit. For \(\cos^2(5x) = [\cos(5x)]^2\), use the chain rule twice.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Split the derivative into the two terms. \[F'(x) = \frac{d}{dx}\left[\int_1^{x^3}\frac{1}{1+t^4}\,dt\right] + \frac{d}{dx}\big[\cos^2(5x)\big].\]</li>
-<li>First term. Let \(G(u) = \int_1^{u}\frac{1}{1+t^4}\,dt\). By FTC 1, \(G'(u) = \dfrac{1}{1+u^4}\). Our term is \(G(x^3)\), so by the chain rule its derivative is \(G'(x^3)\cdot 3x^2\). \[\frac{d}{dx}\left[\int_1^{x^3}\frac{1}{1+t^4}\,dt\right] = \frac{1}{1+(x^3)^4}\cdot 3x^2 = \frac{3x^2}{1+x^{12}}.\]</li>
-<li>Second term. Write \(\cos^2(5x) = [\cos(5x)]^2\). The outer layer is a square, then a cosine, then \(5x\). \[\begin{aligned}\frac{d}{dx}\big[\cos(5x)\big]^2 &= 2\cos(5x)\cdot\frac{d}{dx}\big[\cos(5x)\big]\\ &= 2\cos(5x)\cdot\big(-\sin(5x)\big)\cdot 5\\ &= -10\sin(5x)\cos(5x).\end{aligned}\]</li>
-<li>Add the two results. \[F'(x) = \frac{3x^2}{1+x^{12}} - 10\sin(5x)\cos(5x).\]</li>
+<div class="q" id="c01-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[8 min]</b> <b>Mock Final B, question 1.</b> Find the derivative of the function \[F(x) = \int_1^{x^3}\frac{1}{1+t^4}\,dt + \cos^2(5x).\]</div>
+<details class="hint"><summary>Hint</summary><div>For the integral, plug the upper limit \(x^3\) into \(\tfrac{1}{1+t^4}\), then multiply by the derivative of \(x^3\). For \(\cos^2(5x) = [\cos(5x)]^2\), there are three layers: a square, a cosine, and \(5x\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Split the derivative into the two terms and do them one at a time.</li>
+<li><b>Term 1.</b> The rule is \(\dfrac{d}{dx}\displaystyle\int_a^{g(x)} f(t)\,dt = f(g(x))\cdot g'(x)\). Here \(f(t) = \dfrac{1}{1+t^4}\) and the upper limit is \(g(x) = x^3\).</li>
+<li>Replace \(t\) with \(x^3\): \(f(x^3) = \dfrac{1}{1+(x^3)^4}\). A power of a power multiplies the exponents, \(3\cdot 4 = 12\), so this is \(\dfrac{1}{1+x^{12}}\).</li>
+<li>Derivative of the upper limit: bring the 3 down and subtract 1, \(3 - 1 = 2\), so \(g'(x) = 3x^2\).</li>
+<li>Multiply: \[\frac{1}{1+x^{12}}\cdot 3x^2 = \frac{3x^2}{1+x^{12}}.\]</li>
+<li><b>Term 2.</b> Write \(\cos^2(5x) = [\cos(5x)]^2\). Layer 1 is the square: bring the 2 down and subtract 1, \(2 - 1 = 1\), giving \(2\cos(5x)\), times the derivative of \(\cos(5x)\).</li>
+<li>Layer 2 is the cosine: the derivative of \(\cos(\text{stuff})\) is \(-\sin(\text{stuff})\), so this gives \(-\sin(5x)\), times the derivative of \(5x\).</li>
+<li>Layer 3: \(\dfrac{d}{dx}5x = 5\).</li>
+<li>Multiply the three factors: \(2\cos(5x)\cdot\big(-\sin(5x)\big)\cdot 5\). The numbers multiply to \(2\cdot(-1)\cdot 5 = -10\), so term 2 is \(-10\sin(5x)\cos(5x)\).</li>
+<li>Add the two terms: \[F'(x) = \frac{3x^2}{1+x^{12}} - 10\sin(5x)\cos(5x).\]</li>
 </ol><p class="final">Answer: \(F'(x) = \dfrac{3x^2}{1+x^{12}} - 10\sin(5x)\cos(5x)\)</p>
 <p class="wrong"><b>Where students lose points:</b> Writing \(\dfrac{1}{1+x^{12}}\) without the factor \(3x^2\) from the upper limit, or trying to compute the integral first (it cannot be done with our methods, and it is not needed).</p>
 <p class="plain"><b>Partial credit:</b> About 6 points for the integral term (3 for using FTC 1, 3 for the chain-rule factor \(3x^2\)) and 4 for \(\cos^2(5x)\) (2 for each chain-rule layer).</p></div></details></div>
+
+<div class="q" id="c01-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[9 min]</b> Find the derivative of the function \[F(x) = \int_{x^2}^{3}\sqrt{t^4+1}\,dt + e^{\sin\left(\frac{x}{x^2+1}\right)}.\]</div>
+<details class="hint"><summary>Hint</summary><div>In the integral, \(x\) is in the lower limit: flip the limits and put a minus sign in front first. The second term has three layers: \(e^{(\cdot)}\), \(\sin\), and a quotient.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Split the derivative into the two terms and do them one at a time.</li>
+<li><b>Term 1, flip the limits.</b> FTC 1 needs \(x\) in the upper limit. Swapping the limits of an integral changes its sign: \[\int_{x^2}^{3}\sqrt{t^4+1}\,dt = -\int_{3}^{x^2}\sqrt{t^4+1}\,dt.\]</li>
+<li>Now use \(\dfrac{d}{dx}\displaystyle\int_a^{g(x)} f(t)\,dt = f(g(x))\cdot g'(x)\) with \(f(t) = \sqrt{t^4+1}\) and \(g(x) = x^2\).</li>
+<li>Replace \(t\) with \(x^2\): \(\sqrt{(x^2)^4+1}\). Multiply the exponents, \(2\cdot 4 = 8\), to get \(\sqrt{x^8+1}\).</li>
+<li>Derivative of the limit: bring the 2 down and subtract 1, \(2 - 1 = 1\), so \(g'(x) = 2x\).</li>
+<li>Put the minus sign back in front: term 1 is \(-\sqrt{x^8+1}\cdot 2x = -2x\sqrt{x^8+1}\).</li>
+<li><b>Term 2, layer 1.</b> The outside is \(e^{(\text{stuff})}\) with stuff \(= \sin\left(\dfrac{x}{x^2+1}\right)\). Its derivative is itself: \(e^{\sin\left(\frac{x}{x^2+1}\right)}\), times the derivative of the stuff.</li>
+<li><b>Layer 2.</b> The derivative of \(\sin(\text{stuff})\) is \(\cos(\text{stuff})\), so this gives \(\cos\left(\dfrac{x}{x^2+1}\right)\), times the derivative of \(\dfrac{x}{x^2+1}\).</li>
+<li><b>Layer 3, the quotient.</b> Name the pieces: \(u = x\), so \(u' = 1\). \(v = x^2+1\), so \(v' = 2x\) (bring the 2 down, \(2 - 1 = 1\); the constant 1 gives 0).</li>
+<li>Quotient rule \(\dfrac{u'v - uv'}{v^2}\): \[\frac{1\cdot(x^2+1) - x\cdot 2x}{(x^2+1)^2} = \frac{x^2 + 1 - 2x^2}{(x^2+1)^2}.\]</li>
+<li>Combine like terms on top: \(x^2 - 2x^2 = -x^2\), so the top is \(1 - x^2\). The quotient's derivative is \(\dfrac{1 - x^2}{(x^2+1)^2}\).</li>
+<li>Multiply the three factors of term 2: \[e^{\sin\left(\frac{x}{x^2+1}\right)}\cdot\cos\left(\frac{x}{x^2+1}\right)\cdot\frac{1 - x^2}{(x^2+1)^2}.\]</li>
+<li>Add the two terms: \[F'(x) = -2x\sqrt{x^8+1} + \frac{(1 - x^2)\,e^{\sin\left(\frac{x}{x^2+1}\right)}\cos\left(\frac{x}{x^2+1}\right)}{(x^2+1)^2}.\]</li>
+</ol><p class="final">Answer: \(F'(x) = -2x\sqrt{x^8+1} + \dfrac{(1 - x^2)\,e^{\sin\left(\frac{x}{x^2+1}\right)}\cos\left(\frac{x}{x^2+1}\right)}{(x^2+1)^2}\)</p>
+<p class="wrong"><b>Where students lose points:</b> Forgetting the minus sign when \(x\) is in the lower limit. Writing \(\sqrt{x^2+1}\) or \(\sqrt{x^6+1}\) instead of \(\sqrt{(x^2)^4+1} = \sqrt{x^8+1}\). Writing \(uv' - u'v\) on top of the quotient rule, which flips the sign to \(x^2 - 1\).</p></div></details></div>
 </section><div class="pager"><a href="cram.html">Back to the 10-hour plan</a><a href="c04.html">Back: Area between curves and surplus</a><a href="c05.html">Next: Implicit differentiation and the tangent line</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="assets/app.js"></script></body></html>

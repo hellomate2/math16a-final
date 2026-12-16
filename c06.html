@@ -7,161 +7,224 @@
 <header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Cram, Q5, 60 min</p><h1>The graph question</h1><p class="sub">Given the graph of f&#x27;, sketch f; or the full curve sketch with asymptotes.</p><div class="toc"><a href="#learn">Cram card</a><a href="#L1">Drill</a></div><section id="learn"><div class="say"><b>Time box: 60 minutes.</b> Card: 5 min. Drill: 55 min.</div>
 
 <div class="recipe"><div class="rt">The recipe, form A: you are given the graph of f'</div><ol>
-<li>Mark where the graph of \(f'\) crosses or touches the \(x\)-axis: the critical numbers of \(f\).</li>
-<li>Row 1, sign of \(f'\): above the axis, \(f\) increases; below, \(f\) decreases.</li>
-<li>\(f'\) from \(+\) to \(-\): relative max. From \(-\) to \(+\): relative min. Touches the axis without crossing: no extremum.</li>
-<li>Row 2, direction of \(f'\): rising means concave up, falling means concave down.</li>
-<li>Inflection points of \(f\): the peaks and valleys of \(f'\).</li>
-<li>Draw \(f\) through the given point, such as \((0, -2)\), and label every extremum and inflection point.</li>
+<li>Write the \(x\)-values where the graph of \(f'\) meets the \(x\)-axis. These are the critical numbers of \(f\).</li>
+<li>Row 1 of a table: for each interval between those \(x\)-values, write whether the graph of \(f'\) is above the axis (\(f' \gt 0\), so \(f\) increases) or below it (\(f' \lt 0\), so \(f\) decreases).</li>
+<li>At each critical number, compare the signs on the two sides. \(+\) then \(-\): relative max. \(-\) then \(+\): relative min. Same sign on both sides (the graph only touches the axis): no extremum, just a flat spot.</li>
+<li>Write the \(x\)-values of the peaks and valleys of the graph of \(f'\).</li>
+<li>Row 2: for each interval between those \(x\)-values, write whether the graph of \(f'\) goes uphill (\(f'' \gt 0\), \(f\) concave up) or downhill (\(f'' \lt 0\), \(f\) concave down). Every peak or valley of \(f'\) where the direction switches is an inflection point of \(f\).</li>
+<li>Plot the given point, such as \((0, -2)\), then draw \(f\) interval by interval following both rows, and label every extremum and inflection point.</li>
 </ol></div>
 
-<div class="recipe"><div class="rt">The recipe, form B: you are given f (full curve sketch)</div><ol>
-<li>Domain. Intercepts.</li>
-<li>Limits at \(\pm\infty\). Vertical asymptotes with one-sided limits.</li>
-<li>\(f'\) factored, sign chart, extrema with \(y\)-values.</li>
-<li>\(f''\) factored, sign chart, inflection points.</li>
-<li>Dashed asymptotes, labeled points, join them following both charts.</li>
+<div class="recipe"><div class="rt">The recipe, form B: you are given the formula for f</div><ol>
+<li>Domain: set the bottom equal to 0 and exclude those \(x\). Intercepts: plug in \(x = 0\); set the top equal to 0.</li>
+<li>Asymptotes: at an excluded \(x\) where the top is not 0, plug in a number just left and just right to get the sign of each one-sided limit. Then the limits as \(x \to \pm\infty\).</li>
+<li>\(f'\) with the quotient rule written out (\(u\), \(u'\), \(v\), \(v'\)), expand the top, factor it, sign chart with a test number in each interval, then the \(y\)-value of each extremum.</li>
+<li>\(f''\) the same way, sign chart, inflection points only at \(x\)-values in the domain.</li>
+<li>Draw the dashed asymptotes, plot the labeled points, join them following both charts.</li>
 </ol></div>
 
 <div class="mem"><div class="rt">Know cold</div><ul>
-<li>\(f' \gt 0\): increasing. \(f'' \gt 0\) (\(f'\) rising): concave up.</li>
-<li>Extremum: \(f'\) changes sign. Inflection: \(f''\) changes sign.</li>
-<li>Vertical asymptote at \(x = a\): the bottom is 0 and the top is not.</li>
+<li>\(f' \gt 0\): \(f\) increasing. \(f' \lt 0\): \(f\) decreasing.</li>
+<li>\(f'\) going uphill means \(f'' \gt 0\): concave up (cup). \(f'\) going downhill means \(f'' \lt 0\): concave down (cap).</li>
+<li>Extremum of \(f\): \(f'\) changes sign. Inflection point of \(f\): \(f''\) changes sign, which on a picture of \(f'\) is a peak or valley.</li>
+<li>Vertical asymptote at \(x = a\): the bottom is 0 at \(a\) and the top is not.</li>
 <li>Horizontal asymptote: top degree smaller gives \(y = 0\); equal degrees give the ratio of leading coefficients; top degree bigger gives none.</li>
 <li>Quotient rule: \(\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}\).</li>
 </ul></div>
 
 <div class="ex"><div class="et">Worked example: Fall 2025 final, question 5</div>
-<p class="p">\(f(0) = -2\) and the graph of \(f'(x)\) is below. Sketch \(f\) on the same axes with correct increase, decrease and concavity, and label relative extrema and inflection points.</p>
+<p class="p">\(f(0) = -2\) and the graph of \(f'(x)\) is below. On the same axes, sketch \(f\) with correct increase, decrease and concavity, and label relative extrema and inflection points.</p>
 <div class="plot" data-f="x*(x-3)**2/4" data-x="-2,5" data-y="-3,3" data-pts="0,0,(0, 0)|1,1,(1, 1)|3,0,(3, 0)|4,1,(4, 1)" data-cap="The given graph of y = f'(x). It crosses 0 at x = 0, peaks at (1, 1), touches 0 at x = 3."></div>
 <ol class="steps">
-<li>Sign of \(f'\).
+<li>Find where the graph of \(f'\) meets the \(x\)-axis. It crosses at \(x = 0\) and touches at \(x = 3\). So the critical numbers of \(f\) are \(x = 0\) and \(x = 3\).</li>
+<li>These two numbers cut the line into three intervals: \((-\infty, 0)\), \((0, 3)\), \((3, \infty)\).</li>
+<li>Interval \((-\infty, 0)\): pick \(x = -1\). The graph of \(f'\) at \(x = -1\) is below the axis, so \(f' \lt 0\) and \(f\) is decreasing.</li>
+<li>Interval \((0, 3)\): pick \(x = 1\). The graph is at height 1, above the axis, so \(f' \gt 0\) and \(f\) is increasing.</li>
+<li>Interval \((3, \infty)\): pick \(x = 4\). The graph is at height 1, above the axis, so \(f' \gt 0\) and \(f\) is increasing.
 <table class="t"><tr><th>Interval</th><th>\((-\infty, 0)\)</th><th>\((0, 3)\)</th><th>\((3, \infty)\)</th></tr>
 <tr><td>Sign of \(f'\)</td><td>negative</td><td>positive</td><td>positive</td></tr>
 <tr><td>\(f\) is</td><td>decreasing</td><td>increasing</td><td>increasing</td></tr></table></li>
-<li>At \(x = 0\), \(f'\) changes from negative to positive: relative minimum \((0, -2)\). At \(x = 3\), \(f'\) is positive on both sides: no extremum.</li>
-<li>Direction of \(f'\): it rises, falls from 1 to 3, then rises.
+<li>At \(x = 0\): the sign of \(f'\) goes from negative to positive. By the first derivative test, \(f\) has a relative minimum at \(x = 0\). The problem gives \(f(0) = -2\), so the point is \((0, -2)\).</li>
+<li>At \(x = 3\): the sign is positive on the left and positive on the right. It does not change, so there is no extremum at \(x = 3\). Since \(f'(3) = 0\), the graph of \(f\) has a horizontal tangent there and keeps rising.</li>
+<li>Find the peaks and valleys of the graph of \(f'\). It has a peak at \(x = 1\) (the point \((1, 1)\)) and a valley at \(x = 3\) (the point \((3, 0)\)).</li>
+<li>Interval \((-\infty, 1)\): the graph of \(f'\) goes uphill, so \(f'' \gt 0\) and \(f\) is concave up.</li>
+<li>Interval \((1, 3)\): the graph of \(f'\) goes downhill from height 1 to height 0, so \(f'' \lt 0\) and \(f\) is concave down.</li>
+<li>Interval \((3, \infty)\): the graph of \(f'\) goes uphill again, so \(f'' \gt 0\) and \(f\) is concave up.
 <table class="t"><tr><th>Interval</th><th>\((-\infty, 1)\)</th><th>\((1, 3)\)</th><th>\((3, \infty)\)</th></tr>
+<tr><td>\(f'\) goes</td><td>uphill</td><td>downhill</td><td>uphill</td></tr>
 <tr><td>Sign of \(f''\)</td><td>positive</td><td>negative</td><td>positive</td></tr>
 <tr><td>\(f\) is</td><td>concave up</td><td>concave down</td><td>concave up</td></tr></table></li>
-<li>Concavity changes at \(x = 1\) and \(x = 3\): inflection points (horizontal tangent at 3).</li>
-<li>Draw \(f\) through \((0, -2)\). Only the shape and \(x\)-values are fixed; the heights are a guess.
-<div class="plot" data-f="x*(x-3)**2/4;;-2+x**4/16-(x**3)/2+9*x**2/8" data-x="-2,5" data-y="-3,3" data-pts="0,-2,local and absolute min (0, -2)|1,-1.3125,inflection at x = 1|3,-0.3125,inflection at x = 3 (horizontal tangent)" data-cap="The given f' and a sketch of f on the same axes."></div></li>
-</ol><p class="final">Answer: \(f\) decreases on \((-\infty, 0)\) and increases on \((0, \infty)\), with a relative minimum at \((0, -2)\) and no extremum at \(x = 3\). Concave up on \((-\infty, 1)\) and \((3, \infty)\), concave down on \((1, 3)\), with inflection points at \(x = 1\) and \(x = 3\).</p></div>
+<li>The concavity switches at \(x = 1\) (up to down) and at \(x = 3\) (down to up). So \(f\) has inflection points at \(x = 1\) and \(x = 3\). The one at \(x = 3\) also has a horizontal tangent.</li>
+<li>Draw. Plot \((0, -2)\). Left of it, draw the curve coming down from the upper left as a cup into \((0, -2)\) with a flat bottom. From \(x = 0\) to \(x = 1\), rise while still a cup. From \(x = 1\) to \(x = 3\), keep rising but bend as a cap, flattening out to a horizontal tangent at \(x = 3\). After \(x = 3\), rise as a cup, getting steeper.</li>
+<li>Heights other than \(f(0) = -2\) are not given, so any reasonable heights get full credit. For reference: the curve shown is \(f'(x) = \tfrac14x(x - 3)^2\), and the \(f\) with \(f(0) = -2\) gives \(f(1) = -\tfrac{21}{16}\) and \(f(3) = -\tfrac{5}{16}\). These are the heights used in the plot.
+<div class="plot" data-f="x*(x-3)**2/4;;-2+x**4/16-(x**3)/2+9*x**2/8" data-x="-2,5" data-y="-3,3" data-pts="0,-2,rel min (0, -2)|1,-1.3125,inflection (1, -21/16)|3,-0.3125,inflection (3, -5/16), flat" data-cap="The given f' and a sketch of f on the same axes."></div></li>
+</ol><p class="final">Answer: \(f\) decreases on \((-\infty, 0)\) and increases on \((0, \infty)\), with a relative (and absolute) minimum at \((0, -2)\) and no extremum at \(x = 3\). Concave up on \((-\infty, 1)\) and \((3, \infty)\), concave down on \((1, 3)\), with inflection points at \(x = 1\) and \(x = 3\).</p></div>
 
 <div class="trap"><b>Trap.</b> Reading the picture as \(f\): the peak of \(f'\) at \(x = 1\) is an inflection point of \(f\), not a maximum.</div>
 <div class="trap"><b>Trap.</b> Calling a point where \(f'\) touches 0 without changing sign a max or min.</div>
 <div class="trap"><b>Trap.</b> For \(\tfrac{x^2}{x+2}\), calling \(x = -2\) a critical number or inflection point, or writing "decreasing on \((-4, 0)\)" across the asymptote.</div>
 
-<div class="say"><b>What to write on the exam.</b> Both table rows, then one sentence per labeled point: "\(f'\) changes from negative to positive at \(x = 0\), so \(f\) has a relative minimum there."</div>
+<div class="say"><b>What to write on the exam.</b> Both table rows, then one sentence per labeled point: "\(f'\) changes from negative to positive at \(x = 0\), so \(f\) has a relative minimum there." For a point where \(f'\) only touches 0: "\(f'\) is positive on both sides of \(x = 3\), so there is no extremum at \(x = 3\)."</div>
 </section>
-<section id="L1"><div class="lvl"><h2>Drill</h2><span>Set a timer for the minutes shown on each problem. Work it on paper, then compare with the full solution.</span></div><div class="q" id="c06-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[4 min]</b> The graph below is the graph of the <b>derivative</b> \(f'\) of a function \(f\), not the graph of \(f\). Find the open intervals where \(f\) is increasing and decreasing, and the \(x\)-values where \(f\) has a relative extremum.
-<div class="plot" data-f="(x+1)*(x-4)**2/8" data-x="-3,6" data-y="-5,5" data-pts="-1,0,(-1, 0)|4,0,(4, 0)" data-cap="The graph of f' (the derivative)."></div></div>
-<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Use the sign of \(f'\). Since this is the graph of \(f'\), \(f\) is increasing where the curve is above the \(x\)-axis and decreasing where it is below.</li>
-<li>Find where the graph meets the axis. It meets the axis at \(x = -1\) and \(x = 4\), so these are the critical numbers of \(f\).</li>
-<li>Read the sign on each interval.
-<table class="t">
-<tr><th>Interval</th><th>\((-\infty, -1)\)</th><th>\((-1, 4)\)</th><th>\((4, \infty)\)</th></tr>
-<tr><td>Graph of \(f'\) is</td><td>below the axis</td><td>above the axis</td><td>above the axis</td></tr>
-<tr><td>Sign of \(f'\)</td><td>\(-\)</td><td>\(+\)</td><td>\(+\)</td></tr>
-<tr><td>\(f\) is</td><td>decreasing</td><td>increasing</td><td>increasing</td></tr>
-</table></li>
-<li>Apply the first derivative test. \(f\) has a relative minimum at \(x = -1\) because \(f'\) changes from negative to positive there. At \(x = 4\) the graph of \(f'\) touches the axis and goes back up, so \(f'\) is positive on both sides and \(f\) has no extremum at 4.</li>
-<li>Join the two increasing intervals across \(x = 4\). The number 4 is in the domain and \(f'\) does not change sign there, so \(f\) is increasing on all of \((-1, \infty)\).</li>
-</ol><p class="final">Answer: \(f\) is decreasing on \((-\infty, -1)\) and increasing on \((-1, \infty)\). It has a relative minimum at \(x = -1\) and no other relative extrema; \(x = 4\) is a critical number but not an extremum.</p></div></details></div>
-<div class="q" id="c06-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[8 min]</b> The function \(f(x)\) has continuous first and second derivatives, and \(f(0) = 1\). The graph of \(f'(x)\) (the derivative, not \(f\) itself) is shown below. It is a parabola that crosses the \(x\)-axis at \(x = -1\) and \(x = 3\) and has its lowest point at \((1, -4)\).
+<section id="L1"><div class="lvl"><h2>Drill</h2><span>Set a timer for the minutes shown on each problem. Work it on paper, then compare with the full solution.</span></div><div class="q" id="c06-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[9 min]</b> The function \(f(x)\) has continuous first and second derivatives, and \(f(0) = 1\). The graph of \(f'(x)\) (the derivative, not \(f\) itself) is shown below. It is a parabola that crosses the \(x\)-axis at \(x = -1\) and \(x = 3\) and has its lowest point at \((1, -4)\).
 <div class="plot" data-f="x**2-2*x-3" data-x="-3,5" data-y="-5,13" data-pts="-1,0,(-1, 0)|3,0,(3, 0)|1,-4,(1, -4)|0,-3,(0, -3)" data-cap="Graph of y = f'(x)"></div>
 (a) On what intervals is \(f\) increasing, and on what intervals is it decreasing? (b) On what intervals is \(f\) concave up, and on what intervals is it concave down? (c) Draw a reasonable sketch of \(f\), and label its relative extrema and inflection points.</div>
-<details class="hint"><summary>Hint</summary><div>The sign of \(f'\) (above or below the \(x\)-axis) tells you where \(f\) goes up or down. Whether \(f'\) is going up or going down tells you the concavity of \(f\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Read the sign of \(f'\) from the graph. The graph of \(f'\) is above the \(x\)-axis for \(x \lt -1\), below it for \(-1 \lt x \lt 3\), and above it for \(x \gt 3\).
+<details class="hint"><summary>Hint</summary><div>The sign of \(f'\) (above or below the \(x\)-axis) tells you where \(f\) goes up or down. Whether the graph of \(f'\) is going uphill or downhill tells you the concavity of \(f\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li><b>(a) Critical numbers.</b> The graph of \(f'\) meets the \(x\)-axis at \(x = -1\) and \(x = 3\). These are the critical numbers of \(f\). They cut the line into \((-\infty, -1)\), \((-1, 3)\), \((3, \infty)\).</li>
+<li>Interval \((-\infty, -1)\): pick \(x = -2\). The graph of \(f'\) at \(x = -2\) is high above the axis (height 5), so \(f' \gt 0\) and \(f\) is increasing.</li>
+<li>Interval \((-1, 3)\): pick \(x = 0\). The graph is at height \(-3\), below the axis, so \(f' \lt 0\) and \(f\) is decreasing.</li>
+<li>Interval \((3, \infty)\): pick \(x = 4\). The graph is at height 5, above the axis, so \(f' \gt 0\) and \(f\) is increasing.
 <table class="t"><tr><th>Interval</th><th>\((-\infty,-1)\)</th><th>\((-1,3)\)</th><th>\((3,\infty)\)</th></tr>
 <tr><td>Sign of \(f'\)</td><td>\(+\)</td><td>\(-\)</td><td>\(+\)</td></tr>
 <tr><td>\(f\) is</td><td>increasing</td><td>decreasing</td><td>increasing</td></tr></table></li>
-<li>Find the relative extrema. At \(x = -1\), \(f'\) changes from positive to negative, so \(f\) has a relative maximum there by the first derivative test. At \(x = 3\), \(f'\) changes from negative to positive, so \(f\) has a relative minimum there.</li>
-<li>Read the concavity. Concavity of \(f\) depends on \(f''\), which is the slope of the graph of \(f'\). The graph of \(f'\) is going down for \(x \lt 1\), so \(f'' \lt 0\) there. It is going up for \(x \gt 1\), so \(f'' \gt 0\) there.
+<li><b>Extrema.</b> At \(x = -1\) the sign of \(f'\) goes from \(+\) to \(-\). By the first derivative test, \(f\) has a relative maximum at \(x = -1\).</li>
+<li>At \(x = 3\) the sign of \(f'\) goes from \(-\) to \(+\). By the first derivative test, \(f\) has a relative minimum at \(x = 3\).</li>
+<li><b>(b) Peaks and valleys of \(f'\).</b> The parabola has one turning point, its lowest point at \(x = 1\). That splits the line into \((-\infty, 1)\) and \((1, \infty)\).</li>
+<li>Interval \((-\infty, 1)\): the parabola goes downhill (from height 5 at \(x = -2\) down to \(-4\) at \(x = 1\)). So \(f'\) is decreasing, \(f'' \lt 0\), and \(f\) is concave down.</li>
+<li>Interval \((1, \infty)\): the parabola goes uphill (from \(-4\) at \(x = 1\) up to 5 at \(x = 4\)). So \(f'\) is increasing, \(f'' \gt 0\), and \(f\) is concave up.
 <table class="t"><tr><th>Interval</th><th>\((-\infty,1)\)</th><th>\((1,\infty)\)</th></tr>
-<tr><td>\(f'\) is</td><td>decreasing</td><td>increasing</td></tr>
+<tr><td>\(f'\) goes</td><td>downhill</td><td>uphill</td></tr>
 <tr><td>Sign of \(f''\)</td><td>\(-\)</td><td>\(+\)</td></tr>
 <tr><td>\(f\) is</td><td>concave down</td><td>concave up</td></tr></table></li>
-<li>Find the inflection point. The concavity changes at \(x = 1\) (the lowest point of the \(f'\) graph), so \(f\) has an inflection point at \(x = 1\). At \(x = 1\) the slope of \(f\) is \(f'(1) = -4\), so the graph of \(f\) is falling steeply there.</li>
-<li>Sketch from left to right. For \(x \lt -1\), \(f\) rises and is concave down, reaching a peak (horizontal tangent) at \(x = -1\). From \(x = -1\) to \(x = 3\), \(f\) falls. It passes through the given point \((0, 1)\), keeps bending down until \(x = 1\), and bends up after \(x = 1\). At \(x = 3\) it reaches a valley (horizontal tangent), and for \(x \gt 3\) it rises while concave up. Since \(f\) is falling on \((-1, 3)\) and \(0\) is in that interval, the peak at \(x = -1\) is higher than 1 and the valley at \(x = 3\) is lower than 1.</li>
-<li>For reference only (you do not need this on the exam): the parabola shown is \(f'(x) = x^2 - 2x - 3\), and the antiderivative with \(f(0) = 1\) is \(f(x) = \tfrac13x^3 - x^2 - 3x + 1\). It gives \(f(-1) = -\tfrac13 - 1 + 3 + 1 = \tfrac83\), \(f(1) = \tfrac13 - 1 - 3 + 1 = -\tfrac83\), and \(f(3) = 9 - 9 - 9 + 1 = -8\). Your sketch only needs the right shape at the right \(x\)-values.
-<div class="plot" data-f="x**3/3-x**2-3*x+1" data-x="-3,5" data-y="-10,6" data-pts="-1,2.666666666667,rel max at x = -1|1,-2.666666666667,inflection at x = 1|3,-8,rel min at x = 3|0,1,(0, 1)" data-cap="One correct sketch: f(x) = x^3/3 - x^2 - 3x + 1"></div></li>
-</ol><p class="final">Answer: (a) \(f\) is increasing on \((-\infty,-1)\) and \((3,\infty)\), decreasing on \((-1,3)\). (b) Concave down on \((-\infty,1)\), concave up on \((1,\infty)\). (c) Relative maximum at \(x = -1\), relative minimum at \(x = 3\), inflection point at \(x = 1\), graph through \((0,1)\).</p>
-<p class="wrong"><b>Where students lose points:</b> Reading the picture as if it were \(f\) (putting the extrema at the low point of the parabola), and placing the inflection point where \(f'\) crosses zero instead of where \(f'\) turns around.</p>
+<li><b>Inflection point.</b> The concavity switches from down to up at \(x = 1\), so \(f\) has an inflection point at \(x = 1\). The slope of \(f\) there is \(f'(1) = -4\), the steepest downhill slope of \(f\).</li>
+<li><b>(c) Heights.</b> Only \(f(0) = 1\) is given. Since \(f\) is decreasing on \((-1, 3)\) and \(0\) is in that interval, the maximum at \(x = -1\) is higher than 1 and the minimum at \(x = 3\) is lower than 1.</li>
+<li>For reference only, to place exact labels: the parabola is \(f'(x) = x^2 - 2x - 3\) (check: \((x+1)(x-3) = x^2 - 3x + x - 3 = x^2 - 2x - 3\)). Antiderivative term by term: \(x^2\) gives \(\tfrac{x^3}{3}\), \(-2x\) gives \(-x^2\), \(-3\) gives \(-3x\). So \(f(x) = \tfrac13x^3 - x^2 - 3x + C\). Plug in \(x = 0\): \(f(0) = C = 1\).</li>
+<li>Max height: \(f(-1) = \tfrac13(-1) - 1 - 3(-1) + 1 = -\tfrac13 - 1 + 3 + 1 = 3 - \tfrac13 = \tfrac83\).</li>
+<li>Inflection height: \(f(1) = \tfrac13 - 1 - 3 + 1 = \tfrac13 - 3 = -\tfrac83\).</li>
+<li>Min height: \(f(3) = \tfrac13(27) - 9 - 9 + 1 = 9 - 9 - 9 + 1 = -8\).</li>
+<li><b>Draw.</b> From the left, rise as a cap to the peak \((-1, \tfrac83)\) with a flat top. Fall through \((0, 1)\), still a cap, to \((1, -\tfrac83)\), where the curve switches to a cup. Keep falling as a cup to the flat bottom \((3, -8)\), then rise as a cup.
+<div class="plot" data-f="x**3/3-x**2-3*x+1" data-x="-3,5" data-y="-10,6" data-pts="-1,2.666666666667,rel max (-1, 8/3)|1,-2.666666666667,inflection (1, -8/3)|3,-8,rel min (3, -8)|0,1,(0, 1)" data-cap="One correct sketch: f(x) = x^3/3 - x^2 - 3x + 1"></div></li>
+</ol><p class="final">Answer: (a) \(f\) is increasing on \((-\infty,-1)\) and \((3,\infty)\), decreasing on \((-1,3)\). (b) Concave down on \((-\infty,1)\), concave up on \((1,\infty)\). (c) Relative maximum at \(x = -1\), relative minimum at \(x = 3\), inflection point at \(x = 1\), graph through \((0,1)\). With the reference \(f\): max \((-1, \tfrac83)\), inflection \((1, -\tfrac83)\), min \((3, -8)\).</p>
+<p class="wrong"><b>Where students lose points:</b> Reading the picture as if it were \(f\) (putting the extremum at the low point of the parabola), and placing the inflection point where \(f'\) crosses zero instead of where \(f'\) turns around.</p>
 <p class="plain"><b>Partial credit:</b> About 3 points for increasing and decreasing, 3 for concavity, 2 for the extrema and inflection point at the correct \(x\)-values, and 2 for a sketch through \((0,1)\) that matches all of it.</p></div></details></div>
-<div class="q" id="c06-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[9 min]</b> The function \(f(x)\) has continuous first and second derivatives, and \(f(0) = 1\). The graph of \(f'(x)\) is sketched below. It crosses the \(x\)-axis at \(x = -1\), touches the \(x\)-axis at \(x = 2\) without crossing, has a high point at \(x = 0\), and has a low point at \(x = 2\). (a) Give the intervals where \(f\) is increasing, decreasing, concave up, and concave down. (b) Find the \(x\)-values of all relative extrema and inflection points, and classify each extremum. (c) Draw a reasonable sketch of \(f\) and label these points.
+
+<div class="q" id="c06-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[10 min]</b> The function \(f(x)\) has continuous first and second derivatives, and \(f(0) = 1\). The graph of \(f'(x)\) is sketched below. It crosses the \(x\)-axis at \(x = -1\), touches the \(x\)-axis at \(x = 2\) without crossing, has a high point at \(x = 0\), and has a low point at \(x = 2\). (a) Give the intervals where \(f\) is increasing, decreasing, concave up, and concave down. (b) Find the \(x\)-values of all relative extrema and inflection points, and classify each extremum. (c) Draw a reasonable sketch of \(f\) and label these points.
 <div class="plot" data-f="x**3-3*x**2+4" data-x="-2.5,3.5" data-y="-5,12" data-pts="-1,0,x = -1|2,0,x = 2|0,4,high point x = 0" data-cap="Graph of f' (not f)"></div></div>
 <details class="hint"><summary>Hint</summary><div>Make two rows under the axis: the sign of \(f'\) (gives increasing and decreasing) and whether \(f'\) is going uphill or downhill (gives concave up and down). Look closely at \(x = 2\) and check the sign of \(f'\) on each side of it.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Sign of \(f'\). The graph of \(f'\) is below the axis on \((-\infty, -1)\) and above the axis on \((-1, 2)\) and on \((2, \infty)\). At \(x = 2\) it only touches 0.</li>
-<li>So \(f\) is decreasing on \((-\infty, -1)\) and increasing on \((-1, 2)\) and \((2, \infty)\). Since \(f\) is continuous, it is increasing on all of \((-1, \infty)\).</li>
-<li>Uphill or downhill. \(f'\) goes uphill on \((-\infty, 0)\), downhill on \((0, 2)\), and uphill on \((2, \infty)\). So \(f\) is concave up on \((-\infty, 0)\), concave down on \((0, 2)\), and concave up on \((2, \infty)\).</li>
-<li>Extrema. At \(x = -1\), \(f'\) changes from negative to positive, so \(f\) has a relative minimum there. Since \(f\) decreases before \(-1\) and increases forever after, it is also the absolute minimum.</li>
-<li>At \(x = 2\), \(f'(2) = 0\), so the tangent line of \(f\) is horizontal. But \(f'\) is positive on both sides, so \(f\) keeps increasing through \(x = 2\). By the first derivative test there is no relative extremum at \(x = 2\).</li>
-<li>Inflection points. The concavity changes at \(x = 0\) (up to down) and at \(x = 2\) (down to up). Both are inflection points. The one at \(x = 0\) is the given point \((0, 1)\). The one at \(x = 2\) is a flat inflection point: the tangent is horizontal there.</li>
-<li>Sketch. Plot \((0, 1)\). Come down from the upper left, curving like a cup, to the minimum at \(x = -1\). Rise through \((0, 1)\), which is where \(f\) is climbing fastest, and switch to curving like a cap. Flatten out to a horizontal tangent at \(x = 2\) while still rising, switch back to curving like a cup there, and keep rising.</li>
+<li><b>Critical numbers.</b> The graph of \(f'\) meets the axis at \(x = -1\) (crossing) and \(x = 2\) (touching). Intervals: \((-\infty, -1)\), \((-1, 2)\), \((2, \infty)\).</li>
+<li>Interval \((-\infty, -1)\): pick \(x = -2\). The graph is far below the axis there, so \(f' \lt 0\) and \(f\) is decreasing.</li>
+<li>Interval \((-1, 2)\): pick \(x = 0\). The graph is at its high point, height 4, above the axis, so \(f' \gt 0\) and \(f\) is increasing.</li>
+<li>Interval \((2, \infty)\): pick \(x = 3\). The graph is above the axis (height 4), so \(f' \gt 0\) and \(f\) is increasing.
+<table class="t"><tr><th>Interval</th><th>\((-\infty,-1)\)</th><th>\((-1,2)\)</th><th>\((2,\infty)\)</th></tr>
+<tr><td>Sign of \(f'\)</td><td>\(-\)</td><td>\(+\)</td><td>\(+\)</td></tr>
+<tr><td>\(f\) is</td><td>decreasing</td><td>increasing</td><td>increasing</td></tr></table></li>
+<li>Join the last two intervals. \(f\) is continuous at \(x = 2\) and increasing on both sides, so \(f\) is increasing on all of \((-1, \infty)\).</li>
+<li><b>Extrema.</b> At \(x = -1\) the sign of \(f'\) goes from \(-\) to \(+\). By the first derivative test, \(f\) has a relative minimum at \(x = -1\). Since \(f\) decreases everywhere before \(-1\) and increases everywhere after, it is also the absolute minimum.</li>
+<li>At \(x = 2\), \(f'(2) = 0\), so the tangent line of \(f\) is horizontal. The sign of \(f'\) is \(+\) on the left and \(+\) on the right. It does not change, so there is no relative extremum at \(x = 2\).</li>
+<li><b>Peaks and valleys of \(f'\).</b> The high point is at \(x = 0\) and the low point is at \(x = 2\). Intervals: \((-\infty, 0)\), \((0, 2)\), \((2, \infty)\).</li>
+<li>Interval \((-\infty, 0)\): the graph of \(f'\) goes uphill to its high point. So \(f'' \gt 0\) and \(f\) is concave up.</li>
+<li>Interval \((0, 2)\): the graph goes downhill from height 4 to height 0. So \(f'' \lt 0\) and \(f\) is concave down.</li>
+<li>Interval \((2, \infty)\): the graph goes uphill again. So \(f'' \gt 0\) and \(f\) is concave up.
+<table class="t"><tr><th>Interval</th><th>\((-\infty,0)\)</th><th>\((0,2)\)</th><th>\((2,\infty)\)</th></tr>
+<tr><td>\(f'\) goes</td><td>uphill</td><td>downhill</td><td>uphill</td></tr>
+<tr><td>Sign of \(f''\)</td><td>\(+\)</td><td>\(-\)</td><td>\(+\)</td></tr>
+<tr><td>\(f\) is</td><td>concave up</td><td>concave down</td><td>concave up</td></tr></table></li>
+<li><b>Inflection points.</b> The concavity switches at \(x = 0\) (up to down) and at \(x = 2\) (down to up). Both are inflection points. The one at \(x = 0\) is the given point \((0, 1)\), where \(f\) climbs fastest (slope \(f'(0) = 4\)). The one at \(x = 2\) has a horizontal tangent.</li>
+<li>For reference only, to place exact labels: the curve shown is \(f'(x) = x^3 - 3x^2 + 4\) (check: \(f'(-1) = -1 - 3 + 4 = 0\) and \(f'(2) = 8 - 12 + 4 = 0\)). Antiderivative term by term: \(x^3\) gives \(\tfrac{x^4}{4}\), \(-3x^2\) gives \(-x^3\), \(4\) gives \(4x\). So \(f(x) = \tfrac14x^4 - x^3 + 4x + C\), and \(f(0) = C = 1\).</li>
+<li>Min height: \(f(-1) = \tfrac14(1) - (-1) + 4(-1) + 1 = \tfrac14 + 1 - 4 + 1 = -\tfrac74\).</li>
+<li>Flat inflection height: \(f(2) = \tfrac14(16) - 8 + 8 + 1 = 4 - 8 + 8 + 1 = 5\).</li>
+<li><b>Draw.</b> Come down from the upper left as a cup to the flat bottom \((-1, -\tfrac74)\). Rise as a cup to \((0, 1)\), then switch to a cap and keep rising while flattening out to a horizontal tangent at \((2, 5)\). Switch back to a cup there and keep rising.</li>
 </ol>
-<div class="plot" data-f="x**3-3*x**2+4;;x**4/4-x**3+4*x+1" data-x="-2.5,3.5" data-y="-5,12" data-pts="-1,-1.75,min at x = -1|0,1,inflection (0, 1)|2,5,flat inflection at x = 2" data-cap="Blue: the given f'. Green: one correct sketch of f. Only (0, 1) is known exactly."></div>
+<div class="plot" data-f="x**3-3*x**2+4;;x**4/4-x**3+4*x+1" data-x="-2.5,3.5" data-y="-5,12" data-pts="-1,-1.75,min (-1, -7/4)|0,1,inflection (0, 1)|2,5,flat inflection (2, 5)" data-cap="Blue: the given f'. Green: one correct sketch of f. Only (0, 1) is known exactly."></div>
 <p class="final">Answer: (a) \(f\) is decreasing on \((-\infty, -1)\), increasing on \((-1, \infty)\), concave up on \((-\infty, 0)\) and \((2, \infty)\), concave down on \((0, 2)\). (b) Relative (and absolute) minimum at \(x = -1\); no extremum at \(x = 2\) even though \(f'(2) = 0\); inflection points at \(x = 0\), which is \((0, 1)\), and at \(x = 2\). (c) See the sketch.</p>
 <p class="wrong"><b>Where students lose points:</b> Calling \(x = 2\) a maximum or minimum because \(f'(2) = 0\), when \(f'\) does not change sign there. Putting the inflection points at the zeros of \(f'\) instead of at the high and low points of \(f'\).</p></div></details></div>
-<div class="q" id="c06-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[9 min]</b> <b>Twin of Fall 2025, question 5.</b> The function \(f(x)\) has continuous first and second derivatives, and \(f(0) = 1\). The graph of \(f'(x)\) is shown below. Sketch a reasonable graph of \(f(x)\) with correct intervals of increase and decrease, correct concavity, and labeled relative extrema and inflection points.
+
+<div class="q" id="c06-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[10 min]</b> <b>Twin of Fall 2025, question 5.</b> The function \(f(x)\) has continuous first and second derivatives, and \(f(0) = 1\). The graph of \(f'(x)\) is shown below. Sketch a reasonable graph of \(f(x)\) with correct intervals of increase and decrease, correct concavity, and labeled relative extrema and inflection points.
 <div class="plot" data-f="(x-2)*(x+1)**2/2" data-x="-2.5,3.2" data-y="-3,4" data-pts="-1,0,(-1, 0)|1,-2,(1, -2)|2,0,(2, 0)|0,-1,(0, -1)" data-cap="The given graph of y = f'(x). It touches 0 at x = -1, has its low point at (1, -2), and crosses 0 at x = 2."></div></div>
 <details class="hint"><summary>Hint</summary><div>Sign of \(f'\): where is the graph below the axis? Direction of \(f'\): where does it rise and where does it fall? A point where \(f'\) touches 0 without changing sign is not an extremum.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Sign of \(f'\): below the axis for \(x \lt 2\) (touching 0 at \(x = -1\) only), above for \(x \gt 2\).
+<li><b>Critical numbers.</b> The graph of \(f'\) touches the axis at \(x = -1\) and crosses it at \(x = 2\). Intervals: \((-\infty, -1)\), \((-1, 2)\), \((2, \infty)\).</li>
+<li>Interval \((-\infty, -1)\): pick \(x = -2\). The graph is at height \(-2\), below the axis, so \(f' \lt 0\) and \(f\) is decreasing.</li>
+<li>Interval \((-1, 2)\): pick \(x = 0\). The graph is at height \(-1\), below the axis, so \(f' \lt 0\) and \(f\) is decreasing.</li>
+<li>Interval \((2, \infty)\): pick \(x = 3\). The graph is above the axis (it goes off the top of the picture), so \(f' \gt 0\) and \(f\) is increasing.
 <table class="t"><tr><th>Interval</th><th>\((-\infty, -1)\)</th><th>\((-1, 2)\)</th><th>\((2, \infty)\)</th></tr>
 <tr><td>Sign of \(f'\)</td><td>negative</td><td>negative</td><td>positive</td></tr>
 <tr><td>\(f\) is</td><td>decreasing</td><td>decreasing</td><td>increasing</td></tr></table></li>
-<li>Extrema. At \(x = 2\), \(f'\) changes from negative to positive: relative (and absolute) minimum. At \(x = -1\), \(f'(-1) = 0\) but \(f'\) is negative on both sides: horizontal tangent, no extremum.</li>
-<li>Direction of \(f'\) (the sign of \(f''\)): \(f'\) rises up to \(x = -1\), falls from \(x = -1\) to its low point at \(x = 1\), and rises after \(x = 1\).
+<li>Join the first two intervals: \(f\) is decreasing on both sides of \(x = -1\), so \(f\) is decreasing on all of \((-\infty, 2)\).</li>
+<li><b>Extrema.</b> At \(x = -1\): the sign is \(-\) on the left and \(-\) on the right. No change, so no extremum. Since \(f'(-1) = 0\), \(f\) has a horizontal tangent there.</li>
+<li>At \(x = 2\): the sign goes from \(-\) to \(+\). By the first derivative test, \(f\) has a relative minimum at \(x = 2\). It is also the absolute minimum, because \(f\) falls everywhere before 2 and rises everywhere after.</li>
+<li><b>Peaks and valleys of \(f'\).</b> The graph of \(f'\) has a peak at \(x = -1\) (height 0) and a valley at \(x = 1\) (height \(-2\)). Intervals: \((-\infty, -1)\), \((-1, 1)\), \((1, \infty)\).</li>
+<li>Interval \((-\infty, -1)\): the graph goes uphill up to 0. So \(f'' \gt 0\) and \(f\) is concave up.</li>
+<li>Interval \((-1, 1)\): the graph goes downhill from 0 to \(-2\). So \(f'' \lt 0\) and \(f\) is concave down.</li>
+<li>Interval \((1, \infty)\): the graph goes uphill from \(-2\). So \(f'' \gt 0\) and \(f\) is concave up.
 <table class="t"><tr><th>Interval</th><th>\((-\infty, -1)\)</th><th>\((-1, 1)\)</th><th>\((1, \infty)\)</th></tr>
-<tr><td>\(f''\)</td><td>positive</td><td>negative</td><td>positive</td></tr>
+<tr><td>\(f'\) goes</td><td>uphill</td><td>downhill</td><td>uphill</td></tr>
+<tr><td>Sign of \(f''\)</td><td>positive</td><td>negative</td><td>positive</td></tr>
 <tr><td>\(f\) is</td><td>concave up</td><td>concave down</td><td>concave up</td></tr></table></li>
-<li>Inflection points at \(x = -1\) (with a horizontal tangent) and at \(x = 1\).</li>
-<li>Sketch through \((0, 1)\): coming down from the left, concave up, flattening at \(x = -1\), then falling more steeply while concave down until \(x = 1\), then concave up down to the minimum at \(x = 2\), then rising. (The given curve is \(f'(x) = \tfrac12(x - 2)(x + 1)^2\); the plot uses the \(f\) with that derivative and \(f(0) = 1\), so \(f(-1) = \tfrac{11}{8}\), \(f(1) = -\tfrac58\), \(f(2) = -2\). Only the shape is required.)
-<div class="plot" data-f="(x-2)*(x+1)**2/2;;1+x**4/8-3*x**2/4-x" data-x="-2.5,3.2" data-y="-3,4" data-pts="2,-2,min (2, -2)|-1,1.375,inflection at x = -1 (horizontal tangent)|1,-0.625,inflection at x = 1|0,1,(0, 1)" data-cap="The given f' and a sketch of f."></div></li>
+<li><b>Inflection points.</b> The concavity switches at \(x = -1\) (up to down) and \(x = 1\) (down to up). Both are inflection points. The one at \(x = -1\) has a horizontal tangent. At \(x = 1\), \(f\) falls fastest (slope \(f'(1) = -2\)).</li>
+<li>For reference only, to place exact labels: the curve shown is \(f'(x) = \tfrac12(x - 2)(x + 1)^2\). Expand: \((x+1)^2 = x^2 + 2x + 1\), then \((x - 2)(x^2 + 2x + 1) = x^3 + 2x^2 + x - 2x^2 - 4x - 2 = x^3 - 3x - 2\). So \(f'(x) = \tfrac12x^3 - \tfrac32x - 1\).</li>
+<li>Antiderivative term by term: \(\tfrac12x^3\) gives \(\tfrac12\cdot\tfrac{x^4}{4} = \tfrac{x^4}{8}\), \(-\tfrac32x\) gives \(-\tfrac32\cdot\tfrac{x^2}{2} = -\tfrac34x^2\), \(-1\) gives \(-x\). So \(f(x) = \tfrac18x^4 - \tfrac34x^2 - x + C\), and \(f(0) = C = 1\).</li>
+<li>Height at \(x = -1\): \(f(-1) = \tfrac18 - \tfrac34 + 1 + 1 = \tfrac18 - \tfrac68 + \tfrac{16}{8} = \tfrac{11}{8}\).</li>
+<li>Height at \(x = 1\): \(f(1) = \tfrac18 - \tfrac34 - 1 + 1 = \tfrac18 - \tfrac68 = -\tfrac58\).</li>
+<li>Height at \(x = 2\): \(f(2) = \tfrac{16}{8} - \tfrac34(4) - 2 + 1 = 2 - 3 - 2 + 1 = -2\).</li>
+<li><b>Draw.</b> Come down from the upper left as a cup, flattening to a horizontal tangent at \((-1, \tfrac{11}{8})\). Switch to a cap and fall more steeply through \((0, 1)\) to \((1, -\tfrac58)\). Switch to a cup, fall to the flat bottom \((2, -2)\), then rise as a cup.
+<div class="plot" data-f="(x-2)*(x+1)**2/2;;1+x**4/8-3*x**2/4-x" data-x="-2.5,3.2" data-y="-3,4" data-pts="2,-2,min (2, -2)|-1,1.375,flat inflection (-1, 11/8)|1,-0.625,inflection (1, -5/8)|0,1,(0, 1)" data-cap="The given f' and a sketch of f."></div></li>
 </ol><p class="final">Answer: \(f\) decreases on \((-\infty, 2)\) and increases on \((2, \infty)\); relative and absolute minimum at \(x = 2\); no extremum at \(x = -1\). Concave up on \((-\infty, -1)\), concave down on \((-1, 1)\), concave up on \((1, \infty)\); inflection points at \(x = -1\) and \(x = 1\).</p>
 <p class="wrong"><b>Where students lose points:</b> Calling \(x = -1\) a maximum or minimum. Putting the minimum of \(f\) at \(x = 1\), where \(f'\) is lowest (that is an inflection point of \(f\)).</p></div></details></div>
-<div class="q" id="c06-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[13 min]</b> <b>Practice final, question 5.</b> Sketch the graph of the function \(f(x) = \dfrac{x^2}{x + 2}\). Pay attention to intervals where the function is increasing or decreasing, where the graph is concave up or down, end behavior and asymptotes, and label any local extrema or inflection points.</div>
-<details class="hint"><summary>Hint</summary><div>The domain excludes \(x = -2\). For \(f''\), first divide: \(\tfrac{x^2}{x+2} = x - 2 + \tfrac{4}{x+2}\). Then \(f'\) and \(f''\) are short.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Domain and intercepts. The denominator is 0 at \(x = -2\), so the domain is all \(x \ne -2\). \(f(0) = 0\), and \(f(x) = 0\) only when \(x = 0\), so the only intercept is \((0, 0)\).</li>
-<li>Vertical asymptote. At \(x = -2\) the top is \(4 \ne 0\) and the bottom is 0, so \(x = -2\) is a vertical asymptote. Near \(x = -2\) the top is about 4. For \(x\) slightly bigger than \(-2\), \(x + 2\) is a small positive number, so \(f(x) \to +\infty\). For \(x\) slightly less than \(-2\), \(x + 2\) is a small negative number, so \(f(x) \to -\infty\).</li>
-<li>Rewrite \(f\) by long division (it makes the derivatives and the end behavior easy). Since \(x^2 = (x + 2)(x - 2) + 4\), \[f(x) = x - 2 + \frac{4}{x + 2}.\] As \(x \to \pm\infty\), \(\tfrac{4}{x + 2} \to 0\), so the graph gets close to the line \(y = x - 2\) (a line like this is called an oblique or slant asymptote). In particular \(f(x) \to \infty\) as \(x \to \infty\) and \(f(x) \to -\infty\) as \(x \to -\infty\).</li>
-<li>First derivative (quotient rule, top \(x^2\) with derivative \(2x\), bottom \(x + 2\) with derivative 1). \[f'(x) = \frac{2x(x + 2) - x^2\cdot 1}{(x + 2)^2} = \frac{x^2 + 4x}{(x + 2)^2} = \frac{x(x + 4)}{(x + 2)^2}.\] Critical numbers: \(x = 0\) and \(x = -4\). (\(x = -2\) is not in the domain.)</li>
-<li>Sign chart for \(f'\). The bottom \((x + 2)^2\) is positive, so the sign comes from \(x(x + 4)\).
+
+<div class="q" id="c06-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[14 min]</b> <b>Practice final, question 5.</b> Sketch the graph of the function \(f(x) = \dfrac{x^2}{x + 2}\). Pay attention to intervals where the function is increasing or decreasing, where the graph is concave up or down, end behavior and asymptotes, and label any local extrema or inflection points.</div>
+<details class="hint"><summary>Hint</summary><div>The domain excludes \(x = -2\). Quotient rule for \(f'\), factor the top. Quotient rule again for \(f''\), then cancel one factor of \(x + 2\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li><b>Domain.</b> Set the bottom equal to 0: \(x + 2 = 0\), subtract 2 from both sides, \(x = -2\). The domain is all \(x \ne -2\).</li>
+<li><b>Intercepts.</b> Plug in \(x = 0\): \(f(0) = \tfrac{0}{2} = 0\). Set the top equal to 0: \(x^2 = 0\) gives \(x = 0\). The only intercept is \((0, 0)\).</li>
+<li><b>Vertical asymptote.</b> At \(x = -2\) the top is \((-2)^2 = 4\), not 0, and the bottom is 0. So \(x = -2\) is a vertical asymptote.</li>
+<li>Right side: try \(x = -1.9\). Top \(\approx 3.6\), positive. Bottom \(= 0.1\), small positive. Positive over small positive is a big positive, so \(\lim_{x\to -2^+} f(x) = +\infty\).</li>
+<li>Left side: try \(x = -2.1\). Top \(\approx 4.4\), positive. Bottom \(= -0.1\), small negative. Positive over small negative is a big negative, so \(\lim_{x\to -2^-} f(x) = -\infty\).</li>
+<li><b>End behavior.</b> The top has degree 2 and the bottom degree 1, so there is no horizontal asymptote. Divide top and bottom by \(x\): \(f(x) = \dfrac{x}{1 + 2/x}\). As \(x \to \infty\), the bottom goes to 1 and the top to \(\infty\), so \(f(x) \to \infty\). As \(x \to -\infty\), the bottom goes to 1 and the top to \(-\infty\), so \(f(x) \to -\infty\).</li>
+<li><b>First derivative, pieces.</b> Quotient rule with \(u = x^2\), \(u' = 2x\), \(v = x + 2\), \(v' = 1\). \[f'(x) = \frac{u'v - uv'}{v^2} = \frac{2x(x + 2) - x^2\cdot 1}{(x + 2)^2}.\]</li>
+<li>Expand the top: \(2x(x + 2) = 2x^2 + 4x\). Subtract \(x^2\): \(2x^2 + 4x - x^2 = x^2 + 4x\).</li>
+<li>Factor out \(x\): \(x^2 + 4x = x(x + 4)\). So \[f'(x) = \frac{x(x + 4)}{(x + 2)^2}.\]</li>
+<li><b>Critical numbers.</b> Set the top equal to 0: \(x = 0\) or \(x + 4 = 0\), which gives \(x = -4\). The bottom is 0 at \(x = -2\), but \(-2\) is not in the domain, so it is not a critical number. It still splits the sign chart.</li>
+<li>Test \(x = -5\): \(f'(-5) = \dfrac{(-5)(-1)}{(-3)^2} = \dfrac{5}{9} \gt 0\).</li>
+<li>Test \(x = -3\): \(f'(-3) = \dfrac{(-3)(1)}{(-1)^2} = \dfrac{-3}{1} = -3 \lt 0\).</li>
+<li>Test \(x = -1\): \(f'(-1) = \dfrac{(-1)(3)}{(1)^2} = -3 \lt 0\).</li>
+<li>Test \(x = 1\): \(f'(1) = \dfrac{(1)(5)}{(3)^2} = \dfrac{5}{9} \gt 0\).
 <table class="t"><tr><th>Interval</th><th>\((-\infty, -4)\)</th><th>\((-4, -2)\)</th><th>\((-2, 0)\)</th><th>\((0, \infty)\)</th></tr>
-<tr><td>Test point</td><td>\(-5\): \((-5)(-1) = 5\)</td><td>\(-3\): \((-3)(1) = -3\)</td><td>\(-1\): \((-1)(3) = -3\)</td><td>\(1\): \((1)(5) = 5\)</td></tr>
-<tr><td>Sign of \(f'\)</td><td>positive</td><td>negative</td><td>negative</td><td>positive</td></tr>
+<tr><td>Sign of \(f'\)</td><td>\(+\)</td><td>\(-\)</td><td>\(-\)</td><td>\(+\)</td></tr>
 <tr><td>\(f\) is</td><td>increasing</td><td>decreasing</td><td>decreasing</td><td>increasing</td></tr></table></li>
-<li>Local extrema by the first derivative test. At \(x = -4\), \(f'\) changes from positive to negative: local maximum, \(f(-4) = \tfrac{16}{-2} = -8\). At \(x = 0\), \(f'\) changes from negative to positive: local minimum, \(f(0) = 0\).</li>
-<li>Second derivative, from \(f'(x) = 1 - \dfrac{4}{(x + 2)^2} = 1 - 4(x + 2)^{-2}\). \[f''(x) = 8(x + 2)^{-3} = \frac{8}{(x + 2)^3}.\] (Check: \(1 - \tfrac{4}{(x+2)^2} = \tfrac{(x+2)^2 - 4}{(x+2)^2} = \tfrac{x^2 + 4x}{(x+2)^2}\), the same \(f'\).)</li>
-<li>Concavity. \(f''\) is never 0. It is positive when \(x + 2 \gt 0\) and negative when \(x + 2 \lt 0\). So \(f\) is concave down on \((-\infty, -2)\) and concave up on \((-2, \infty)\). The concavity changes only at \(x = -2\), which is not in the domain, so there is no inflection point.</li>
-<li>Sketch. Draw the dashed lines \(x = -2\) and \(y = x - 2\). Left of the asymptote, the curve comes up from \(-\infty\) along \(y = x - 2\), reaches the local maximum \((-4, -8)\), and falls to \(-\infty\) at \(x = -2\), concave down. Right of it, the curve comes down from \(+\infty\), reaches the local minimum \((0, 0)\), and rises along \(y = x - 2\), concave up.
+<li><b>Extrema.</b> At \(x = -4\), \(f'\) goes from \(+\) to \(-\): local maximum. Height: \(f(-4) = \dfrac{(-4)^2}{-4 + 2} = \dfrac{16}{-2} = -8\). Point \((-4, -8)\).</li>
+<li>At \(x = 0\), \(f'\) goes from \(-\) to \(+\): local minimum. Height \(f(0) = 0\). Point \((0, 0)\).</li>
+<li><b>Second derivative, pieces.</b> Quotient rule on \(f'(x) = \dfrac{x^2 + 4x}{(x + 2)^2}\) with \(u = x^2 + 4x\), \(u' = 2x + 4\), \(v = (x + 2)^2\). For \(v'\) use the chain rule: outside derivative \(2(x + 2)\), inside derivative 1, so \(v' = 2(x + 2)\).</li>
+<li>Plug in: \[f''(x) = \frac{(2x + 4)(x + 2)^2 - (x^2 + 4x)\cdot 2(x + 2)}{(x + 2)^4}.\]</li>
+<li>Both terms on top contain a factor \((x + 2)\). Pull it out: top \(= (x + 2)\big[(2x + 4)(x + 2) - 2(x^2 + 4x)\big]\). Cancel it with one of the four on the bottom: \[f''(x) = \frac{(2x + 4)(x + 2) - 2(x^2 + 4x)}{(x + 2)^3}.\]</li>
+<li>Expand: \((2x + 4)(x + 2) = 2x^2 + 4x + 4x + 8 = 2x^2 + 8x + 8\), and \(2(x^2 + 4x) = 2x^2 + 8x\).</li>
+<li>Subtract: \(2x^2 + 8x + 8 - 2x^2 - 8x = 8\). So \[f''(x) = \frac{8}{(x + 2)^3}.\]</li>
+<li><b>Concavity.</b> The top 8 is never 0, so \(f''\) is never 0. Test \(x = -3\): \(f''(-3) = \tfrac{8}{(-1)^3} = -8 \lt 0\), concave down on \((-\infty, -2)\). Test \(x = -1\): \(f''(-1) = \tfrac{8}{1^3} = 8 \gt 0\), concave up on \((-2, \infty)\).</li>
+<li><b>Inflection points.</b> The concavity changes only at \(x = -2\), which is not in the domain. So there is no inflection point.</li>
+<li><b>Draw.</b> Draw the dashed line \(x = -2\). Left of it: come up from \(-\infty\) at the far left, concave down, to the peak \((-4, -8)\), then fall to \(-\infty\) next to the asymptote. Right of it: come down from \(+\infty\) next to the asymptote, concave up, to the bottom \((0, 0)\), then rise to \(\infty\).
+Optional extra (not required by his solution): long division gives \(x^2 = (x + 2)(x - 2) + 4\), so \(f(x) = x - 2 + \tfrac{4}{x + 2}\), and for large \(|x|\) the graph hugs the slanted line \(y = x - 2\), drawn below as a guide.
 <div class="plot" data-f="x**2/(x+2);;x-2" data-x="-10,6" data-y="-18,10" data-v="-2" data-pts="-4,-8,local max (-4, -8)|0,0,local min (0, 0)" data-cap="f(x) = x^2/(x+2), with the vertical asymptote x = -2 and the line y = x - 2."></div></li>
-</ol><p class="final">Answer: Increasing on \((-\infty, -4)\) and \((0, \infty)\); decreasing on \((-4, -2)\) and \((-2, 0)\). Local maximum \((-4, -8)\), local minimum \((0, 0)\). Concave down on \((-\infty, -2)\), concave up on \((-2, \infty)\); no inflection points. Vertical asymptote \(x = -2\); for large \(|x|\) the graph approaches the line \(y = x - 2\) (extra; his solution does not ask for this line), going to \(\infty\) on the right and \(-\infty\) on the left.</p>
-<div class="said"><div class="rt">His own solution (posted Dec 11)</div>
-<p>All of his answers match the ones above. His route differs in three places. First, he checks symmetry ("no symmetry", not even or odd) and gives the end behavior only as \(\lim_{x\to\infty} f(x) = \infty\) and \(\lim_{x\to-\infty} f(x) = -\infty\). He does not write the line \(y = x - 2\), so the slanted line above is extra, not required. Second, he finds \(f''\) with the quotient rule a second time and cancels one factor of \(x + 2\):</p>
-\[\begin{aligned} f''(x) &= \frac{(2x + 4)(x + 2)^2 - (x^2 + 4x)\cdot 2(x + 2)}{(x + 2)^4} \\ &= \frac{(2x + 4)(x + 2) - 2(x^2 + 4x)}{(x + 2)^3} \\ &= \frac{2x^2 + 8x + 8 - 2x^2 - 8x}{(x + 2)^3} = \frac{8}{(x + 2)^3}. \end{aligned}\]
-<p>Third, his sign chart lists the sign of each factor (\(x\) and \(x + 4\)) and then of \(f'\) on each interval, and he writes "\(f\) dec. on \((-4, -2)\) and \((-2, 0)\)" as two intervals. His order of steps is a good checklist for any sketch: domain, symmetry, limits at \(\pm\infty\), intercepts, vertical asymptote with one-sided limits, \(f'\) and its sign chart, \(f''\) and concavity, then the graph with a number-line summary.</p>
-</div>
+</ol><p class="final">Answer: Domain \(x \ne -2\). Increasing on \((-\infty, -4)\) and \((0, \infty)\); decreasing on \((-4, -2)\) and \((-2, 0)\). Local maximum \((-4, -8)\), local minimum \((0, 0)\). Concave down on \((-\infty, -2)\), concave up on \((-2, \infty)\); no inflection points. Vertical asymptote \(x = -2\) with \(f \to -\infty\) from the left and \(+\infty\) from the right; no horizontal asymptote; \(f \to \infty\) as \(x \to \infty\) and \(f \to -\infty\) as \(x \to -\infty\).</p>
 <p class="wrong"><b>Where students lose points:</b> Calling \(x = -2\) a critical number or an inflection point (it is not in the domain). Writing "decreasing on \((-4, 0)\)" as one interval across the asymptote. Expecting a horizontal asymptote: the degree of the top is bigger than the degree of the bottom, so there is none.</p></div></details></div>
-<div class="q" id="c06-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[12 min]</b> Sketch the graph of \(f(x) = \dfrac{4x}{x^2 + 4}\). Find the intervals where \(f\) is increasing or decreasing, the intervals where it is concave up or down, and any asymptotes, and label all local extrema and inflection points.</div>
+
+<div class="q" id="c06-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[12 min]</b> Sketch the graph of \(f(x) = \dfrac{4x}{x^2 + 4}\). Find the intervals where \(f\) is increasing or decreasing, the intervals where it is concave up or down, and any asymptotes, and label all local extrema and inflection points.</div>
 <details class="hint"><summary>Hint</summary><div>Use the quotient rule for \(f'\) and factor its numerator. For \(f''\), write \(f'\) as (numerator)\(\cdot(x^2+4)^{-2}\), use the product rule, and factor out \((x^2+4)^{-3}\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Domain and asymptotes. The denominator \(x^2 + 4\) is never 0, so the domain is all real numbers and there is no vertical asymptote. The degree of the top (1) is less than the degree of the bottom (2), so \(\lim_{x\to\pm\infty} f(x) = 0\), and \(y = 0\) is a horizontal asymptote. Also \(f(0) = 0\), so the graph passes through the origin.</li>
-<li>First derivative by the quotient rule, with top \(4x\) (derivative 4) and bottom \(x^2 + 4\) (derivative \(2x\)). \[\begin{aligned} f'(x) &= \frac{4(x^2+4) - 4x(2x)}{(x^2+4)^2}\\ &= \frac{4x^2 + 16 - 8x^2}{(x^2+4)^2}\\ &= \frac{16 - 4x^2}{(x^2+4)^2} = \frac{4(2 - x)(2 + x)}{(x^2+4)^2}.\end{aligned}\]</li>
-<li>Sign chart for \(f'\). The bottom is always positive, so the sign comes from \(4(2-x)(2+x)\), which is 0 at \(x = \pm 2\).
+<li><b>Domain.</b> The bottom \(x^2 + 4\) is at least 4 (a square is never negative), so it is never 0. The domain is all real numbers and there is no vertical asymptote.</li>
+<li><b>Intercept.</b> \(f(0) = \tfrac{0}{4} = 0\), and the top \(4x\) is 0 only at \(x = 0\). The only intercept is \((0, 0)\).</li>
+<li><b>Horizontal asymptote.</b> Divide top and bottom by \(x^2\): \(f(x) = \dfrac{4/x}{1 + 4/x^2}\). As \(x \to \pm\infty\), the top goes to 0 and the bottom to 1, so \(f(x) \to 0\). The line \(y = 0\) is a horizontal asymptote.</li>
+<li><b>First derivative, pieces.</b> Quotient rule with \(u = 4x\), \(u' = 4\), \(v = x^2 + 4\), \(v' = 2x\). \[f'(x) = \frac{4(x^2 + 4) - 4x(2x)}{(x^2 + 4)^2}.\]</li>
+<li>Expand the top: \(4(x^2 + 4) = 4x^2 + 16\), and \(4x(2x) = 8x^2\). Subtract: \(4x^2 + 16 - 8x^2 = 16 - 4x^2\).</li>
+<li>Factor: \(16 - 4x^2 = 4(4 - x^2) = 4(2 - x)(2 + x)\). So \[f'(x) = \frac{4(2 - x)(2 + x)}{(x^2 + 4)^2}.\]</li>
+<li><b>Critical numbers.</b> \(2 - x = 0\) gives \(x = 2\); \(2 + x = 0\) gives \(x = -2\).</li>
+<li>Test \(x = -3\): top \(4(5)(-1) = -20\), bottom \((13)^2 = 169\), so \(f'(-3) = -\tfrac{20}{169} \lt 0\).</li>
+<li>Test \(x = 0\): top \(4(2)(2) = 16\), bottom \(4^2 = 16\), so \(f'(0) = 1 \gt 0\).</li>
+<li>Test \(x = 3\): top \(4(-1)(5) = -20\), bottom 169, so \(f'(3) = -\tfrac{20}{169} \lt 0\).
 <table class="t"><tr><th>Interval</th><th>\((-\infty,-2)\)</th><th>\((-2,2)\)</th><th>\((2,\infty)\)</th></tr>
-<tr><td>Test value</td><td>\(f'(-3) = \tfrac{-20}{169}\)</td><td>\(f'(0) = 1\)</td><td>\(f'(3) = \tfrac{-20}{169}\)</td></tr>
-<tr><td>\(f\) is</td><td>decreasing</td><td>increasing</td><td>decreasing</td></tr></table>
-So \(f\) has a local minimum at \(x = -2\) with \(f(-2) = \tfrac{-8}{8} = -1\), and a local maximum at \(x = 2\) with \(f(2) = \tfrac{8}{8} = 1\).</li>
-<li>Second derivative. Write \(f'(x) = (16 - 4x^2)(x^2+4)^{-2}\) and use the product rule with \(u = 16 - 4x^2\), \(v = (x^2+4)^{-2}\), \(u' = -8x\), \(v' = -2(x^2+4)^{-3}\cdot 2x = -4x(x^2+4)^{-3}\). \[\begin{aligned} f''(x) &= -8x(x^2+4)^{-2} + (16 - 4x^2)\big(-4x\big)(x^2+4)^{-3}\\ &= (x^2+4)^{-3}\Big[-8x(x^2+4) - 4x(16 - 4x^2)\Big]\\ &= (x^2+4)^{-3}\Big[-8x^3 - 32x - 64x + 16x^3\Big]\\ &= \frac{8x^3 - 96x}{(x^2+4)^3} = \frac{8x(x^2 - 12)}{(x^2+4)^3}.\end{aligned}\]</li>
-<li>Sign chart for \(f''\). It is 0 at \(x = 0\) and \(x = \pm\sqrt{12} = \pm 2\sqrt3\). The bottom is positive.
+<tr><td>Sign of \(f'\)</td><td>\(-\)</td><td>\(+\)</td><td>\(-\)</td></tr>
+<tr><td>\(f\) is</td><td>decreasing</td><td>increasing</td><td>decreasing</td></tr></table></li>
+<li><b>Extrema.</b> At \(x = -2\), \(f'\) goes from \(-\) to \(+\): local minimum. \(f(-2) = \dfrac{-8}{4 + 4} = -1\). Point \((-2, -1)\).</li>
+<li>At \(x = 2\), \(f'\) goes from \(+\) to \(-\): local maximum. \(f(2) = \dfrac{8}{8} = 1\). Point \((2, 1)\).</li>
+<li><b>Second derivative, pieces.</b> Write \(f'(x) = (16 - 4x^2)(x^2 + 4)^{-2}\). Product rule with \(u = 16 - 4x^2\), \(u' = -8x\), and \(v = (x^2 + 4)^{-2}\). For \(v'\) use the chain rule: outside derivative \(-2(x^2 + 4)^{-3}\), inside derivative \(2x\), so \(v' = -2(x^2+4)^{-3}\cdot 2x = -4x(x^2 + 4)^{-3}\).</li>
+<li>Plug into \(u'v + uv'\): \[f''(x) = -8x(x^2 + 4)^{-2} + (16 - 4x^2)(-4x)(x^2 + 4)^{-3}.\]</li>
+<li>Factor out \((x^2 + 4)^{-3}\). The first term has only \(-2\), so it keeps one extra factor: \(-8x(x^2+4)^{-2} = -8x(x^2 + 4)\cdot(x^2+4)^{-3}\). \[f''(x) = (x^2 + 4)^{-3}\Big[-8x(x^2 + 4) - 4x(16 - 4x^2)\Big].\]</li>
+<li>Expand: \(-8x(x^2 + 4) = -8x^3 - 32x\), and \(-4x(16 - 4x^2) = -64x + 16x^3\).</li>
+<li>Combine like terms: \(x^3\) terms \(-8x^3 + 16x^3 = 8x^3\); \(x\) terms \(-32x - 64x = -96x\). The bracket is \(8x^3 - 96x\).</li>
+<li>Factor out \(8x\): \(8x^3 - 96x = 8x(x^2 - 12)\). So \[f''(x) = \frac{8x(x^2 - 12)}{(x^2 + 4)^3}.\]</li>
+<li><b>Zeros of \(f''\).</b> \(8x = 0\) gives \(x = 0\). \(x^2 - 12 = 0\) gives \(x^2 = 12\), so \(x = \pm\sqrt{12} = \pm\sqrt{4\cdot 3} = \pm 2\sqrt3\) (about \(\pm 3.46\)).</li>
+<li>Test points (the bottom is always positive, so only the top matters): \(x = -4\): \(8(-4)(16 - 12) = -128 \lt 0\). \(x = -1\): \(8(-1)(1 - 12) = 88 \gt 0\). \(x = 1\): \(8(1)(1 - 12) = -88 \lt 0\). \(x = 4\): \(8(4)(16 - 12) = 128 \gt 0\).
 <table class="t"><tr><th>Interval</th><th>\((-\infty,-2\sqrt3)\)</th><th>\((-2\sqrt3,0)\)</th><th>\((0,2\sqrt3)\)</th><th>\((2\sqrt3,\infty)\)</th></tr>
-<tr><td>Sign of \(8x\)</td><td>\(-\)</td><td>\(-\)</td><td>\(+\)</td><td>\(+\)</td></tr>
-<tr><td>Sign of \(x^2 - 12\)</td><td>\(+\)</td><td>\(-\)</td><td>\(-\)</td><td>\(+\)</td></tr>
+<tr><td>Sign of \(f''\)</td><td>\(-\)</td><td>\(+\)</td><td>\(-\)</td><td>\(+\)</td></tr>
 <tr><td>\(f\) is</td><td>concave down</td><td>concave up</td><td>concave down</td><td>concave up</td></tr></table></li>
-<li>Inflection points. The concavity changes at all three zeros of \(f''\). \[f(2\sqrt3) = \frac{8\sqrt3}{12 + 4} = \frac{\sqrt3}{2}, \qquad f(-2\sqrt3) = -\frac{\sqrt3}{2}, \qquad f(0) = 0.\]</li>
-<li>Sketch: the curve comes in from the left just below the asymptote \(y = 0\), falls to the minimum \((-2,-1)\), rises through the origin to the maximum \((2,1)\), then falls back toward \(y = 0\) from above.
+<li><b>Inflection points.</b> The concavity changes at all three zeros. Heights: \(f(2\sqrt3) = \dfrac{4\cdot 2\sqrt3}{(2\sqrt3)^2 + 4} = \dfrac{8\sqrt3}{12 + 4} = \dfrac{8\sqrt3}{16} = \dfrac{\sqrt3}{2}\). The same arithmetic with \(-2\sqrt3\) gives \(-\dfrac{\sqrt3}{2}\). And \(f(0) = 0\).</li>
+<li><b>Draw.</b> Draw the dashed line \(y = 0\). From the far left, come in just below the axis, concave down, until \((-2\sqrt3, -\tfrac{\sqrt3}{2})\), then concave up down to the minimum \((-2, -1)\). Rise through the origin, where the curve switches to concave down, up to the maximum \((2, 1)\). Fall, switch to concave up at \((2\sqrt3, \tfrac{\sqrt3}{2})\), and approach \(y = 0\) from above.
 <div class="plot" data-f="4*x/(x**2+4)" data-x="-8,8" data-y="-1.5,1.5" data-h="0" data-pts="-2,-1,min (-2, -1)|2,1,max (2, 1)|0,0,infl (0, 0)|3.464101615138,0.866025403784,infl (2√3, √3/2)|-3.464101615138,-0.866025403784,infl (-2√3, -√3/2)" data-cap="Graph of f(x) = 4x/(x^2 + 4)"></div></li>
 </ol><p class="final">Answer: Decreasing on \((-\infty,-2)\) and \((2,\infty)\), increasing on \((-2,2)\). Local minimum \((-2,-1)\), local maximum \((2,1)\). Concave down on \((-\infty,-2\sqrt3)\) and \((0,2\sqrt3)\), concave up on \((-2\sqrt3,0)\) and \((2\sqrt3,\infty)\). Inflection points \((-2\sqrt3,-\tfrac{\sqrt3}{2})\), \((0,0)\), \((2\sqrt3,\tfrac{\sqrt3}{2})\). Horizontal asymptote \(y = 0\), no vertical asymptote.</p>
 <p class="wrong"><b>Where students lose points:</b> Algebra slips in \(f''\) (forgetting the chain-rule factor \(2x\) when differentiating \((x^2+4)^{-2}\)), and missing the inflection point at the origin because it looks like an ordinary point.</p>

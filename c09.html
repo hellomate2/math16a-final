@@ -7,29 +7,39 @@
 <header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Cram, Backups, 30 min</p><h1>Backup topics: one problem each</h1><p class="sub">Exponential models and Newton cooling, elasticity, L&#x27;Hospital, continuity and the limit definition, exponential equations.</p><div class="toc"><a href="#learn">Cram card</a><a href="#L1">Drill</a></div><section id="learn"><div class="say"><b>Time box: 30 minutes.</b> Card: 5 min. Drill: 25 min.</div>
 
 <div class="recipe"><div class="rt">The recipe (exponential model, the most likely backup)</div><ol>
-<li>Write the model with the numbers you know: \(y = y_0e^{kt}\), or for cooling \(y = M + (C_0 - M)e^{-kt}\).</li>
-<li>Plug in the second data point and isolate the exponential before taking any log.</li>
-<li>Take \(\ln\) of both sides and solve for \(k\).</li>
-<li>Set \(y\) equal to the target value, isolate the exponential again, take \(\ln\), and solve for \(t\).</li>
-<li>If he says "write your answer as an expression", stop at the exact expression.</li>
+<li>Write the model and plug in the numbers you know: \(y = y_0e^{kt}\), or for cooling \(y = M + (C_0 - M)e^{-kt}\). Compute \(C_0 - M\) with its sign.</li>
+<li>Plug in the second data point. Move the constant to the other side, then divide, so that \(e^{(\ldots)}\) is alone on one side.</li>
+<li>Take \(\ln\) of both sides. \(\ln(e^{\text{stuff}}) = \text{stuff}\). Divide to get \(k\) alone.</li>
+<li>Set \(y\) equal to the target value. Isolate the exponential the same way, take \(\ln\), and divide by \(-k\) (or \(k\)) to get \(t\).</li>
+<li>If he says "write your answer as an expression", stop at the exact expression. Check that the time is positive and makes sense.</li>
 </ol></div>
 
 <div class="mem"><div class="rt">One line per topic</div><ul>
 <li>Growth and decay: \(y = y_0e^{kt}\); half-life \(\tau = -\frac{\ln 2}{k}\). Newton's law of cooling: \(y = M + (C_0 - M)e^{-kt}\), where \(M\) is the room temperature and \(C_0\) the starting temperature.</li>
-<li>Elasticity: \(E = -\frac{p}{q}\cdot\frac{dq}{dp}\). If \(E \lt 1\) (inelastic), raising the price raises revenue. If \(E \gt 1\) (elastic), raising the price lowers revenue. \(E = 1\) is unit elasticity, where revenue is largest. Reason: \(\frac{dR}{dp} = q(1 - E)\).</li>
+<li>Log facts: \(\ln(e^{a}) = a\), \(\ln(a^n) = n\ln a\), \(\ln\frac{a}{b} = \ln a - \ln b\), \(\ln\frac{1}{a} = -\ln a\), \(\ln 1 = 0\).</li>
+<li>Elasticity: \(E = -\frac{p}{q}\cdot\frac{dq}{dp}\). If \(E \lt 1\) (inelastic), raising the price raises revenue. If \(E \gt 1\) (elastic), raising the price lowers revenue. \(E = 1\) is unit elasticity. Reason: \(\frac{dR}{dp} = q(1 - E)\).</li>
 <li>L'Hospital: if the limit has the form \(\frac{0}{0}\) or \(\frac{\infty}{\infty}\), then \(\lim \frac{f(x)}{g(x)} = \lim \frac{f'(x)}{g'(x)}\). Differentiate the top and bottom separately and check the form again before each use.</li>
 <li>Continuity at \(a\): \(f(a)\) is defined, \(\lim_{x\to a^-} f(x) = \lim_{x\to a^+} f(x)\), and that common limit equals \(f(a)\). Derivative by definition: \(f'(a) = \lim_{h\to 0}\frac{f(a + h) - f(a)}{h}\); for a piecewise function, compute the \(h \lt 0\) and \(h \gt 0\) limits with the matching pieces.</li>
-<li>Exponential and log equations: if both sides are powers of the same base, set the exponents equal. Otherwise take \(\ln\) of both sides and use \(\ln(a^x) = x\ln a\). For \(\ln(\text{stuff}) = c\), write \(\text{stuff} = e^c\), then check that every log argument is positive.</li>
+<li>Exponential equations: if both sides are powers of the same base, rewrite them with that base and set the exponents equal. Otherwise take \(\ln\) of both sides.</li>
 </ul></div>
 
 <div class="ex"><div class="et">Worked example: practice final, question 9</div>
 <p class="p">If an object with initial \((t = 0)\) temperature \(C_0\) is placed in a room with constant temperature \(M\), its temperature at time \(t\) is \(y = f(t) = M + (C_0 - M)e^{-kt}\), where \(k\) is a positive constant. A bag of frozen peas at 25&deg; F is taken into a kitchen at 75&deg; F. Two hours later the bag is at 60&deg; F. How many hours after leaving the freezer does the bag reach 68&deg; F? Write your answer as an expression that could be evaluated with a calculator.</p>
 <ol class="steps">
-<li>Plug in \(M = 75\) and \(C_0 = 25\), so \(C_0 - M = -50\). \[f(t) = 75 - 50e^{-kt}.\]</li>
-<li>Use \(f(2) = 60\) and isolate the exponential. \[\begin{aligned} 75 - 50e^{-2k} &= 60 \\ 50e^{-2k} &= 15 \\ e^{-2k} &= \frac{3}{10}. \end{aligned}\]</li>
-<li>Take \(\ln\) of both sides and solve for \(k\). \[-2k = \ln\frac{3}{10} \quad\Longrightarrow\quad k = \frac12\ln\frac{10}{3}.\] This is positive, as it must be.</li>
-<li>Set \(f(t) = 68\) and isolate the exponential. \[\begin{aligned} 75 - 50e^{-kt} &= 68 \\ 50e^{-kt} &= 7 \\ e^{-kt} &= \frac{7}{50}. \end{aligned}\]</li>
-<li>Take \(\ln\) and divide by \(-k\). \[t = \frac{-\ln(7/50)}{k} = \frac{\ln(50/7)}{\tfrac12\ln(10/3)} = \frac{2\ln(50/7)}{\ln(10/3)}.\] It is more than 2 hours, as it should be.</li>
+<li>Name the numbers. The room is \(M = 75\). The bag starts at \(C_0 = 25\). Compute \(C_0 - M = 25 - 75 = -50\). It is negative because the bag starts colder than the room.</li>
+<li>Write the model with these numbers. \[f(t) = 75 + (-50)e^{-kt} = 75 - 50e^{-kt}.\]</li>
+<li>Use the data point: at \(t = 2\) the temperature is 60. Replace \(t\) with 2 and set the result equal to 60. \[75 - 50e^{-2k} = 60.\]</li>
+<li>Subtract 75 from both sides: \(60 - 75 = -15\). \[-50e^{-2k} = -15.\]</li>
+<li>Divide both sides by \(-50\). Minus over minus is plus, and \(\frac{15}{50} = \frac{3}{10}\) (divide top and bottom by 5). \[e^{-2k} = \frac{3}{10}.\]</li>
+<li>Take \(\ln\) of both sides. The left side is \(\ln(e^{-2k}) = -2k\). \[-2k = \ln\frac{3}{10}.\]</li>
+<li>Divide both sides by \(-2\). Use \(-\ln\frac{3}{10} = \ln\frac{10}{3}\) (flipping the fraction changes the sign of the log). \[k = -\frac12\ln\frac{3}{10} = \frac12\ln\frac{10}{3}.\] Since \(\frac{10}{3} \gt 1\), \(\ln\frac{10}{3} \gt 0\), so \(k\) is positive, as the problem says it must be.</li>
+<li>Now the target: set \(f(t) = 68\). \[75 - 50e^{-kt} = 68.\]</li>
+<li>Subtract 75 from both sides: \(68 - 75 = -7\). \[-50e^{-kt} = -7.\]</li>
+<li>Divide both sides by \(-50\). \[e^{-kt} = \frac{7}{50}.\]</li>
+<li>Take \(\ln\) of both sides. The left side is \(-kt\). \[-kt = \ln\frac{7}{50}.\]</li>
+<li>Divide both sides by \(-k\), and flip the fraction to absorb the minus sign: \(-\ln\frac{7}{50} = \ln\frac{50}{7}\). \[t = \frac{\ln(50/7)}{k}.\]</li>
+<li>Substitute \(k = \frac12\ln\frac{10}{3}\). Dividing by \(\frac12\) is the same as multiplying by 2. \[t = \frac{\ln(50/7)}{\tfrac12\ln(10/3)} = \frac{2\ln(50/7)}{\ln(10/3)}.\]</li>
+<li>Sense check: 68 is warmer than 60, so the time must be more than 2 hours. \(\frac{50}{7} \approx 7.1\) is bigger than \(\frac{10}{3} \approx 3.3\), so \(\ln(50/7) \gt \ln(10/3)\) and \(t \gt 2\). Good.</li>
 </ol><p class="final">Answer: \(t = \dfrac{2\ln(50/7)}{\ln(10/3)}\) hours.</p></div>
 
 <div class="trap"><b>Trap.</b> \(C_0 - M\) is negative when the object starts colder than the room (here \(-50\), not \(+50\)).</div>
@@ -37,73 +47,92 @@
 <div class="trap"><b>Trap.</b> L'Hospital is not the quotient rule, and it only applies to \(\frac{0}{0}\) or \(\frac{\infty}{\infty}\).</div>
 <div class="trap"><b>Trap.</b> When he says "use the definition", derivative rules earn no credit.</div>
 
-<div class="say"><b>What to write on the exam.</b> For continuity, write the three limits and the sentence "the one-sided limits agree and equal \(f(a)\), so \(f\) is continuous at \(a\)". For elasticity, name \(E\), say elastic or inelastic, and give the reason \(\frac{dR}{dp} = q(1 - E)\), positive or negative.</div>
+<div class="say"><b>What to write on the exam.</b> For continuity, write the three values and the sentence "the one-sided limits agree and equal \(f(a)\), so \(f\) is continuous at \(a\)". For elasticity, name \(E\), say elastic or inelastic, and give the reason \(\frac{dR}{dp} = q(1 - E)\), positive or negative.</div>
 </section>
-<section id="L1"><div class="lvl"><h2>Drill</h2><span>Set a timer for the minutes shown on each problem. Work it on paper, then compare with the full solution.</span></div><div class="q" id="c09-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[4 min]</b> Solve each equation. (a) \(4^{x + 1} = 8^{2x - 1}\). (b) \(5^{x^2 - x} = 25^3\).</div>
-<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>(a) Both 4 and 8 are powers of 2: \(4 = 2^2\) and \(8 = 2^3\). Rewrite each side and multiply the exponents.
-\[4^{x + 1} = (2^2)^{x + 1} = 2^{2x + 2}, \qquad 8^{2x - 1} = (2^3)^{2x - 1} = 2^{6x - 3}\]</li>
-<li>(a) Same base, so the exponents are equal.
-\[\begin{aligned} 2x + 2 &= 6x - 3 \\ 5 &= 4x \\ x &= \tfrac{5}{4} \end{aligned}\]</li>
-<li>(b) Write \(25 = 5^2\), so \(25^3 = (5^2)^3 = 5^6\). Set the exponents equal.
-\[x^2 - x = 6 \quad \Longrightarrow \quad x^2 - x - 6 = 0\]</li>
-<li>(b) Factor. Two numbers that multiply to \(-6\) and add to \(-1\) are \(-3\) and \(2\).
-\[(x - 3)(x + 2) = 0 \quad \Longrightarrow \quad x = 3 \ \text{ or } \ x = -2\]
-Check: \(3^2 - 3 = 6\) and \((-2)^2 - (-2) = 6\).</li>
-</ol>
-<p class="final">Answer: (a) \(x = \tfrac{5}{4}\). (b) \(x = 3\) or \(x = -2\).</p></div></details></div>
+<section id="L1"><div class="lvl"><h2>Drill</h2><span>Set a timer for the minutes shown on each problem. Work it on paper, then compare with the full solution.</span></div><div class="q" id="c09-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> <b>Twin of practice final question 9.</b> If an object with initial \((t = 0)\) temperature \(C_0\) is placed in a room with constant temperature \(M\), its temperature at time \(t\) is \(y = f(t) = M + (C_0 - M)e^{-kt}\), where \(k\) is a positive constant. A bowl of soup at 200&deg; F is set in a room at 70&deg; F. After 10 minutes it is 150&deg; F. How many minutes after it was set down does the soup reach 100&deg; F? Write your answer as an expression that could be evaluated with a calculator.</div>
+<details class="hint"><summary>Hint</summary><div>\(M = 70\) and \(C_0 - M = 200 - 70 = 130\). Use \(t = 10\), \(y = 150\) to find \(k\), then set \(y = 100\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Name the numbers. The room is \(M = 70\). The soup starts at \(C_0 = 200\). Compute \(C_0 - M = 200 - 70 = 130\). It is positive because the soup starts hotter than the room.</li>
+<li>Write the model with these numbers. \[f(t) = 70 + 130e^{-kt}.\]</li>
+<li>Use the data point: at \(t = 10\) the temperature is 150. Replace \(t\) with 10 and set the result equal to 150. \[70 + 130e^{-10k} = 150.\]</li>
+<li>Subtract 70 from both sides: \(150 - 70 = 80\). \[130e^{-10k} = 80.\]</li>
+<li>Divide both sides by 130. Reduce \(\frac{80}{130}\) by dividing top and bottom by 10. \[e^{-10k} = \frac{80}{130} = \frac{8}{13}.\]</li>
+<li>Take \(\ln\) of both sides. The left side is \(\ln(e^{-10k}) = -10k\). \[-10k = \ln\frac{8}{13}.\]</li>
+<li>Divide both sides by \(-10\). Use \(-\ln\frac{8}{13} = \ln\frac{13}{8}\) (flipping the fraction changes the sign of the log). \[k = \frac{1}{10}\ln\frac{13}{8}.\] Since \(\frac{13}{8} \gt 1\), this \(k\) is positive, as it must be.</li>
+<li>Now the target: set \(f(t) = 100\). \[70 + 130e^{-kt} = 100.\]</li>
+<li>Subtract 70 from both sides: \(100 - 70 = 30\). \[130e^{-kt} = 30.\]</li>
+<li>Divide both sides by 130 and reduce by 10. \[e^{-kt} = \frac{30}{130} = \frac{3}{13}.\]</li>
+<li>Take \(\ln\) of both sides. \[-kt = \ln\frac{3}{13}.\]</li>
+<li>Divide both sides by \(-k\), and flip the fraction to absorb the minus sign: \(-\ln\frac{3}{13} = \ln\frac{13}{3}\). \[t = \frac{\ln(13/3)}{k}.\]</li>
+<li>Substitute \(k = \frac{1}{10}\ln\frac{13}{8}\). Dividing by \(\frac{1}{10}\) is the same as multiplying by 10. \[t = \frac{\ln(13/3)}{\tfrac{1}{10}\ln(13/8)} = \frac{10\ln(13/3)}{\ln(13/8)}.\]</li>
+<li>Sense check: 100 is cooler than 150, so the time must be more than 10 minutes. \(\frac{13}{3} \approx 4.3\) is bigger than \(\frac{13}{8} \approx 1.6\), so the top log is bigger than the bottom log and \(t \gt 10\). (A calculator gives about 30.2 minutes.)</li>
+</ol><p class="final">Answer: \(t = \dfrac{10\ln(13/3)}{\ln(13/8)}\) minutes.</p>
+<p class="wrong"><b>Where students lose points:</b> Using \(C_0 - M = -130\) (here the soup starts hotter than the room, so it is \(+130\)). Taking \(\ln\) before isolating the exponential, as in \(\ln(70 + 130e^{-10k}) = \ln 70 + \ln 130 - 10k\), which is false. Keeping \(\ln\frac{3}{13}\) over \(k\) without the minus sign and getting a negative time.</p></div></details></div>
 
-<div class="q" id="c09-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[4 min]</b> Find \(\lim\limits_{x\to 0}\dfrac{e^{3x} - 1 - 3x}{x^2}\).</div>
-<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Check the form. At \(x = 0\) the top is \(e^0 - 1 - 0 = 1 - 1 = 0\) and the bottom is \(0^2 = 0\). The form is \(\tfrac{0}{0}\), so L'Hospital's rule applies.</li>
-<li>Differentiate the top and bottom separately. By the chain rule \((e^{3x})' = 3e^{3x}\), so the top has derivative \(3e^{3x} - 3\). The bottom has derivative \(2x\). \[\lim_{x\to 0}\frac{e^{3x} - 1 - 3x}{x^2} = \lim_{x\to 0}\frac{3e^{3x} - 3}{2x}.\]</li>
-<li>Check the form again. At \(x = 0\) the top is \(3\cdot 1 - 3 = 0\) and the bottom is \(0\). Still \(\tfrac{0}{0}\), so apply the rule a second time. The top has derivative \(9e^{3x}\) and the bottom has derivative \(2\). \[\lim_{x\to 0}\frac{3e^{3x} - 3}{2x} = \lim_{x\to 0}\frac{9e^{3x}}{2}.\]</li>
-<li>Substitute \(x = 0\). \[\frac{9e^0}{2} = \frac{9}{2}.\]</li>
-</ol><p class="final">Answer: \(\tfrac{9}{2}\).</p></div></details></div>
-
-<div class="q" id="c09-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[5 min]</b> Suppose that the demand for a product is \(q = 108 - p^2\). Recall that the elasticity of demand is \(E = -\dfrac{p}{q}\cdot\dfrac{dq}{dp}\).<br>(a) (6 points) At what price will the demand have unit elasticity?<br>(b) (4 points) If the price is $5, should it be increased or decreased in order to increase revenue? Explain.</div>
-<details class="hint"><summary>Hint</summary><div>Find \(E\) as one fraction, set it equal to 1, and cross multiply. For (b), compute \(E(5)\) and use \(\frac{dR}{dp} = q(1 - E)\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>State the domain. The quantity must be positive, so \(108 - p^2 \gt 0\), which means \(0 \lt p \lt \sqrt{108} = 6\sqrt{3}\).</li>
-<li>Differentiate the demand function with the power rule.
-\[\frac{dq}{dp} = -2p\]</li>
-<li>Substitute \(q = 108 - p^2\) and \(\dfrac{dq}{dp} = -2p\) into the definition. The two minus signs multiply to a plus.
-\[E = -\frac{p}{108 - p^2}\cdot(-2p) = \frac{2p^2}{108 - p^2}\]</li>
-<li>(a) Unit elasticity means \(E = 1\). Multiply both sides by \(108 - p^2\), which is positive on the domain.
-\[\frac{2p^2}{108 - p^2} = 1 \quad\Longleftrightarrow\quad 2p^2 = 108 - p^2\]</li>
-<li>Add \(p^2\) to both sides, divide by 3, and take the positive square root, since a price is positive.
-\[3p^2 = 108 \quad\Longleftrightarrow\quad p^2 = 36 \quad\Longleftrightarrow\quad p = 6\]
-At \(p = 6\), \(q = 108 - 36 = 72 \gt 0\), so this price is in the domain.</li>
-<li>(b) Find the quantity and the elasticity at \(p = 5\).
-\[q = 108 - 25 = 83, \qquad E(5) = \frac{2(5)^2}{108 - 5^2} = \frac{50}{83}\]
-Since \(50 \lt 83\), \(E(5) \lt 1\), so the demand is inelastic at \(p = 5\).</li>
-<li>Explain with revenue. Revenue is \(R = pq\). By the product rule, \(\dfrac{dR}{dp} = q + p\,\dfrac{dq}{dp} = q\left(1 + \dfrac{p}{q}\cdot\dfrac{dq}{dp}\right) = q(1 - E)\). At \(p = 5\),
-\[\frac{dR}{dp} = 83\left(1 - \frac{50}{83}\right) = 83 - 50 = 33 \gt 0.\]
-So revenue increases as the price increases.</li>
-<li>Check directly: \(R = p(108 - p^2) = 108p - p^3\), so \(R'(p) = 108 - 3p^2\) and \(R'(5) = 108 - 75 = 33\), the same value.</li>
+<div class="q" id="c09-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[5 min]</b> Suppose that the demand for a product is \(q = 108 - p^2\). Recall that the elasticity of demand is \(E = -\dfrac{p}{q}\cdot\dfrac{dq}{dp}\).<br>(a) (6 points) At what price will the demand have unit elasticity?<br>(b) (4 points) If the price is $5, should it be increased or decreased in order to increase revenue? Explain.</div>
+<details class="hint"><summary>Hint</summary><div>Find \(\frac{dq}{dp}\), put everything into \(E\) as one fraction, set it equal to 1, and cross multiply. For (b), compute \(E(5)\) and use \(\frac{dR}{dp} = q(1 - E)\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>State the domain. The quantity must be positive, so \(108 - p^2 \gt 0\), which means \(p^2 \lt 108\), so \(0 \lt p \lt \sqrt{108}\). Since \(108 = 36\cdot 3\), \(\sqrt{108} = 6\sqrt{3} \approx 10.4\).</li>
+<li>Differentiate \(q = 108 - p^2\) one term at a time. The derivative of the constant 108 is 0. For \(p^2\): bring the exponent 2 down in front and lower the exponent by 1 (\(2 - 1 = 1\)), giving \(2p^1 = 2p\). Keep the minus sign in front. \[\frac{dq}{dp} = 0 - 2p = -2p.\]</li>
+<li>Substitute \(q = 108 - p^2\) and \(\frac{dq}{dp} = -2p\) into the definition of \(E\). \[E = -\frac{p}{108 - p^2}\cdot(-2p).\]</li>
+<li>Multiply. The two minus signs multiply to a plus, and \(p\cdot 2p = 2p^2\). \[E = \frac{2p^2}{108 - p^2}.\]</li>
+<li>(a) Unit elasticity means \(E = 1\). \[\frac{2p^2}{108 - p^2} = 1.\]</li>
+<li>Multiply both sides by \(108 - p^2\) (it is positive on the domain, so nothing flips). \[2p^2 = 108 - p^2.\]</li>
+<li>Add \(p^2\) to both sides: \(2p^2 + p^2 = 3p^2\). \[3p^2 = 108.\]</li>
+<li>Divide both sides by 3: \(108 \div 3 = 36\). \[p^2 = 36.\]</li>
+<li>Take the square root. The roots are \(6\) and \(-6\), and a price is positive, so \(p = 6\). Check it is in the domain: \(q = 108 - 6^2 = 108 - 36 = 72 \gt 0\). Yes.</li>
+<li>(b) Find the quantity at \(p = 5\): \(5^2 = 25\), so \(q = 108 - 25 = 83\).</li>
+<li>Find the elasticity at \(p = 5\): the top is \(2\cdot 5^2 = 2\cdot 25 = 50\), the bottom is \(108 - 25 = 83\). \[E(5) = \frac{50}{83}.\] Since \(50 \lt 83\), \(E(5) \lt 1\), so the demand is inelastic at \(p = 5\).</li>
+<li>Connect elasticity to revenue. Revenue is \(R = pq\). Use the product rule (first times derivative of second plus second times derivative of first): \(\frac{dR}{dp} = p\,\frac{dq}{dp} + q\cdot 1\). Factor out \(q\): \[\frac{dR}{dp} = q\left(1 + \frac{p}{q}\cdot\frac{dq}{dp}\right) = q(1 - E),\] because \(\frac{p}{q}\cdot\frac{dq}{dp}\) is exactly \(-E\).</li>
+<li>Plug in \(q = 83\) and \(E = \frac{50}{83}\). \[\frac{dR}{dp} = 83\left(1 - \frac{50}{83}\right) = 83 - 83\cdot\frac{50}{83} = 83 - 50 = 33 \gt 0.\]</li>
+<li>Write the conclusion in words: since \(\frac{dR}{dp} \gt 0\) at \(p = 5\), revenue goes up when the price goes up, so the price should be increased.</li>
+<li>Optional check: \(R = p(108 - p^2) = 108p - p^3\). The derivative of \(108p\) is 108; the derivative of \(p^3\) is \(3p^2\). So \(R'(p) = 108 - 3p^2\), and \(R'(5) = 108 - 3\cdot 25 = 108 - 75 = 33\). Same value.</li>
 </ol><p class="final">Answer: (a) \(p = \$6\). (b) At $5, \(E = \tfrac{50}{83} \lt 1\), so demand is inelastic. Since \(\tfrac{dR}{dp} = q(1 - E) \gt 0\) when \(E \lt 1\), revenue increases as the price increases, so the price should be increased.</p>
-<p class="wrong"><b>Where students lose points:</b> Writing only "increase" without the reason (\(E \lt 1\), so \(\frac{dR}{dp} = q(1 - E) \gt 0\)), which loses most of part (b). Also plugging \(p = 5\) into \(q\) before differentiating, which makes \(E\) come out 0.</p></div></details></div>
+<p class="wrong"><b>Where students lose points:</b> Writing only "increase" without the reason (\(E \lt 1\), so \(\frac{dR}{dp} = q(1 - E) \gt 0\)), which loses most of part (b). Plugging \(p = 5\) into \(q\) before differentiating, which makes \(\frac{dq}{dp}\) come out 0. Dropping one of the two minus signs and getting a negative \(E\).</p></div></details></div>
 
-<div class="q" id="c09-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> Let \(f(x) = \begin{cases} x^2 - 1 & \text{if } x \le 2 \\ 3x - 3 & \text{if } x \gt 2. \end{cases}\)<br>(a) (4 points) Is \(f\) continuous at \(x = 2\)? Explain using the definition of continuity.<br>(b) (6 points) Is \(f\) differentiable at \(x = 2\)? Explain using the definition of the derivative. (Do not use the power rule.)</div>
+<div class="q" id="c09-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> <b>Midterm 1, question 5 form.</b> Let \(f(x) = \begin{cases} x^2 - 1 & \text{if } x \le 2 \\ 3x - 3 & \text{if } x \gt 2. \end{cases}\)<br>(a) (4 points) Is \(f\) continuous at \(x = 2\)? Explain using the definition of continuity.<br>(b) (6 points) Is \(f\) differentiable at \(x = 2\)? Explain using the definition of the derivative. (Do not use the power rule.)</div>
 <details class="hint"><summary>Hint</summary><div>For (b), compute \(\dfrac{f(2 + h) - f(2)}{h}\) twice: once with \(h \lt 0\) (top formula) and once with \(h \gt 0\) (bottom formula). In both, \(f(2)\) is the value from the top formula.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>(a) The value at 2 comes from the top piece, since it includes \(x = 2\). \[f(2) = 2^2 - 1 = 3.\]</li>
-<li>Left-hand limit (top piece) and right-hand limit (bottom piece). \[\lim_{x \to 2^-} (x^2 - 1) = 4 - 1 = 3, \qquad \lim_{x \to 2^+} (3x - 3) = 6 - 3 = 3.\]</li>
-<li>The one-sided limits agree, so \(\displaystyle\lim_{x \to 2} f(x) = 3\), and this equals \(f(2) = 3\). By the definition of continuity, \(f\) is continuous at 2.</li>
-<li>(b) Left-hand limit of the difference quotient. For \(h \lt 0\), \(2 + h \lt 2\), so \(f(2 + h) = (2 + h)^2 - 1\). \[\begin{aligned} \lim_{h \to 0^-} \frac{f(2 + h) - f(2)}{h} &= \lim_{h \to 0^-} \frac{(2 + h)^2 - 1 - 3}{h} \\ &= \lim_{h \to 0^-} \frac{4 + 4h + h^2 - 4}{h} \\ &= \lim_{h \to 0^-} \frac{h(4 + h)}{h} \\ &= \lim_{h \to 0^-} (4 + h) = 4. \end{aligned}\]</li>
-<li>Right-hand limit. For \(h \gt 0\), \(2 + h \gt 2\), so \(f(2 + h) = 3(2 + h) - 3\). \[\begin{aligned} \lim_{h \to 0^+} \frac{f(2 + h) - f(2)}{h} &= \lim_{h \to 0^+} \frac{3(2 + h) - 3 - 3}{h} \\ &= \lim_{h \to 0^+} \frac{6 + 3h - 6}{h} \\ &= \lim_{h \to 0^+} \frac{3h}{h} = 3. \end{aligned}\]</li>
-<li>The one-sided limits are 4 and 3. They are different, so \(\displaystyle\lim_{h \to 0} \frac{f(2 + h) - f(2)}{h}\) does not exist. Therefore \(f'(2)\) does not exist. On the graph, \(f\) has a corner at \((2, 3)\).</li>
+<li>(a) Find \(f(2)\). The top piece says "\(x \le 2\)", which includes 2, so use the top piece: \(2^2 - 1 = 4 - 1 = 3\). \[f(2) = 3.\]</li>
+<li>Left-hand limit. For \(x\) just below 2, use the top piece, then plug in 2. \[\lim_{x \to 2^-} (x^2 - 1) = 2^2 - 1 = 4 - 1 = 3.\]</li>
+<li>Right-hand limit. For \(x\) just above 2, use the bottom piece, then plug in 2. \[\lim_{x \to 2^+} (3x - 3) = 3\cdot 2 - 3 = 6 - 3 = 3.\]</li>
+<li>Conclusion. The one-sided limits agree (both 3), so \(\displaystyle\lim_{x \to 2} f(x) = 3\), and this equals \(f(2) = 3\). By the definition of continuity, \(f\) is continuous at \(x = 2\).</li>
+<li>(b) Write the definition at \(a = 2\): \(f'(2) = \displaystyle\lim_{h\to 0}\frac{f(2 + h) - f(2)}{h}\), with \(f(2) = 3\). Because \(f\) changes formula at 2, compute the limit from each side.</li>
+<li>Left side (\(h \lt 0\)). Then \(2 + h \lt 2\), so use the top piece: \(f(2 + h) = (2 + h)^2 - 1\). Expand the square: \((2 + h)^2 = (2 + h)(2 + h) = 4 + 2h + 2h + h^2 = 4 + 4h + h^2\). So \[f(2 + h) = 4 + 4h + h^2 - 1 = 3 + 4h + h^2.\]</li>
+<li>Subtract \(f(2) = 3\): \(3 + 4h + h^2 - 3 = 4h + h^2\). Factor out \(h\): \(4h + h^2 = h(4 + h)\). Divide by \(h\) (allowed, since \(h \ne 0\)). \[\frac{f(2 + h) - f(2)}{h} = \frac{h(4 + h)}{h} = 4 + h.\]</li>
+<li>Let \(h \to 0^-\): \(4 + 0 = 4\). \[\lim_{h \to 0^-}\frac{f(2 + h) - f(2)}{h} = 4.\]</li>
+<li>Right side (\(h \gt 0\)). Then \(2 + h \gt 2\), so use the bottom piece: \(f(2 + h) = 3(2 + h) - 3 = 6 + 3h - 3 = 3 + 3h\).</li>
+<li>Subtract \(f(2) = 3\): \(3 + 3h - 3 = 3h\). Divide by \(h\). \[\frac{f(2 + h) - f(2)}{h} = \frac{3h}{h} = 3.\] So \(\displaystyle\lim_{h \to 0^+}\frac{f(2 + h) - f(2)}{h} = 3\).</li>
+<li>Conclusion. The left limit is 4 and the right limit is 3. They are different, so \(\displaystyle\lim_{h \to 0}\frac{f(2 + h) - f(2)}{h}\) does not exist. Therefore \(f'(2)\) does not exist, and \(f\) is not differentiable at 2. On the graph, \(f\) has a corner at \((2, 3)\).</li>
 </ol>
 <div class="plot" data-f="(x&lt;=2)*(x**2-1)+(x&gt;2)*(3*x-3)" data-x="-1,4" data-y="-2,9" data-pts="2,3,corner (2, 3)" data-cap="Graph of f: unbroken at x = 2, but the slope jumps from 4 to 3."></div>
 <p class="final">Answer: (a) Yes, \(f\) is continuous at 2, because \(\lim_{x \to 2^-} f(x) = \lim_{x \to 2^+} f(x) = 3 = f(2)\). (b) No, \(f\) is not differentiable at 2, because the left-hand limit of the difference quotient is 4 and the right-hand limit is 3.</p>
-<p class="wrong"><b>Where students lose points:</b> Using derivative rules (\(2x\) and \(3\)) instead of the limit definition, which the question forbids. Using \(f(2) = 3(2) - 3\) from the wrong piece happens to give 3 here, but on a jump it would give a wrong answer, so always say which piece gives \(f(2)\).</p></div></details></div>
+<p class="wrong"><b>Where students lose points:</b> Using derivative rules (\(2x\) and \(3\)) instead of the limit definition, which the question forbids. Taking \(f(2)\) from the wrong piece: here both pieces happen to give 3, but on a jump they would not, so always say which piece gives \(f(2)\). Expanding \((2 + h)^2\) as \(4 + h^2\) (the \(4h\) is missing).</p></div></details></div>
 
-<div class="q" id="c09-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> <b>Twin of practice question 9.</b> Using \(y = M + (C_0 - M)e^{-kt}\): a bowl of soup at 200&deg; F is set in a room at 70&deg; F. After 10 minutes it is 150&deg; F. How many minutes after it was set down does the soup reach 100&deg; F? Give an expression that could be evaluated with a calculator.</div>
-<details class="hint"><summary>Hint</summary><div>\(M = 70\), \(C_0 - M = 130\). Use \(t = 10\), \(y = 150\) to find \(k\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>\(y = 70 + 130e^{-kt}\).</li>
-<li>At \(t = 10\): \(70 + 130e^{-10k} = 150\), so \(e^{-10k} = \tfrac{80}{130} = \tfrac{8}{13}\), and \(-10k = \ln\tfrac{8}{13}\), so \(k = \tfrac{1}{10}\ln\tfrac{13}{8}\).</li>
-<li>Set \(y = 100\): \(130e^{-kt} = 30\), so \(e^{-kt} = \tfrac{3}{13}\) and \(kt = \ln\tfrac{13}{3}\).</li>
-<li>Solve: \[t = \frac{\ln(13/3)}{k} = \frac{10\ln(13/3)}{\ln(13/8)}.\] Numerically about 30.2 minutes, which is more than 10 as it should be.</li>
-</ol><p class="final">Answer: \(t = \dfrac{10\ln(13/3)}{\ln(13/8)}\) minutes (about 30.2 minutes).</p>
-<p class="wrong"><b>Where students lose points:</b> Using \(C_0 - M = -130\) (here the object starts hotter than the room, so it is \(+130\)). Writing \(\ln\tfrac{3}{13}\) and getting a negative time.</p></div></details></div>
+<div class="q" id="c09-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[5 min]</b> <b>Midterm 1, questions 2 and 4 form.</b><br>(a) (4 points) Find the value of \(x\) if \(\dfrac{1}{8^x} = 16^{3x - 7}\).<br>(b) (6 points) If it takes 900 years for 40 grams of a radioactive material to decay to 5 grams, what is the half-life of the material? Simplify your answer as much as possible.</div>
+<details class="hint"><summary>Hint</summary><div>(a) 8 and 16 are both powers of 2. (b) Use \(y = y_0e^{kt}\), find \(k\), then \(\tau = -\frac{\ln 2}{k}\). Notice \(\frac{5}{40} = \frac18 = \frac{1}{2^3}\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Write each base as a power of 2: \(8 = 2^3\) and \(16 = 2^4\).</li>
+<li>Left side. \(8^x = (2^3)^x = 2^{3x}\) (power of a power: multiply the exponents). A power in the bottom moves to the top with the sign of its exponent flipped: \(\frac{1}{2^{3x}} = 2^{-3x}\).</li>
+<li>Right side. \(16^{3x - 7} = (2^4)^{3x - 7} = 2^{4(3x - 7)}\). Distribute the 4: \(4\cdot 3x = 12x\) and \(4\cdot(-7) = -28\). So the right side is \(2^{12x - 28}\).</li>
+<li>Same base, so the exponents are equal. \[-3x = 12x - 28.\]</li>
+<li>Subtract \(12x\) from both sides: \(-3x - 12x = -15x\). \[-15x = -28.\]</li>
+<li>Divide both sides by \(-15\). \[x = \frac{-28}{-15} = \frac{28}{15}.\]</li>
+<li>(b) Use the decay model \(y = y_0e^{kt}\) with \(y_0 = 40\). After \(t = 900\) years, \(y = 5\). \[40e^{900k} = 5.\]</li>
+<li>Divide both sides by 40: \(\frac{5}{40} = \frac{1}{8}\). \[e^{900k} = \frac18.\]</li>
+<li>Take \(\ln\) of both sides. The left side is \(900k\). For the right side, \(\frac18 = \frac{1}{2^3}\), so \(\ln\frac18 = -\ln(2^3) = -3\ln 2\). \[900k = -3\ln 2.\]</li>
+<li>Divide both sides by 900: \(\frac{3}{900} = \frac{1}{300}\). \[k = -\frac{\ln 2}{300}.\] It is negative, as it must be for decay.</li>
+<li>Half-life: \(\tau = -\dfrac{\ln 2}{k}\). Substitute \(k\). The two minus signs cancel and the \(\ln 2\) cancels. \[\tau = -\frac{\ln 2}{-\tfrac{\ln 2}{300}} = \ln 2\cdot\frac{300}{\ln 2} = 300.\]</li>
+<li>Sense check: 40 grams halves to 20, then to 10, then to 5. That is 3 half-lives in 900 years, and \(900 \div 3 = 300\). It matches.</li>
+</ol><p class="final">Answer: (a) \(x = \dfrac{28}{15}\). (b) The half-life is 300 years.</p>
+<p class="wrong"><b>Where students lose points:</b> In (a), writing \(\frac{1}{8^x} = 2^{3x}\) (the minus sign on the exponent is lost) or forgetting to distribute the 4 to the \(-7\). In (b), leaving the answer as \(\frac{900\ln 2}{\ln 8}\) when he says "simplify as much as possible": use \(\ln 8 = 3\ln 2\) to get 300.</p></div></details></div>
+
+<div class="q" id="c09-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[3 min]</b> Find \(\lim\limits_{x\to 0}\dfrac{e^{3x} - 1 - 3x}{x^2}\).</div>
+<details class="hint"><summary>Hint</summary><div>Check the form, use L'Hospital, and check the form again: you need it twice.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Check the form. Plug in \(x = 0\). Top: \(e^{0} - 1 - 3\cdot 0 = 1 - 1 - 0 = 0\). Bottom: \(0^2 = 0\). The form is \(\frac{0}{0}\), so L'Hospital's rule applies.</li>
+<li>Differentiate the top, one term at a time. For \(e^{3x}\), use the chain rule: the outside derivative is \(e^{3x}\) (the derivative of \(e^{u}\) is \(e^{u}\)), the inside derivative is the derivative of \(3x\), which is 3. Multiply: \(3e^{3x}\). The derivative of \(-1\) is 0, and the derivative of \(-3x\) is \(-3\). So the top becomes \(3e^{3x} - 3\).</li>
+<li>Differentiate the bottom: \(x^2\) becomes \(2x\) (bring down the 2, lower the exponent to 1). \[\lim_{x\to 0}\frac{e^{3x} - 1 - 3x}{x^2} = \lim_{x\to 0}\frac{3e^{3x} - 3}{2x}.\]</li>
+<li>Check the form again. Top: \(3e^{0} - 3 = 3 - 3 = 0\). Bottom: \(2\cdot 0 = 0\). Still \(\frac{0}{0}\), so use the rule a second time.</li>
+<li>Differentiate again. Top: \(3e^{3x}\) becomes \(3\cdot 3e^{3x} = 9e^{3x}\) (chain rule again, inside derivative 3), and the \(-3\) becomes 0. Bottom: \(2x\) becomes 2. \[\lim_{x\to 0}\frac{3e^{3x} - 3}{2x} = \lim_{x\to 0}\frac{9e^{3x}}{2}.\]</li>
+<li>Now plug in \(x = 0\): \(e^{0} = 1\). \[\frac{9\cdot 1}{2} = \frac{9}{2}.\]</li>
+</ol><p class="final">Answer: \(\tfrac{9}{2}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Using the quotient rule on the whole fraction instead of differentiating the top and bottom separately. Forgetting the inside derivative 3 from the chain rule, which gives \(\frac{1}{2}\) or \(\frac{3}{2}\). Not checking the form before the second use.</p></div></details></div>
 </section><div class="pager"><a href="cram.html">Back to the 10-hour plan</a><a href="c06.html">Back: The graph question</a><a href="x7.html">Next: Mock Final D: the predicted exam</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="assets/app.js"></script></body></html>

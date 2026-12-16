@@ -7,31 +7,41 @@
 <header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Cram, Q9, 40 min</p><h1>Related rates</h1><p class="sub">Constant volume or area, ladders, shadows, cones: differentiate in t before plugging in.</p><div class="toc"><a href="#learn">Cram card</a><a href="#L1">Drill</a></div><section id="learn"><div class="say"><b>Time box: 40 minutes.</b> Card: 5 min. Drill: 35 min.</div>
 
 <div class="recipe"><div class="rt">The recipe</div><ol>
-<li>Draw the picture. Name every variable with units, and let \(t\) be time.</li>
+<li>Name every variable with units, and let \(t\) be time.</li>
 <li>Write the given rate with its sign (decreasing means negative, so "decreasing at 1 cm/sec" is \(\tfrac{dr}{dt} = -1\)) and write the rate you want.</li>
-<li>Write the equation that is true at every time, such as \(\pi r^2 h = 300\pi\) or \(lw = 48\). If it has an extra variable, remove it first with similar triangles or the given relation.</li>
-<li>Find any missing value at the given instant from that equation (for example \(h\) when \(r = 10\)).</li>
-<li>Differentiate both sides with respect to \(t\). Every changing variable gets its own \(\tfrac{d}{dt}\) by the chain rule, products need the product rule, and a constant gives 0.</li>
-<li>Only now plug in the numbers, then solve for the wanted rate.</li>
+<li>Write the equation that is true at every time, such as \(\pi r^2 h = 300\pi\) or \(lw = 100\).</li>
+<li>Find the missing variable at the given instant from that equation (for example \(h\) when \(r = 10\)).</li>
+<li>Take \(\tfrac{d}{dt}\) of both sides. A product of two changing variables needs the product rule (first' times second plus first times second'). A square like \(r^2\) becomes \(2r\tfrac{dr}{dt}\): the outside derivative \(2r\) times the inside derivative \(\tfrac{dr}{dt}\). A constant becomes 0.</li>
+<li>Only now plug in the numbers, then solve for the wanted rate one algebra move at a time.</li>
 <li>Answer in a sentence with units, and say increasing or decreasing from the sign.</li>
 </ol></div>
 
 <div class="mem"><div class="rt">Know cold</div><ul>
-<li>Cylinder \(V = \pi r^2 h\). Cone \(V = \tfrac13\pi r^2 h\). Sphere \(V = \tfrac43\pi r^3\). Rectangle \(A = lw\), \(P = 2l + 2w\). He usually prints the volume formula after "Recall that".</li>
-<li>Constant volume or area: \(\dfrac{dV}{dt} = 0\).</li>
+<li>Cylinder \(V = \pi r^2 h\). Cone \(V = \tfrac13\pi r^2 h\). Rectangle \(A = lw\). He usually prints the volume formula after "Recall that".</li>
+<li>Constant volume or area means its derivative is 0.</li>
 <li>\(\dfrac{d}{dt}\left(r^2 h\right) = 2r\dfrac{dr}{dt}\,h + r^2\dfrac{dh}{dt}\) and \(\dfrac{d}{dt}(lw) = \dfrac{dl}{dt}\,w + l\dfrac{dw}{dt}\).</li>
 <li>Ladder: \(x^2 + y^2 = L^2\) gives \(2x\dfrac{dx}{dt} + 2y\dfrac{dy}{dt} = 0\).</li>
-<li>Cone or shadow: similar triangles give a fixed ratio, such as \(\dfrac{r}{h} = \dfrac{\text{top radius}}{\text{height}}\).</li>
 </ul></div>
 
 <div class="ex"><div class="et">Worked example: Fall 2025 final, question 9</div>
 <p class="p">The volume of a circular cylinder remains constant, always equal to \(300\pi\) cm<sup>3</sup>. The radius of the base is decreasing at a rate of 1 cm/sec. At what rate is the height of the cylinder increasing when the radius is 10 cm? (Recall that the volume of the cylinder is \(V = \pi r^2 h\).)</p>
 <ol class="steps">
-<li>Name the variables. Let \(r\) be the radius in cm, \(h\) the height in cm, and \(t\) the time in seconds. The radius decreases, so \(\dfrac{dr}{dt} = -1\). We want \(\dfrac{dh}{dt}\) when \(r = 10\).</li>
-<li>Find \(h\) at that instant from the constant volume. \[\pi(10)^2 h = 300\pi \;\Longrightarrow\; 100h = 300 \;\Longrightarrow\; h = 3.\]</li>
-<li>Differentiate \(\pi r^2 h = 300\pi\) with respect to \(t\). Use the product rule on \(r^2 \cdot h\) and the chain rule on \(r^2\); the right side is constant. \[\pi\left(2r\frac{dr}{dt}\,h + r^2\frac{dh}{dt}\right) = 0.\]</li>
-<li>Divide by \(\pi\), then plug in \(r = 10\), \(h = 3\), \(\dfrac{dr}{dt} = -1\). \[\begin{aligned} 2(10)(-1)(3) + (10)^2\frac{dh}{dt} &= 0, \\ -60 + 100\frac{dh}{dt} &= 0, \\ \frac{dh}{dt} &= \frac{60}{100} = \frac35. \end{aligned}\]</li>
-<li>The rate is positive, so the height is increasing.</li>
+<li>Name the variables. Let \(r\) be the radius in cm, \(h\) the height in cm, and \(t\) the time in seconds.</li>
+<li>Write the given rate with its sign. The radius is decreasing at 1 cm/sec, so \(\dfrac{dr}{dt} = -1\).</li>
+<li>Write what we want: \(\dfrac{dh}{dt}\) at the instant when \(r = 10\).</li>
+<li>Write the equation true at every time. The volume is always \(300\pi\): \[\pi r^2 h = 300\pi.\]</li>
+<li>Divide both sides by \(\pi\) to make it simpler: \[r^2 h = 300.\]</li>
+<li>Find \(h\) at the instant. Put \(r = 10\): \(10^2 = 100\), so \(100h = 300\). Divide both sides by 100: \(h = 3\).</li>
+<li>Take \(\tfrac{d}{dt}\) of the right side. 300 is a constant, so its derivative is 0.</li>
+<li>Take \(\tfrac{d}{dt}\) of the left side. \(r^2 h\) is a product of two things that change, so use the product rule with first \(= r^2\) and second \(= h\).</li>
+<li>Derivative of the first, \(r^2\). Outside: the derivative of (something)\(^2\) is \(2\cdot\)(something), which is \(2r\). Inside: the derivative of \(r\) with respect to \(t\) is \(\tfrac{dr}{dt}\). Multiply: \(2r\dfrac{dr}{dt}\).</li>
+<li>Derivative of the second, \(h\), is \(\dfrac{dh}{dt}\).</li>
+<li>Product rule: first' times second plus first times second'. \[2r\frac{dr}{dt}\cdot h + r^2\cdot\frac{dh}{dt} = 0.\]</li>
+<li>Now plug in \(r = 10\), \(h = 3\), \(\dfrac{dr}{dt} = -1\). \[2(10)(-1)(3) + (10)^2\frac{dh}{dt} = 0.\]</li>
+<li>Do the arithmetic. \(2\cdot 10 = 20\), \(20\cdot(-1) = -20\), \(-20\cdot 3 = -60\). And \(10^2 = 100\). \[-60 + 100\frac{dh}{dt} = 0.\]</li>
+<li>Add 60 to both sides: \(100\dfrac{dh}{dt} = 60\).</li>
+<li>Divide both sides by 100: \(\dfrac{dh}{dt} = \dfrac{60}{100}\). Divide top and bottom by 20: \(\dfrac{60}{100} = \dfrac{3}{5}\).</li>
+<li>The rate is positive, so the height is increasing. This makes sense: the radius shrinks, so the height must grow to keep the volume fixed.</li>
 </ol><p class="final">Answer: The height is increasing at \(\dfrac35\) cm/sec when the radius is 10 cm.</p></div>
 
 <div class="trap"><b>Trap.</b> Plugging \(r = 10\) in before differentiating, which turns \(r\) into a constant and deletes the \(\tfrac{dr}{dt}\) term.</div>
@@ -41,34 +51,81 @@
 
 <div class="say"><b>What to write on the exam.</b> Define each variable with units, write the given and wanted rates with signs, and end with a sentence such as "The height is increasing at 3/5 cm/sec when the radius is 10 cm."</div>
 </section>
-<section id="L1"><div class="lvl"><h2>Drill</h2><span>Set a timer for the minutes shown on each problem. Work it on paper, then compare with the full solution.</span></div><div class="q" id="c07-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[3 min]</b> Assume \(x\) and \(y\) are positive functions of \(t\) with \(xy = 12\). Find \(\dfrac{dy}{dt}\) when \(x = 4\) and \(\dfrac{dx}{dt} = 3\).</div>
-<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Find the value of \(y\) at this instant from the original equation. \[4y = 12, \quad\text{so } y = 3.\]</li>
-<li>Differentiate both sides with respect to \(t\). The left side is a product, so use the product rule with \(u = x\), \(v = y\), \(u' = \dfrac{dx}{dt}\), \(v' = \dfrac{dy}{dt}\). The right side is a constant. \[\frac{dx}{dt}\,y + x\,\frac{dy}{dt} = 0.\]</li>
-<li>Substitute \(x = 4\), \(y = 3\), and \(\dfrac{dx}{dt} = 3\), then solve. \[\begin{aligned}3(3) + 4\frac{dy}{dt} &= 0\\ 9 + 4\frac{dy}{dt} &= 0\\ 4\frac{dy}{dt} &= -9\\ \frac{dy}{dt} &= -\frac{9}{4}.\end{aligned}\]</li>
-</ol><p class="final">Answer: \(\dfrac{dy}{dt} = -\dfrac{9}{4}\).</p></div></details></div>
-<div class="q" id="c07-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> The length and width of a rectangle change in such a way that its area is always 48 cm\(^2\). (a) How fast is the length changing at the instant when the width is 6 cm and the width is increasing at 2 cm per second? (b) At that instant, is the perimeter of the rectangle increasing or decreasing, and how fast?</div>
-<details class="hint"><summary>Hint</summary><div>The area 48 never changes, so the derivative of \(lw\) is 0. Find the length at that instant from \(lw = 48\) first.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Name the variables with units. Let \(t\) be the time in seconds, \(l\) the length in cm, \(w\) the width in cm, and \(P\) the perimeter in cm. All are positive.</li>
-<li>Write what is given and what is wanted. Given: \(\dfrac{dw}{dt} = 2\) cm/s at the instant \(w = 6\), and the area stays equal to 48. Wanted: (a) \(\dfrac{dl}{dt}\) and (b) \(\dfrac{dP}{dt}\) at that instant.</li>
-<li>Write the equation that holds at every time. \[lw = 48.\]</li>
-<li>Find \(l\) at this instant from the equation. \[\begin{aligned}6l &= 48\\ l &= 8.\end{aligned}\]</li>
-<li>Differentiate both sides of \(lw = 48\) with respect to \(t\). The left side is a product, so use the product rule with \(u = l\), \(v = w\), \(u' = \dfrac{dl}{dt}\), \(v' = \dfrac{dw}{dt}\). The right side is a constant, so its derivative is 0. \[\frac{dl}{dt}\,w + l\,\frac{dw}{dt} = 0.\]</li>
-<li>(a) Substitute \(w = 6\), \(l = 8\), and \(\dfrac{dw}{dt} = 2\), then solve. \[\begin{aligned}6\frac{dl}{dt} + 8(2) &= 0\\ 6\frac{dl}{dt} + 16 &= 0\\ 6\frac{dl}{dt} &= -16\\ \frac{dl}{dt} &= -\frac{16}{6} = -\frac{8}{3}.\end{aligned}\] The rate is negative, so the length is decreasing, which makes sense: the width grows, so the length must shrink to keep the area at 48.</li>
-<li>(b) The perimeter is \(P = 2l + 2w\). Differentiate both sides with respect to \(t\). \[\frac{dP}{dt} = 2\frac{dl}{dt} + 2\frac{dw}{dt}.\]</li>
-<li>Substitute \(\dfrac{dl}{dt} = -\tfrac{8}{3}\) and \(\dfrac{dw}{dt} = 2\). \[\begin{aligned}\frac{dP}{dt} &= 2\left(-\frac{8}{3}\right) + 2(2)\\ &= -\frac{16}{3} + 4 = -\frac{16}{3} + \frac{12}{3} = -\frac{4}{3}.\end{aligned}\] The rate is negative, so the perimeter is decreasing.</li>
-</ol><p class="final">Answer: (a) The length is decreasing at \(\tfrac{8}{3}\) cm per second. (b) The perimeter is decreasing at \(\tfrac{4}{3}\) cm per second.</p>
-<p class="wrong"><b>Where students lose points:</b> Differentiating \(lw\) as if only one side changes (no product rule), and in part (b) dropping the minus sign on \(\dfrac{dl}{dt}\), which flips the perimeter's direction.</p></div></details></div>
-<div class="q" id="c07-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[5 min]</b> <b>Twin of Fall 2025, question 9.</b> The volume of a circular cylinder stays equal to \(250\pi\) cm<sup>3</sup>. The radius is decreasing at 2 cm/sec. At what rate is the height increasing when the radius is 5 cm? (\(V = \pi r^2 h\).)</div>
+<section id="L1"><div class="lvl"><h2>Drill</h2><span>Set a timer for the minutes shown on each problem. Work it on paper, then compare with the full solution.</span></div><div class="q" id="c07-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[5 min]</b> <b>Fall 2025 Midterm 2, question 4.</b> The length and width of a rectangle vary in such a way that its area remains constant, always equal to 100 cm<sup>2</sup>. How fast is the width increasing when the length is 20 cm and the length is decreasing at a rate of 3 cm/sec?</div>
+<details class="hint"><summary>Hint</summary><div>The area never changes, so the derivative of \(lw\) is 0. Find the width when \(l = 20\) first, and use \(\tfrac{dl}{dt} = -3\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Name the variables. Let \(l\) be the length in cm, \(w\) the width in cm, and \(t\) the time in seconds.</li>
+<li>Write the given rate with its sign. The length is decreasing at 3 cm/sec, so \(\dfrac{dl}{dt} = -3\).</li>
+<li>Write what we want: \(\dfrac{dw}{dt}\) at the instant when \(l = 20\).</li>
+<li>Write the equation true at every time. The area is always 100: \[lw = 100.\]</li>
+<li>Find \(w\) at the instant. Put \(l = 20\): \(20w = 100\). Divide both sides by 20: \(w = 5\).</li>
+<li>Take \(\tfrac{d}{dt}\) of the right side. 100 is a constant, so its derivative is 0.</li>
+<li>Take \(\tfrac{d}{dt}\) of the left side. \(lw\) is a product of two things that change, so use the product rule with first \(= l\) and second \(= w\). The derivative of the first is \(\tfrac{dl}{dt}\) and the derivative of the second is \(\tfrac{dw}{dt}\).</li>
+<li>Product rule: first' times second plus first times second'. \[\frac{dl}{dt}\cdot w + l\cdot\frac{dw}{dt} = 0.\]</li>
+<li>Plug in \(l = 20\), \(w = 5\), \(\dfrac{dl}{dt} = -3\). \[(-3)(5) + 20\frac{dw}{dt} = 0.\]</li>
+<li>Do the arithmetic: \((-3)(5) = -15\). \[-15 + 20\frac{dw}{dt} = 0.\]</li>
+<li>Add 15 to both sides: \(20\dfrac{dw}{dt} = 15\).</li>
+<li>Divide both sides by 20: \(\dfrac{dw}{dt} = \dfrac{15}{20}\). Divide top and bottom by 5: \(\dfrac{15}{20} = \dfrac34\).</li>
+<li>The rate is positive, so the width is increasing. This makes sense: the length shrinks, so the width must grow to keep the area at 100.</li>
+</ol><p class="final">Answer: The width is increasing at \(\dfrac34\) cm/sec when the length is 20 cm.</p>
+<p class="wrong"><b>Where students lose points:</b> Using \(\tfrac{dl}{dt} = +3\), which gives \(-\tfrac34\). Differentiating \(lw\) without the product rule. Forgetting to find \(w = 5\) before plugging in.</p></div></details></div>
+
+<div class="q" id="c07-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> <b>Twin of Fall 2025 final, question 9.</b> The volume of a circular cylinder stays equal to \(250\pi\) cm<sup>3</sup>. The radius is decreasing at 2 cm/sec. At what rate is the height increasing when the radius is 5 cm? (\(V = \pi r^2 h\).)</div>
 <details class="hint"><summary>Hint</summary><div>Find \(h\) when \(r = 5\) first. Then differentiate \(\pi r^2 h = 250\pi\) with the product rule, using \(\tfrac{dr}{dt} = -2\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
-<li>Variables: radius \(r\) cm, height \(h\) cm, time \(t\) sec. \(\dfrac{dr}{dt} = -2\) (decreasing). Want \(\dfrac{dh}{dt}\) when \(r = 5\).</li>
-<li>Height at that moment: \(\pi(25)h = 250\pi\), so \(h = 10\).</li>
-<li>Differentiate \(\pi r^2 h = 250\pi\) and divide by \(\pi\). \[2r\frac{dr}{dt}h + r^2\frac{dh}{dt} = 0.\]</li>
-<li>Plug in. \[2(5)(-2)(10) + 25\frac{dh}{dt} = 0 \;\Longrightarrow\; -200 + 25\frac{dh}{dt} = 0 \;\Longrightarrow\; \frac{dh}{dt} = 8.\]</li>
-</ol><p class="final">Answer: The height is increasing at 8 cm/sec.</p>
+<li>Name the variables. Let \(r\) be the radius in cm, \(h\) the height in cm, and \(t\) the time in seconds.</li>
+<li>Write the given rate with its sign. The radius is decreasing at 2 cm/sec, so \(\dfrac{dr}{dt} = -2\).</li>
+<li>Write what we want: \(\dfrac{dh}{dt}\) at the instant when \(r = 5\).</li>
+<li>Write the equation true at every time: \(\pi r^2 h = 250\pi\). Divide both sides by \(\pi\): \[r^2 h = 250.\]</li>
+<li>Find \(h\) at the instant. Put \(r = 5\): \(5^2 = 25\), so \(25h = 250\). Divide both sides by 25: \(h = 10\).</li>
+<li>Take \(\tfrac{d}{dt}\) of the right side. 250 is a constant, so its derivative is 0.</li>
+<li>Take \(\tfrac{d}{dt}\) of the left side with the product rule, first \(= r^2\), second \(= h\).</li>
+<li>Derivative of the first, \(r^2\). Outside: the derivative of (something)\(^2\) is \(2\cdot\)(something), which is \(2r\). Inside: \(\tfrac{dr}{dt}\). Multiply: \(2r\dfrac{dr}{dt}\).</li>
+<li>Derivative of the second, \(h\), is \(\dfrac{dh}{dt}\).</li>
+<li>Product rule: first' times second plus first times second'. \[2r\frac{dr}{dt}\cdot h + r^2\cdot\frac{dh}{dt} = 0.\]</li>
+<li>Plug in \(r = 5\), \(h = 10\), \(\dfrac{dr}{dt} = -2\). \[2(5)(-2)(10) + (5)^2\frac{dh}{dt} = 0.\]</li>
+<li>Do the arithmetic. \(2\cdot 5 = 10\), \(10\cdot(-2) = -20\), \(-20\cdot 10 = -200\). And \(5^2 = 25\). \[-200 + 25\frac{dh}{dt} = 0.\]</li>
+<li>Add 200 to both sides: \(25\dfrac{dh}{dt} = 200\).</li>
+<li>Divide both sides by 25: \(\dfrac{dh}{dt} = \dfrac{200}{25} = 8\).</li>
+<li>The rate is positive, so the height is increasing.</li>
+</ol><p class="final">Answer: The height is increasing at 8 cm/sec when the radius is 5 cm.</p>
 <p class="wrong"><b>Where students lose points:</b> Using \(+2\) for \(\tfrac{dr}{dt}\). Forgetting the factor \(h = 10\) in the first term.</p></div></details></div>
-<div class="q" id="c07-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> A 13-foot ladder leans against a vertical wall. The bottom of the ladder slides away from the wall at a rate of 2 feet per second. How fast is the top of the ladder sliding down the wall at the moment when the bottom of the ladder is 5 feet from the wall?</div>
-<details class="hint"><summary>Hint</summary><div>The ladder, the wall, and the ground make a right triangle with hypotenuse 13 that never changes. Find the height at the moment in question from the Pythagorean theorem before you substitute.</div></details><details class="sol"><summary>Show full solution</summary><div>
+
+<div class="q" id="c07-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> The volume of a circular cylinder remains constant, always equal to \(72\pi\) cm<sup>3</sup>. The height is increasing at a rate of 2 cm/sec. At what rate is the radius changing when the height is 8 cm? Is the radius increasing or decreasing? (Recall that the volume of the cylinder is \(V = \pi r^2 h\).)</div>
+<details class="hint"><summary>Hint</summary><div>Same equation as question 9, but now the rate you know is \(\tfrac{dh}{dt}\) and the rate you want is \(\tfrac{dr}{dt}\). Find \(r\) when \(h = 8\) first.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Name the variables. Let \(r\) be the radius in cm, \(h\) the height in cm, and \(t\) the time in seconds.</li>
+<li>Write the given rate with its sign. The height is increasing at 2 cm/sec, so \(\dfrac{dh}{dt} = 2\).</li>
+<li>Write what we want: \(\dfrac{dr}{dt}\) at the instant when \(h = 8\).</li>
+<li>Write the equation true at every time: \(\pi r^2 h = 72\pi\). Divide both sides by \(\pi\): \[r^2 h = 72.\]</li>
+<li>Find \(r\) at the instant. Put \(h = 8\): \(8r^2 = 72\). Divide both sides by 8: \(r^2 = 9\). Take the square root, keeping the positive one because a radius is positive: \(r = 3\).</li>
+<li>Take \(\tfrac{d}{dt}\) of the right side. 72 is a constant, so its derivative is 0.</li>
+<li>Take \(\tfrac{d}{dt}\) of the left side with the product rule, first \(= r^2\), second \(= h\). The derivative of \(r^2\) is outside \(2r\) times inside \(\tfrac{dr}{dt}\), which is \(2r\tfrac{dr}{dt}\). The derivative of \(h\) is \(\tfrac{dh}{dt}\). \[2r\frac{dr}{dt}\cdot h + r^2\cdot\frac{dh}{dt} = 0.\]</li>
+<li>Plug in \(r = 3\), \(h = 8\), \(\dfrac{dh}{dt} = 2\). \[2(3)\frac{dr}{dt}(8) + (3)^2(2) = 0.\]</li>
+<li>Do the arithmetic. \(2\cdot 3\cdot 8 = 48\). \(3^2 = 9\) and \(9\cdot 2 = 18\). \[48\frac{dr}{dt} + 18 = 0.\]</li>
+<li>Subtract 18 from both sides: \(48\dfrac{dr}{dt} = -18\).</li>
+<li>Divide both sides by 48: \(\dfrac{dr}{dt} = -\dfrac{18}{48}\). Divide top and bottom by 6: \(-\dfrac{18}{48} = -\dfrac38\).</li>
+<li>The rate is negative, so the radius is decreasing. This makes sense: the height grows, so the radius must shrink to keep the volume at \(72\pi\).</li>
+</ol><p class="final">Answer: \(\dfrac{dr}{dt} = -\dfrac38\) cm/sec, so the radius is decreasing at \(\dfrac38\) cm/sec when the height is 8 cm.</p>
+<p class="wrong"><b>Where students lose points:</b> Writing \(r = 9\) instead of taking the square root of \(r^2 = 9\). Putting \(\tfrac{dr}{dt}\) on the wrong term (the product rule puts it only next to \(2r\)). Reporting "\(-\tfrac38\) increasing" instead of saying the radius is decreasing.</p></div></details></div>
+
+<div class="q" id="c07-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> The volume of a right circular cone remains constant, always equal to \(32\pi\) cm<sup>3</sup>. The radius of the base is increasing at a rate of 1 cm/sec. At what rate is the height of the cone changing when the radius is 4 cm? (Recall that the volume of the cone is \(V = \tfrac13\pi r^2 h\).)</div>
+<details class="hint"><summary>Hint</summary><div>Multiply both sides by 3 and divide by \(\pi\) to get \(r^2 h = 96\). Then it is the cylinder problem again.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Name the variables. Let \(r\) be the radius in cm, \(h\) the height in cm, and \(t\) the time in seconds.</li>
+<li>Write the given rate with its sign. The radius is increasing at 1 cm/sec, so \(\dfrac{dr}{dt} = 1\).</li>
+<li>Write what we want: \(\dfrac{dh}{dt}\) at the instant when \(r = 4\).</li>
+<li>Write the equation true at every time. \[\frac13\pi r^2 h = 32\pi.\]</li>
+<li>Clean it up. Multiply both sides by 3: \(\pi r^2 h = 96\pi\). Divide both sides by \(\pi\): \[r^2 h = 96.\]</li>
+<li>Find \(h\) at the instant. Put \(r = 4\): \(4^2 = 16\), so \(16h = 96\). Divide both sides by 16: \(h = 6\).</li>
+<li>Take \(\tfrac{d}{dt}\) of the right side. 96 is a constant, so its derivative is 0.</li>
+<li>Take \(\tfrac{d}{dt}\) of the left side with the product rule, first \(= r^2\), second \(= h\). The derivative of \(r^2\) is outside \(2r\) times inside \(\tfrac{dr}{dt}\). The derivative of \(h\) is \(\tfrac{dh}{dt}\). \[2r\frac{dr}{dt}\cdot h + r^2\cdot\frac{dh}{dt} = 0.\]</li>
+<li>Plug in \(r = 4\), \(h = 6\), \(\dfrac{dr}{dt} = 1\). \[2(4)(1)(6) + (4)^2\frac{dh}{dt} = 0.\]</li>
+<li>Do the arithmetic. \(2\cdot 4 = 8\), \(8\cdot 1 = 8\), \(8\cdot 6 = 48\). And \(4^2 = 16\). \[48 + 16\frac{dh}{dt} = 0.\]</li>
+<li>Subtract 48 from both sides: \(16\dfrac{dh}{dt} = -48\).</li>
+<li>Divide both sides by 16: \(\dfrac{dh}{dt} = -\dfrac{48}{16} = -3\).</li>
+<li>The rate is negative, so the height is decreasing. The radius grows, so the cone must get shorter to keep the same volume.</li>
+</ol><p class="final">Answer: The height is decreasing at 3 cm/sec when the radius is 4 cm.</p>
+<p class="wrong"><b>Where students lose points:</b> Finding \(h\) from \(16h = 32\) (forgetting the \(\tfrac13\), which gives \(h = 2\) instead of 6). Losing the minus sign and saying the height increases.</p></div></details></div>
+
+<div class="q" id="c07-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[5 min]</b> A 13-foot ladder leans against a vertical wall. The bottom of the ladder slides away from the wall at a rate of 2 feet per second. How fast is the top of the ladder sliding down the wall at the moment when the bottom of the ladder is 5 feet from the wall?</div>
+<details class="hint"><summary>Hint</summary><div>The ladder, the wall, and the ground make a right triangle with hypotenuse 13 that never changes. Find the height at that moment from the Pythagorean theorem before you plug in.</div></details><details class="sol"><summary>Show full solution</summary><div>
 <svg class="dia" viewBox="0 0 320 200">
 <line x1="60" y1="20" x2="60" y2="180" stroke="currentColor" fill="none"/>
 <line x1="60" y1="180" x2="300" y2="180" stroke="currentColor" fill="none"/>
@@ -79,51 +136,38 @@
 <text x="210" y="172" fill="currentColor" stroke="none">dx/dt = 2</text>
 </svg>
 <ol class="steps">
-<li>Name the variables with units. Let \(t\) be the time in seconds, \(x\) the distance in feet from the wall to the bottom of the ladder, and \(y\) the height in feet of the top of the ladder on the wall.</li>
-<li>Write what is given and what is wanted. Given: \(\dfrac{dx}{dt} = 2\) ft/s. Wanted: \(\dfrac{dy}{dt}\) at the instant \(x = 5\).</li>
-<li>Write the equation that holds at every time (Pythagorean theorem). \[x^2 + y^2 = 13^2 = 169.\]</li>
-<li>Find \(y\) at this instant. \[\begin{aligned} 5^2 + y^2 &= 169\\ y^2 &= 144\\ y &= 12.\end{aligned}\]</li>
-<li>Differentiate both sides with respect to \(t\), using the chain rule on \(x^2\) and \(y^2\). \[2x\frac{dx}{dt} + 2y\frac{dy}{dt} = 0.\]</li>
-<li>Substitute \(x = 5\), \(y = 12\), \(\dfrac{dx}{dt} = 2\), then solve. \[\begin{aligned} 2(5)(2) + 2(12)\frac{dy}{dt} &= 0\\ 20 + 24\frac{dy}{dt} &= 0\\ \frac{dy}{dt} &= -\frac{20}{24} = -\frac56.\end{aligned}\] The rate is negative, so the height is decreasing, which means the top is sliding down.</li>
+<li>Name the variables. Let \(t\) be the time in seconds, \(x\) the distance in feet from the wall to the bottom of the ladder, and \(y\) the height in feet of the top of the ladder.</li>
+<li>Write the given rate: the bottom moves away, so \(x\) grows and \(\dfrac{dx}{dt} = 2\).</li>
+<li>Write what we want: \(\dfrac{dy}{dt}\) at the instant when \(x = 5\).</li>
+<li>Write the equation true at every time (Pythagorean theorem, the ladder is the hypotenuse): \(x^2 + y^2 = 13^2\). Since \(13^2 = 169\): \[x^2 + y^2 = 169.\]</li>
+<li>Find \(y\) at the instant. Put \(x = 5\): \(5^2 = 25\), so \(25 + y^2 = 169\). Subtract 25 from both sides: \(y^2 = 144\). Take the positive square root: \(y = 12\).</li>
+<li>Take \(\tfrac{d}{dt}\) of the right side. 169 is a constant, so its derivative is 0.</li>
+<li>Take \(\tfrac{d}{dt}\) of \(x^2\). Outside: \(2x\). Inside: \(\tfrac{dx}{dt}\). Result: \(2x\dfrac{dx}{dt}\).</li>
+<li>Take \(\tfrac{d}{dt}\) of \(y^2\). Outside: \(2y\). Inside: \(\tfrac{dy}{dt}\). Result: \(2y\dfrac{dy}{dt}\). \[2x\frac{dx}{dt} + 2y\frac{dy}{dt} = 0.\]</li>
+<li>Plug in \(x = 5\), \(y = 12\), \(\dfrac{dx}{dt} = 2\). \[2(5)(2) + 2(12)\frac{dy}{dt} = 0.\]</li>
+<li>Do the arithmetic. \(2\cdot 5\cdot 2 = 20\) and \(2\cdot 12 = 24\). \[20 + 24\frac{dy}{dt} = 0.\]</li>
+<li>Subtract 20 from both sides: \(24\dfrac{dy}{dt} = -20\).</li>
+<li>Divide both sides by 24: \(\dfrac{dy}{dt} = -\dfrac{20}{24}\). Divide top and bottom by 4: \(-\dfrac{20}{24} = -\dfrac56\).</li>
+<li>The rate is negative, so the height is decreasing, which means the top is sliding down. The question asks how fast it slides down, so report the size, \(\tfrac56\).</li>
 </ol><p class="final">Answer: The top of the ladder is sliding down the wall at \(\tfrac56\) feet per second.</p>
-<p class="wrong"><b>Where students lose points:</b> Plugging \(x = 5\) into the equation before differentiating (then everything becomes a constant), and forgetting to find \(y = 12\) first.</p>
-<p class="plain"><b>Partial credit:</b> About 3 points for the equation \(x^2 + y^2 = 169\) with labeled variables, 3 for differentiating with respect to \(t\), 2 for finding \(y = 12\), and 2 for the final rate with units and direction.</p></div></details></div>
-<div class="q" id="c07-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[6 min]</b> A light is at the top of a 20-foot lamp post. A person 5 feet tall walks away from the post at 6 feet per second. (a) How fast is the person's shadow getting longer when the person is 30 feet from the post? (b) How fast is the tip of the shadow moving away from the post at that instant?</div>
-<details class="sol"><summary>Show full solution</summary><div>
-<svg class="dia" viewBox="0 0 320 200">
-<line x1="10" y1="180" x2="310" y2="180" stroke="currentColor" fill="none"/>
-<line x1="40" y1="20" x2="40" y2="180" stroke="currentColor" fill="none" stroke-width="3"/>
-<line x1="190" y1="140" x2="190" y2="180" stroke="currentColor" fill="none" stroke-width="3"/>
-<line x1="40" y1="20" x2="240" y2="180" stroke="currentColor" fill="none" stroke-dasharray="5,4"/>
-<circle cx="40" cy="20" r="5" stroke="currentColor" fill="none"/>
-<text x="16" y="105" fill="currentColor" stroke="none" font-size="13">20</text>
-<text x="196" y="165" fill="currentColor" stroke="none" font-size="13">5</text>
-<text x="110" y="195" fill="currentColor" stroke="none" font-size="14">x</text>
-<text x="210" y="195" fill="currentColor" stroke="none" font-size="14">s</text>
-<text x="244" y="170" fill="currentColor" stroke="none" font-size="12">tip of shadow</text>
-</svg>
-<ol class="steps">
-<li>Draw and name the variables with units. Let \(t\) be the time in seconds, \(x\) the distance in feet from the post to the person, and \(s\) the length in feet of the shadow (from the person's feet to the tip of the shadow). The tip of the shadow is \(x + s\) feet from the post. The heights 20 and 5 are constants.</li>
-<li>Write what is given and what is wanted. Given: \(\dfrac{dx}{dt} = 6\) ft/s. Wanted: (a) \(\dfrac{ds}{dt}\) and (b) \(\dfrac{d}{dt}(x + s)\) when \(x = 30\).</li>
-<li>Find an equation with similar triangles. The big right triangle has the post (height 20) and base \(x + s\). The small right triangle has the person (height 5) and base \(s\). They share the angle at the tip of the shadow, so they are similar and their height to base ratios are equal. \[\frac{20}{x + s} = \frac{5}{s}.\]</li>
-<li>Solve this equation for \(s\) by cross multiplying. \[\begin{aligned}20s &= 5(x + s)\\ 20s &= 5x + 5s\\ 15s &= 5x\\ s &= \frac{x}{3}.\end{aligned}\]</li>
-<li>(a) Differentiate \(s = \tfrac{1}{3}x\) with respect to \(t\) and substitute \(\dfrac{dx}{dt} = 6\). \[\frac{ds}{dt} = \frac{1}{3}\frac{dx}{dt} = \frac{1}{3}(6) = 2.\] This does not depend on \(x\), so it is also the rate at 30 feet.</li>
-<li>(b) Differentiate the position of the tip, \(x + s\), with respect to \(t\). \[\frac{d}{dt}(x + s) = \frac{dx}{dt} + \frac{ds}{dt} = 6 + 2 = 8.\]</li>
-</ol><p class="final">Answer: (a) The shadow is getting longer at 2 feet per second. (b) The tip of the shadow is moving away from the post at 8 feet per second.</p></div></details></div>
-<div class="q" id="c07-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[9 min]</b> A water tank has the shape of an inverted circular cone (vertex at the bottom) with height 10 m and radius 5 m at the top. Water leaks out of the bottom at a rate of 2 cubic meters per minute. At the same time, water is pumped into the tank at a constant rate. When the water is 4 m deep, the water level is rising at \(\tfrac12\) m per minute. At what rate is water being pumped into the tank? (The volume of a cone is \(V = \tfrac13 \pi r^2 h\).)</div>
+<p class="wrong"><b>Where students lose points:</b> Plugging \(x = 5\) into the equation before differentiating (then everything becomes a constant), and forgetting to find \(y = 12\) first.</p></div></details></div>
+
+<div class="q" id="c07-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p"><b>[7 min]</b> A water tank has the shape of an inverted circular cone (vertex at the bottom) with height 10 m and radius 5 m at the top. Water leaks out of the bottom at a rate of 2 cubic meters per minute. At the same time, water is pumped into the tank at a constant rate. When the water is 4 m deep, the water level is rising at \(\tfrac12\) m per minute. At what rate is water being pumped into the tank? (The volume of a cone is \(V = \tfrac13 \pi r^2 h\).)</div>
 <details class="hint"><summary>Hint</summary><div>Use similar triangles to write the water's radius \(r\) in terms of its depth \(h\), so \(V\) depends on \(h\) only. The rate \(\tfrac{dV}{dt}\) is the rate in minus the rate out.</div></details><details class="sol"><summary>Show full solution</summary><div>
 <svg class="dia" viewBox="0 0 320 200"><line x1="60" y1="20" x2="260" y2="20" stroke="currentColor" fill="none"/><line x1="60" y1="20" x2="160" y2="180" stroke="currentColor" fill="none"/><line x1="260" y1="20" x2="160" y2="180" stroke="currentColor" fill="none"/><line x1="110" y1="100" x2="210" y2="100" stroke="currentColor" fill="none"/><line x1="160" y1="100" x2="160" y2="180" stroke="currentColor" fill="none" stroke-dasharray="4 3"/><line x1="160" y1="100" x2="210" y2="100" stroke="currentColor" fill="none" stroke-width="2.5"/><text x="180" y="94" fill="currentColor" font-size="12">r</text><text x="146" y="146" fill="currentColor" font-size="12">h</text><text x="200" y="14" fill="currentColor" font-size="12">5</text><text x="270" y="104" fill="currentColor" font-size="12">height 10</text></svg>
 <ol class="steps">
 <li>Name the variables. Let \(t\) be time in minutes, \(h\) the depth of the water in meters, \(r\) the radius of the water's surface in meters, and \(V\) the volume of water in cubic meters. Let \(R\) be the pumping rate in cubic meters per minute (the unknown).</li>
-<li>Relate \(r\) and \(h\) with similar triangles. The water forms a smaller cone with the same shape as the tank, so \[\frac{r}{h} = \frac{5}{10} = \frac12, \qquad r = \frac{h}{2}.\]</li>
-<li>Write \(V\) in terms of \(h\) alone. \[V = \frac13\pi r^2 h = \frac13\pi\left(\frac{h}{2}\right)^2 h = \frac13\pi \cdot \frac{h^2}{4} \cdot h = \frac{\pi h^3}{12}.\]</li>
-<li>Differentiate both sides with respect to \(t\), using the chain rule on \(h^3\). \[\frac{dV}{dt} = \frac{\pi}{12}\cdot 3h^2\frac{dh}{dt} = \frac{\pi h^2}{4}\frac{dh}{dt}.\]</li>
-<li>Substitute the values at this instant, \(h = 4\) and \(\tfrac{dh}{dt} = \tfrac12\). \[\frac{dV}{dt} = \frac{\pi (4)^2}{4}\cdot\frac12 = \frac{16\pi}{4}\cdot\frac12 = 2\pi.\] So the volume is increasing at \(2\pi\) cubic meters per minute.</li>
-<li>Write the net rate of change. Water enters at \(R\) and leaves at 2, so \[\frac{dV}{dt} = R - 2.\]</li>
-<li>Solve for \(R\). \[R - 2 = 2\pi, \qquad R = 2\pi + 2.\]</li>
-</ol><p class="final">Answer: Water is being pumped in at \(2\pi + 2\) cubic meters per minute (about 8.3 m³/min).</p>
-<p class="wrong"><b>Where students lose points:</b> Treating \(r\) as the constant 5 (the tank's radius) instead of the water's radius \(r = \tfrac{h}{2}\). Plugging \(h = 4\) in before differentiating. Getting the leak's sign backwards and answering \(2\pi - 2\).</p>
-<p class="plain"><b>Partial credit:</b> 2 points for the variables and the similar-triangle relation \(r = \tfrac{h}{2}\), 2 for \(V = \tfrac{\pi h^3}{12}\), 2 for differentiating with respect to \(t\), 2 for the net rate equation \(\tfrac{dV}{dt} = R - 2\), and 2 for the answer with units.</p></div></details></div>
+<li>Write the given values: at the instant, \(h = 4\) and \(\dfrac{dh}{dt} = \dfrac12\).</li>
+<li>Relate \(r\) and \(h\) with similar triangles. The water is a smaller cone with the same shape as the tank, so radius over height is the same for both: \[\frac{r}{h} = \frac{5}{10}.\] Simplify \(\tfrac{5}{10} = \tfrac12\), then multiply both sides by \(h\): \(r = \dfrac{h}{2}\).</li>
+<li>Put \(r = \tfrac{h}{2}\) into the volume formula. Square first: \(\left(\tfrac{h}{2}\right)^2 = \tfrac{h^2}{4}\). \[V = \frac13\pi\cdot\frac{h^2}{4}\cdot h.\]</li>
+<li>Multiply it out. \(\tfrac13\cdot\tfrac14 = \tfrac{1}{12}\) and \(h^2\cdot h = h^3\). \[V = \frac{\pi}{12}h^3.\]</li>
+<li>Take \(\tfrac{d}{dt}\) of both sides. For \(h^3\): outside, bring down the 3 and lower the power by 1 (\(3 - 1 = 2\)) to get \(3h^2\); inside, \(\tfrac{dh}{dt}\). \[\frac{dV}{dt} = \frac{\pi}{12}\cdot 3h^2\frac{dh}{dt}.\]</li>
+<li>Simplify the constant: \(\tfrac{3}{12} = \tfrac14\). \[\frac{dV}{dt} = \frac{\pi}{4}h^2\frac{dh}{dt}.\]</li>
+<li>Plug in \(h = 4\) and \(\dfrac{dh}{dt} = \dfrac12\). \(4^2 = 16\), and \(\tfrac{16}{4} = 4\), and \(4\cdot\tfrac12 = 2\). \[\frac{dV}{dt} = \frac{\pi}{4}(16)\left(\frac12\right) = 2\pi.\]</li>
+<li>Write the net rate. Water comes in at \(R\) and leaves at 2, so the volume changes at \[\frac{dV}{dt} = R - 2.\]</li>
+<li>Set the two expressions for \(\tfrac{dV}{dt}\) equal: \(R - 2 = 2\pi\). Add 2 to both sides: \(R = 2\pi + 2\).</li>
+</ol><p class="final">Answer: Water is being pumped in at \(2\pi + 2\) cubic meters per minute.</p>
+<p class="wrong"><b>Where students lose points:</b> Treating \(r\) as the constant 5 (the tank's radius) instead of the water's radius \(r = \tfrac{h}{2}\). Plugging \(h = 4\) in before differentiating. Getting the leak's sign backwards and answering \(2\pi - 2\).</p></div></details></div>
 </section><div class="pager"><a href="cram.html">Back to the 10-hour plan</a><a href="c05.html">Back: Implicit differentiation and the tangent line</a><a href="c08.html">Next: Optimization with &quot;explain why&quot; and closed-interval extrema</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="assets/app.js"></script></body></html>
