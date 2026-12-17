@@ -1,0 +1,399 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice finals: a new one plus his two finals | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"><script data-goatcounter="https://devstudy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><style>.q .sol .katex-display{overflow-x:auto;overflow-y:hidden}.sg{border-collapse:collapse;margin:8px auto;font-size:.95rem}.sg td{border:1px solid var(--line);padding:5px 10px;text-align:center}.sg tr td:first-child{background:var(--soft);font-weight:600}.ans{font-weight:600}</style></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Practice finals</p><h1>Practice finals: a new one plus his two finals</h1>
+<p class="sub">Three full exams on one page. Each is 10 questions, 10 points each, out of 100. Two hours, closed book, no calculator.</p>
+<div class="toc"><a href="#new">Mock Final E (new)</a><a href="#f25">Fall 2025 final (real)</a><a href="#pf">His practice final</a></div>
+<p>Do Mock Final E first: it is brand new and follows the same slot pattern as both of his finals (derivative, three-part integral, optimization with "explain why", a 13.3 trig integral, a graph, area between curves, implicit tangent line, surplus, related rates, and an integral application). Set a two-hour timer and write everything on paper. Then open each "Show full solution" and grade yourself line by line. His two finals are below with complete worked answers, for a second timed run or for checking how he words things. A score of 70 to 75 out of 100 is about an A in the course; 80 is a safe target.</p>
+<p class="small" id="savenote" style="font:500 .9rem system-ui;color:var(--muted)"></p>
+<section id="new"><div class="lvl"><h2>Mock Final E (new)</h2><span>Set a two hour timer. Closed book, no calculator.</span></div>
+<div class="q" id="x8-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the derivative of the function \(f(x) = \tan^2\!\big(\ln(3x+1)\big)\).</div>
+<details class="hint"><summary>Hint</summary><div>There are three layers: the square, the tangent, and \(\ln(3x+1)\). Write it as \(\big[\tan(\ln(3x+1))\big]^2\) and peel from the outside in.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Write the square as a power so the outer layer is visible. \[f(x) = \Big[\tan\!\big(\ln(3x+1)\big)\Big]^2.\]</li>
+<li>Outer layer: the power 2. The derivative of \([g(x)]^2\) is \(2g(x)\cdot g'(x)\), with \(g(x) = \tan(\ln(3x+1))\). \[f'(x) = 2\tan\!\big(\ln(3x+1)\big)\cdot\frac{d}{dx}\Big[\tan\!\big(\ln(3x+1)\big)\Big].\]</li>
+<li>Next layer: the tangent. The derivative of \(\tan(h(x))\) is \(\sec^2(h(x))\cdot h'(x)\), with \(h(x) = \ln(3x+1)\). \[\frac{d}{dx}\Big[\tan\!\big(\ln(3x+1)\big)\Big] = \sec^2\!\big(\ln(3x+1)\big)\cdot\frac{d}{dx}\big[\ln(3x+1)\big].\]</li>
+<li>Last layer: the log. The derivative of \(\ln(3x+1)\) is \(\dfrac{1}{3x+1}\cdot 3 = \dfrac{3}{3x+1}\).</li>
+<li>Multiply the pieces together. \[f'(x) = 2\tan\!\big(\ln(3x+1)\big)\cdot\sec^2\!\big(\ln(3x+1)\big)\cdot\frac{3}{3x+1} = \frac{6\tan\!\big(\ln(3x+1)\big)\sec^2\!\big(\ln(3x+1)\big)}{3x+1}.\]</li>
+</ol><p class="final">Answer: \(f'(x) = \dfrac{6\tan\!\big(\ln(3x+1)\big)\sec^2\!\big(\ln(3x+1)\big)}{3x+1}\)</p>
+<p class="wrong"><b>Where students lose points:</b> Forgetting the 3 from the derivative of \(3x+1\), and writing the derivative of \(\tan\) as \(\sec x\) instead of \(\sec^2 x\).</p>
+<p class="plain"><b>Partial credit:</b> About 3 points for the power layer, 3 for \(\sec^2\) with the right inside, 3 for \(\dfrac{3}{3x+1}\), and 1 for putting it together.</p></div></details></div>
+<div class="q" id="x8-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the indefinite integral \[\int\left(x^3e^{x^4} + \frac{\cos x}{2+\sin x} + \sec^2 x\,\sqrt{\tan x}\right)dx.\]</div>
+<details class="hint"><summary>Hint</summary><div>Split it into three integrals. Each one needs its own substitution: \(u = x^4\), then \(u = 2 + \sin x\), then \(u = \tan x\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Split into three integrals. \[\int x^3e^{x^4}\,dx + \int\frac{\cos x}{2+\sin x}\,dx + \int\sec^2 x\sqrt{\tan x}\,dx.\]</li>
+<li>First integral. Let \(u = x^4\), so \(du = 4x^3\,dx\), so \(x^3\,dx = \tfrac14\,du\). \[\int x^3e^{x^4}\,dx = \int e^u\cdot\tfrac14\,du = \tfrac14e^u = \tfrac14e^{x^4}.\]</li>
+<li>Second integral. Let \(u = 2+\sin x\), so \(du = \cos x\,dx\). \[\int\frac{\cos x}{2+\sin x}\,dx = \int\frac{1}{u}\,du = \ln|u| = \ln(2+\sin x).\] The absolute value can be dropped because \(2+\sin x\) is always at least 1.</li>
+<li>Third integral. Let \(u = \tan x\), so \(du = \sec^2 x\,dx\). \[\int\sec^2 x\sqrt{\tan x}\,dx = \int u^{1/2}\,du = \frac{u^{1/2+1}}{1/2+1} = \frac{u^{3/2}}{3/2} = \frac23u^{3/2} = \frac23(\tan x)^{3/2}.\]</li>
+<li>Add the three pieces and one \(+C\). \[\tfrac14e^{x^4} + \ln(2+\sin x) + \tfrac23(\tan x)^{3/2} + C.\]</li>
+</ol><p class="final">Answer: \(\tfrac14e^{x^4} + \ln(2+\sin x) + \tfrac23(\tan x)^{3/2} + C\)</p>
+<p class="wrong"><b>Where students lose points:</b> Leaving the answer as \(\dfrac{u^{3/2}}{3/2}\) is fine, but leaving it in terms of \(u\) is not. Also forgetting the \(\tfrac14\) in the first piece.</p>
+<p class="plain"><b>Partial credit:</b> About 3 points for each of the three pieces, and 1 for writing \(+C\) and putting it together.</p></div></details></div>
+<div class="q" id="x8-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">An open-top box (no lid) has a square base and must hold 64 cubic meters. Material for the base costs $4 per square meter and material for the four sides costs $2 per square meter. Find the dimensions of the box that make the cost as small as possible, and explain why your answer is a minimum.</div>
+<details class="hint"><summary>Hint</summary><div>Let \(x\) be the side of the square base and \(h\) the height. Use the volume to write \(h\) in terms of \(x\), so the cost is a function of \(x\) alone.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Name the variables. Let \(x\) be the side of the square base and \(h\) the height, in meters, with \(x \gt 0\).</li>
+<li>Use the volume to get rid of \(h\). \[x^2h = 64 \quad\Longrightarrow\quad h = \frac{64}{x^2}.\]</li>
+<li>Write the cost. The base has area \(x^2\) and costs $4 per square meter. There are four sides, each \(x\) by \(h\), so the sides have area \(4xh\) and cost $2 per square meter. There is no top. \[C = 4x^2 + 2(4xh) = 4x^2 + 8xh.\]</li>
+<li>Substitute \(h = \dfrac{64}{x^2}\). \[C(x) = 4x^2 + 8x\cdot\frac{64}{x^2} = 4x^2 + \frac{512}{x} = 4x^2 + 512x^{-1}.\]</li>
+<li>Take the derivative and set it equal to 0. \[\begin{aligned}C'(x) &= 8x - 512x^{-2} = 8x - \frac{512}{x^2}\\ 0 &= 8x - \frac{512}{x^2}\\ 8x &= \frac{512}{x^2}\\ 8x^3 &= 512\\ x^3 &= 64\\ x &= 4.\end{aligned}\]</li>
+<li>Find the height. \[h = \frac{64}{4^2} = \frac{64}{16} = 4.\]</li>
+<li>Explain why it is a minimum. \[C''(x) = 8 + 1024x^{-3} = 8 + \frac{1024}{x^3}.\] For every \(x \gt 0\) this is positive, so \(C\) is concave up on its whole domain \((0, \infty)\). Since \(x = 4\) is the only critical point, it is the absolute minimum.</li>
+</ol><p class="final">Answer: The base is 4 m by 4 m and the height is 4 m. It is the minimum because \(C''(x) = 8 + \dfrac{1024}{x^3} \gt 0\) for all \(x \gt 0\), and \(x = 4\) is the only critical point.</p>
+<p class="wrong"><b>Where students lose points:</b> Counting the sides as \(2xh\) instead of \(4xh\), adding a top that the box does not have, and skipping the "explain why" sentence.</p>
+<p class="plain"><b>Partial credit:</b> About 3 points for the cost function, 3 for solving \(C'(x) = 0\), 2 for the dimensions, and 2 for the explanation.</p></div></details></div>
+<div class="q" id="x8-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Evaluate \[\int_{\pi^2/36}^{\pi^2/16}\frac{\cot(\sqrt x)}{\sqrt x}\,dx.\]</div>
+<details class="hint"><summary>Hint</summary><div>Let \(u = \sqrt x\). Then \(\dfrac{dx}{\sqrt x} = 2\,du\). Change the limits too, and remember \(\int\cot u\,du = \ln|\sin u|\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Pick the substitution. \(u = \sqrt x = x^{1/2}\), so \(\dfrac{du}{dx} = \tfrac12x^{-1/2} = \dfrac{1}{2\sqrt x}\), so \(du = \dfrac{dx}{2\sqrt x}\), so \(\dfrac{dx}{\sqrt x} = 2\,du\).</li>
+<li>Change the limits. When \(x = \dfrac{\pi^2}{36}\), \(u = \sqrt{\pi^2/36} = \dfrac{\pi}{6}\). When \(x = \dfrac{\pi^2}{16}\), \(u = \sqrt{\pi^2/16} = \dfrac{\pi}{4}\).</li>
+<li>Rewrite the integral in \(u\). \[\int_{\pi/6}^{\pi/4}\cot u\cdot 2\,du = 2\int_{\pi/6}^{\pi/4}\cot u\,du.\]</li>
+<li>Use \(\int\cot u\,du = \ln|\sin u|\) (because \(\cot u = \dfrac{\cos u}{\sin u}\), and the top is the derivative of the bottom). \[2\Big[\ln|\sin u|\Big]_{\pi/6}^{\pi/4} = 2\Big(\ln\big(\sin\tfrac{\pi}{4}\big) - \ln\big(\sin\tfrac{\pi}{6}\big)\Big) = 2\Big(\ln\tfrac{\sqrt2}{2} - \ln\tfrac12\Big).\]</li>
+<li>Combine the logs. \[2\ln\left(\frac{\sqrt2/2}{1/2}\right) = 2\ln\sqrt2 = 2\cdot\tfrac12\ln 2 = \ln 2.\]</li>
+</ol><p class="final">Answer: \(\ln 2\)</p>
+<p class="wrong"><b>Where students lose points:</b> Forgetting the factor 2 from \(\dfrac{dx}{\sqrt x} = 2\,du\), keeping the old \(x\) limits after switching to \(u\), and mixing up \(\sin\tfrac{\pi}{6} = \tfrac12\) with \(\cos\tfrac{\pi}{6}\).</p>
+<p class="plain"><b>Partial credit:</b> About 3 points for the substitution with the factor 2, 2 for the new limits, 3 for \(\ln|\sin u|\), and 2 for evaluating and simplifying.</p></div></details></div>
+<div class="q" id="x8-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Sketch the graph of \(f(x) = xe^{-x}\). Find the intervals where \(f\) is increasing or decreasing, the intervals where it is concave up or concave down, all relative extrema, all inflection points, and any asymptotes.</div>
+<details class="hint"><summary>Hint</summary><div>Use the product rule: \(f'(x) = e^{-x} - xe^{-x} = (1-x)e^{-x}\). Since \(e^{-x}\) is always positive, the sign of \(f'\) is the sign of \(1-x\). Do the same for \(f''\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Domain: all real numbers. Intercept: \(f(0) = 0\), and \(f(x) = 0\) only at \(x = 0\) because \(e^{-x}\) is never 0.</li>
+<li>First derivative, by the product rule. \[f'(x) = 1\cdot e^{-x} + x\cdot(-e^{-x}) = (1-x)e^{-x}.\] Since \(e^{-x} \gt 0\), \(f'(x) = 0\) only at \(x = 1\).</li>
+<li>Sign of \(f'\). For \(x \lt 1\), \(1 - x \gt 0\), so \(f' \gt 0\) and \(f\) is increasing on \((-\infty, 1)\). For \(x \gt 1\), \(f' \lt 0\) and \(f\) is decreasing on \((1, \infty)\). So there is a relative maximum at \(x = 1\), with \(f(1) = e^{-1} = \dfrac1e\).</li>
+<li>Second derivative, product rule again on \((1-x)e^{-x}\). \[f''(x) = (-1)e^{-x} + (1-x)(-e^{-x}) = e^{-x}\big(-1 - 1 + x\big) = (x-2)e^{-x}.\] So \(f''(x) = 0\) only at \(x = 2\).</li>
+<li>Sign of \(f''\). For \(x \lt 2\), \(f'' \lt 0\), so \(f\) is concave down on \((-\infty, 2)\). For \(x \gt 2\), \(f'' \gt 0\), so \(f\) is concave up on \((2, \infty)\). The concavity changes at \(x = 2\), so \(\big(2, \tfrac{2}{e^2}\big)\) is an inflection point.</li>
+<li>Asymptotes. As \(x \to \infty\), \(\dfrac{x}{e^x} \to 0\) (the exponential wins, or use L'Hospital: \(\dfrac{1}{e^x} \to 0\)), so \(y = 0\) is a horizontal asymptote on the right. As \(x \to -\infty\), \(x \to -\infty\) and \(e^{-x} \to \infty\), so \(f(x) \to -\infty\). There is no vertical asymptote.
+<div class="plot" data-f="x*Math.exp(-x)" data-x="-1,6" data-y="-1.5,0.6" data-pts="0,0,(0, 0)|1,0.36788,max (1, 1/e)|2,0.27067,inflection (2, 2/e²)" data-cap="f(x) = xe^(-x). Rises to the max at x = 1, bends at x = 2, flattens toward y = 0."></div></li>
+</ol><p class="final">Answer: Increasing on \((-\infty, 1)\), decreasing on \((1, \infty)\). Relative max at \(\big(1, \tfrac1e\big)\). Concave down on \((-\infty, 2)\), concave up on \((2, \infty)\). Inflection point \(\big(2, \tfrac{2}{e^2}\big)\). Horizontal asymptote \(y = 0\) as \(x \to \infty\); no vertical asymptote.</p>
+<p class="wrong"><b>Where students lose points:</b> Sign errors in the product rule (the derivative of \(e^{-x}\) is \(-e^{-x}\)), and drawing the graph going back up after the inflection point. It stays positive and flattens toward 0.</p>
+<p class="plain"><b>Partial credit:</b> About 3 points for \(f'\) and the increasing/decreasing intervals, 3 for \(f''\) and concavity, 2 for the max and inflection point, and 2 for the asymptote and a sketch that matches.</p></div></details></div>
+<div class="q" id="x8-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find the area of the region enclosed by the curves \(y = x^2\) and \(y = 2x + 3\).</div>
+<details class="hint"><summary>Hint</summary><div>Set \(x^2 = 2x + 3\) to find where they cross. Test a point between the crossings to see which curve is on top.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the intersections. \[x^2 = 2x + 3 \quad\Longrightarrow\quad x^2 - 2x - 3 = 0 \quad\Longrightarrow\quad (x-3)(x+1) = 0,\] so \(x = -1\) and \(x = 3\).</li>
+<li>Find which curve is on top. At \(x = 0\): the line gives \(2(0) + 3 = 3\) and the parabola gives \(0\). So the line \(y = 2x+3\) is on top on \([-1, 3]\).</li>
+<li>Set up top minus bottom. \[A = \int_{-1}^{3}\Big[(2x+3) - x^2\Big]\,dx.\]</li>
+<li>Antiderivative. \[\int(2x + 3 - x^2)\,dx = x^2 + 3x - \frac{x^3}{3}.\]</li>
+<li>Evaluate. At \(x = 3\): \(9 + 9 - \dfrac{27}{3} = 18 - 9 = 9\). At \(x = -1\): \(1 - 3 - \dfrac{-1}{3} = -2 + \dfrac13 = -\dfrac53\). \[A = 9 - \left(-\frac53\right) = 9 + \frac53 = \frac{27}{3} + \frac53 = \frac{32}{3}.\]</li>
+</ol><p class="final">Answer: \(A = \dfrac{32}{3}\)</p>
+<p class="wrong"><b>Where students lose points:</b> Putting the parabola on top (which gives \(-\tfrac{32}{3}\), and an area cannot be negative), and the sign of \(-\dfrac{(-1)^3}{3}\), which is \(+\dfrac13\).</p>
+<p class="plain"><b>Partial credit:</b> About 2 points for the intersections, 2 for knowing which curve is on top, 2 for the integral setup, 2 for the antiderivative, and 2 for the value.</p></div></details></div>
+<div class="q" id="x8-q07"><div class="qh"><span class="qn">Problem 7</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find an equation for the tangent line to the curve \(x^2y + y^3 = 2x + 8\) at the point \((1, 2)\).</div>
+<details class="hint"><summary>Hint</summary><div>Differentiate both sides with respect to \(x\). The term \(x^2y\) needs the product rule, and every \(y\) gets a \(\dfrac{dy}{dx}\) attached.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Check the point is on the curve: \(1^2\cdot 2 + 2^3 = 2 + 8 = 10\) and \(2(1) + 8 = 10\). It is.</li>
+<li>Differentiate both sides with respect to \(x\). The product rule on \(x^2y\) gives \(2xy + x^2\dfrac{dy}{dx}\). The chain rule on \(y^3\) gives \(3y^2\dfrac{dy}{dx}\). \[2xy + x^2\frac{dy}{dx} + 3y^2\frac{dy}{dx} = 2.\]</li>
+<li>Solve for \(\dfrac{dy}{dx}\). \[\frac{dy}{dx}\big(x^2 + 3y^2\big) = 2 - 2xy \quad\Longrightarrow\quad \frac{dy}{dx} = \frac{2 - 2xy}{x^2 + 3y^2}.\]</li>
+<li>Plug in \((1, 2)\). \[\frac{dy}{dx} = \frac{2 - 2(1)(2)}{1^2 + 3(2)^2} = \frac{2 - 4}{1 + 12} = -\frac{2}{13}.\]</li>
+<li>Point-slope form. \[y - 2 = -\frac{2}{13}(x - 1).\]</li>
+</ol><p class="final">Answer: \(y - 2 = -\dfrac{2}{13}(x - 1)\), which is the same as \(y = -\dfrac{2}{13}x + \dfrac{28}{13}\).</p>
+<p class="wrong"><b>Where students lose points:</b> Forgetting the product rule on \(x^2y\) (writing just \(2x\frac{dy}{dx}\) or \(x^2\frac{dy}{dx}\)), and forgetting that the derivative of the constant 8 is 0.</p>
+<p class="plain"><b>Partial credit:</b> About 4 points for the implicit derivative, 2 for solving for \(\frac{dy}{dx}\), 2 for the slope at the point, and 2 for the line.</p></div></details></div>
+<div class="q" id="x8-q08"><div class="qh"><span class="qn">Problem 8</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">The demand for a product is \(p = D(q) = \dfrac{180}{q + 6}\) and the supply is \(p = S(q) = q + 3\), where \(p\) is the price in dollars and \(q\) is the quantity. (a) Find the equilibrium quantity and price. (b) Find the consumers' surplus. (c) Find the producers' surplus. Recall: consumers' surplus \(= \displaystyle\int_0^{q_0}\big[D(q) - p_0\big]\,dq\) and producers' surplus \(= \displaystyle\int_0^{q_0}\big[p_0 - S(q)\big]\,dq\).</div>
+<details class="hint"><summary>Hint</summary><div>Set \(D(q) = S(q)\) and multiply both sides by \(q + 6\). The quadratic factors.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Set demand equal to supply. \[\frac{180}{q+6} = q + 3 \quad\Longrightarrow\quad 180 = (q+3)(q+6) = q^2 + 9q + 18.\]</li>
+<li>Solve the quadratic. \[q^2 + 9q - 162 = 0 \quad\Longrightarrow\quad (q + 18)(q - 9) = 0.\] Quantity cannot be negative, so \(q_0 = 9\). Then \(p_0 = S(9) = 9 + 3 = 12\). Check with demand: \(\dfrac{180}{15} = 12\). It matches.</li>
+<li>(b) Consumers' surplus. \[CS = \int_0^9\left(\frac{180}{q+6} - 12\right)dq = \Big[180\ln(q+6) - 12q\Big]_0^9.\] (Here \(\int\frac{1}{q+6}\,dq = \ln|q+6|\), using \(u = q+6\), \(du = dq\).)</li>
+<li>Evaluate. \[CS = \big(180\ln 15 - 108\big) - \big(180\ln 6 - 0\big) = 180\ln\frac{15}{6} - 108 = 180\ln\frac52 - 108.\]</li>
+<li>(c) Producers' surplus. \[PS = \int_0^9\big(12 - (q + 3)\big)\,dq = \int_0^9(9 - q)\,dq = \Big[9q - \frac{q^2}{2}\Big]_0^9 = 81 - \frac{81}{2} = \frac{81}{2}.\]</li>
+</ol><p class="final">Answer: (a) \(q_0 = 9\), \(p_0 = \$12\). (b) \(CS = 180\ln\tfrac52 - 108\) dollars (about $56.93). (c) \(PS = \tfrac{81}{2} = \$40.50\).</p>
+<p class="wrong"><b>Where students lose points:</b> Using \(D(q)\) instead of \(D(q) - p_0\) inside the integral, keeping the negative root \(q = -18\), and writing \(\ln 15 - \ln 6\) as \(\ln 9\) instead of \(\ln\frac{15}{6}\).</p>
+<p class="plain"><b>Partial credit:</b> About 3 points for the equilibrium, 4 for the consumers' surplus, and 3 for the producers' surplus.</p></div></details></div>
+<div class="q" id="x8-q09"><div class="qh"><span class="qn">Problem 9</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">A spherical balloon is being inflated so that its volume increases at 100 cm\(^3\) per second. (a) How fast is the radius increasing when the radius is 5 cm? (b) How fast is the surface area increasing at that moment? Recall: \(V = \tfrac43\pi r^3\) and \(S = 4\pi r^2\).</div>
+<details class="hint"><summary>Hint</summary><div>Differentiate \(V = \tfrac43\pi r^3\) with respect to \(t\). Plug in \(\frac{dV}{dt} = 100\) and \(r = 5\) only after differentiating.</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Write what is known. \(\dfrac{dV}{dt} = 100\) cm\(^3\)/s, \(r = 5\) cm. We want \(\dfrac{dr}{dt}\), then \(\dfrac{dS}{dt}\).</li>
+<li>Differentiate the volume with respect to \(t\). \[V = \tfrac43\pi r^3 \quad\Longrightarrow\quad \frac{dV}{dt} = \tfrac43\pi\cdot 3r^2\frac{dr}{dt} = 4\pi r^2\frac{dr}{dt}.\]</li>
+<li>(a) Plug in and solve. \[100 = 4\pi(5)^2\frac{dr}{dt} = 100\pi\frac{dr}{dt} \quad\Longrightarrow\quad \frac{dr}{dt} = \frac{100}{100\pi} = \frac{1}{\pi}\ \text{cm/s}.\]</li>
+<li>Differentiate the surface area with respect to \(t\). \[S = 4\pi r^2 \quad\Longrightarrow\quad \frac{dS}{dt} = 8\pi r\frac{dr}{dt}.\]</li>
+<li>(b) Plug in \(r = 5\) and \(\dfrac{dr}{dt} = \dfrac1\pi\). \[\frac{dS}{dt} = 8\pi(5)\cdot\frac{1}{\pi} = 40\ \text{cm}^2/\text{s}.\]</li>
+</ol><p class="final">Answer: (a) \(\dfrac{dr}{dt} = \dfrac{1}{\pi}\) cm/s. (b) \(\dfrac{dS}{dt} = 40\) cm\(^2\)/s.</p>
+<p class="wrong"><b>Where students lose points:</b> Plugging \(r = 5\) into the volume before differentiating (that turns it into a constant), and leaving off units.</p>
+<p class="plain"><b>Partial credit:</b> Part (a) about 6 points: 3 for differentiating \(V\), 3 for solving. Part (b) about 4 points: 2 for differentiating \(S\), 2 for the value.</p></div></details></div>
+<div class="q" id="x8-q10"><div class="qh"><span class="qn">Problem 10</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">(a) (6 points) Find the average value of \(f(x) = \dfrac{x}{x^2 + 1}\) on the interval \([0, 2]\). (b) (4 points) Let \(H(x) = \displaystyle\int_1^{\ln x}\frac{e^t}{t^2 + 1}\,dt\) for \(x \gt 0\). Find \(H'(x)\) and simplify.</div>
+<details class="hint"><summary>Hint</summary><div>(a) Average value is \(\dfrac{1}{b-a}\int_a^b f(x)\,dx\); use \(u = x^2 + 1\). (b) The Fundamental Theorem with a chain rule: plug \(\ln x\) in for \(t\), then multiply by the derivative of \(\ln x\).</div></details><details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Write the average value formula. \[f_{\text{avg}} = \frac{1}{2 - 0}\int_0^2\frac{x}{x^2+1}\,dx.\]</li>
+<li>Substitute \(u = x^2 + 1\), so \(du = 2x\,dx\), so \(x\,dx = \tfrac12\,du\). New limits: \(x = 0 \Rightarrow u = 1\); \(x = 2 \Rightarrow u = 5\). \[\int_0^2\frac{x}{x^2+1}\,dx = \int_1^5\frac{1}{u}\cdot\frac12\,du = \frac12\Big[\ln u\Big]_1^5 = \frac12(\ln 5 - \ln 1) = \frac12\ln 5.\]</li>
+<li>Multiply by \(\tfrac12\). \[f_{\text{avg}} = \frac12\cdot\frac12\ln 5 = \frac{\ln 5}{4}.\]</li>
+<li>(b) By the Fundamental Theorem of Calculus with the chain rule, if \(H(x) = \int_1^{g(x)}h(t)\,dt\) then \(H'(x) = h(g(x))\cdot g'(x)\). Here \(h(t) = \dfrac{e^t}{t^2+1}\) and \(g(x) = \ln x\), so \(g'(x) = \dfrac1x\). \[H'(x) = \frac{e^{\ln x}}{(\ln x)^2 + 1}\cdot\frac{1}{x}.\]</li>
+<li>Simplify using \(e^{\ln x} = x\). \[H'(x) = \frac{x}{(\ln x)^2 + 1}\cdot\frac1x = \frac{1}{(\ln x)^2 + 1}.\]</li>
+</ol><p class="final">Answer: (a) \(f_{\text{avg}} = \dfrac{\ln 5}{4}\). (b) \(H'(x) = \dfrac{1}{(\ln x)^2 + 1}\).</p>
+<p class="wrong"><b>Where students lose points:</b> In (a), forgetting the \(\dfrac{1}{b-a} = \dfrac12\) in front. In (b), forgetting to multiply by \(\dfrac1x\), or not simplifying \(e^{\ln x}\) to \(x\).</p>
+<p class="plain"><b>Partial credit:</b> Part (a): about 2 for the formula, 3 for the integral, 1 for the final value. Part (b): about 2 for plugging in \(\ln x\), 1 for the \(\dfrac1x\), 1 for simplifying.</p></div></details></div>
+</section>
+<section id="f25"><div class="lvl"><h2>His Fall 2025 final (the real one)</h2><span>Answers with every line of work.</span></div>
+<div class="q" id="f25-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(f'(x)\) for \(f(x) = \ln\big(\ln(e^{\sin x} + 2)\big)\).</div>
+<details class="sol"><summary>Show full solution</summary><div>
+<p>Outer layer: \(\dfrac{d}{dx}\ln(\text{stuff}) = \dfrac{1}{\text{stuff}}\cdot(\text{stuff})'\).</p>
+\[\begin{aligned}
+f'(x) &= \frac{1}{\ln(e^{\sin x}+2)}\cdot \frac{d}{dx}\Big[\ln(e^{\sin x}+2)\Big]\\[4pt]
+&= \frac{1}{\ln(e^{\sin x}+2)}\cdot \frac{1}{e^{\sin x}+2}\cdot \frac{d}{dx}\Big[e^{\sin x}+2\Big]\\[4pt]
+&= \frac{1}{\ln(e^{\sin x}+2)}\cdot \frac{1}{e^{\sin x}+2}\cdot e^{\sin x}\cdot \cos x
+\end{aligned}\]
+\[\boxed{f'(x) = \frac{e^{\sin x}\cos x}{(e^{\sin x}+2)\,\ln(e^{\sin x}+2)}}\]
+</div></details></div>
+<div class="q" id="f25-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">\(\displaystyle\int\Big(\frac{e^{\sqrt x}}{2\sqrt x} + \sin^4 x\cos x + \frac{x^2}{x^3+1}\Big)dx\)</div>
+<details class="sol"><summary>Show full solution</summary><div>
+<p>Split into three integrals and substitute in each.</p>
+<p><b>(a)</b> \(u = \sqrt x = x^{1/2}\), so \(\dfrac{du}{dx} = \tfrac12 x^{-1/2} = \dfrac{1}{2\sqrt x}\), so \(du = \dfrac{dx}{2\sqrt x}\).</p>
+\[\int \frac{e^{\sqrt x}}{2\sqrt x}\,dx = \int e^u\,du = e^u = e^{\sqrt x}\]
+<p><b>(b)</b> \(u = \sin x\), so \(du = \cos x\,dx\).</p>
+\[\int \sin^4 x\cos x\,dx = \int u^4\,du = \frac{u^{4+1}}{4+1} = \frac{u^5}{5} = \frac{\sin^5 x}{5}\]
+<p><b>(c)</b> \(u = x^3+1\), so \(du = 3x^2\,dx\), so \(x^2\,dx = \tfrac13\,du\).</p>
+\[\int \frac{x^2}{x^3+1}\,dx = \int \frac{1}{u}\cdot\frac13\,du = \frac13\ln|u| = \frac13\ln|x^3+1|\]
+\[\boxed{e^{\sqrt x} + \frac{\sin^5 x}{5} + \frac13\ln|x^3+1| + C}\]
+</div></details></div>
+<div class="q" id="f25-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Open-top box, volume 10 m³, length = 2 × width, base $10/m², sides $6/m². Find the width that minimizes cost and explain why.</div>
+<details class="sol"><summary>Show full solution</summary><div>
+<p>Let \(w\) = width, \(2w\) = length, \(h\) = height (meters), \(w \gt 0\).</p>
+<p>Volume: \(V = (2w)(w)h = 2w^2h = 10\), so \(h = \dfrac{10}{2w^2} = \dfrac{5}{w^2}\).</p>
+<p>Areas: base \(= 2w\cdot w = 2w^2\). Sides: two are \(w \times h\), two are \(2w \times h\), total \(2wh + 4wh = 6wh\). No top.</p>
+\[\begin{aligned}
+C &= 10(2w^2) + 6(6wh) = 20w^2 + 36wh\\
+&= 20w^2 + 36w\cdot\frac{5}{w^2} = 20w^2 + \frac{180}{w} = 20w^2 + 180w^{-1}
+\end{aligned}\]
+\[\begin{aligned}
+C'(w) &= 40w - 180w^{-2} = 40w - \frac{180}{w^2}\\
+0 &= 40w - \frac{180}{w^2}\\
+40w &= \frac{180}{w^2}\\
+40w^3 &= 180\\
+w^3 &= \frac{180}{40} = \frac92\\
+w &= \sqrt[3]{9/2}
+\end{aligned}\]
+<p>Why it is the minimum: \(C''(w) = 40 + 360w^{-3} = 40 + \dfrac{360}{w^3} \gt 0\) for every \(w \gt 0\). So \(C\) is concave up on the whole domain \((0,\infty)\), and its only critical point is an absolute minimum.</p>
+\[\boxed{w = \sqrt[3]{9/2}\ \text{m}}\]
+</div></details></div>
+<div class="q" id="f25-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">\(\displaystyle\int_{\ln(\pi/6)}^{\ln(\pi/3)} e^x\tan(e^x)\,dx\)</div>
+<details class="sol"><summary>Show full solution</summary><div>
+<p>\(u = e^x\), so \(du = e^x\,dx\).</p>
+<p>New limits: \(x = \ln(\pi/6) \Rightarrow u = e^{\ln(\pi/6)} = \pi/6\). \(x = \ln(\pi/3) \Rightarrow u = \pi/3\).</p>
+\[\begin{aligned}
+\int_{\pi/6}^{\pi/3}\tan u\,du &= \Big[-\ln|\cos u|\Big]_{\pi/6}^{\pi/3}\\
+&= -\ln\big(\cos\tfrac{\pi}{3}\big) + \ln\big(\cos\tfrac{\pi}{6}\big)\\
+&= -\ln\tfrac12 + \ln\tfrac{\sqrt3}{2}\\
+&= \ln\left(\frac{\sqrt3/2}{1/2}\right) = \ln\sqrt3 = \ln 3^{1/2}
+\end{aligned}\]
+\[\boxed{\tfrac12\ln 3}\]
+</div></details></div>
+<div class="q" id="f25-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Given the graph of \(f'\) and \(f(0) = -2\), sketch \(f\).<div class="plot" data-f="x*(x-3)**2/4" data-x="-2,5" data-y="-3,3" data-pts="0,0,(0, 0)|1,1,(1, 1)|3,0,(3, 0)|4,1,(4, 1)" data-cap="The given graph of y = f'(x)."></div></div>
+<details class="sol"><summary>Show full solution</summary><div>
+<p><b>Sign of \(f'\) (above or below the axis) gives increasing/decreasing:</b></p>
+<table class="sg"><tr><td>\(x\)</td><td>\(x\lt 0\)</td><td>\(0\lt x\lt 3\)</td><td>\(x\gt 3\)</td></tr>
+<tr><td>\(f'\)</td><td>\(-\)</td><td>\(+\)</td><td>\(+\)</td></tr>
+<tr><td>\(f\)</td><td>decreasing</td><td>increasing</td><td>increasing</td></tr></table>
+<p>\(f'\) changes from \(-\) to \(+\) at \(x=0\): relative minimum at \((0,-2)\). At \(x=3\), \(f'=0\) but does not change sign: not an extremum (flat spot).</p>
+<p><b>Direction of \(f'\) (rising or falling) gives concavity, since \(f'' = (f')'\):</b></p>
+<table class="sg"><tr><td>\(x\)</td><td>\(x\lt 1\)</td><td>\(1\lt x\lt 3\)</td><td>\(x\gt 3\)</td></tr>
+<tr><td>\(f'\)</td><td>rising</td><td>falling</td><td>rising</td></tr>
+<tr><td>\(f''\)</td><td>\(+\)</td><td>\(-\)</td><td>\(+\)</td></tr>
+<tr><td>\(f\)</td><td>concave up</td><td>concave down</td><td>concave up</td></tr></table>
+<p>Concavity changes at \(x=1\) and \(x=3\): inflection points there.</p>
+<div class="plot" data-f="x*(x-3)**2/4;;-2+x**4/16-(x**3)/2+9*x**2/8" data-x="-2,5" data-y="-3,3" data-pts="0,-2,rel min (0, -2)|1,-1.3125,inflection x = 1|3,-0.3125,inflection x = 3 (flat)" data-cap="Sketch of f on the same axes as f'. Heights at x = 1 and x = 3 are just reasonable guesses."></div>
+<p class="ans">Rel. min at \((0,-2)\). Inflection points at \(x=1\) and \(x=3\) (flat tangent at \(x = 3\)). Decreasing on \((-\infty,0)\), increasing on \((0,\infty)\). Concave up on \((-\infty,1)\) and \((3,\infty)\), down on \((1,3)\).</p>
+</div></details></div>
+<div class="q" id="f25-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Area between \(y = x\) and \(y = 2 - x^2\).</div>
+<details class="sol"><summary>Show full solution</summary><div>
+<p>Intersections:</p>
+\[\begin{aligned}
+x &= 2 - x^2\\
+x^2 + x - 2 &= 0\\
+(x+2)(x-1) &= 0 \ \Rightarrow\ x = -2,\ x = 1
+\end{aligned}\]
+<p>Which is on top? Test \(x=0\): \(2 - 0^2 = 2\) and \(x = 0\). So \(2 - x^2\) is on top.</p>
+\[\begin{aligned}
+A &= \int_{-2}^{1}\big[(2 - x^2) - x\big]dx = \Big[2x - \frac{x^3}{3} - \frac{x^2}{2}\Big]_{-2}^{1}\\
+&= \Big(2 - \frac13 - \frac12\Big) - \Big(-4 - \frac{-8}{3} - \frac{4}{2}\Big)\\
+&= \Big(\frac{12}{6} - \frac26 - \frac36\Big) - \Big(-4 + \frac83 - 2\Big)\\
+&= \frac76 - \Big(-\frac{18}{3} + \frac83\Big) = \frac76 - \Big(-\frac{10}{3}\Big) = \frac76 + \frac{20}{6} = \frac{27}{6}
+\end{aligned}\]
+\[\boxed{A = \tfrac92}\]
+</div></details></div>
+<div class="q" id="f25-q07"><div class="qh"><span class="qn">Problem 7</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Tangent line to \(x^2 - 2xy + y^3 = 1\) at \((2,1)\).</div>
+<details class="sol"><summary>Show full solution</summary><div>
+<p>Differentiate both sides with respect to \(x\). Product rule on \(2xy\); chain rule on \(y^3\).</p>
+\[\begin{aligned}
+2x - 2\big(1\cdot y + x\,y'\big) + 3y^2\,y' &= 0\\
+\text{plug in } (2,1):\quad 2(2) - 2\big(1 + 2y'\big) + 3(1)^2y' &= 0\\
+4 - 2 - 4y' + 3y' &= 0\\
+2 - y' &= 0\\
+y' &= 2
+\end{aligned}\]
+\[\boxed{y - 1 = 2(x - 2),\ \text{ i.e. } y = 2x - 3}\]
+</div></details></div>
+<div class="q" id="f25-q08"><div class="qh"><span class="qn">Problem 8</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Demand \(D(q) = \dfrac{400}{q+10}\), supply \(S(q) = 2q\). Find the consumers' surplus.</div>
+<details class="sol"><summary>Show full solution</summary><div>
+<p>Equilibrium: \(D = S\).</p>
+\[\begin{aligned}
+\frac{400}{q+10} &= 2q\\
+400 &= 2q(q+10) = 2q^2 + 20q\\
+0 &= q^2 + 10q - 200 = (q+20)(q-10)
+\end{aligned}\]
+<p>\(q \ge 0\), so \(q_0 = 10\) and \(p_0 = S(10) = 2(10) = 20\).</p>
+\[\begin{aligned}
+CS &= \int_0^{10}\Big(\frac{400}{q+10} - 20\Big)dq = \Big[400\ln(q+10) - 20q\Big]_0^{10}\\
+&= \big(400\ln 20 - 200\big) - \big(400\ln 10 - 0\big)\\
+&= 400(\ln 20 - \ln 10) - 200 = 400\ln\tfrac{20}{10} - 200
+\end{aligned}\]
+\[\boxed{CS = 400\ln 2 - 200 \text{ dollars}}\]
+</div></details></div>
+<div class="q" id="f25-q09"><div class="qh"><span class="qn">Problem 9</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Cylinder, \(V = 300\pi\) constant, \(\frac{dr}{dt} = -1\) cm/s. Find \(\frac{dh}{dt}\) when \(r = 10\).</div>
+<details class="sol"><summary>Show full solution</summary><div>
+\[\pi r^2 h = 300\pi \ \Rightarrow\ r^2h = 300\]
+<p>Height when \(r = 10\): \(100h = 300\), so \(h = 3\).</p>
+<p>Differentiate with respect to \(t\) (product rule):</p>
+\[\begin{aligned}
+2r\frac{dr}{dt}\,h + r^2\frac{dh}{dt} &= 0\\
+2(10)(-1)(3) + (10)^2\frac{dh}{dt} &= 0\\
+-60 + 100\frac{dh}{dt} &= 0\\
+\frac{dh}{dt} &= \frac{60}{100} = \frac35
+\end{aligned}\]
+\[\boxed{\text{The height increases at } \tfrac35 \text{ cm/sec.}}\]
+</div></details></div>
+<div class="q" id="f25-q10"><div class="qh"><span class="qn">Problem 10</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">\(v(t) = \cos t - \sin t\). Total distance from \(t=0\) to \(t=\pi\).</div>
+<details class="sol"><summary>Show full solution</summary><div>
+<p>Where is \(v = 0\)? \(\cos t = \sin t \Rightarrow \tan t = 1 \Rightarrow t = \tfrac{\pi}{4}\) in \([0,\pi]\).</p>
+<p>Signs: \(v(0) = 1 - 0 = 1 \gt 0\), so \(v \ge 0\) on \([0,\tfrac\pi4]\). \(v(\pi) = -1 - 0 = -1 \lt 0\), so \(v \le 0\) on \([\tfrac\pi4,\pi]\).</p>
+<p>Antiderivative of \(v\): \(\int(\cos t - \sin t)\,dt = \sin t + \cos t\).</p>
+\[\begin{aligned}
+\int_0^{\pi/4} v\,dt &= \Big(\tfrac{\sqrt2}{2} + \tfrac{\sqrt2}{2}\Big) - (0 + 1) = \sqrt2 - 1\\
+\int_{\pi/4}^{\pi} v\,dt &= (0 + (-1)) - \Big(\tfrac{\sqrt2}{2} + \tfrac{\sqrt2}{2}\Big) = -1 - \sqrt2\\
+\text{distance} &= \int_0^{\pi}|v|\,dt = (\sqrt2 - 1) - (-1 - \sqrt2) = \sqrt2 - 1 + 1 + \sqrt2
+\end{aligned}\]
+\[\boxed{2\sqrt2}\]
+</div></details></div>
+</section>
+<section id="pf"><div class="lvl"><h2>His practice final</h2><span>Answers with every line of work.</span></div>
+<div class="q" id="pf-q01"><div class="qh"><span class="qn">Problem 1</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Absolute max and min of \(f(x) = \sin x + \cos x\) on \([0,\pi]\).</div>
+<details class="sol"><summary>Show full solution</summary><div>
+\[\begin{aligned}
+f'(x) &= \cos x - \sin x = 0\\
+\cos x &= \sin x \ \Rightarrow\ \tan x = 1 \ \Rightarrow\ x = \tfrac\pi4 \ \text{(only one in } [0,\pi])
+\end{aligned}\]
+<p>Check the critical point and both endpoints:</p>
+<table class="sg"><tr><td>\(x\)</td><td>\(0\)</td><td>\(\pi/4\)</td><td>\(\pi\)</td></tr>
+<tr><td>\(f(x)\)</td><td>\(0 + 1 = 1\)</td><td>\(\frac{\sqrt2}{2}+\frac{\sqrt2}{2} = \sqrt2\)</td><td>\(0 + (-1) = -1\)</td></tr></table>
+\[\boxed{\text{Abs. max } \sqrt2 \text{ at } x = \tfrac\pi4;\quad \text{abs. min } -1 \text{ at } x = \pi}\]
+</div></details></div>
+<div class="q" id="pf-q02"><div class="qh"><span class="qn">Problem 2</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Use calculus: area of the triangle with vertices \((0,0), (3,-2), (7,2)\).</div>
+<details class="sol"><summary>Show full solution</summary><div>
+<div class="plot" data-f="2*x/7;;Math.max(-2*x/3,x-5)" data-x="0,7" data-y="-3,3" data-pts="0,0,(0, 0)|3,-2,(3, -2)|7,2,(7, 2)" data-cap="Top side y = 2x/7; bottom sides y = -2x/3 and y = x - 5."></div>
+<p>Lines through each pair of vertices (slope, then point-slope):</p>
+<ul><li>\((0,0)\) to \((7,2)\): slope \(\frac27\), so \(y = \frac27x\). This is the top for all \(0 \le x \le 7\).</li>
+<li>\((0,0)\) to \((3,-2)\): slope \(-\frac23\), so \(y = -\frac23x\). Bottom for \(0\le x\le 3\).</li>
+<li>\((3,-2)\) to \((7,2)\): slope \(\frac{2-(-2)}{7-3} = 1\), so \(y + 2 = x - 3\), \(y = x - 5\). Bottom for \(3\le x\le 7\).</li></ul>
+\[\begin{aligned}
+A_1 &= \int_0^3\Big(\tfrac27x + \tfrac23x\Big)dx = \int_0^3 \tfrac{20}{21}x\,dx = \tfrac{20}{21}\cdot\Big[\tfrac{x^2}{2}\Big]_0^3 = \tfrac{20}{21}\cdot\tfrac92 = \tfrac{180}{42} = \tfrac{30}{7}\\[4pt]
+A_2 &= \int_3^7\Big(\tfrac27x - (x - 5)\Big)dx = \int_3^7\Big(5 - \tfrac57x\Big)dx = \Big[5x - \tfrac{5x^2}{14}\Big]_3^7\\
+&= \Big(35 - \tfrac{245}{14}\Big) - \Big(15 - \tfrac{45}{14}\Big) = 20 - \tfrac{200}{14} = \tfrac{280}{14} - \tfrac{200}{14} = \tfrac{80}{14} = \tfrac{40}{7}\\[4pt]
+A &= \tfrac{30}{7} + \tfrac{40}{7} = \tfrac{70}{7}
+\end{aligned}\]
+\[\boxed{A = 10}\]
+</div></details></div>
+<div class="q" id="pf-q03"><div class="qh"><span class="qn">Problem 3</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">\(f(x) = \dfrac{e^x}{x^e}\), \(x \gt 0\). (a) Range. (b) Which is bigger, \(e^\pi\) or \(\pi^e\)?</div>
+<details class="sol"><summary>Show full solution</summary><div>
+<p><b>(a)</b> Quotient rule. Note \(e\) is a constant, so \((x^e)' = e\,x^{e-1}\).</p>
+\[\begin{aligned}
+f'(x) &= \frac{e^x\cdot x^e - e^x\cdot e\,x^{e-1}}{(x^e)^2}\\
+&= \frac{e^x x^{e-1}\,(x - e)}{x^{2e}}\qquad\text{(factor out } e^x x^{e-1}\text{)}\\
+&= \frac{e^x\,(x - e)}{x^{e+1}}\qquad\text{(}x^{e-1}/x^{2e} = x^{-e-1}\text{)}
+\end{aligned}\]
+<p>\(e^x \gt 0\) and \(x^{e+1}\gt 0\), so the sign of \(f'\) is the sign of \(x - e\):</p>
+<table class="sg"><tr><td>\(x\)</td><td>\(0\lt x\lt e\)</td><td>\(x\gt e\)</td></tr>
+<tr><td>\(f'\)</td><td>\(-\)</td><td>\(+\)</td></tr>
+<tr><td>\(f\)</td><td>decreasing</td><td>increasing</td></tr></table>
+<p>So \(f\) has an absolute minimum at \(x = e\): \(f(e) = \dfrac{e^e}{e^e} = 1\).</p>
+<p>No maximum: as \(x\to\infty\), \(e^x\) grows faster than any power \(x^e\), so \(f\to\infty\). (Also as \(x\to0^+\), top \(\to 1\), bottom \(\to 0^+\), so \(f\to\infty\).)</p>
+<p class="ans">Range \(= [1, \infty)\).</p>
+<p><b>(b)</b> \(\pi \ne e\) and the minimum value 1 is reached only at \(x=e\), so \(f(\pi) \gt 1\):</p>
+\[\frac{e^\pi}{\pi^e} \gt 1 \ \Rightarrow\ e^\pi \gt \pi^e\]
+\[\boxed{e^\pi \text{ is bigger}}\]
+</div></details></div>
+<div class="q" id="pf-q04"><div class="qh"><span class="qn">Problem 4</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">\(\displaystyle\int x^2(x-2)^9\,dx\)</div>
+<details class="sol"><summary>Show full solution</summary><div>
+<p>\(u = x - 2\), so \(du = dx\) and \(x = u + 2\).</p>
+\[\begin{aligned}
+x^2 &= (u+2)^2 = u^2 + 4u + 4\\
+\int x^2(x-2)^9\,dx &= \int (u^2 + 4u + 4)\,u^9\,du = \int\big(u^{11} + 4u^{10} + 4u^9\big)du\\
+&= \frac{u^{12}}{12} + 4\cdot\frac{u^{11}}{11} + 4\cdot\frac{u^{10}}{10} + C\\
+&= \frac{u^{12}}{12} + \frac{4u^{11}}{11} + \frac{2u^{10}}{5} + C
+\end{aligned}\]
+\[\boxed{\frac{(x-2)^{12}}{12} + \frac{4(x-2)^{11}}{11} + \frac{2(x-2)^{10}}{5} + C}\]
+</div></details></div>
+<div class="q" id="pf-q05"><div class="qh"><span class="qn">Problem 5</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Sketch \(f(x) = \dfrac{x^2}{x+2}\).</div>
+<details class="sol"><summary>Show full solution</summary><div>
+<p>Domain: \(x \ne -2\).</p>
+<p><b>First derivative</b> (quotient rule):</p>
+\[f'(x) = \frac{2x(x+2) - x^2(1)}{(x+2)^2} = \frac{2x^2 + 4x - x^2}{(x+2)^2} = \frac{x^2 + 4x}{(x+2)^2} = \frac{x(x+4)}{(x+2)^2}\]
+<p>\(f' = 0\) at \(x = 0, -4\); undefined at \(x=-2\) (not in domain). Bottom is always \(\gt 0\).</p>
+<table class="sg"><tr><td>\(x\)</td><td>\(x\lt -4\)</td><td>\(-4\lt x\lt -2\)</td><td>\(-2\lt x\lt 0\)</td><td>\(x\gt 0\)</td></tr>
+<tr><td>\(x(x+4)\)</td><td>\((-)(-)=+\)</td><td>\((-)(+)=-\)</td><td>\((-)(+)=-\)</td><td>\((+)(+)=+\)</td></tr>
+<tr><td>\(f\)</td><td>increasing</td><td>decreasing</td><td>decreasing</td><td>increasing</td></tr></table>
+<p>Local max at \(x=-4\): \(f(-4) = \frac{16}{-2} = -8\). Local min at \(x = 0\): \(f(0) = 0\).</p>
+<p><b>Second derivative</b> (quotient rule on \(f'\), then cancel one \((x+2)\)):</p>
+\[\begin{aligned}
+f''(x) &= \frac{(2x+4)(x+2)^2 - (x^2+4x)\cdot 2(x+2)}{(x+2)^4}\\
+&= \frac{(x+2)\big[(2x+4)(x+2) - 2(x^2+4x)\big]}{(x+2)^4}\\
+&= \frac{2x^2 + 8x + 8 - 2x^2 - 8x}{(x+2)^3} = \frac{8}{(x+2)^3}
+\end{aligned}\]
+<p>\(x \lt -2\): \(f''\lt 0\), concave down. \(x\gt -2\): \(f''\gt0\), concave up. No inflection point (concavity changes only at \(x=-2\), which is not in the domain).</p>
+<p><b>Asymptotes.</b> Vertical: \(x = -2\). As \(x\to-2^+\): \(\frac{4}{0^+}\to+\infty\). As \(x\to-2^-\): \(\frac{4}{0^-}\to-\infty\).</p>
+<p>End behavior (long division): \(\dfrac{x^2}{x+2} = x - 2 + \dfrac{4}{x+2}\), so the graph approaches the slant line \(y = x - 2\) as \(x\to\pm\infty\).</p>
+<div class="plot" data-f="x**2/(x+2);;x-2" data-x="-10,6" data-y="-18,10" data-v="-2" data-pts="-4,-8,local max (-4, -8)|0,0,local min (0, 0)" data-cap="f(x) = x^2/(x+2), vertical asymptote x = -2, slant asymptote y = x - 2."></div>
+</div></details></div>
+<div class="q" id="pf-q06"><div class="qh"><span class="qn">Problem 6</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Average value of \(f(x) = \dfrac{1}{x^2}\) on \([1,b]\), \(b\gt1\).</div>
+<details class="sol"><summary>Show full solution</summary><div>
+\[\begin{aligned}
+\text{avg} &= \frac{1}{b-1}\int_1^b x^{-2}\,dx = \frac{1}{b-1}\Big[\frac{x^{-1}}{-1}\Big]_1^b = \frac{1}{b-1}\Big[-\frac1x\Big]_1^b\\
+&= \frac{1}{b-1}\Big(-\frac1b + 1\Big) = \frac{1}{b-1}\cdot\frac{b-1}{b}
+\end{aligned}\]
+\[\boxed{\text{avg} = \frac1b}\]
+</div></details></div>
+<div class="q" id="pf-q07"><div class="qh"><span class="qn">Problem 7</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">\(f(x) = \displaystyle\int_1^x\frac{1}{t^3+2}\,dt + \tan(\sqrt x) + e^{x^2}\). Find \(f'(x)\).</div>
+<details class="sol"><summary>Show full solution</summary><div>
+<ul><li>FTC: \(\dfrac{d}{dx}\displaystyle\int_1^x\frac{1}{t^3+2}\,dt = \frac{1}{x^3+2}\) (plug \(x\) in for \(t\)).</li>
+<li>Chain rule: \(\dfrac{d}{dx}\tan(\sqrt x) = \sec^2(\sqrt x)\cdot\dfrac{d}{dx}x^{1/2} = \sec^2(\sqrt x)\cdot\tfrac12x^{-1/2} = \dfrac{\sec^2(\sqrt x)}{2\sqrt x}\).</li>
+<li>Chain rule: \(\dfrac{d}{dx}e^{x^2} = e^{x^2}\cdot 2x\).</li></ul>
+\[\boxed{f'(x) = \frac{1}{x^3+2} + \frac{\sec^2(\sqrt x)}{2\sqrt x} + 2xe^{x^2}}\]
+</div></details></div>
+<div class="q" id="pf-q08"><div class="qh"><span class="qn">Problem 8</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Area between \(y = x^3\) and \(y = \sqrt x\).</div>
+<details class="sol"><summary>Show full solution</summary><div>
+\[\begin{aligned}
+x^3 &= \sqrt x\\
+x^6 &= x \qquad\text{(square both sides)}\\
+x^6 - x = x(x^5 - 1) &= 0 \ \Rightarrow\ x = 0,\ x = 1
+\end{aligned}\]
+<p>Top? Test \(x = \tfrac14\): \(\sqrt{1/4} = \tfrac12\), \((\tfrac14)^3 = \tfrac1{64}\). So \(\sqrt x\) is on top.</p>
+\[\begin{aligned}
+A &= \int_0^1\big(x^{1/2} - x^3\big)dx = \Big[\frac{x^{3/2}}{3/2} - \frac{x^4}{4}\Big]_0^1 = \Big[\tfrac23x^{3/2} - \tfrac14x^4\Big]_0^1\\
+&= \Big(\tfrac23 - \tfrac14\Big) - 0 = \tfrac{8}{12} - \tfrac{3}{12}
+\end{aligned}\]
+\[\boxed{A = \tfrac{5}{12}}\]
+</div></details></div>
+<div class="q" id="pf-q09"><div class="qh"><span class="qn">Problem 9</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">\(y = M + (C_0 - M)e^{-kt}\). Peas: \(C_0 = 25\), \(M = 75\), 60°F at \(t = 2\). When is it 68°F?</div>
+<details class="sol"><summary>Show full solution</summary><div>
+\[y = 75 + (25 - 75)e^{-kt} = 75 - 50e^{-kt}\]
+<p>Find \(k\) from \(y(2) = 60\):</p>
+\[\begin{aligned}
+60 &= 75 - 50e^{-2k}\\
+50e^{-2k} &= 15\\
+e^{-2k} &= \tfrac{15}{50} = \tfrac{3}{10}\\
+-2k &= \ln\tfrac{3}{10}\\
+k &= -\tfrac12\ln\tfrac{3}{10} = \tfrac12\ln\tfrac{10}{3}
+\end{aligned}\]
+<p>Solve \(y = 68\):</p>
+\[\begin{aligned}
+68 &= 75 - 50e^{-kt}\\
+50e^{-kt} &= 7\\
+e^{-kt} &= \tfrac{7}{50}\\
+-kt &= \ln\tfrac{7}{50}\\
+t &= \frac{-\ln(7/50)}{k} = \frac{\ln(50/7)}{\tfrac12\ln(10/3)}
+\end{aligned}\]
+\[\boxed{t = \frac{2\ln(50/7)}{\ln(10/3)} \text{ hours}}\]
+</div></details></div>
+<div class="q" id="pf-q10"><div class="qh"><span class="qn">Problem 10</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><div class="p">Find \(\dfrac{dy}{dx}\) if \(x^3 + y + y^3 = e^x\).</div>
+<details class="sol"><summary>Show full solution</summary><div>
+\[\begin{aligned}
+3x^2 + \frac{dy}{dx} + 3y^2\frac{dy}{dx} &= e^x\\
+\frac{dy}{dx}\big(1 + 3y^2\big) &= e^x - 3x^2
+\end{aligned}\]
+\[\boxed{\frac{dy}{dx} = \frac{e^x - 3x^2}{1 + 3y^2}}\]
+</div></details></div>
+</section>
+<p style="margin-top:28px"><button id="clearprog" class="tog">Clear all progress</button></p>
+<div class="pager"><a href="index.html">Back: home</a><a href="memorize.html">Next: memorize in one hour</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script></body></html>
