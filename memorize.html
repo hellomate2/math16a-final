@@ -1,0 +1,315 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memorize in one hour | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"><script data-goatcounter="https://devstudy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+.tbl{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:1rem}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.tbl th{background:var(--soft);font:600 .9rem system-ui}
+.scroll{overflow-x:auto}
+.plan{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:6px 16px;margin:14px 0}
+.plan label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.plan label:last-child{border-bottom:0}.plan input{margin-top:6px;width:18px;height:18px}
+.plan .t{font:700 .9rem system-ui;color:var(--pen);min-width:92px}
+.plan label.done span{text-decoration:line-through;color:var(--muted)}
+.dump{background:var(--amber-soft);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin:14px 0}
+.dump ol{margin:6px 0 0;padding-left:22px}.dump li{margin:4px 0}
+.mem{background:var(--pen-soft);border-radius:12px;padding:10px 16px;margin:10px 0}
+.mem .rt{font-weight:700;font-size:.9rem;color:var(--pen)}
+.mem ul{margin:4px 0;padding-left:20px}
+.blk{display:inline-block;font:600 .8rem system-ui;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+.go{font:600 .95rem system-ui;min-height:42px;padding:0 16px;border-radius:10px;border:2px solid var(--pen);background:var(--pen-soft);color:var(--pen);cursor:pointer;margin:4px 0 10px}
+.drill{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.dtop{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;font:500 .9rem system-ui;color:var(--muted)}
+.dbar{height:6px;background:var(--soft);border-radius:4px;margin:8px 0 14px;overflow:hidden}.dbar i{display:block;height:100%;background:var(--green);width:0}
+.front{font-size:1.35rem;min-height:80px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px}
+.back{display:none;text-align:center;font-size:1.3rem;padding:12px;border-top:1px dashed var(--line)}
+.back.on{display:block}.back .tip{font-size:.95rem;color:var(--muted);margin-top:8px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.btns button{font:600 1rem system-ui;min-height:46px;padding:0 20px;border-radius:10px;border:2px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.btns .ok{border-color:var(--green);color:var(--green)}.btns .no{border-color:var(--red);color:var(--red)}.btns .show{border-color:var(--pen);color:var(--pen)}
+.decks{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.decks label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:500 .9rem system-ui;cursor:pointer}
+.small{font:500 .85rem system-ui;color:var(--muted)}
+.warn{background:var(--red-soft);border-radius:12px;padding:10px 16px;margin:10px 0}
+</style></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><a href="trig.html" style="font:500 .9rem system-ui">Trig page</a></header>
+<main>
+<p class="sub">Closed book: no notes, no calculator. Everything on this page has to be in your head.</p>
+<h1>Memorize everything in one hour</h1>
+<p>This page is every formula and every sentence you need for the final, in the order you should learn it. Follow the plan below. For each block, read the table and the memory trick once, then press its drill button and run the flashcards until every card in that block is green. Say or write each answer before you flip the card. Cards you miss come back a few cards later. Your checkmarks and flashcard progress save in this browser.</p>
+
+<h2>The plan</h2>
+<div class="plan" id="plan">
+<label><input type="checkbox" data-p="0"><span class="t">0:00 to 0:05</span><span>Read the brain dump list just below. These are the lines you write at the top of the exam as soon as it starts.</span></label>
+<label><input type="checkbox" data-p="1"><span class="t">0:05 to 0:15</span><span>Block 1: derivative rules, then drill the Derivatives deck.</span></label>
+<label><input type="checkbox" data-p="2"><span class="t">0:15 to 0:25</span><span>Block 2: trig values, trig derivatives and identities, then drill the Trig deck.</span></label>
+<label><input type="checkbox" data-p="3"><span class="t">0:25 to 0:40</span><span>Block 3: integrals, including the four log answers, then drill the Integrals deck. This is the block that has cost you the most points.</span></label>
+<label><input type="checkbox" data-p="4"><span class="t">0:40 to 0:50</span><span>Block 4: formulas for areas, average value, surplus, distance, growth and related rates shapes, then drill the Applications deck.</span></label>
+<label><input type="checkbox" data-p="5"><span class="t">0:50 to 0:55</span><span>Block 5: the tests and the sentences graders want, then drill the Procedures deck.</span></label>
+<label><input type="checkbox" data-p="6"><span class="t">0:55 to 1:00</span><span>Final check: on a blank sheet, write the brain dump list from memory. Then turn on every deck and drill until all cards are green.</span></label>
+</div>
+
+<div class="dump">
+<b>Brain dump: write these at the top of the exam the moment it starts</b>
+<ol>
+<li>\(\int \tan u\,du = \ln|\sec u| + C\)</li>
+<li>\(\int \sec u\,du = \ln|\sec u + \tan u| + C\)</li>
+<li>\(\int \tfrac1u\,du = \ln|u| + C\)</li>
+<li>The \(\sin\) row: \(0, \tfrac12, \tfrac{\sqrt2}{2}, \tfrac{\sqrt3}{2}, 1\) at \(0, \tfrac\pi6, \tfrac\pi4, \tfrac\pi3, \tfrac\pi2\). The \(\cos\) row is the same list backwards.</li>
+<li>\(\frac{d}{dx}\ln u = \frac{u'}{u}\) and \(\frac{d}{dx}e^u = e^u u'\).</li>
+<li>Cone: \(V = \tfrac13\pi r^2 h\). Cylinder: \(V = \pi r^2 h\). Sphere: \(V = \tfrac43\pi r^3\).</li>
+<li>Checklist for every answer: parentheses before subtracting, simplify, cross out scratch work, box the answer.</li>
+</ol>
+</div>
+
+<h2>Block 1: derivative rules <span class="blk">10 min</span></h2>
+<div class="scroll"><table class="tbl">
+<tr><th>Function</th><th>Derivative</th></tr>
+<tr><td>\(x^n\)</td><td>\(n x^{n-1}\)</td></tr>
+<tr><td>\(\sqrt{x} = x^{1/2}\)</td><td>\(\dfrac{1}{2\sqrt x}\)</td></tr>
+<tr><td>\(\dfrac{1}{x} = x^{-1}\)</td><td>\(-\dfrac{1}{x^2}\)</td></tr>
+<tr><td>\(e^x\)</td><td>\(e^x\)</td></tr>
+<tr><td>\(e^{u}\)</td><td>\(e^{u}\cdot u'\)</td></tr>
+<tr><td>\(\ln x\)</td><td>\(\dfrac{1}{x}\)</td></tr>
+<tr><td>\(\ln u\)</td><td>\(\dfrac{u'}{u}\)</td></tr>
+<tr><td>\(a^x\)</td><td>\(a^x \ln a\)</td></tr>
+<tr><td>Product \(fg\)</td><td>\(f'g + fg'\)</td></tr>
+<tr><td>Quotient \(\dfrac{f}{g}\)</td><td>\(\dfrac{f'g - fg'}{g^2}\) (the top starts with the derivative of the top)</td></tr>
+<tr><td>Chain \(f(g(x))\)</td><td>\(f'(g(x))\cdot g'(x)\): derivative of the outside, keep the inside, times the derivative of the inside</td></tr>
+<tr><td>\(\dfrac{d}{dx}\displaystyle\int_a^x f(t)\,dt\)</td><td>\(f(x)\): just replace \(t\) with \(x\)</td></tr>
+</table></div>
+<div class="mem"><div class="rt">Memory tricks</div><ul>
+<li>Quotient rule: "low d-high minus high d-low, over low squared." The minus means order matters, so always start with the derivative of the top.</li>
+<li>Chain rule with many layers: peel from the outside in, one layer per factor. Count your layers before you start, and make sure you have that many factors at the end.</li>
+<li>Implicit differentiation: every time you take the derivative of a \(y\) term, multiply by \(y'\). The term \(xy\) always needs the product rule: \(y + xy'\).</li>
+</ul></div>
+<button class="go" data-deck="Derivatives">Drill the Derivatives deck</button>
+
+<h2>Block 2: trig <span class="blk">10 min</span></h2>
+<div class="scroll"><table class="tbl" style="text-align:center">
+<tr><th></th><th>\(0\)</th><th>\(\tfrac{\pi}{6}\) (30°)</th><th>\(\tfrac{\pi}{4}\) (45°)</th><th>\(\tfrac{\pi}{3}\) (60°)</th><th>\(\tfrac{\pi}{2}\) (90°)</th><th>\(\pi\) (180°)</th></tr>
+<tr><th>\(\sin\)</th><td>\(0\)</td><td>\(\tfrac12\)</td><td>\(\tfrac{\sqrt2}{2}\)</td><td>\(\tfrac{\sqrt3}{2}\)</td><td>\(1\)</td><td>\(0\)</td></tr>
+<tr><th>\(\cos\)</th><td>\(1\)</td><td>\(\tfrac{\sqrt3}{2}\)</td><td>\(\tfrac{\sqrt2}{2}\)</td><td>\(\tfrac12\)</td><td>\(0\)</td><td>\(-1\)</td></tr>
+<tr><th>\(\tan\)</th><td>\(0\)</td><td>\(\tfrac{1}{\sqrt3}\)</td><td>\(1\)</td><td>\(\sqrt3\)</td><td>undefined</td><td>\(0\)</td></tr>
+<tr><th>\(\sec\)</th><td>\(1\)</td><td>\(\tfrac{2}{\sqrt3}\)</td><td>\(\sqrt2\)</td><td>\(2\)</td><td>undefined</td><td>\(-1\)</td></tr>
+</table></div>
+<div class="scroll"><table class="tbl">
+<tr><th>Function</th><th>Derivative</th><th>Function</th><th>Derivative</th></tr>
+<tr><td>\(\sin x\)</td><td>\(\cos x\)</td><td>\(\cos x\)</td><td>\(-\sin x\)</td></tr>
+<tr><td>\(\tan x\)</td><td>\(\sec^2 x\)</td><td>\(\cot x\)</td><td>\(-\csc^2 x\)</td></tr>
+<tr><td>\(\sec x\)</td><td>\(\sec x\tan x\)</td><td>\(\csc x\)</td><td>\(-\csc x\cot x\)</td></tr>
+</table></div>
+<div class="mem"><div class="rt">Memory tricks</div><ul>
+<li>The sin row counts up: \(\tfrac{\sqrt0}{2}, \tfrac{\sqrt1}{2}, \tfrac{\sqrt2}{2}, \tfrac{\sqrt3}{2}, \tfrac{\sqrt4}{2}\). The cos row is the same list backwards.</li>
+<li>\(\tan = \dfrac{\sin}{\cos}\), \(\sec = \dfrac{1}{\cos}\), \(\csc = \dfrac{1}{\sin}\), \(\cot = \dfrac{\cos}{\sin}\). Secant goes with cosine, and cosecant goes with sine.</li>
+<li>Every derivative of a "co" function (\(\cos, \cot, \csc\)) has a minus sign. The others do not.</li>
+<li>Identities: \(\sin^2 x + \cos^2 x = 1\) and \(1 + \tan^2 x = \sec^2 x\).</li>
+</ul></div>
+<p class="small">The <a href="trig.html">trig page</a> has more trig cards if you finish early.</p>
+<button class="go" data-deck="Trig">Drill the Trig deck</button>
+
+<h2>Block 3: integrals <span class="blk">15 min</span></h2>
+<div class="warn"><b>Your two lost-points formulas.</b> On the practice final, Q2 and Q4 both lost points because the answer was missing a \(\ln\). The integrals of \(\tan\), \(\cot\), \(\sec\) and \(\csc\) are all logs.</div>
+<div class="scroll"><table class="tbl">
+<tr><th>\(\int \ldots\,dx\)</th><th>Answer \(+\,C\)</th><th>\(\int \ldots\,dx\)</th><th>Answer \(+\,C\)</th></tr>
+<tr><td>\(x^n\) (\(n \ne -1\))</td><td>\(\dfrac{x^{n+1}}{n+1}\)</td><td>\(\dfrac1x\)</td><td>\(\ln|x|\)</td></tr>
+<tr><td>\(e^x\)</td><td>\(e^x\)</td><td>\(e^{kx}\)</td><td>\(\dfrac1k e^{kx}\)</td></tr>
+<tr><td>\(\cos x\)</td><td>\(\sin x\)</td><td>\(\sin x\)</td><td>\(-\cos x\)</td></tr>
+<tr><td>\(\sec^2 x\)</td><td>\(\tan x\)</td><td>\(\csc^2 x\)</td><td>\(-\cot x\)</td></tr>
+<tr><td>\(\sec x\tan x\)</td><td>\(\sec x\)</td><td>\(\csc x\cot x\)</td><td>\(-\csc x\)</td></tr>
+<tr><td>\(\tan x\)</td><td>\(\ln|\sec x|\) (same as \(-\ln|\cos x|\))</td><td>\(\cot x\)</td><td>\(\ln|\sin x|\)</td></tr>
+<tr><td>\(\sec x\)</td><td>\(\ln|\sec x + \tan x|\)</td><td>\(\csc x\)</td><td>\(\ln|\csc x - \cot x|\)</td></tr>
+</table></div>
+<div class="mem"><div class="rt">How substitution works, every time</div><ul>
+<li>Pick \(u\) = the inside piece whose derivative also appears in the integral (\(\sqrt x\), \(x^2\), \(x^3 + 1\), \(\ln x\), \(e^x\), \(\sin x\)).</li>
+<li>Write \(du = (\text{derivative of } u)\,dx\), then solve for the piece you see, such as \(x\,dx = \tfrac12 du\).</li>
+<li>For a definite integral, change both limits by plugging them into \(u\). Then never switch back to \(x\).</li>
+<li>Write the answer in terms of \(x\) for an indefinite integral, and always add \(+\,C\).</li>
+</ul></div>
+<div class="mem"><div class="rt">Memory tricks</div><ul>
+<li>\(\int \sin = -\cos\), because the derivative of \(-\cos x\) is \(\sin x\).</li>
+<li>\(\tan = \tfrac{\sin}{\cos}\): the answer is \(\ln\) of the bottom with a minus, \(-\ln|\cos x|\), which equals \(\ln|\sec x|\). \(\cot = \tfrac{\cos}{\sin}\): the answer is \(\ln|\sin x|\).</li>
+<li>"sec plus tan, csc minus cot," and both go inside a \(\ln\).</li>
+<li>Power rule for integrals: add 1 to the power, then divide by the new power. \(\int u^{1/2}du = \dfrac{u^{3/2}}{3/2} = \tfrac23 u^{3/2}\).</li>
+</ul></div>
+<button class="go" data-deck="Integrals">Drill the Integrals deck</button>
+
+<h2>Block 4: application formulas <span class="blk">10 min</span></h2>
+<div class="scroll"><table class="tbl">
+<tr><th>What</th><th>Formula</th></tr>
+<tr><td>Fundamental theorem</td><td>\(\displaystyle\int_a^b f(x)\,dx = F(b) - F(a)\), top minus bottom</td></tr>
+<tr><td>Area between curves</td><td>\(\displaystyle\int_a^b (\text{top} - \text{bottom})\,dx\). Find \(a\) and \(b\) by setting the curves equal. Test a point in between to see which is on top.</td></tr>
+<tr><td>Average value on \([a,b]\)</td><td>\(\dfrac{1}{b-a}\displaystyle\int_a^b f(x)\,dx\)</td></tr>
+<tr><td>Consumers' surplus</td><td>\(\displaystyle\int_0^{q_0}\big(D(q) - p_0\big)\,dq\), demand minus price</td></tr>
+<tr><td>Producers' surplus</td><td>\(\displaystyle\int_0^{q_0}\big(p_0 - S(q)\big)\,dq\), price minus supply</td></tr>
+<tr><td>Equilibrium</td><td>Set demand equal to supply, keep the positive \(q\), then \(p_0\) is either curve at \(q_0\)</td></tr>
+<tr><td>Displacement</td><td>\(\displaystyle\int_a^b v(t)\,dt\), no absolute value</td></tr>
+<tr><td>Total distance</td><td>\(\displaystyle\int_a^b |v(t)|\,dt\): find where \(v = 0\), split there, and flip the sign of each negative piece</td></tr>
+<tr><td>Exponential growth</td><td>\(P(t) = P_0 e^{kt}\). With two data points, divide the two equations to get \(e^k\), then take \(\ln\).</td></tr>
+<tr><td>Cone, cylinder, sphere</td><td>\(V = \tfrac13\pi r^2 h\), \(V = \pi r^2 h\), \(V = \tfrac43\pi r^3\)</td></tr>
+<tr><td>Circle</td><td>Area \(\pi r^2\), circumference \(2\pi r\)</td></tr>
+<tr><td>Right triangle (ladder problems)</td><td>\(x^2 + y^2 = z^2\)</td></tr>
+<tr><td>Box with square base</td><td>Volume \(x^2 h\). Bottom and top each \(x^2\). Four sides total \(4xh\).</td></tr>
+<tr><td>Tangent line</td><td>\(y - y_1 = m(x - x_1)\), with \(m\) = the derivative at the point</td></tr>
+<tr><td>Elasticity of demand</td><td>\(E = -\dfrac{p}{q}\cdot\dfrac{dq}{dp}\)</td></tr>
+</table></div>
+<div class="mem"><div class="rt">Log and exponent rules you will need to simplify</div><ul>
+<li>\(\ln(ab) = \ln a + \ln b\), \(\ln\tfrac ab = \ln a - \ln b\), \(\ln(a^n) = n\ln a\).</li>
+<li>\(\ln 1 = 0\), \(\ln e = 1\), \(\ln(e^x) = x\), \(e^{\ln x} = x\), \(e^{2\ln 3} = 9\).</li>
+</ul></div>
+<button class="go" data-deck="Applications">Drill the Applications deck</button>
+
+<h2>Block 5: tests and sentences graders want <span class="blk">5 min</span></h2>
+<div class="scroll"><table class="tbl">
+<tr><th>Situation</th><th>What to do and write</th></tr>
+<tr><td>Increasing or decreasing</td><td>Sign of \(f'\): positive means increasing, negative means decreasing.</td></tr>
+<tr><td>Relative max or min</td><td>\(f'\) changes from \(+\) to \(-\): max. From \(-\) to \(+\): min. No sign change: neither.</td></tr>
+<tr><td>Concavity</td><td>Sign of \(f''\): positive means concave up, negative means concave down. An inflection point is where the concavity changes.</td></tr>
+<tr><td>Reading a graph of \(f'\)</td><td>Above or below the axis gives increasing or decreasing for \(f\). Going up or down gives the concavity of \(f\). Inflection points of \(f\) are where \(f'\) turns around.</td></tr>
+<tr><td>Optimization, "explain why"</td><td>Write: "\(x = \ldots\) is the only critical point on \((0, \infty)\), and \(f'' \gt 0\) there (or \(f'\) changes from \(-\) to \(+\)), so it is the absolute minimum."</td></tr>
+<tr><td>Absolute max and min on \([a,b]\)</td><td>Plug the critical points and both endpoints into \(f\). The biggest value is the max and the smallest is the min.</td></tr>
+<tr><td>Related rates</td><td>Write the equation that is always true, find any missing value at that instant, differentiate with respect to \(t\), and only then plug in numbers.</td></tr>
+<tr><td>L'Hospital's rule</td><td>Only for \(\tfrac00\) or \(\tfrac\infty\infty\): take the derivative of the top and the bottom separately (not the quotient rule).</td></tr>
+<tr><td>Rejecting a value</td><td>Write why: "quantity cannot be negative" or "length must be positive."</td></tr>
+</table></div>
+<button class="go" data-deck="Procedures">Drill the Procedures deck</button>
+
+<h2>Flashcards</h2>
+<div class="decks" id="decks"></div>
+<div class="drill" id="drillbox">
+<div class="dtop"><span id="dcount"></span><span id="dmiss"></span></div>
+<div class="dbar"><i id="dfill"></i></div>
+<div class="front" id="front"></div>
+<div class="back" id="back"></div>
+<div class="btns" id="btns"></div>
+</div>
+<div class="btns"><button id="restart">Start the selected decks over</button><button id="clear">Clear all progress on this page</button></div>
+<p class="small" id="saved">Progress saves in this browser.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const C=[
+["Derivatives","\\(\\frac{d}{dx}x^n\\)","\\(nx^{n-1}\\)",""],
+["Derivatives","\\(\\frac{d}{dx}\\sqrt x\\)","\\(\\frac{1}{2\\sqrt x}\\)","write it as x to the 1/2"],
+["Derivatives","\\(\\frac{d}{dx}\\frac1x\\)","\\(-\\frac{1}{x^2}\\)",""],
+["Derivatives","\\(\\frac{d}{dx}e^{u}\\)","\\(e^{u}\\cdot u'\\)","keep e to the u, times the derivative of u"],
+["Derivatives","\\(\\frac{d}{dx}\\ln u\\)","\\(\\frac{u'}{u}\\)","derivative of the inside over the inside"],
+["Derivatives","\\(\\frac{d}{dx}a^x\\)","\\(a^x\\ln a\\)",""],
+["Derivatives","Product rule: \\((fg)'\\)","\\(f'g + fg'\\)",""],
+["Derivatives","Quotient rule: \\(\\left(\\frac fg\\right)'\\)","\\(\\frac{f'g - fg'}{g^2}\\)","low d-high minus high d-low, over low squared"],
+["Derivatives","Chain rule: \\(\\frac{d}{dx}f(g(x))\\)","\\(f'(g(x))\\cdot g'(x)\\)","outside derivative, keep the inside, times the inside's derivative"],
+["Derivatives","\\(\\frac{d}{dx}\\int_1^x f(t)\\,dt\\)","\\(f(x)\\)","replace t with x"],
+["Derivatives","\\(\\frac{d}{dx}\\ln(x^2+1)\\)","\\(\\frac{2x}{x^2+1}\\)",""],
+["Derivatives","\\(\\frac{d}{dx}e^{\\sin x}\\)","\\(e^{\\sin x}\\cos x\\)",""],
+["Derivatives","\\(\\frac{d}{dx}\\sqrt{\\ln x}\\)","\\(\\frac{1}{2\\sqrt{\\ln x}}\\cdot\\frac1x\\)","two layers, two factors"],
+["Derivatives","Implicit: \\(\\frac{d}{dx}(xy)\\)","\\(y + xy'\\)","product rule"],
+["Derivatives","Implicit: \\(\\frac{d}{dx}(y^3)\\)","\\(3y^2y'\\)","every y gets a y'"],
+["Trig","\\(\\sin\\frac{\\pi}{6}\\)","\\(\\frac12\\)","sin counts up: 0, 1/2, root2/2, root3/2, 1"],
+["Trig","\\(\\sin\\frac{\\pi}{4}\\)","\\(\\frac{\\sqrt2}{2}\\)",""],
+["Trig","\\(\\sin\\frac{\\pi}{3}\\)","\\(\\frac{\\sqrt3}{2}\\)",""],
+["Trig","\\(\\cos\\frac{\\pi}{6}\\)","\\(\\frac{\\sqrt3}{2}\\)","cos is the sin list backwards"],
+["Trig","\\(\\cos\\frac{\\pi}{3}\\)","\\(\\frac12\\)",""],
+["Trig","\\(\\cos\\pi\\)","\\(-1\\)",""],
+["Trig","\\(\\tan\\frac{\\pi}{3}\\)","\\(\\sqrt3\\)","(root3/2) divided by (1/2)"],
+["Trig","\\(\\tan\\frac{\\pi}{4}\\)","\\(1\\)",""],
+["Trig","\\(\\tan\\frac{\\pi}{6}\\)","\\(\\frac{1}{\\sqrt3}\\)",""],
+["Trig","\\(\\sec\\frac{\\pi}{3}\\)","\\(2\\)","1 over cos, and cos is 1/2"],
+["Trig","\\(\\sec\\frac{\\pi}{4}\\)","\\(\\sqrt2\\)",""],
+["Trig","\\(\\sec 0\\)","\\(1\\)",""],
+["Trig","\\(\\sec x = \\ ?\\)","\\(\\frac{1}{\\cos x}\\)","secant goes with cosine"],
+["Trig","\\(\\csc x = \\ ?\\)","\\(\\frac{1}{\\sin x}\\)",""],
+["Trig","\\(\\frac{d}{dx}\\sin x\\)","\\(\\cos x\\)",""],
+["Trig","\\(\\frac{d}{dx}\\cos x\\)","\\(-\\sin x\\)","co means minus"],
+["Trig","\\(\\frac{d}{dx}\\tan x\\)","\\(\\sec^2 x\\)",""],
+["Trig","\\(\\frac{d}{dx}\\sec x\\)","\\(\\sec x\\tan x\\)",""],
+["Trig","\\(\\frac{d}{dx}\\cot x\\)","\\(-\\csc^2 x\\)",""],
+["Trig","\\(\\frac{d}{dx}\\csc x\\)","\\(-\\csc x\\cot x\\)",""],
+["Trig","\\(1 + \\tan^2 x = \\ ?\\)","\\(\\sec^2 x\\)",""],
+["Integrals","\\(\\int x^n\\,dx\\)","\\(\\frac{x^{n+1}}{n+1} + C\\)","add 1 to the power, divide by the new power"],
+["Integrals","\\(\\int \\frac1x\\,dx\\)","\\(\\ln|x| + C\\)",""],
+["Integrals","\\(\\int e^{kx}\\,dx\\)","\\(\\frac1k e^{kx} + C\\)",""],
+["Integrals","\\(\\int \\cos x\\,dx\\)","\\(\\sin x + C\\)",""],
+["Integrals","\\(\\int \\sin x\\,dx\\)","\\(-\\cos x + C\\)","the derivative of -cos x is sin x"],
+["Integrals","\\(\\int \\sec^2 x\\,dx\\)","\\(\\tan x + C\\)",""],
+["Integrals","\\(\\int \\sec x\\tan x\\,dx\\)","\\(\\sec x + C\\)",""],
+["Integrals","\\(\\int \\csc^2 x\\,dx\\)","\\(-\\cot x + C\\)",""],
+["Integrals","\\(\\int \\tan x\\,dx\\)","\\(\\ln|\\sec x| + C\\)","a log. Same as -ln|cos x|"],
+["Integrals","\\(\\int \\sec x\\,dx\\)","\\(\\ln|\\sec x + \\tan x| + C\\)","a log: sec plus tan"],
+["Integrals","\\(\\int \\cot x\\,dx\\)","\\(\\ln|\\sin x| + C\\)","a log"],
+["Integrals","\\(\\int \\csc x\\,dx\\)","\\(\\ln|\\csc x - \\cot x| + C\\)","a log: csc minus cot"],
+["Integrals","\\(\\int u^{1/2}\\,du\\)","\\(\\frac23 u^{3/2} + C\\)","divide by 3/2 means multiply by 2/3"],
+["Integrals","\\(\\int \\frac{\\cos\\sqrt x}{\\sqrt x}\\,dx\\)","\\(2\\sin\\sqrt x + C\\)","u = root x, so dx over root x = 2 du"],
+["Integrals","\\(\\int x\\tan(x^2)\\,dx\\)","\\(\\frac12\\ln|\\sec(x^2)| + C\\)","u = x squared, x dx = du/2, and tan gives a log"],
+["Integrals","\\(\\int_0^{\\pi/3}\\sec u\\,du\\)","\\(\\ln(2 + \\sqrt3)\\)","ln|sec + tan| at pi/3 is ln(2 + root3); at 0 it is ln 1 = 0"],
+["Integrals","\\(\\int \\frac{x^2}{x^3+1}\\,dx\\)","\\(\\frac13\\ln|x^3+1| + C\\)","u = x cubed + 1"],
+["Integrals","\\(\\int \\sin^4 x\\cos x\\,dx\\)","\\(\\frac{\\sin^5 x}{5} + C\\)","u = sin x"],
+["Integrals","Substitution with limits: what happens to the limits?","Plug each limit into \\(u\\) and use the new limits. Never switch back to \\(x\\).",""],
+["Applications","Area between two curves","\\(\\int_a^b(\\text{top} - \\text{bottom})\\,dx\\)","set the curves equal for a and b; test a point to find the top"],
+["Applications","Average value of \\(f\\) on \\([a,b]\\)","\\(\\frac{1}{b-a}\\int_a^b f(x)\\,dx\\)","then simplify fully"],
+["Applications","Consumers' surplus","\\(\\int_0^{q_0}\\big(D(q) - p_0\\big)\\,dq\\)","demand minus price"],
+["Applications","Producers' surplus","\\(\\int_0^{q_0}\\big(p_0 - S(q)\\big)\\,dq\\)","price minus supply"],
+["Applications","Displacement from velocity","\\(\\int_a^b v(t)\\,dt\\)","no absolute value"],
+["Applications","Total distance from velocity","\\(\\int_a^b |v(t)|\\,dt\\)","split where v = 0, flip the negative pieces"],
+["Applications","Volume of a cone","\\(\\frac13\\pi r^2h\\)",""],
+["Applications","Volume of a cylinder","\\(\\pi r^2 h\\)",""],
+["Applications","Volume of a sphere","\\(\\frac43\\pi r^3\\)",""],
+["Applications","Exponential growth model","\\(P(t) = P_0e^{kt}\\)","two data points: divide the equations to get e^k"],
+["Applications","\\(P(2) = 90\\), \\(P(3) = 270\\). Find \\(k\\).","\\(e^k = \\frac{270}{90} = 3\\), so \\(k = \\ln 3\\)","write this division line so the grader sees where k came from"],
+["Applications","Tangent line at \\((x_1, y_1)\\)","\\(y - y_1 = m(x - x_1)\\)",""],
+["Applications","\\(\\ln\\frac ab\\)","\\(\\ln a - \\ln b\\)",""],
+["Applications","\\(\\ln(a^n)\\)","\\(n\\ln a\\)",""],
+["Applications","\\(e^{2\\ln 3}\\)","\\(9\\)","2 ln 3 = ln 9"],
+["Applications","Elasticity of demand","\\(E = -\\frac pq\\cdot\\frac{dq}{dp}\\)",""],
+["Procedures","\\(f'\\) goes from \\(+\\) to \\(-\\) at \\(c\\)","Relative max at \\(c\\)",""],
+["Procedures","\\(f'\\) goes from \\(-\\) to \\(+\\) at \\(c\\)","Relative min at \\(c\\)",""],
+["Procedures","\\(f'(c) = 0\\) but \\(f'\\) has the same sign on both sides","Not a max or min","just a flat spot"],
+["Procedures","\\(f'' \\gt 0\\) means","Concave up",""],
+["Procedures","Inflection point","Where the concavity changes (where \\(f''\\) changes sign)",""],
+["Procedures","On a graph of \\(f'\\), where are the inflection points of \\(f\\)?","Where the graph of \\(f'\\) turns around (its high and low points)",""],
+["Procedures","Optimization: the sentence for \"explain why\"","\"It is the only critical point on the domain, and \\(f''\\gt0\\) there, so it is the absolute min.\"",""],
+["Procedures","Absolute max and min on a closed interval \\([a,b]\\)","Plug in the critical points and both endpoints; compare the values",""],
+["Procedures","Related rates: when do you plug in numbers?","Only after differentiating with respect to \\(t\\)","find missing values first from the equation"],
+["Procedures","L'Hospital's rule: when and how?","For \\(\\frac00\\) or \\(\\frac\\infty\\infty\\): derivative of the top over derivative of the bottom","not the quotient rule"],
+["Procedures","Before you box an answer","Simplify, cross out scratch work, and box it","not simplifying cost 1 to 2 points on the midterms"]
+];
+const K="m16a-memorize";let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const decks=[...new Set(C.map(c=>c[0]))];
+st.k=st.k||{};st.p=st.p||{};if(!st.d){st.d={};decks.forEach(d=>st.d[d]=1)}
+const stamp=()=>new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(st));document.getElementById("saved").textContent="Progress saved in this browser at "+stamp()+"."}catch(e){}};
+if(st.t)document.getElementById("saved").textContent="Progress saved in this browser. Last saved "+st.t+".";
+const save=()=>{st.t=new Date().toLocaleString([],{weekday:"short",hour:"numeric",minute:"2-digit"});sv()};
+const R=el=>{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}]})};
+document.querySelectorAll("#plan input").forEach(b=>{const p=b.dataset.p;b.checked=!!st.p[p];b.parentElement.classList.toggle("done",b.checked);
+ b.addEventListener("change",()=>{st.p[p]=b.checked?1:0;b.parentElement.classList.toggle("done",b.checked);save()})});
+const dk=document.getElementById("decks");
+function drawDecks(){dk.innerHTML=decks.map(d=>{const n=C.filter(c=>c[0]==d).length,k=C.map((c,i)=>i).filter(i=>C[i][0]==d&&st.k[i]).length;return `<label><input type="checkbox" data-d="${d}" ${st.d[d]?"checked":""}> ${d} (${k}/${n})</label>`}).join("")}
+let q=[],cur=null,miss=0;
+const active=()=>C.map((c,i)=>i).filter(i=>st.d[C[i][0]]);
+function build(){miss=0;q=active().filter(i=>!st.k[i]);for(let i=q.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q[i],q[j]]=[q[j],q[i]]}next()}
+function next(){drawDecks();const a=active(),done=a.filter(i=>st.k[i]).length;
+ document.getElementById("dcount").textContent=done+" of "+a.length+" cards known";
+ document.getElementById("dfill").style.width=(a.length?100*done/a.length:0)+"%";
+ document.getElementById("dmiss").textContent=miss?miss+" missed so far this round":"";
+ const f=document.getElementById("front"),b=document.getElementById("back"),bt=document.getElementById("btns");
+ cur=q.shift();b.classList.remove("on");
+ if(cur===undefined){f.textContent=a.length?"Every card in the selected decks is green. Move to the next block, or press Start over to drill again.":"Pick at least one deck above.";b.innerHTML="";bt.innerHTML="";return}
+ f.innerHTML=C[cur][1];b.innerHTML=C[cur][2]+(C[cur][3]?`<div class="tip">${C[cur][3]}</div>`:"");
+ bt.innerHTML='<button class="show" id="sh">Show answer</button>';R(f);R(b);
+ document.getElementById("sh").onclick=()=>{b.classList.add("on");bt.innerHTML='<button class="no" id="no">Missed it</button><button class="ok" id="ok">Knew it</button>';
+  document.getElementById("ok").onclick=()=>{st.k[cur]=1;save();next()};
+  document.getElementById("no").onclick=()=>{miss++;q.splice(Math.min(3,q.length),0,cur);next()}}}
+dk.addEventListener("change",e=>{const d=e.target.dataset.d;if(!d)return;st.d[d]=e.target.checked?1:0;save();build()});
+document.querySelectorAll(".go").forEach(g=>g.addEventListener("click",()=>{const d=g.dataset.deck;decks.forEach(x=>st.d[x]=x==d?1:0);save();build();document.getElementById("decks").scrollIntoView({behavior:"smooth"})}));
+document.getElementById("restart").onclick=()=>{active().forEach(i=>delete st.k[i]);save();build()};
+document.getElementById("clear").onclick=()=>{if(!confirm("Clear all checkmarks and flashcard progress on this page?"))return;st={k:{},p:{},d:{}};decks.forEach(d=>st.d[d]=1);try{localStorage.removeItem(K)}catch(e){}document.querySelectorAll("#plan input").forEach(b=>{b.checked=false;b.parentElement.classList.remove("done")});document.getElementById("saved").textContent="Progress cleared.";build()};
+function boot(){R(document.querySelector("main"));build()}
+if(window.renderMathInElement)boot();else window.addEventListener("load",boot);
+}
+</script>
+</body></html>
