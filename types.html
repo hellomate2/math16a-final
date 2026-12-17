@@ -1,0 +1,468 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every type of question: one worked example each | Math 16A Final</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="assets/style.css"><script data-goatcounter="https://devstudy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><style>.rec{font:500 .92rem system-ui;color:var(--muted);margin:4px 0 8px}.q .sol .katex-display{overflow-x:auto;overflow-y:hidden}.toc a{white-space:nowrap}</style></head><body>
+<header class="top"><a class="home" href="index.html">Math 16A Final</a><span class="sp"></span><button class="tog" id="toggleAll">Show all solutions</button><span id="pagecount" style="font:500 .85rem system-ui;color:var(--muted)"></span><span class="bar" id="pagebar"><i></i></span></header><main><p class="sub">Every type</p><h1>Every type of question: one worked example each</h1><p class="sub">52 types, from Midterm 1 material through 13.3, including the uncommon ones like cooling, periodic temperature, elasticity, order quantity, differentials, and Riemann sums.</p><div class="toc"><a href="#g0">Before derivatives (Midterm 1 material)</a><a href="#g1">Derivatives</a><a href="#g2">Graphs and extrema</a><a href="#g3">Optimization, economics, rates, approximation</a><a href="#g4">Exponential and periodic models</a><a href="#g5">Integrals</a><a href="#g6">Area, surplus, FTC, trig integrals</a></div><p>For each type: read the line in gray (how to spot it and the first move), try the problem on paper, then open the solution. Tick "done" when you could do it alone and "redo later" when you could not. Types 1 to 13 are Midterm 1 material, which is less likely to get a whole question on the final but can show up inside one.</p><p class="small" id="savenote" style="font:500 .9rem system-ui;color:var(--muted)"></p><details><summary><b>List of all 52 types</b></summary><ol style="columns:2;font-size:.95rem"><li><a href="#t-01">Lines and break-even</a></li><li><a href="#t-02">Domain with roots, logs, and denominators</a></li><li><a href="#t-03">Quadratic vertex and maximum revenue</a></li><li><a href="#t-04">Rational functions: asymptotes and holes</a></li><li><a href="#t-05">Compound vs continuous interest, doubling time</a></li><li><a href="#t-06">Solving exponential and log equations</a></li><li><a href="#t-07">Exponential growth and half-life</a></li><li><a href="#t-08">Trig basics: radians, exact values, trig equations</a></li><li><a href="#t-09">Limits by algebra (0/0)</a></li><li><a href="#t-10">Limits at infinity</a></li><li><a href="#t-11">Continuity: find the constant</a></li><li><a href="#t-12">Derivative from the limit definition</a></li><li><a href="#t-13">Tangent line at a point</a></li><li><a href="#t-14">Graph of f&#x27; from the graph of f</a></li><li><a href="#t-15">Product rule and quotient rule</a></li><li><a href="#t-16">Chain rule with several layers (e and ln)</a></li><li><a href="#t-17">Log properties before differentiating</a></li><li><a href="#t-18">Trig derivatives with the chain rule</a></li><li><a href="#t-19">Marginal cost, revenue, and profit</a></li><li><a href="#t-20">L&#x27;Hospital&#x27;s rule (0/0 and infinity/infinity)</a></li><li><a href="#t-21">Increasing/decreasing and the first derivative test</a></li><li><a href="#t-22">Concavity, inflection points, second derivative test</a></li><li><a href="#t-23">Position, velocity, acceleration</a></li><li><a href="#t-24">Curve sketching a rational function</a></li><li><a href="#t-25">Absolute extrema on a closed interval</a></li><li><a href="#t-26">Absolute extrema on an open interval (only critical point)</a></li><li><a href="#t-27">Optimization: fence with a divider</a></li><li><a href="#t-28">Optimization: price that maximizes revenue</a></li><li><a href="#t-29">Elasticity of demand</a></li><li><a href="#t-30">Economic order quantity (lot size)</a></li><li><a href="#t-31">Implicit differentiation and tangent line</a></li><li><a href="#t-32">Related rates: sliding ladder</a></li><li><a href="#t-33">Related rates: conical tank</a></li><li><a href="#t-34">Related rates: shadow problem</a></li><li><a href="#t-35">Linear approximation with differentials</a></li><li><a href="#t-36">Differentials: measurement error</a></li><li><a href="#t-37">Newton&#x27;s law of cooling</a></li><li><a href="#t-38">Limited growth (learning curve)</a></li><li><a href="#t-39">Periodic trig model (temperature)</a></li><li><a href="#t-40">Antiderivatives and initial conditions</a></li><li><a href="#t-41">Substitution with a constant to fix</a></li><li><a href="#t-42">Riemann sums (n = 4 rectangles)</a></li><li><a href="#t-43">Definite integral with substitution (change the limits)</a></li><li><a href="#t-44">Symmetry: odd and even functions on [-a, a]</a></li><li><a href="#t-45">Average value of a function</a></li><li><a href="#t-46">Total change from a rate</a></li><li><a href="#t-47">Distance vs displacement</a></li><li><a href="#t-48">Area between curves that cross</a></li><li><a href="#t-49">Consumers&#x27; and producers&#x27; surplus</a></li><li><a href="#t-50">Fundamental theorem part 1 (derivative of an integral)</a></li><li><a href="#t-51">Integrals of tan, cot, sec, csc</a></li><li><a href="#t-52">Powers of sine and cosine, area under an arch</a></li></ol></details><section id="g0"><div class="lvl"><h2>Before derivatives (Midterm 1 material)</h2><span>Types 1 to 13</span></div><div class="q" id="t-01"><div class="qh"><span class="qn">Type 1: Lines and break-even</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">You are given two (quantity, cost) points or a fixed cost plus a per-item cost; find the slope first, then set revenue equal to cost.</p><div class="p">It costs a company $460 to make 10 items and $580 to make 30 items, and the cost is linear. Each item sells for $14. Find the cost function \(C(x)\), the profit function \(P(x)\), and the break-even quantity.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Treat the data as two points on a line, \((10, 460)\) and \((30, 580)\), and find the slope. \[m = \dfrac{580 - 460}{30 - 10} = \dfrac{120}{20} = 6\]</li>
+<li>The slope is the marginal cost: each extra item costs $6. Use point-slope form with the point \((10, 460)\). \[C - 460 = 6(x - 10)\]</li>
+<li>Solve for \(C\). The constant term is the fixed cost. \[C(x) = 6x - 60 + 460 = 6x + 400\]</li>
+<li>Revenue is price times quantity. \[R(x) = 14x\]</li>
+<li>Profit is revenue minus cost. \[P(x) = 14x - (6x + 400) = 8x - 400\]</li>
+<li>Break-even means profit is zero, which is the same as \(R(x) = C(x)\). \[8x - 400 = 0 \quad\Rightarrow\quad x = 50\]</li>
+<li>Check: \(C(50) = 300 + 400 = 700\) and \(R(50) = 14 \cdot 50 = 700\), so they match.</li>
+</ol><p class="final">Answer: \(C(x) = 6x + 400\), \(P(x) = 8x - 400\), break-even at \(x = 50\) items.</p></div></details></div>
+<div class="q" id="t-02"><div class="qh"><span class="qn">Type 2: Domain with roots, logs, and denominators</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">Look for three things: an even root needs inside \(\ge 0\), a log needs inside \(\gt 0\), a denominator cannot be 0; write each condition and intersect them.</p><div class="p">Find the domain of \[f(x) = \dfrac{\sqrt{x + 3}}{x - 2} + \ln(5 - x).\]</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The square root requires the inside to be nonnegative. \[x + 3 \ge 0 \quad\Rightarrow\quad x \ge -3\]</li>
+<li>The denominator cannot be zero. \[x - 2 \ne 0 \quad\Rightarrow\quad x \ne 2\]</li>
+<li>The natural log requires its input to be strictly positive (not zero). \[5 - x \gt 0 \quad\Rightarrow\quad x \lt 5\]</li>
+<li>All three conditions must hold at once, so \(x\) is between \(-3\) (included) and \(5\) (excluded), with \(2\) removed.</li>
+<li>Write it in interval notation, splitting at the excluded point. \[[-3, 2) \cup (2, 5)\]</li>
+</ol><p class="final">Answer: \([-3, 2) \cup (2, 5)\)</p></div></details></div>
+<div class="q" id="t-03"><div class="qh"><span class="qn">Type 3: Quadratic vertex and maximum revenue</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">Revenue is price times quantity; when demand is linear, \(R\) is a downward parabola, so the maximum is at the vertex \(q = -\dfrac{b}{2a}\).</p><div class="p">The demand for a product is \(p = 80 - 2q\), where \(p\) is the price in dollars and \(q\) is the number of units. Find the quantity and price that maximize revenue, and the maximum revenue.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Write revenue as price times quantity and substitute the demand equation. \[R(q) = p \cdot q = (80 - 2q)q = 80q - 2q^2\]</li>
+<li>This is \(aq^2 + bq + c\) with \(a = -2\) and \(b = 80\). Since \(a \lt 0\), the parabola opens down and the vertex is a maximum.</li>
+<li>Find the vertex. \[q = -\dfrac{b}{2a} = -\dfrac{80}{2(-2)} = \dfrac{80}{4} = 20\]</li>
+<li>Find the price at that quantity from the demand equation. \[p = 80 - 2(20) = 40\]</li>
+<li>Find the maximum revenue. \[R(20) = 80(20) - 2(20)^2 = 1600 - 800 = 800\]</li>
+</ol><p class="final">Answer: Sell \(q = 20\) units at a price of $40 for a maximum revenue of $800.</p></div></details></div>
+<div class="q" id="t-04"><div class="qh"><span class="qn">Type 4: Rational functions: asymptotes and holes</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">Factor top and bottom first: a factor that cancels gives a hole, a factor left in the denominator gives a vertical asymptote, and comparing degrees gives the horizontal asymptote.</p><div class="p">For \[f(x) = \dfrac{x^2 - x - 6}{x^2 - 9},\] find all vertical asymptotes, horizontal asymptotes, and holes.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Factor the numerator and the denominator. \[f(x) = \dfrac{(x - 3)(x + 2)}{(x - 3)(x + 3)}\]</li>
+<li>The factor \(x - 3\) cancels, so there is a hole at \(x = 3\). For \(x \ne 3\), \[f(x) = \dfrac{x + 2}{x + 3}\]</li>
+<li>Find the height of the hole by plugging \(x = 3\) into the simplified form. \[\dfrac{3 + 2}{3 + 3} = \dfrac{5}{6}\]</li>
+<li>The factor \(x + 3\) stays in the denominator and does not cancel, so it gives a vertical asymptote. \[x = -3\]</li>
+<li>For the horizontal asymptote, compare degrees. Top and bottom both have degree 2, so the asymptote is the ratio of leading coefficients. \[y = \dfrac{1}{1} = 1\]</li>
+</ol><p class="final">Answer: Hole at \(\left(3, \tfrac{5}{6}\right)\), vertical asymptote \(x = -3\), horizontal asymptote \(y = 1\).</p></div></details></div>
+<div class="q" id="t-05"><div class="qh"><span class="qn">Type 5: Compound vs continuous interest, doubling time</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">"Compounded \(n\) times per year" means \(A = P\left(1 + \tfrac{r}{n}\right)^{nt}\); "compounded continuously" means \(A = Pe^{rt}\); to solve for time, isolate the exponential and take ln of both sides.</p><div class="p">$5000 is invested at 4% annual interest. (a) Find the amount after 3 years if interest is compounded quarterly. (b) Find the amount after 3 years if it is compounded continuously. (c) How long does it take to double with continuous compounding? (d) How long with quarterly compounding? Leave answers in exact form.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Quarterly means \(n = 4\), so each period earns \(\tfrac{0.04}{4} = 0.01\) and there are \(4 \cdot 3 = 12\) periods. \[A = 5000\left(1 + \dfrac{0.04}{4}\right)^{4 \cdot 3} = 5000(1.01)^{12}\]</li>
+<li>(b) Continuous compounding uses \(Pe^{rt}\) with \(rt = 0.04 \cdot 3 = 0.12\). \[A = 5000e^{0.12}\]</li>
+<li>(c) Doubling means \(A = 2P\). Set \(5000e^{0.04t} = 10000\) and divide by 5000. \[e^{0.04t} = 2\]</li>
+<li>Take ln of both sides and divide by 0.04. \[0.04t = \ln 2 \quad\Rightarrow\quad t = \dfrac{\ln 2}{0.04} = 25\ln 2 \text{ years}\]</li>
+<li>(d) For quarterly, set \(5000(1.01)^{4t} = 10000\) and divide by 5000. \[(1.01)^{4t} = 2\]</li>
+<li>Take ln of both sides and bring the exponent down with the power rule for logs. \[4t\ln(1.01) = \ln 2 \quad\Rightarrow\quad t = \dfrac{\ln 2}{4\ln(1.01)} \text{ years}\]</li>
+</ol><p class="final">Answer: (a) \(5000(1.01)^{12}\) (b) \(5000e^{0.12}\) (c) \(t = 25\ln 2\) years (d) \(t = \dfrac{\ln 2}{4\ln 1.01}\) years</p></div></details></div>
+<div class="q" id="t-06"><div class="qh"><span class="qn">Type 6: Solving exponential and log equations</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">For logs, combine them into one log with the log rules, rewrite in exponential form, then reject any answer that makes a log input zero or negative; for \(e^{2x}\) and \(e^x\) together, substitute \(u = e^x\) to get a quadratic.</p><div class="p">Solve each equation. (a) \(\log_2 x + \log_2 (x - 2) = 3\) (b) \(e^{2x} - 5e^x + 6 = 0\)</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Use the product rule \(\log_b A + \log_b B = \log_b(AB)\) to combine the logs. \[\log_2\big(x(x - 2)\big) = 3\]</li>
+<li>Rewrite in exponential form: \(\log_2 Y = 3\) means \(Y = 2^3\). \[x(x - 2) = 8 \quad\Rightarrow\quad x^2 - 2x - 8 = 0\]</li>
+<li>Factor and solve. \[(x - 4)(x + 2) = 0 \quad\Rightarrow\quad x = 4 \text{ or } x = -2\]</li>
+<li>Check in the original equation. \(x = -2\) makes \(\log_2(-2)\) undefined, so it is extraneous. \(x = 4\) gives \(\log_2 4 + \log_2 2 = 2 + 1 = 3\), which works.</li>
+<li>(b) Notice \(e^{2x} = (e^x)^2\). Let \(u = e^x\). \[u^2 - 5u + 6 = 0 \quad\Rightarrow\quad (u - 2)(u - 3) = 0\]</li>
+<li>So \(u = 2\) or \(u = 3\). Both are positive, so both are allowed values of \(e^x\). Take ln of each. \[e^x = 2 \Rightarrow x = \ln 2, \qquad e^x = 3 \Rightarrow x = \ln 3\]</li>
+</ol><p class="final">Answer: (a) \(x = 4\) only (\(x = -2\) is extraneous). (b) \(x = \ln 2\) or \(x = \ln 3\).</p></div></details></div>
+<div class="q" id="t-07"><div class="qh"><span class="qn">Type 7: Exponential growth and half-life</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">You get the amount at two times; divide the two equations so \(P_0\) cancels and solve for \(k\) with ln. For half-life, set \(e^{kT} = \tfrac{1}{2}\).</p><div class="p">(a) A population follows \(P(t) = P_0 e^{kt}\). It is 400 at \(t = 2\) and 1600 at \(t = 6\). Find \(k\) and \(P_0\). (b) A substance has a half-life of 10 years. Find its decay constant \(k\), and find how long until only \(\tfrac{1}{8}\) of it remains.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Write both data points as equations. \[P_0 e^{2k} = 400, \qquad P_0 e^{6k} = 1600\]</li>
+<li>Divide the second by the first. \(P_0\) cancels and the exponents subtract. \[e^{4k} = \dfrac{1600}{400} = 4\]</li>
+<li>Take ln of both sides. Since \(\ln 4 = 2\ln 2\), \[4k = \ln 4 \quad\Rightarrow\quad k = \dfrac{\ln 4}{4} = \dfrac{\ln 2}{2}\]</li>
+<li>Plug back into the first equation. Note \(e^{2k} = e^{\ln 2} = 2\). \[P_0 \cdot 2 = 400 \quad\Rightarrow\quad P_0 = 200\]</li>
+<li>(b) Half-life 10 means after 10 years half remains. \[e^{10k} = \dfrac{1}{2} \quad\Rightarrow\quad 10k = \ln\tfrac{1}{2} = -\ln 2 \quad\Rightarrow\quad k = -\dfrac{\ln 2}{10}\]</li>
+<li>Set the fraction remaining to \(\tfrac{1}{8}\) and use \(\ln\tfrac{1}{8} = -3\ln 2\). \[e^{-\frac{\ln 2}{10}t} = \dfrac{1}{8} \quad\Rightarrow\quad -\dfrac{\ln 2}{10}t = -3\ln 2 \quad\Rightarrow\quad t = 30\]</li>
+<li>Sanity check: \(\tfrac{1}{8} = \left(\tfrac{1}{2}\right)^3\) is three half-lives, and \(3 \times 10 = 30\).</li>
+</ol><p class="final">Answer: (a) \(k = \dfrac{\ln 2}{2}\), \(P_0 = 200\). (b) \(k = -\dfrac{\ln 2}{10}\), and \(\tfrac{1}{8}\) remains after 30 years.</p></div></details></div>
+<div class="q" id="t-08"><div class="qh"><span class="qn">Type 8: Trig basics: radians, exact values, trig equations</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">Convert degrees to radians by multiplying by \(\tfrac{\pi}{180}\); for exact values, find the reference angle and the quadrant sign; for an equation, isolate the trig function and list every angle in the interval.</p><div class="p">(a) Convert \(150^\circ\) to radians. (b) Find the exact values of \(\sin\tfrac{5\pi}{6}\), \(\cos\tfrac{5\pi}{6}\), and \(\tan\tfrac{5\pi}{6}\). (c) Solve \(2\sin x = 1\) on \([0, 2\pi]\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Multiply by \(\tfrac{\pi}{180}\) and simplify. \[150 \cdot \dfrac{\pi}{180} = \dfrac{150\pi}{180} = \dfrac{5\pi}{6}\]</li>
+<li>(b) The angle \(\tfrac{5\pi}{6}\) is in quadrant II with reference angle \(\pi - \tfrac{5\pi}{6} = \tfrac{\pi}{6}\). Recall \(\sin\tfrac{\pi}{6} = \tfrac{1}{2}\) and \(\cos\tfrac{\pi}{6} = \tfrac{\sqrt{3}}{2}\).</li>
+<li>In quadrant II, sine is positive and cosine is negative. \[\sin\tfrac{5\pi}{6} = \tfrac{1}{2}, \qquad \cos\tfrac{5\pi}{6} = -\tfrac{\sqrt{3}}{2}\]</li>
+<li>Tangent is sine over cosine. \[\tan\tfrac{5\pi}{6} = \dfrac{1/2}{-\sqrt{3}/2} = -\dfrac{1}{\sqrt{3}} = -\dfrac{\sqrt{3}}{3}\]</li>
+<li>(c) Divide by 2 to isolate sine. \[\sin x = \dfrac{1}{2}\]</li>
+<li>Sine equals \(\tfrac{1}{2}\) at reference angle \(\tfrac{\pi}{6}\), and sine is positive in quadrants I and II. So the solutions in \([0, 2\pi]\) are the quadrant I angle and the quadrant II angle. \[x = \dfrac{\pi}{6}, \qquad x = \pi - \dfrac{\pi}{6} = \dfrac{5\pi}{6}\]</li>
+</ol><p class="final">Answer: (a) \(\tfrac{5\pi}{6}\) (b) \(\tfrac{1}{2}\), \(-\tfrac{\sqrt{3}}{2}\), \(-\tfrac{\sqrt{3}}{3}\) (c) \(x = \tfrac{\pi}{6}, \tfrac{5\pi}{6}\)</p></div></details></div>
+<div class="q" id="t-09"><div class="qh"><span class="qn">Type 9: Limits by algebra (0/0)</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">Plug in first; if you get \(\tfrac{0}{0}\), factor and cancel for polynomials, or multiply by the conjugate when there is a square root.</p><div class="p">Evaluate (a) \(\displaystyle\lim_{x \to 3} \dfrac{x^2 - 9}{x^2 - x - 6}\) and (b) \(\displaystyle\lim_{x \to 0} \dfrac{\sqrt{x + 9} - 3}{x}\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Plugging in \(x = 3\) gives \(\tfrac{9 - 9}{9 - 3 - 6} = \tfrac{0}{0}\), so factor. \[\dfrac{x^2 - 9}{x^2 - x - 6} = \dfrac{(x - 3)(x + 3)}{(x - 3)(x + 2)}\]</li>
+<li>Cancel \(x - 3\) (allowed because \(x \ne 3\) in the limit), then plug in. \[\lim_{x \to 3} \dfrac{x + 3}{x + 2} = \dfrac{6}{5}\]</li>
+<li>(b) Plugging in \(x = 0\) gives \(\tfrac{3 - 3}{0} = \tfrac{0}{0}\). Multiply top and bottom by the conjugate \(\sqrt{x + 9} + 3\). \[\dfrac{\sqrt{x + 9} - 3}{x} \cdot \dfrac{\sqrt{x + 9} + 3}{\sqrt{x + 9} + 3} = \dfrac{(x + 9) - 9}{x\left(\sqrt{x + 9} + 3\right)}\]</li>
+<li>Simplify the numerator to \(x\) and cancel it with the \(x\) in the denominator. \[\dfrac{x}{x\left(\sqrt{x + 9} + 3\right)} = \dfrac{1}{\sqrt{x + 9} + 3}\]</li>
+<li>Now plug in \(x = 0\). \[\lim_{x \to 0} \dfrac{1}{\sqrt{x + 9} + 3} = \dfrac{1}{3 + 3} = \dfrac{1}{6}\]</li>
+</ol><p class="final">Answer: (a) \(\tfrac{6}{5}\) (b) \(\tfrac{1}{6}\)</p></div></details></div>
+<div class="q" id="t-10"><div class="qh"><span class="qn">Type 10: Limits at infinity</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">For a rational function as \(x \to \infty\), compare the highest powers (or divide everything by the highest power in the denominator); remember \(e^{-x} \to 0\).</p><div class="p">Evaluate (a) \(\displaystyle\lim_{x \to \infty} \dfrac{3x^2 - 5x}{6x^2 + 1}\), (b) \(\displaystyle\lim_{x \to \infty} \dfrac{2x + 1}{x^2 + 3}\), (c) \(\displaystyle\lim_{x \to \infty} \dfrac{x^3}{x^2 + 1}\), (d) \(\displaystyle\lim_{x \to \infty} \dfrac{5 - 2e^{-x}}{1 + e^{-x}}\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Divide every term by \(x^2\), the highest power in the denominator. \[\dfrac{3 - \frac{5}{x}}{6 + \frac{1}{x^2}} \to \dfrac{3 - 0}{6 + 0} = \dfrac{1}{2}\]</li>
+<li>(b) Divide every term by \(x^2\). The top degree is smaller, so the top goes to 0. \[\dfrac{\frac{2}{x} + \frac{1}{x^2}}{1 + \frac{3}{x^2}} \to \dfrac{0}{1} = 0\]</li>
+<li>(c) Divide every term by \(x^2\). The top degree is bigger, so the expression grows without bound. \[\dfrac{x}{1 + \frac{1}{x^2}} \to \dfrac{\infty}{1} = \infty\]</li>
+<li>(d) As \(x \to \infty\), \(e^{-x} = \dfrac{1}{e^x} \to 0\). Replace each \(e^{-x}\) by 0. \[\dfrac{5 - 2(0)}{1 + 0} = 5\]</li>
+</ol><p class="final">Answer: (a) \(\tfrac{1}{2}\) (b) \(0\) (c) \(\infty\) (the limit does not exist as a finite number) (d) \(5\)</p></div></details></div>
+<div class="q" id="t-11"><div class="qh"><span class="qn">Type 11: Continuity: find the constant</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">A piecewise function with an unknown constant: set the left-hand limit equal to the right-hand limit (and the function value) at the break point, then solve for the constant.</p><div class="p">Find the value of \(k\) that makes \(f\) continuous everywhere. \[f(x) = \begin{cases} kx + 1, & x \lt 2 \\ x^2 + k, & x \ge 2 \end{cases}\]</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Each piece is a polynomial, so it is continuous on its own interval. The only possible problem is at the break point \(x = 2\).</li>
+<li>Left-hand limit: use the piece for \(x \lt 2\). \[\lim_{x \to 2^-} (kx + 1) = 2k + 1\]</li>
+<li>Right-hand limit and function value: use the piece for \(x \ge 2\). \[\lim_{x \to 2^+} (x^2 + k) = f(2) = 4 + k\]</li>
+<li>Continuity requires these to be equal. \[2k + 1 = 4 + k\]</li>
+<li>Solve for \(k\). \[k = 3\]</li>
+<li>Check: with \(k = 3\), the left side gives \(2(3) + 1 = 7\) and the right side gives \(4 + 3 = 7\).</li>
+</ol><p class="final">Answer: \(k = 3\)</p></div></details></div>
+<div class="q" id="t-12"><div class="qh"><span class="qn">Type 12: Derivative from the limit definition</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">The problem says "use the definition" or shows \(\lim_{h \to 0}\): compute \(f(x + h)\), subtract \(f(x)\), simplify until you can cancel the \(h\), then let \(h \to 0\).</p><div class="p">Use \(f'(x) = \displaystyle\lim_{h \to 0} \dfrac{f(x + h) - f(x)}{h}\) to find the derivative of (a) \(f(x) = x^2 - 3x\) and (b) \(g(x) = \dfrac{1}{x}\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Compute \(f(x + h)\) by expanding. \[f(x + h) = (x + h)^2 - 3(x + h) = x^2 + 2xh + h^2 - 3x - 3h\]</li>
+<li>Subtract \(f(x) = x^2 - 3x\). The \(x^2\) and \(-3x\) terms cancel. \[f(x + h) - f(x) = 2xh + h^2 - 3h\]</li>
+<li>Divide by \(h\), factoring \(h\) out of the top first, then let \(h \to 0\). \[\dfrac{h(2x + h - 3)}{h} = 2x + h - 3 \;\to\; 2x - 3\]</li>
+<li>(b) Write the difference quotient for \(g\). \[\dfrac{\frac{1}{x + h} - \frac{1}{x}}{h}\]</li>
+<li>Combine the top over the common denominator \(x(x + h)\). \[\dfrac{1}{x + h} - \dfrac{1}{x} = \dfrac{x - (x + h)}{x(x + h)} = \dfrac{-h}{x(x + h)}\]</li>
+<li>Divide by \(h\). The \(h\) cancels. \[\dfrac{-h}{x(x + h)} \cdot \dfrac{1}{h} = \dfrac{-1}{x(x + h)}\]</li>
+<li>Let \(h \to 0\). \[g'(x) = \dfrac{-1}{x \cdot x} = -\dfrac{1}{x^2}\]</li>
+</ol><p class="final">Answer: (a) \(f'(x) = 2x - 3\) (b) \(g'(x) = -\dfrac{1}{x^2}\)</p></div></details></div>
+<div class="q" id="t-13"><div class="qh"><span class="qn">Type 13: Tangent line at a point</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">"Tangent line at \(x = a\)": get the point \((a, f(a))\), get the slope \(f'(a)\), then use \(y - f(a) = f'(a)(x - a)\).</p><div class="p">Find the equation of the tangent line to \(y = x^2 + \dfrac{8}{x}\) at \(x = 2\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the point by plugging \(x = 2\) into the function. \[f(2) = 2^2 + \dfrac{8}{2} = 4 + 4 = 8\] So the point is \((2, 8)\).</li>
+<li>Rewrite \(\tfrac{8}{x}\) as \(8x^{-1}\) so the power rule applies. \[f(x) = x^2 + 8x^{-1}\]</li>
+<li>Differentiate term by term with the power rule. \[f'(x) = 2x + 8(-1)x^{-2} = 2x - \dfrac{8}{x^2}\]</li>
+<li>Find the slope at \(x = 2\). \[f'(2) = 2(2) - \dfrac{8}{4} = 4 - 2 = 2\]</li>
+<li>Use point-slope form with point \((2, 8)\) and slope 2. \[y - 8 = 2(x - 2)\]</li>
+<li>Simplify to slope-intercept form. \[y = 2x - 4 + 8 = 2x + 4\]</li>
+</ol><p class="final">Answer: \(y = 2x + 4\)</p></div></details></div>
+</section><section id="g1"><div class="lvl"><h2>Derivatives</h2><span>Types 14 to 20</span></div><div class="q" id="t-14"><div class="qh"><span class="qn">Type 14: Graph of f&#x27; from the graph of f</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">You are shown the graph of f and asked about f': read where f goes up, goes down, and turns around, because those tell you the sign of f' and where f' is zero.</p><div class="p">The graph of \(f\) (defined for all \(x\)) rises from the left to a peak at \(x=-1\), falls to a valley at \(x=2\), and then rises forever. It is concave down for \(x\lt \tfrac12\) and concave up for \(x\gt \tfrac12\). Describe the graph of \(f'\): where it is positive, negative, zero, and where it has its lowest point.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The slope of \(f\) is zero at every peak and valley, so \(f'\) is zero at those \(x\)-values. \[f'(-1)=0,\qquad f'(2)=0\]</li>
+<li>Where \(f\) is going up, its slope is positive, so \(f'\) is above the \(x\)-axis there. \[f'(x)\gt 0 \text{ on } (-\infty,-1) \text{ and } (2,\infty)\]</li>
+<li>Where \(f\) is going down, its slope is negative, so \(f'\) is below the \(x\)-axis there. \[f'(x)\lt 0 \text{ on } (-1,2)\]</li>
+<li>Concave down means the slope is shrinking, so \(f'\) is decreasing for \(x\lt \tfrac12\). Concave up means the slope is growing, so \(f'\) is increasing for \(x\gt \tfrac12\).</li>
+<li>Since \(f'\) decreases and then increases, \(f'\) has its lowest point at the inflection point of \(f\), which is \(x=\tfrac12\).</li>
+<li>Put together, \(f'\) looks like an upward parabola that crosses the \(x\)-axis at \(-1\) and \(2\) with its bottom at \(x=\tfrac12\). (For example, \(f(x)=2x^3-3x^2-12x\) has \(f'(x)=6(x+1)(x-2)\), which matches this exactly.)</li>
+</ol><p class="final">Answer: \(f'\gt 0\) on \((-\infty,-1)\) and \((2,\infty)\); \(f'\lt 0\) on \((-1,2)\); \(f'=0\) at \(x=-1,2\); \(f'\) has its minimum at \(x=\tfrac12\) (an upward U shape).</p></div></details></div>
+<div class="q" id="t-15"><div class="qh"><span class="qn">Type 15: Product rule and quotient rule</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">Two functions multiplied together means product rule, one function divided by another means quotient rule; write down the pieces and their derivatives before plugging in.</p><div class="p">(a) Find \(f'(x)\) for \(f(x)=x^3\ln x\), then find \(f'(e)\). (b) Find \(g'(x)\) for \(g(x)=\dfrac{2x+1}{x^2+3}\), then find \(g'(1)\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Product rule: \((uv)'=u'v+uv'\). Here \(u=x^3\), \(u'=3x^2\), \(v=\ln x\), \(v'=\tfrac1x\).</li>
+<li>(a) Plug in and simplify. \[f'(x)=3x^2\ln x + x^3\cdot\dfrac1x = 3x^2\ln x + x^2\]</li>
+<li>(a) Evaluate at \(x=e\), using \(\ln e=1\). \[f'(e)=3e^2(1)+e^2=4e^2\]</li>
+<li>(b) Quotient rule: \(\left(\dfrac{u}{v}\right)'=\dfrac{u'v-uv'}{v^2}\) ("low d-high minus high d-low, over low squared"). Here \(u=2x+1\), \(u'=2\), \(v=x^2+3\), \(v'=2x\).</li>
+<li>(b) Plug in. \[g'(x)=\dfrac{2(x^2+3)-(2x+1)(2x)}{(x^2+3)^2}\]</li>
+<li>(b) Expand the top: \(2x^2+6-4x^2-2x\). \[g'(x)=\dfrac{-2x^2-2x+6}{(x^2+3)^2}\]</li>
+<li>(b) Evaluate at \(x=1\). \[g'(1)=\dfrac{-2-2+6}{(1+3)^2}=\dfrac{2}{16}=\dfrac18\]</li>
+</ol><p class="final">Answer: (a) \(f'(x)=3x^2\ln x+x^2\), \(f'(e)=4e^2\). (b) \(g'(x)=\dfrac{-2x^2-2x+6}{(x^2+3)^2}\), \(g'(1)=\tfrac18\).</p></div></details></div>
+<div class="q" id="t-16"><div class="qh"><span class="qn">Type 16: Chain rule with several layers (e and ln)</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">A function inside a function inside a function: peel layers from the outside in, multiplying the derivative of each layer.</p><div class="p">Let \(f(x)=\left[\ln\left(1+e^{2x}\right)\right]^3\). Find \(f'(x)\) and \(f'(0)\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Name the layers from outside in: a cube, then \(\ln\) of something, then \(1+e^{2x}\), then \(2x\) inside the exponential.</li>
+<li>Outside layer (the cube): bring down the 3, lower the power, and keep the inside unchanged. \[3\left[\ln(1+e^{2x})\right]^2\cdot\dfrac{d}{dx}\ln(1+e^{2x})\]</li>
+<li>Next layer (\(\ln\)): the derivative of \(\ln(\text{stuff})\) is \(\dfrac{1}{\text{stuff}}\) times the derivative of the stuff. \[\dfrac{d}{dx}\ln(1+e^{2x})=\dfrac{1}{1+e^{2x}}\cdot\dfrac{d}{dx}(1+e^{2x})\]</li>
+<li>Last layer: the derivative of \(e^{2x}\) is \(e^{2x}\) times the derivative of \(2x\). \[\dfrac{d}{dx}(1+e^{2x})=2e^{2x}\]</li>
+<li>Multiply everything together. \[f'(x)=3\left[\ln(1+e^{2x})\right]^2\cdot\dfrac{2e^{2x}}{1+e^{2x}}\]</li>
+<li>At \(x=0\), \(e^{0}=1\), so \(1+e^0=2\). \[f'(0)=3(\ln 2)^2\cdot\dfrac{2}{2}=3(\ln 2)^2\]</li>
+</ol><p class="final">Answer: \(f'(x)=\dfrac{6e^{2x}\left[\ln(1+e^{2x})\right]^2}{1+e^{2x}}\), \(f'(0)=3(\ln 2)^2\).</p></div></details></div>
+<div class="q" id="t-17"><div class="qh"><span class="qn">Type 17: Log properties before differentiating</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">You see \(\ln\) of a big product, quotient, power, or root: split it into a sum of simple logs first, then differentiate each piece.</p><div class="p">Let \(f(x)=\ln\left(\dfrac{x^3(2x+1)^4}{\sqrt{x^2+5}}\right)\). Find \(f'(x)\) and \(f'(2)\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Use \(\ln(AB)=\ln A+\ln B\) and \(\ln\dfrac{A}{B}=\ln A-\ln B\). \[f(x)=\ln x^3+\ln(2x+1)^4-\ln\sqrt{x^2+5}\]</li>
+<li>Use \(\ln A^n=n\ln A\), and write the square root as the power \(\tfrac12\). \[f(x)=3\ln x+4\ln(2x+1)-\tfrac12\ln(x^2+5)\]</li>
+<li>Differentiate each piece with \(\dfrac{d}{dx}\ln u=\dfrac{u'}{u}\). \[f'(x)=\dfrac{3}{x}+4\cdot\dfrac{2}{2x+1}-\dfrac12\cdot\dfrac{2x}{x^2+5}\]</li>
+<li>Simplify. \[f'(x)=\dfrac3x+\dfrac{8}{2x+1}-\dfrac{x}{x^2+5}\]</li>
+<li>Plug in \(x=2\). \[f'(2)=\dfrac32+\dfrac85-\dfrac29\]</li>
+<li>Common denominator 90. \[f'(2)=\dfrac{135}{90}+\dfrac{144}{90}-\dfrac{20}{90}=\dfrac{259}{90}\]</li>
+</ol><p class="final">Answer: \(f'(x)=\dfrac3x+\dfrac{8}{2x+1}-\dfrac{x}{x^2+5}\), \(f'(2)=\dfrac{259}{90}\).</p></div></details></div>
+<div class="q" id="t-18"><div class="qh"><span class="qn">Type 18: Trig derivatives with the chain rule</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">You see sin, cos, tan, or sec with something other than plain \(x\) inside (or a power on the outside): use the trig derivative rule, then multiply by the derivative of the inside.</p><div class="p">Let \(f(x)=\cos^2(3x)+\sec(x^2)+\tan(4x)+\sin(\pi x)\). Find \(f'(x)\) and \(f'(0)\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Rules to know: \((\sin u)'=\cos u\cdot u'\), \((\cos u)'=-\sin u\cdot u'\), \((\tan u)'=\sec^2 u\cdot u'\), \((\sec u)'=\sec u\tan u\cdot u'\).</li>
+<li>\(\cos^2(3x)\) means \([\cos(3x)]^2\). Power first, then cos, then \(3x\). \[\dfrac{d}{dx}[\cos(3x)]^2=2\cos(3x)\cdot(-\sin(3x))\cdot 3=-6\cos(3x)\sin(3x)\]</li>
+<li>Secant with inside \(x^2\). \[\dfrac{d}{dx}\sec(x^2)=\sec(x^2)\tan(x^2)\cdot 2x\]</li>
+<li>Tangent with inside \(4x\), and sine with inside \(\pi x\). \[\dfrac{d}{dx}\tan(4x)=4\sec^2(4x),\qquad \dfrac{d}{dx}\sin(\pi x)=\pi\cos(\pi x)\]</li>
+<li>Add the pieces. \[f'(x)=-6\cos(3x)\sin(3x)+2x\sec(x^2)\tan(x^2)+4\sec^2(4x)+\pi\cos(\pi x)\]</li>
+<li>At \(x=0\): \(\sin 0=0\), \(\tan 0=0\), \(\sec 0=1\), \(\cos 0=1\). \[f'(0)=0+0+4(1)^2+\pi(1)=4+\pi\]</li>
+</ol><p class="final">Answer: \(f'(x)=-6\cos(3x)\sin(3x)+2x\sec(x^2)\tan(x^2)+4\sec^2(4x)+\pi\cos(\pi x)\), \(f'(0)=4+\pi\).</p></div></details></div>
+<div class="q" id="t-19"><div class="qh"><span class="qn">Type 19: Marginal cost, revenue, and profit</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">The word "marginal" means take the derivative; profit is revenue minus cost, and the interpretation is "the approximate change from making one more unit."</p><div class="p">A company's revenue is \(R(q)=60q-\dfrac{q^2}{4}\) dollars and its cost is \(C(q)=500+20q\) dollars, where \(q\) is the number of items. Find the marginal profit at \(q=40\) and interpret it in a sentence.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Profit is revenue minus cost. \[P(q)=R(q)-C(q)=60q-\dfrac{q^2}{4}-500-20q=40q-\dfrac{q^2}{4}-500\]</li>
+<li>Marginal profit is the derivative of profit. \[P'(q)=40-\dfrac{2q}{4}=40-\dfrac{q}{2}\]</li>
+<li>Plug in \(q=40\). \[P'(40)=40-20=20\]</li>
+<li>As a check, marginal revenue minus marginal cost gives the same thing. \[R'(40)=60-\dfrac{40}{2}=40,\quad C'(40)=20,\quad 40-20=20\]</li>
+<li>Units are dollars per item. Interpretation: when the company is already making 40 items, making the 41st item increases profit by about 20 dollars.</li>
+</ol><p class="final">Answer: \(P'(40)=20\) dollars per item: the 41st item adds about 20 dollars to profit.</p></div></details></div>
+<div class="q" id="t-20"><div class="qh"><span class="qn">Type 20: L&#x27;Hospital&#x27;s rule (0/0 and infinity/infinity)</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">Plug in first; only if you get \(\tfrac00\) or \(\tfrac{\infty}{\infty}\) may you differentiate the top and bottom separately (not the quotient rule), and you must check the form again each round.</p><div class="p">Evaluate (a) \(\displaystyle\lim_{x\to 0}\dfrac{e^{2x}-1-2x}{x^2}\) and (b) \(\displaystyle\lim_{x\to\infty}\dfrac{x^2}{e^{3x}}\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>(a) Plug in \(x=0\): top is \(1-1-0=0\), bottom is \(0\). Form \(\tfrac00\), so L'Hospital applies. \[\lim_{x\to0}\dfrac{2e^{2x}-2}{2x}\]</li>
+<li>(a) Plug in again: top is \(2-2=0\), bottom is \(0\). Still \(\tfrac00\), so apply L'Hospital again. \[\lim_{x\to0}\dfrac{4e^{2x}}{2}\]</li>
+<li>(a) Now plug in: no longer indeterminate. \[\dfrac{4e^0}{2}=\dfrac42=2\]</li>
+<li>(b) As \(x\to\infty\), top \(\to\infty\) and bottom \(\to\infty\). Form \(\tfrac{\infty}{\infty}\), so L'Hospital applies. \[\lim_{x\to\infty}\dfrac{2x}{3e^{3x}}\]</li>
+<li>(b) Still \(\tfrac{\infty}{\infty}\), so apply it again. \[\lim_{x\to\infty}\dfrac{2}{9e^{3x}}\]</li>
+<li>(b) The top is the constant 2 and the bottom grows without bound, so the fraction goes to 0. \[\lim_{x\to\infty}\dfrac{2}{9e^{3x}}=0\]</li>
+</ol><p class="final">Answer: (a) \(2\) (form \(\tfrac00\), used twice). (b) \(0\) (form \(\tfrac{\infty}{\infty}\), used twice).</p></div></details></div>
+</section><section id="g2"><div class="lvl"><h2>Graphs and extrema</h2><span>Types 21 to 26</span></div><div class="q" id="t-21"><div class="qh"><span class="qn">Type 21: Increasing/decreasing and the first derivative test</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">Asked where \(f\) is increasing or decreasing, or for relative extrema: find \(f'\), set it to 0, make a sign chart, and read max where the sign goes + to minus and min where it goes minus to +.</p><div class="p">Let \(f(x)=x^4-4x^3\). Find the intervals where \(f\) is increasing and decreasing, and all relative extrema.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Differentiate and factor. \[f'(x)=4x^3-12x^2=4x^2(x-3)\]</li>
+<li>Set \(f'(x)=0\): critical numbers are \(x=0\) and \(x=3\). There are no points where \(f'\) is undefined.</li>
+<li>Test a point in each interval. \[f'(-1)=4(1)(-4)=-16\lt 0,\quad f'(1)=4(1)(-2)=-8\lt 0,\quad f'(4)=4(16)(1)=64\gt 0\]</li>
+<li>Sign chart: \(-\) on \((-\infty,0)\), \(-\) on \((0,3)\), \(+\) on \((3,\infty)\). So \(f\) is decreasing on \((-\infty,3)\) and increasing on \((3,\infty)\).</li>
+<li>At \(x=0\) the sign does not change (minus to minus), so there is no extremum there. This is the trap: a critical number is not automatically a max or min.</li>
+<li>At \(x=3\) the sign goes minus to +, so there is a relative minimum. \[f(3)=81-108=-27\]</li>
+</ol><p class="final">Answer: Decreasing on \((-\infty,3)\), increasing on \((3,\infty)\); relative min at \((3,-27)\); no extremum at \(x=0\); no relative max.</p></div></details></div>
+<div class="q" id="t-22"><div class="qh"><span class="qn">Type 22: Concavity, inflection points, second derivative test</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">Asked about concave up/down or inflection points: sign chart of \(f''\); asked to classify critical points with the second derivative test: plug each critical number into \(f''\).</p><div class="p">Let \(f(x)=x^3-3x^2-9x+2\). Find where \(f\) is concave up and concave down, any inflection points, and use the second derivative test to classify the critical points.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>First and second derivatives. \[f'(x)=3x^2-6x-9=3(x-3)(x+1),\qquad f''(x)=6x-6\]</li>
+<li>Set \(f''(x)=0\): \(x=1\). Test: \(f''(0)=-6\lt 0\) and \(f''(2)=6\gt 0\). So concave down on \((-\infty,1)\) and concave up on \((1,\infty)\).</li>
+<li>Concavity changes at \(x=1\), so it is an inflection point. \[f(1)=1-3-9+2=-9\]</li>
+<li>Critical numbers come from \(f'(x)=0\): \(x=-1\) and \(x=3\).</li>
+<li>Second derivative test at \(x=-1\): \(f''(-1)=-12\lt 0\), concave down, so a relative maximum. \[f(-1)=-1-3+9+2=7\]</li>
+<li>Second derivative test at \(x=3\): \(f''(3)=12\gt 0\), concave up, so a relative minimum. \[f(3)=27-27-27+2=-25\]</li>
+</ol><p class="final">Answer: Concave down on \((-\infty,1)\), up on \((1,\infty)\); inflection point \((1,-9)\); relative max \((-1,7)\); relative min \((3,-25)\).</p></div></details></div>
+<div class="q" id="t-23"><div class="qh"><span class="qn">Type 23: Position, velocity, acceleration</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">Given position \(s(t)\): velocity is \(s'(t)\), acceleration is \(s''(t)\); "at rest" means \(v=0\), "moving forward" means \(v\gt 0\).</p><div class="p">A particle moves along a line with position \(s(t)=t^3-9t^2+24t\) feet at time \(t\ge 0\) seconds. (a) When is it at rest? (b) When is it moving forward? (c) Find its acceleration at each time it is at rest. (d) Find the total distance traveled from \(t=0\) to \(t=5\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Velocity is the derivative of position. \[v(t)=3t^2-18t+24=3(t-2)(t-4)\]</li>
+<li>(a) At rest means \(v(t)=0\), so \(t=2\) and \(t=4\) seconds.</li>
+<li>(b) Test the sign: \(v(1)=3(-1)(-3)=9\gt 0\), \(v(3)=3(1)(-1)=-3\lt 0\), \(v(5)=3(3)(1)=9\gt 0\). Moving forward on \([0,2)\) and \((4,\infty)\); moving backward on \((2,4)\).</li>
+<li>(c) Acceleration is the derivative of velocity. \[a(t)=6t-18,\qquad a(2)=-6\ \text{ft/s}^2,\qquad a(4)=6\ \text{ft/s}^2\]</li>
+<li>(d) The particle turns around at \(t=2\) and \(t=4\), so find position at 0, 2, 4, 5. \[s(0)=0,\ s(2)=8-36+48=20,\ s(4)=64-144+96=16,\ s(5)=125-225+120=20\]</li>
+<li>(d) Add the distance of each leg as a positive number. \[|20-0|+|16-20|+|20-16|=20+4+4=28\ \text{ft}\]</li>
+</ol><p class="final">Answer: (a) \(t=2,4\). (b) \([0,2)\) and \((4,\infty)\). (c) \(a(2)=-6\), \(a(4)=6\) ft/s\(^2\). (d) 28 ft.</p></div></details></div>
+<div class="q" id="t-24"><div class="qh"><span class="qn">Type 24: Curve sketching a rational function</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">"Sketch" or "find all asymptotes, extrema, and inflection points" of a fraction: go in order through domain, intercepts, asymptotes, \(f'\) sign chart, \(f''\) sign chart.</p><div class="p">Analyze \(f(x)=\dfrac{x^2}{x^2-4}\): domain, intercepts, asymptotes, increasing/decreasing, relative extrema, concavity, and inflection points.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Domain: the bottom is zero when \(x^2=4\), so \(x\ne\pm2\). Intercepts: \(f(0)=0\), and \(f(x)=0\) only when \(x=0\), so the only intercept is \((0,0)\).</li>
+<li>Asymptotes: at \(x=\pm2\) the bottom is 0 and the top is 4, so there are vertical asymptotes \(x=2\) and \(x=-2\). The top and bottom have the same degree, so the horizontal asymptote is the ratio of leading coefficients. \[\lim_{x\to\pm\infty}\dfrac{x^2}{x^2-4}=\dfrac11=1\quad\Rightarrow\quad y=1\]</li>
+<li>Quotient rule for \(f'\). \[f'(x)=\dfrac{2x(x^2-4)-x^2(2x)}{(x^2-4)^2}=\dfrac{-8x}{(x^2-4)^2}\]</li>
+<li>The bottom of \(f'\) is always positive (where defined), so the sign of \(f'\) is the sign of \(-8x\). Increasing on \((-\infty,-2)\) and \((-2,0)\); decreasing on \((0,2)\) and \((2,\infty)\). Sign goes + to minus at \(x=0\): relative maximum at \((0,0)\).</li>
+<li>Quotient rule again for \(f''\) (after simplifying). \[f''(x)=\dfrac{8(3x^2+4)}{(x^2-4)^3}\]</li>
+<li>The top \(8(3x^2+4)\) is always positive, so the sign of \(f''\) is the sign of \((x^2-4)^3\). Concave up when \(|x|\gt 2\), on \((-\infty,-2)\) and \((2,\infty)\); concave down on \((-2,2)\).</li>
+<li>Concavity only changes at \(x=\pm2\), which are not in the domain, so there are no inflection points.</li>
+</ol><p class="final">Answer: Domain \(x\ne\pm2\); intercept \((0,0)\); VA \(x=\pm2\), HA \(y=1\); increasing on \((-\infty,-2),(-2,0)\), decreasing on \((0,2),(2,\infty)\); rel max \((0,0)\); concave up for \(|x|\gt2\), down on \((-2,2)\); no inflection points.</p></div></details></div>
+<div class="q" id="t-25"><div class="qh"><span class="qn">Type 25: Absolute extrema on a closed interval</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">"Absolute max and min on \([a,b]\)": find critical numbers inside the interval, then make a table of \(f\) at the critical numbers and both endpoints; biggest value wins, smallest value loses.</p><div class="p">Find the absolute maximum and absolute minimum of \(f(x)=2x^3-3x^2-12x+1\) on \([-2,3]\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Differentiate and factor. \[f'(x)=6x^2-6x-12=6(x^2-x-2)=6(x-2)(x+1)\]</li>
+<li>Critical numbers are \(x=-1\) and \(x=2\). Both are inside \([-2,3]\), so both go in the table.</li>
+<li>Endpoint \(x=-2\). \[f(-2)=-16-12+24+1=-3\]</li>
+<li>Critical number \(x=-1\). \[f(-1)=-2-3+12+1=8\]</li>
+<li>Critical number \(x=2\). \[f(2)=16-12-24+1=-19\]</li>
+<li>Endpoint \(x=3\). \[f(3)=54-27-36+1=-8\]</li>
+<li>Compare the four values \(-3, 8, -19, -8\). The largest is 8 and the smallest is \(-19\).</li>
+</ol><p class="final">Answer: Absolute max \(8\) at \(x=-1\); absolute min \(-19\) at \(x=2\).</p></div></details></div>
+<div class="q" id="t-26"><div class="qh"><span class="qn">Type 26: Absolute extrema on an open interval (only critical point)</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">The interval has no endpoints (like \((0,\infty)\)), so no table: find the one critical number, and if \(f''\) is positive there it is the absolute min (negative means absolute max).</p><div class="p">Find the absolute extrema of \(f(x)=x^2-8\ln x\) on \((0,\infty)\), if they exist.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Differentiate. \[f'(x)=2x-\dfrac8x\]</li>
+<li>Set \(f'(x)=0\) and multiply by \(x\). \[2x-\dfrac8x=0\ \Rightarrow\ 2x^2=8\ \Rightarrow\ x^2=4\ \Rightarrow\ x=2\]</li>
+<li>Only \(x=2\) is in \((0,\infty)\) (we throw out \(x=-2\)), so it is the only critical number.</li>
+<li>Second derivative. \[f''(x)=2+\dfrac{8}{x^2}\gt 0 \text{ for all } x\gt 0,\qquad f''(2)=2+2=4\gt 0\]</li>
+<li>Since \(x=2\) is the only critical number on the interval and \(f''(2)\gt 0\) (it is a relative min), it is the absolute minimum. \[f(2)=4-8\ln 2\]</li>
+<li>There is no absolute maximum: as \(x\to 0^+\), \(-8\ln x\to\infty\), so \(f\) grows without bound (it also grows without bound as \(x\to\infty\)).</li>
+</ol><p class="final">Answer: Absolute min \(4-8\ln 2\) at \(x=2\); no absolute max.</p></div></details></div>
+</section><section id="g3"><div class="lvl"><h2>Optimization, economics, rates, approximation</h2><span>Types 27 to 36</span></div><div class="q" id="t-27"><div class="qh"><span class="qn">Type 27: Optimization: fence with a divider</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">A fixed amount of fence encloses a rectangle split by an inside fence; write the fence total as a constraint, solve it for one variable, and plug into area.</p><div class="p">A farmer has 600 feet of fence to build a rectangular pen divided into two parts by one fence parallel to one side. What dimensions give the largest total area, and what is that area?</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Let \(x\) be the length of each side parallel to the divider (there are three of those, counting the divider) and let \(y\) be the length of each of the other two sides. The fence constraint is \[3x + 2y = 600.\]</li>
+<li>Solve the constraint for \(y\). \[2y = 600 - 3x \quad\Rightarrow\quad y = 300 - \tfrac{3}{2}x.\]</li>
+<li>Write the area as a function of \(x\) alone. \[A(x) = xy = x\left(300 - \tfrac{3}{2}x\right) = 300x - \tfrac{3}{2}x^2.\] The domain is \(0 \le x \le 200\), since \(y\) cannot be negative.</li>
+<li>Differentiate and set the derivative equal to zero. \[A'(x) = 300 - 3x = 0 \quad\Rightarrow\quad x = 100.\]</li>
+<li>Find \(y\) and the area. \[y = 300 - \tfrac{3}{2}(100) = 150, \qquad A(100) = 100 \cdot 150 = 15000.\]</li>
+<li>Explain why it is a max. The second derivative is \(A''(x) = -3 \lt 0\), so the graph is concave down and \(x = 100\) is a maximum. Also, at the endpoints \(A(0) = 0\) and \(A(200) = 0\), which are smaller than 15000.</li>
+</ol><p class="final">Answer: The sides parallel to the divider are 100 ft, the other two sides are 150 ft, and the maximum area is 15000 square feet.</p></div></details></div>
+<div class="q" id="t-28"><div class="qh"><span class="qn">Type 28: Optimization: price that maximizes revenue</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">Demand changes by a fixed number of units for each $1 change in price; write quantity as a function of price, then revenue = price times quantity, and set R' = 0.</p><div class="p">A theater sells 300 tickets per show at $20 each. For every $1 increase in price, it sells 10 fewer tickets. What price maximizes revenue, and what is the maximum revenue?</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Let \(p\) be the ticket price. The price went up by \(p - 20\) dollars, so the number of tickets sold is \[q = 300 - 10(p - 20) = 300 - 10p + 200 = 500 - 10p.\]</li>
+<li>Revenue is price times quantity. \[R(p) = p(500 - 10p) = 500p - 10p^2.\]</li>
+<li>Differentiate. \[R'(p) = 500 - 20p.\]</li>
+<li>Set the derivative equal to zero and solve. \[500 - 20p = 0 \quad\Rightarrow\quad p = 25.\]</li>
+<li>Check that it is a max. \[R''(p) = -20 \lt 0,\] so the revenue graph is concave down and \(p = 25\) gives a maximum.</li>
+<li>Find the quantity and revenue at \(p = 25\). \[q = 500 - 10(25) = 250, \qquad R(25) = 25 \cdot 250 = 6250.\]</li>
+</ol><p class="final">Answer: Charge $25 per ticket; 250 tickets sell and the maximum revenue is $6250.</p></div></details></div>
+<div class="q" id="t-29"><div class="qh"><span class="qn">Type 29: Elasticity of demand</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">The problem gives a demand function q in terms of p and asks for elasticity or whether to raise the price; use E = -(p/q)(dq/dp) and compare E to 1.</p><div class="p">The demand for a product is \(q = 600 - 3p\), where \(p\) is the price in dollars. (a) Find the elasticity \(E\) at \(p = 150\) and say whether demand is elastic, inelastic, or unit elastic there. (b) Should the company raise the price from $150 to increase revenue? (c) At what price is demand unit elastic?</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the derivative of demand. \[\dfrac{dq}{dp} = -3.\]</li>
+<li>Plug into the elasticity formula. \[E = -\dfrac{p}{q}\cdot\dfrac{dq}{dp} = -\dfrac{p}{600 - 3p}\cdot(-3) = \dfrac{3p}{600 - 3p}.\]</li>
+<li>Evaluate at \(p = 150\). \[E = \dfrac{3(150)}{600 - 3(150)} = \dfrac{450}{150} = 3.\] Since \(E = 3 \gt 1\), demand is elastic at \(p = 150\).</li>
+<li>Elastic means the percent drop in quantity is bigger than the percent rise in price. So raising the price lowers revenue. The company should not raise the price; it should lower it to increase revenue.</li>
+<li>For unit elasticity, set \(E = 1\). \[\dfrac{3p}{600 - 3p} = 1 \quad\Rightarrow\quad 3p = 600 - 3p \quad\Rightarrow\quad 6p = 600 \quad\Rightarrow\quad p = 100.\]</li>
+<li>At \(p = 100\) revenue is at its maximum. Below $100 demand is inelastic (\(E \lt 1\)), and above $100 it is elastic (\(E \gt 1\)).</li>
+</ol><p class="final">Answer: (a) E = 3, elastic. (b) No: a price increase lowers revenue. (c) Unit elastic at p = $100.</p></div></details></div>
+<div class="q" id="t-30"><div class="qh"><span class="qn">Type 30: Economic order quantity (lot size)</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">A store sells a known number of items per year and pays a storage cost per item plus a fixed cost per order; write total yearly cost as storage plus ordering, then minimize.</p><div class="p">A store sells 9000 units of a product per year. It costs $2 to store one unit for a year, and each order costs $40 to place no matter its size. Assume the average inventory is half the order size. How many units should be in each order to minimize total yearly cost, how many orders per year is that, and what is the minimum cost?</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Let \(x\) be the number of units per order. The average inventory is \(\tfrac{x}{2}\), so the yearly storage cost is \[2 \cdot \dfrac{x}{2} = x.\]</li>
+<li>The number of orders per year is \(\dfrac{9000}{x}\), so the yearly ordering cost is \[40 \cdot \dfrac{9000}{x} = \dfrac{360000}{x}.\]</li>
+<li>Total yearly cost: \[C(x) = x + \dfrac{360000}{x}.\]</li>
+<li>Differentiate and set the derivative equal to zero. \[C'(x) = 1 - \dfrac{360000}{x^2} = 0 \quad\Rightarrow\quad x^2 = 360000 \quad\Rightarrow\quad x = 600.\]</li>
+<li>Check that it is a min. \[C''(x) = \dfrac{720000}{x^3} \gt 0 \text{ for } x \gt 0,\] so the graph is concave up and \(x = 600\) is a minimum.</li>
+<li>Find the number of orders and the cost. \[\dfrac{9000}{600} = 15 \text{ orders}, \qquad C(600) = 600 + \dfrac{360000}{600} = 600 + 600 = 1200.\]</li>
+</ol><p class="final">Answer: Order 600 units at a time, 15 times per year, for a minimum yearly cost of $1200.</p></div></details></div>
+<div class="q" id="t-31"><div class="qh"><span class="qn">Type 31: Implicit differentiation and tangent line</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">An equation mixes x and y and cannot easily be solved for y; differentiate both sides with respect to x, attaching dy/dx to every y term, then solve for dy/dx.</p><div class="p">Find \(\dfrac{dy}{dx}\) for \(x^2 + xy + y^2 = 7\), and find the equation of the tangent line at the point \((1, 2)\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Check the point is on the curve. \[1^2 + (1)(2) + 2^2 = 1 + 2 + 4 = 7.\]</li>
+<li>Differentiate both sides with respect to \(x\). The \(xy\) term needs the product rule, and \(y^2\) needs the chain rule. \[2x + \left(1 \cdot y + x\dfrac{dy}{dx}\right) + 2y\dfrac{dy}{dx} = 0.\]</li>
+<li>Move the terms without \(\dfrac{dy}{dx}\) to the right side. \[x\dfrac{dy}{dx} + 2y\dfrac{dy}{dx} = -2x - y.\]</li>
+<li>Factor out \(\dfrac{dy}{dx}\) and divide. \[\dfrac{dy}{dx}(x + 2y) = -(2x + y) \quad\Rightarrow\quad \dfrac{dy}{dx} = -\dfrac{2x + y}{x + 2y}.\]</li>
+<li>Plug in \((1, 2)\) to get the slope. \[\dfrac{dy}{dx} = -\dfrac{2(1) + 2}{1 + 2(2)} = -\dfrac{4}{5}.\]</li>
+<li>Use point-slope form. \[y - 2 = -\dfrac{4}{5}(x - 1) \quad\Rightarrow\quad y = -\dfrac{4}{5}x + \dfrac{4}{5} + 2 = -\dfrac{4}{5}x + \dfrac{14}{5}.\]</li>
+</ol><p class="final">Answer: dy/dx = -(2x + y)/(x + 2y); slope -4/5 at (1, 2); tangent line y = -(4/5)x + 14/5.</p></div></details></div>
+<div class="q" id="t-32"><div class="qh"><span class="qn">Type 32: Related rates: sliding ladder</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">A ladder leans on a wall and one end moves; the ladder, wall, and ground make a right triangle, so start from x^2 + y^2 = L^2 and differentiate with respect to t.</p><div class="p">A 13 foot ladder leans against a wall. The bottom slides away from the wall at 2 feet per second. How fast is the top of the ladder sliding down the wall when the bottom is 5 feet from the wall?</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Let \(x\) be the distance from the wall to the bottom of the ladder and \(y\) the height of the top. By the Pythagorean theorem, \[x^2 + y^2 = 13^2 = 169.\]</li>
+<li>Differentiate both sides with respect to \(t\). \[2x\dfrac{dx}{dt} + 2y\dfrac{dy}{dt} = 0.\]</li>
+<li>Find \(y\) at the moment when \(x = 5\). \[25 + y^2 = 169 \quad\Rightarrow\quad y^2 = 144 \quad\Rightarrow\quad y = 12.\]</li>
+<li>Plug in \(x = 5\), \(y = 12\), and \(\dfrac{dx}{dt} = 2\). \[2(5)(2) + 2(12)\dfrac{dy}{dt} = 0 \quad\Rightarrow\quad 20 + 24\dfrac{dy}{dt} = 0.\]</li>
+<li>Solve. \[\dfrac{dy}{dt} = -\dfrac{20}{24} = -\dfrac{5}{6}.\] The negative sign means the height is decreasing.</li>
+</ol><p class="final">Answer: The top slides down at 5/6 ft/s (dy/dt = -5/6 ft/s).</p></div></details></div>
+<div class="q" id="t-33"><div class="qh"><span class="qn">Type 33: Related rates: conical tank</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">Water drains from or fills a cone and you know dV/dt; use similar triangles to write r in terms of h before you differentiate, so V depends on h only.</p><div class="p">A conical tank with its point at the bottom is 12 feet tall and has a top radius of 4 feet. Water drains out at 2 cubic feet per minute. How fast is the water level falling when the water is 6 feet deep?</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The volume of a cone is \[V = \dfrac{1}{3}\pi r^2 h,\] where \(r\) is the radius of the water surface and \(h\) is the water depth.</li>
+<li>Use similar triangles. The water cone has the same shape as the tank, so \[\dfrac{r}{h} = \dfrac{4}{12} \quad\Rightarrow\quad r = \dfrac{h}{3}.\]</li>
+<li>Substitute so \(V\) depends only on \(h\). \[V = \dfrac{1}{3}\pi\left(\dfrac{h}{3}\right)^2 h = \dfrac{1}{3}\pi \cdot \dfrac{h^2}{9}\cdot h = \dfrac{\pi h^3}{27}.\]</li>
+<li>Differentiate with respect to \(t\). \[\dfrac{dV}{dt} = \dfrac{3\pi h^2}{27}\dfrac{dh}{dt} = \dfrac{\pi h^2}{9}\dfrac{dh}{dt}.\]</li>
+<li>Plug in \(\dfrac{dV}{dt} = -2\) (negative because water is leaving) and \(h = 6\). \[-2 = \dfrac{\pi (36)}{9}\dfrac{dh}{dt} = 4\pi\dfrac{dh}{dt}.\]</li>
+<li>Solve. \[\dfrac{dh}{dt} = -\dfrac{2}{4\pi} = -\dfrac{1}{2\pi}.\]</li>
+</ol><p class="final">Answer: The water level falls at 1/(2 pi) ft/min (dh/dt = -1/(2 pi), about 0.16 ft/min).</p></div></details></div>
+<div class="q" id="t-34"><div class="qh"><span class="qn">Type 34: Related rates: shadow problem</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">A person walks away from a lamppost and asks about the shadow; draw the big triangle (lamp) and small triangle (person), set up similar triangles, then differentiate.</p><div class="p">A 6 foot tall person walks away from a 15 foot lamppost at 3 feet per second. How fast is the length of the person's shadow increasing? How fast is the tip of the shadow moving?</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Let \(x\) be the distance from the lamppost to the person and \(s\) the length of the shadow. The tip of the shadow is \(x + s\) from the post.</li>
+<li>The lamppost and the person make similar triangles that share the angle at the tip of the shadow. \[\dfrac{15}{x + s} = \dfrac{6}{s}.\]</li>
+<li>Cross multiply and solve for \(s\). \[15s = 6x + 6s \quad\Rightarrow\quad 9s = 6x \quad\Rightarrow\quad s = \dfrac{2}{3}x.\]</li>
+<li>Differentiate with respect to \(t\) and plug in \(\dfrac{dx}{dt} = 3\). \[\dfrac{ds}{dt} = \dfrac{2}{3}\dfrac{dx}{dt} = \dfrac{2}{3}(3) = 2.\]</li>
+<li>The tip of the shadow is at \(x + s\), so its speed is \[\dfrac{d(x + s)}{dt} = \dfrac{dx}{dt} + \dfrac{ds}{dt} = 3 + 2 = 5.\]</li>
+<li>Neither answer depends on how far the person is from the post, so the rates are the same at every moment.</li>
+</ol><p class="final">Answer: The shadow grows at 2 ft/s, and the tip of the shadow moves at 5 ft/s.</p></div></details></div>
+<div class="q" id="t-35"><div class="qh"><span class="qn">Type 35: Linear approximation with differentials</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">You are asked to estimate an ugly value like sqrt(26) without a calculator; pick a nearby nice x, then use f(x + dx) is about f(x) + f'(x)dx.</p><div class="p">Use differentials to approximate \(\sqrt{26}\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Let \(f(x) = \sqrt{x}\). Choose the nearby perfect square \(x = 25\), so \(dx = 26 - 25 = 1\).</li>
+<li>Find the derivative. \[f(x) = x^{1/2} \quad\Rightarrow\quad f'(x) = \dfrac{1}{2}x^{-1/2} = \dfrac{1}{2\sqrt{x}}.\]</li>
+<li>Evaluate at \(x = 25\). \[f(25) = 5, \qquad f'(25) = \dfrac{1}{2 \cdot 5} = \dfrac{1}{10}.\]</li>
+<li>Compute the differential. \[dy = f'(25)\,dx = \dfrac{1}{10}\cdot 1 = 0.1.\]</li>
+<li>Add the change to the known value. \[\sqrt{26} \approx f(25) + dy = 5 + 0.1 = 5.1.\] (The true value is about 5.099, so the estimate is very close.)</li>
+</ol><p class="final">Answer: sqrt(26) is approximately 5.1.</p></div></details></div>
+<div class="q" id="t-36"><div class="qh"><span class="qn">Type 36: Differentials: measurement error</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">A length is measured with some possible error and you need the possible error in a volume or area; take dV = V'(r) dr, and divide by V for relative error.</p><div class="p">The radius of a sphere is measured as 5 cm, with a possible error of 0.1 cm. Use differentials to estimate the possible error in the volume, and find the relative (percent) error.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The volume of a sphere is \[V = \dfrac{4}{3}\pi r^3.\]</li>
+<li>Differentiate. \[\dfrac{dV}{dr} = 4\pi r^2 \quad\Rightarrow\quad dV = 4\pi r^2\,dr.\]</li>
+<li>Plug in \(r = 5\) and \(dr = 0.1\). \[dV = 4\pi(25)(0.1) = 10\pi \text{ cm}^3.\]</li>
+<li>Find the volume at \(r = 5\). \[V = \dfrac{4}{3}\pi(125) = \dfrac{500\pi}{3} \text{ cm}^3.\]</li>
+<li>The relative error is the error divided by the volume. \[\dfrac{dV}{V} = \dfrac{10\pi}{500\pi/3} = \dfrac{30}{500} = 0.06 = 6\%.\]</li>
+</ol><p class="final">Answer: The possible error in volume is about 10 pi cubic cm (about 31.4), a relative error of 6%.</p></div></details></div>
+</section><section id="g4"><div class="lvl"><h2>Exponential and periodic models</h2><span>Types 37 to 39</span></div><div class="q" id="t-37"><div class="qh"><span class="qn">Type 37: Newton&#x27;s law of cooling</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">An object cools toward room temperature and you get one later reading; use y = M + (C0 - M)e^{-kt}, use the reading to find k, then solve for the time.</p><div class="p">A cup of coffee at 190°F is placed in a 70°F room. After 10 minutes it is 130°F. Using \(y = M + (C_0 - M)e^{-kt}\), find \(k\), and find how long until the coffee is 100°F.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Here \(M = 70\) and \(C_0 = 190\), so \(C_0 - M = 120\) and \[y = 70 + 120e^{-kt}.\]</li>
+<li>Use the reading \(y = 130\) at \(t = 10\). \[130 = 70 + 120e^{-10k} \quad\Rightarrow\quad 60 = 120e^{-10k} \quad\Rightarrow\quad e^{-10k} = \dfrac{1}{2}.\]</li>
+<li>Take the natural log of both sides. \[-10k = \ln\tfrac{1}{2} = -\ln 2 \quad\Rightarrow\quad k = \dfrac{\ln 2}{10}.\]</li>
+<li>Now set \(y = 100\). \[100 = 70 + 120e^{-kt} \quad\Rightarrow\quad 30 = 120e^{-kt} \quad\Rightarrow\quad e^{-kt} = \dfrac{1}{4}.\]</li>
+<li>Take the natural log of both sides. \[-kt = \ln\tfrac{1}{4} = -\ln 4 \quad\Rightarrow\quad t = \dfrac{\ln 4}{k}.\]</li>
+<li>Substitute \(k\) and simplify using \(\ln 4 = 2\ln 2\). \[t = \dfrac{\ln 4}{(\ln 2)/10} = \dfrac{10\ln 4}{\ln 2} = \dfrac{10 \cdot 2\ln 2}{\ln 2} = 20.\]</li>
+</ol><p class="final">Answer: k = (ln 2)/10 per minute; the coffee reaches 100°F at t = 10 ln 4 / ln 2 = 20 minutes.</p></div></details></div>
+<div class="q" id="t-38"><div class="qh"><span class="qn">Type 38: Limited growth (learning curve)</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">The model has the shape \(y = M - Ae^{-kt}\) and the quantity climbs toward a ceiling \(M\); plug in \(t = 0\) first to get \(A\), then use the second data point to get \(k\).</p><div class="p">A student's typing speed after \(t\) weeks of practice is \(N(t) = 80 - Ae^{-kt}\) words per minute. She starts at 20 words per minute and types 50 words per minute after 2 weeks. (a) Find \(A\) and \(k\). (b) Find her speed after 4 weeks. (c) Find \(\displaystyle\lim_{t\to\infty} N(t)\) and say what it means.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Use the starting value. At \(t = 0\), \(e^{0} = 1\), so \[N(0) = 80 - A = 20 \quad\Longrightarrow\quad A = 60.\]</li>
+<li>Use the 2-week value with \(A = 60\). \[80 - 60e^{-2k} = 50 \quad\Longrightarrow\quad 60e^{-2k} = 30 \quad\Longrightarrow\quad e^{-2k} = \dfrac{1}{2}.\]</li>
+<li>Take the natural log of both sides and solve for \(k\). \[-2k = \ln\tfrac{1}{2} = -\ln 2 \quad\Longrightarrow\quad k = \dfrac{\ln 2}{2}.\]</li>
+<li>For \(t = 4\), notice \(e^{-4k} = \left(e^{-2k}\right)^2 = \left(\tfrac{1}{2}\right)^2 = \tfrac{1}{4}\). \[N(4) = 80 - 60\cdot\dfrac{1}{4} = 80 - 15 = 65.\]</li>
+<li>For the limit, \(e^{-kt} \to 0\) as \(t \to \infty\) because \(k \gt 0\). \[\lim_{t\to\infty}\left(80 - 60e^{-kt}\right) = 80 - 60\cdot 0 = 80.\]</li>
+<li>Interpretation: her speed approaches 80 words per minute but never passes it, so 80 is the ceiling on her typing speed.</li>
+</ol><p class="final">Answer: \(A = 60\), \(k = \tfrac{\ln 2}{2}\), \(N(4) = 65\) words per minute, limit is 80 words per minute.</p></div></details></div>
+<div class="q" id="t-39"><div class="qh"><span class="qn">Type 39: Periodic trig model (temperature)</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">A quantity is given as constant plus \(a\sin(bt)\) or \(a\cos(bt)\); the max is constant plus \(|a|\), the min is constant minus \(|a|\), and you find when by setting the inside of sine equal to \(\pi/2\) or \(3\pi/2\).</p><div class="p">The temperature \(t\) hours after midnight is \(T(t) = 60 + 10\sin\left(\dfrac{\pi t}{12}\right)\) degrees, for \(0 \le t \le 24\). (a) Find the maximum and minimum temperatures and when they occur. (b) How fast is the temperature changing at 4 AM?</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Sine is always between \(-1\) and \(1\), so \(T\) is between \(60 - 10 = 50\) and \(60 + 10 = 70\).</li>
+<li>The max happens when sine equals 1, which is when the inside equals \(\pi/2\). \[\dfrac{\pi t}{12} = \dfrac{\pi}{2} \quad\Longrightarrow\quad t = 6.\] So the max is 70 degrees at 6 AM.</li>
+<li>The min happens when sine equals \(-1\), which is when the inside equals \(3\pi/2\). \[\dfrac{\pi t}{12} = \dfrac{3\pi}{2} \quad\Longrightarrow\quad t = 18.\] So the min is 50 degrees at 6 PM.</li>
+<li>Differentiate with the chain rule. The derivative of \(\sin(u)\) is \(\cos(u)\cdot u'\) and here \(u' = \pi/12\). \[T'(t) = 10\cos\left(\dfrac{\pi t}{12}\right)\cdot\dfrac{\pi}{12} = \dfrac{5\pi}{6}\cos\left(\dfrac{\pi t}{12}\right).\]</li>
+<li>4 AM means \(t = 4\), and \(\dfrac{4\pi}{12} = \dfrac{\pi}{3}\) with \(\cos\dfrac{\pi}{3} = \dfrac{1}{2}\). \[T'(4) = \dfrac{5\pi}{6}\cdot\dfrac{1}{2} = \dfrac{5\pi}{12}.\]</li>
+<li>Interpretation: at 4 AM the temperature is rising at \(\dfrac{5\pi}{12}\) degrees per hour (about 1.3 degrees per hour).</li>
+</ol><p class="final">Answer: Max 70 degrees at 6 AM, min 50 degrees at 6 PM, \(T'(4) = \dfrac{5\pi}{12}\) degrees per hour.</p></div></details></div>
+</section><section id="g5"><div class="lvl"><h2>Integrals</h2><span>Types 40 to 47</span></div><div class="q" id="t-40"><div class="qh"><span class="qn">Type 40: Antiderivatives and initial conditions</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">You are given \(f'\) (or a marginal cost) and one value of \(f\) (or the fixed cost); integrate term by term, add \(+C\), then plug in the given point to solve for \(C\).</p><div class="p">(a) Find \(f(x)\) if \(f'(x) = 6x^2 - \dfrac{2}{x} + e^x\) for \(x \gt 0\) and \(f(1) = 5 + e\). (b) A company's marginal cost is \(C'(x) = 3x^2 - 4x + 10\) dollars per unit and its fixed cost is 100 dollars. Find the cost function and the cost of making 10 units.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Integrate each term of \(f'\). Power rule: \(\int x^n\,dx = \dfrac{x^{n+1}}{n+1}\). Also \(\int \tfrac{1}{x}\,dx = \ln|x|\) and \(\int e^x\,dx = e^x\). \[\int 6x^2\,dx = 6\cdot\dfrac{x^3}{3} = 2x^3, \qquad \int \dfrac{2}{x}\,dx = 2\ln x, \qquad \int e^x\,dx = e^x.\]</li>
+<li>Put it together with the constant. \[f(x) = 2x^3 - 2\ln x + e^x + C.\]</li>
+<li>Use \(f(1) = 5 + e\). Since \(\ln 1 = 0\), \[2(1)^3 - 2\ln 1 + e^1 + C = 2 + e + C = 5 + e \quad\Longrightarrow\quad C = 3.\] So \(f(x) = 2x^3 - 2\ln x + e^x + 3\).</li>
+<li>For part (b), integrate the marginal cost term by term. \[C(x) = \int (3x^2 - 4x + 10)\,dx = 3\cdot\dfrac{x^3}{3} - 4\cdot\dfrac{x^2}{2} + 10x + K = x^3 - 2x^2 + 10x + K.\]</li>
+<li>Fixed cost means the cost of making zero units, so \(C(0) = 100\). Every \(x\) term is 0 at \(x = 0\), so \(K = 100\). \[C(x) = x^3 - 2x^2 + 10x + 100.\]</li>
+<li>Plug in \(x = 10\). \[C(10) = 1000 - 200 + 100 + 100 = 1000.\]</li>
+</ol><p class="final">Answer: (a) \(f(x) = 2x^3 - 2\ln x + e^x + 3\). (b) \(C(x) = x^3 - 2x^2 + 10x + 100\), and \(C(10) = 1000\) dollars.</p></div></details></div>
+<div class="q" id="t-41"><div class="qh"><span class="qn">Type 41: Substitution with a constant to fix</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">The integrand contains some inside function and also (a constant multiple of) its derivative, like \(x\) next to \(x^2 + 1\); set \(u\) equal to the inside, swap everything to \(u\), and if a point is given, solve for \(C\) at the end.</p><div class="p">Find \(F(x) = \displaystyle\int \dfrac{x}{(x^2+1)^3}\,dx\) given that \(F(0) = 1\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Let \(u\) be the inside of the power. \[u = x^2 + 1, \qquad du = 2x\,dx, \qquad x\,dx = \dfrac{1}{2}\,du.\]</li>
+<li>Rewrite the integral in terms of \(u\). \[\int \dfrac{x}{(x^2+1)^3}\,dx = \int \dfrac{1}{u^3}\cdot\dfrac{1}{2}\,du = \dfrac{1}{2}\int u^{-3}\,du.\]</li>
+<li>Apply the power rule with \(n = -3\). \[\dfrac{1}{2}\cdot\dfrac{u^{-2}}{-2} + C = -\dfrac{1}{4u^2} + C.\]</li>
+<li>Substitute back \(u = x^2 + 1\). \[F(x) = -\dfrac{1}{4(x^2+1)^2} + C.\]</li>
+<li>Use \(F(0) = 1\). At \(x = 0\), \(x^2 + 1 = 1\). \[-\dfrac{1}{4(1)^2} + C = 1 \quad\Longrightarrow\quad C = 1 + \dfrac{1}{4} = \dfrac{5}{4}.\]</li>
+<li>Check by differentiating: the derivative of \(-\tfrac{1}{4}(x^2+1)^{-2}\) is \(-\tfrac{1}{4}\cdot(-2)(x^2+1)^{-3}\cdot 2x = \dfrac{x}{(x^2+1)^3}\), which matches.</li>
+</ol><p class="final">Answer: \(F(x) = -\dfrac{1}{4(x^2+1)^2} + \dfrac{5}{4}\).</p></div></details></div>
+<div class="q" id="t-42"><div class="qh"><span class="qn">Type 42: Riemann sums (n = 4 rectangles)</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">The problem says "estimate the area using \(n\) rectangles" and names left, right, or midpoints; compute \(\Delta x = \dfrac{b-a}{n}\), list the sample points, then add up \(f(\text{point})\cdot\Delta x\).</p><div class="p">Estimate the area under \(f(x) = x^2\) on \([0, 4]\) using \(n = 4\) rectangles with midpoints. Also give the left-endpoint and right-endpoint estimates, and compare with the exact area.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the width of each rectangle. \[\Delta x = \dfrac{4 - 0}{4} = 1.\] The subintervals are \([0,1], [1,2], [2,3], [3,4]\).</li>
+<li>The midpoints are \(0.5, 1.5, 2.5, 3.5\). Evaluate \(f\) at each. \[f(0.5) = 0.25,\quad f(1.5) = 2.25,\quad f(2.5) = 6.25,\quad f(3.5) = 12.25.\]</li>
+<li>Add the heights and multiply by \(\Delta x\). \[M_4 = (0.25 + 2.25 + 6.25 + 12.25)\cdot 1 = 21.\]</li>
+<li>Left endpoints are \(0, 1, 2, 3\). \[L_4 = (0 + 1 + 4 + 9)\cdot 1 = 14.\]</li>
+<li>Right endpoints are \(1, 2, 3, 4\). \[R_4 = (1 + 4 + 9 + 16)\cdot 1 = 30.\]</li>
+<li>The exact area is \[\int_0^4 x^2\,dx = \dfrac{x^3}{3}\Big|_0^4 = \dfrac{64}{3} \approx 21.33.\] Since \(x^2\) is increasing here, left underestimates and right overestimates. The midpoint estimate is the closest.</li>
+</ol><p class="final">Answer: Midpoint 21, left 14, right 30, exact \(\dfrac{64}{3} \approx 21.33\).</p></div></details></div>
+<div class="q" id="t-43"><div class="qh"><span class="qn">Type 43: Definite integral with substitution (change the limits)</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">A definite integral where substitution is needed; when you switch to \(u\), also convert the \(x\) limits into \(u\) limits so you never have to switch back.</p><div class="p">Evaluate \(\displaystyle\int_0^4 x\sqrt{x^2 + 9}\,dx\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Let \(u\) be the inside of the square root. \[u = x^2 + 9, \qquad du = 2x\,dx, \qquad x\,dx = \dfrac{1}{2}\,du.\]</li>
+<li>Change the limits. When \(x = 0\), \(u = 0 + 9 = 9\). When \(x = 4\), \(u = 16 + 9 = 25\).</li>
+<li>Rewrite the whole integral in \(u\), including the new limits. \[\int_0^4 x\sqrt{x^2+9}\,dx = \dfrac{1}{2}\int_9^{25} u^{1/2}\,du.\]</li>
+<li>Integrate with the power rule. \[\dfrac{1}{2}\cdot\dfrac{u^{3/2}}{3/2} = \dfrac{1}{2}\cdot\dfrac{2}{3}u^{3/2} = \dfrac{1}{3}u^{3/2}.\]</li>
+<li>Evaluate at the \(u\) limits. \(25^{3/2} = 5^3 = 125\) and \(9^{3/2} = 3^3 = 27\). \[\dfrac{1}{3}\left(125 - 27\right) = \dfrac{98}{3}.\]</li>
+</ol><p class="final">Answer: \(\dfrac{98}{3}\)</p></div></details></div>
+<div class="q" id="t-44"><div class="qh"><span class="qn">Type 44: Symmetry: odd and even functions on [-a, a]</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">The limits are \(-a\) and \(a\); split the integrand into odd powers (which integrate to 0) and even powers (which give 2 times the integral from 0 to \(a\)).</p><div class="p">Evaluate \(\displaystyle\int_{-2}^{2}\left(x^5 - 3x^3 + 3x^2 + 1\right)dx\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Check each piece. A function is odd if \(f(-x) = -f(x)\), and even if \(f(-x) = f(x)\). Odd powers like \(x^5\) and \(x^3\) are odd. \(x^2\) and constants are even.</li>
+<li>Split the integral into the odd part and the even part. \[\int_{-2}^{2}\left(x^5 - 3x^3\right)dx + \int_{-2}^{2}\left(3x^2 + 1\right)dx.\]</li>
+<li>The odd part is 0 because the area to the left of 0 exactly cancels the area to the right. \[\int_{-2}^{2}\left(x^5 - 3x^3\right)dx = 0.\]</li>
+<li>For the even part, use twice the integral from 0 to 2. \[\int_{-2}^{2}\left(3x^2 + 1\right)dx = 2\int_0^2\left(3x^2 + 1\right)dx.\]</li>
+<li>Integrate and evaluate. \[2\left[x^3 + x\right]_0^2 = 2\left[(8 + 2) - 0\right] = 20.\]</li>
+<li>Add the two parts. \[0 + 20 = 20.\]</li>
+</ol><p class="final">Answer: 20</p></div></details></div>
+<div class="q" id="t-45"><div class="qh"><span class="qn">Type 45: Average value of a function</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">The words "average value of \(f\) on \([a, b]\)" mean compute \(\dfrac{1}{b-a}\displaystyle\int_a^b f(x)\,dx\); sometimes they also ask where \(f\) equals that average.</p><div class="p">Find the average value of \(f(x) = x^2 + 2x\) on \([0, 3]\), and find the \(x\) in \([0, 3]\) where \(f(x)\) equals the average value.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Write the formula. \[f_{\text{avg}} = \dfrac{1}{3 - 0}\int_0^3\left(x^2 + 2x\right)dx.\]</li>
+<li>Find the antiderivative. \[\int\left(x^2 + 2x\right)dx = \dfrac{x^3}{3} + x^2.\]</li>
+<li>Evaluate from 0 to 3. \[\left[\dfrac{27}{3} + 9\right] - 0 = 9 + 9 = 18.\]</li>
+<li>Divide by the length of the interval. \[f_{\text{avg}} = \dfrac{18}{3} = 6.\]</li>
+<li>Set \(f(x) = 6\) and solve. \[x^2 + 2x - 6 = 0 \quad\Longrightarrow\quad x = \dfrac{-2 \pm \sqrt{4 + 24}}{2} = -1 \pm \sqrt{7}.\]</li>
+<li>Only \(-1 + \sqrt{7} \approx 1.65\) is inside \([0, 3]\), so that is the answer.</li>
+</ol><p class="final">Answer: Average value is 6, reached at \(x = -1 + \sqrt{7}\).</p></div></details></div>
+<div class="q" id="t-46"><div class="qh"><span class="qn">Type 46: Total change from a rate</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">You are given a rate (gallons per hour, dollars per day, people per year) and asked for the total amount over a time interval; integrate the rate over that interval and write a sentence with units.</p><div class="p">Oil leaks from a tank at a rate of \(r(t) = 3t^2 + 2t + 5\) gallons per hour, where \(t\) is hours since the leak began. How much oil leaks during the first 4 hours? Interpret your answer.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Total change equals the integral of the rate. \[\text{Total leaked} = \int_0^4 r(t)\,dt = \int_0^4\left(3t^2 + 2t + 5\right)dt.\]</li>
+<li>Find the antiderivative term by term. \[\int\left(3t^2 + 2t + 5\right)dt = t^3 + t^2 + 5t.\]</li>
+<li>Evaluate at \(t = 4\). \[4^3 + 4^2 + 5(4) = 64 + 16 + 20 = 100.\]</li>
+<li>Evaluate at \(t = 0\), which gives 0, and subtract. \[100 - 0 = 100.\]</li>
+<li>Interpretation: during the first 4 hours after the leak began, a total of 100 gallons of oil leaked from the tank.</li>
+</ol><p class="final">Answer: 100 gallons leaked in the first 4 hours.</p></div></details></div>
+<div class="q" id="t-47"><div class="qh"><span class="qn">Type 47: Distance vs displacement</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">You are given a velocity that is negative on part of the interval; displacement is \(\int v\,dt\), but total distance is \(\int |v|\,dt\), so find where \(v = 0\) and split there.</p><div class="p">A particle moves with velocity \(v(t) = t^2 - 4t + 3\) meters per second for \(0 \le t \le 4\). Find (a) the displacement and (b) the total distance traveled.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find the antiderivative once, since every piece uses it. \[S(t) = \dfrac{t^3}{3} - 2t^2 + 3t.\]</li>
+<li>Displacement is the plain integral. \[\int_0^4 v\,dt = S(4) - S(0) = \left(\dfrac{64}{3} - 32 + 12\right) - 0 = \dfrac{64}{3} - 20 = \dfrac{4}{3}.\]</li>
+<li>For distance, find where the velocity changes sign. \[t^2 - 4t + 3 = (t - 1)(t - 3) = 0 \quad\Longrightarrow\quad t = 1,\ t = 3.\] Testing \(t = 2\) gives \(v(2) = -1 \lt 0\), so \(v\) is negative on \((1, 3)\) and positive on \([0,1)\) and \((3, 4]\).</li>
+<li>Compute each piece. \(S(0) = 0\), \(S(1) = \tfrac{1}{3} - 2 + 3 = \tfrac{4}{3}\), \(S(3) = 9 - 18 + 9 = 0\), \(S(4) = \tfrac{4}{3}\). \[\int_0^1 v\,dt = \dfrac{4}{3}, \qquad \int_1^3 v\,dt = 0 - \dfrac{4}{3} = -\dfrac{4}{3}, \qquad \int_3^4 v\,dt = \dfrac{4}{3} - 0 = \dfrac{4}{3}.\]</li>
+<li>Distance adds the absolute values of the pieces. \[\dfrac{4}{3} + \left|-\dfrac{4}{3}\right| + \dfrac{4}{3} = \dfrac{12}{3} = 4.\]</li>
+<li>Check: the pieces with signs add to \(\tfrac{4}{3} - \tfrac{4}{3} + \tfrac{4}{3} = \tfrac{4}{3}\), which matches the displacement.</li>
+</ol><p class="final">Answer: Displacement \(\dfrac{4}{3}\) meters, total distance 4 meters.</p></div></details></div>
+</section><section id="g6"><div class="lvl"><h2>Area, surplus, FTC, trig integrals</h2><span>Types 48 to 52</span></div><div class="q" id="t-48"><div class="qh"><span class="qn">Type 48: Area between curves that cross</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">Two curves cross inside the interval; set them equal to find the crossing points, decide which is on top in each piece, and use a separate integral of (top minus bottom) for each piece.</p><div class="p">Find the total area between \(y = x^3\) and \(y = x\) on \([-1, 1]\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Find where the curves cross. \[x^3 = x \quad\Longrightarrow\quad x^3 - x = x(x-1)(x+1) = 0 \quad\Longrightarrow\quad x = -1,\ 0,\ 1.\] So the region splits at \(x = 0\).</li>
+<li>Test a point in each piece. At \(x = -\tfrac{1}{2}\): \(x^3 = -\tfrac{1}{8}\) and \(x = -\tfrac{1}{2}\), so \(x^3\) is on top. At \(x = \tfrac{1}{2}\): \(x^3 = \tfrac{1}{8}\) and \(x = \tfrac{1}{2}\), so \(x\) is on top.</li>
+<li>Set up two integrals of top minus bottom. \[A = \int_{-1}^{0}\left(x^3 - x\right)dx + \int_{0}^{1}\left(x - x^3\right)dx.\]</li>
+<li>First piece. \[\left[\dfrac{x^4}{4} - \dfrac{x^2}{2}\right]_{-1}^{0} = 0 - \left(\dfrac{1}{4} - \dfrac{1}{2}\right) = \dfrac{1}{4}.\]</li>
+<li>Second piece. \[\left[\dfrac{x^2}{2} - \dfrac{x^4}{4}\right]_{0}^{1} = \left(\dfrac{1}{2} - \dfrac{1}{4}\right) - 0 = \dfrac{1}{4}.\]</li>
+<li>Add the pieces. \[A = \dfrac{1}{4} + \dfrac{1}{4} = \dfrac{1}{2}.\] Warning: one integral \(\int_{-1}^{1}(x - x^3)\,dx\) gives 0, because the two pieces cancel. That is the trap.</li>
+</ol><p class="final">Answer: \(\dfrac{1}{2}\)</p></div></details></div>
+<div class="q" id="t-49"><div class="qh"><span class="qn">Type 49: Consumers&#x27; and producers&#x27; surplus</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">You get a demand curve \(D(q)\) and a supply curve \(S(q)\); set them equal to find the equilibrium \((q_0, p_0)\), then CS is the area between demand and the line \(p_0\), and PS is the area between \(p_0\) and supply.</p><div class="p">The demand function is \(D(q) = 50 - q^2\) and the supply function is \(S(q) = 2q + 2\), where \(q\) is quantity and price is in dollars. Find the equilibrium point, the consumers' surplus, and the producers' surplus.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>Set demand equal to supply. \[50 - q^2 = 2q + 2 \quad\Longrightarrow\quad q^2 + 2q - 48 = 0 \quad\Longrightarrow\quad (q + 8)(q - 6) = 0.\] Quantity must be positive, so \(q_0 = 6\).</li>
+<li>Find the equilibrium price. \[p_0 = D(6) = 50 - 36 = 14, \qquad \text{check: } S(6) = 12 + 2 = 14.\]</li>
+<li>Consumers' surplus is demand minus the equilibrium price. \[CS = \int_0^6\left[(50 - q^2) - 14\right]dq = \int_0^6\left(36 - q^2\right)dq.\]</li>
+<li>Evaluate. \[\left[36q - \dfrac{q^3}{3}\right]_0^6 = 216 - \dfrac{216}{3} = 216 - 72 = 144.\]</li>
+<li>Producers' surplus is the equilibrium price minus supply. \[PS = \int_0^6\left[14 - (2q + 2)\right]dq = \int_0^6\left(12 - 2q\right)dq.\]</li>
+<li>Evaluate. \[\left[12q - q^2\right]_0^6 = 72 - 36 = 36.\]</li>
+</ol><p class="final">Answer: Equilibrium \((6, 14)\), consumers' surplus 144 dollars, producers' surplus 36 dollars.</p></div></details></div>
+<div class="q" id="t-50"><div class="qh"><span class="qn">Type 50: Fundamental theorem part 1 (derivative of an integral)</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">You are asked for \(F'(x)\) where \(F(x)\) is an integral with \(x\) in a limit; plug the limit into the integrand and multiply by the derivative of the limit, with a minus sign if \(x\) is in the lower limit.</p><div class="p">(a) Find \(F'(x)\) and \(F'(1)\) for \(F(x) = \displaystyle\int_1^{x^2}\sqrt{1 + t^3}\,dt\). (b) Find \(G'(x)\) for \(G(x) = \displaystyle\int_{3x}^{2}\cos\left(t^2\right)dt\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The rule: if \(F(x) = \displaystyle\int_a^{g(x)} h(t)\,dt\), then \[F'(x) = h\big(g(x)\big)\cdot g'(x).\]</li>
+<li>For (a), \(h(t) = \sqrt{1 + t^3}\) and \(g(x) = x^2\), so \(g'(x) = 2x\). Plug \(x^2\) in for \(t\): \((x^2)^3 = x^6\). \[F'(x) = \sqrt{1 + x^6}\cdot 2x = 2x\sqrt{1 + x^6}.\]</li>
+<li>Plug in \(x = 1\). \[F'(1) = 2(1)\sqrt{1 + 1} = 2\sqrt{2}.\]</li>
+<li>For (b), \(x\) is in the lower limit. Flip the limits, which adds a minus sign. \[G(x) = -\int_{2}^{3x}\cos\left(t^2\right)dt.\]</li>
+<li>Now apply the rule with \(g(x) = 3x\) and \(g'(x) = 3\). Plug \(3x\) in for \(t\): \((3x)^2 = 9x^2\). \[G'(x) = -\cos\left(9x^2\right)\cdot 3 = -3\cos\left(9x^2\right).\]</li>
+</ol><p class="final">Answer: (a) \(F'(x) = 2x\sqrt{1 + x^6}\), \(F'(1) = 2\sqrt{2}\). (b) \(G'(x) = -3\cos(9x^2)\).</p></div></details></div>
+<div class="q" id="t-51"><div class="qh"><span class="qn">Type 51: Integrals of tan, cot, sec, csc</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">You see \(\tan x\), \(\cot x\), \(\sec x\), or \(\csc x\) by itself (to the first power) inside an integral; each one integrates to a log, so you need the four formulas memorized.</p><div class="p">Evaluate (a) \(\displaystyle\int_0^{\pi/4}\tan x\,dx\) and (b) \(\displaystyle\int_0^{\pi/4}\sec x\,dx\). Give exact values.</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>The four formulas. \[\int\tan x\,dx = -\ln|\cos x| + C, \qquad \int\cot x\,dx = \ln|\sin x| + C,\] \[\int\sec x\,dx = \ln|\sec x + \tan x| + C, \qquad \int\csc x\,dx = \ln|\csc x - \cot x| + C.\]</li>
+<li>For (a), where the tan formula comes from: \(\tan x = \dfrac{\sin x}{\cos x}\). With \(u = \cos x\) and \(du = -\sin x\,dx\), the integral becomes \(-\int\dfrac{du}{u} = -\ln|u|\).</li>
+<li>Evaluate (a). Use \(\cos\tfrac{\pi}{4} = \tfrac{\sqrt{2}}{2}\) and \(\cos 0 = 1\), so \(\ln 1 = 0\). \[\left[-\ln|\cos x|\right]_0^{\pi/4} = -\ln\dfrac{\sqrt{2}}{2} + \ln 1 = -\ln\dfrac{\sqrt{2}}{2}.\]</li>
+<li>Simplify. \(\dfrac{\sqrt{2}}{2} = 2^{-1/2}\), so \(-\ln 2^{-1/2} = \dfrac{1}{2}\ln 2\).</li>
+<li>Evaluate (b). At \(\tfrac{\pi}{4}\): \(\sec\tfrac{\pi}{4} = \sqrt{2}\) and \(\tan\tfrac{\pi}{4} = 1\). At 0: \(\sec 0 = 1\) and \(\tan 0 = 0\). \[\left[\ln|\sec x + \tan x|\right]_0^{\pi/4} = \ln\left(\sqrt{2} + 1\right) - \ln(1 + 0) = \ln\left(\sqrt{2} + 1\right).\]</li>
+</ol><p class="final">Answer: (a) \(\dfrac{1}{2}\ln 2\). (b) \(\ln\left(\sqrt{2} + 1\right)\).</p></div></details></div>
+<div class="q" id="t-52"><div class="qh"><span class="qn">Type 52: Powers of sine and cosine, area under an arch</span><label class="redo"><input type="checkbox" class="redo"> redo later</label><label><input type="checkbox" class="done"> done</label></div><p class="rec">You see \(\sin^n x\cos x\) (use \(u = \sin x\)) or an odd power like \(\sin^3 x\) (peel off one \(\sin x\) and rewrite \(\sin^2 x = 1 - \cos^2 x\), then \(u = \cos x\)).</p><div class="p">(a) Find \(\displaystyle\int\sin^4 x\cos x\,dx\). (b) Find \(\displaystyle\int\sin^3 x\,dx\) and use it to evaluate \(\displaystyle\int_0^{\pi}\sin^3 x\,dx\). (c) Find the area under one arch of \(y = \sin x\).</div>
+<details class="sol"><summary>Show full solution</summary><div><ol class="steps">
+<li>For (a), let \(u = \sin x\), so \(du = \cos x\,dx\). \[\int\sin^4 x\cos x\,dx = \int u^4\,du = \dfrac{u^5}{5} + C = \dfrac{\sin^5 x}{5} + C.\]</li>
+<li>For (b), peel off one sine and use \(\sin^2 x = 1 - \cos^2 x\). \[\int\sin^3 x\,dx = \int\sin^2 x\cdot\sin x\,dx = \int\left(1 - \cos^2 x\right)\sin x\,dx.\]</li>
+<li>Let \(u = \cos x\), so \(du = -\sin x\,dx\), which means \(\sin x\,dx = -du\). \[\int\left(1 - u^2\right)(-du) = -u + \dfrac{u^3}{3} + C = -\cos x + \dfrac{\cos^3 x}{3} + C.\]</li>
+<li>Evaluate from 0 to \(\pi\). At \(\pi\), \(\cos\pi = -1\): \(1 - \tfrac{1}{3} = \tfrac{2}{3}\). At 0, \(\cos 0 = 1\): \(-1 + \tfrac{1}{3} = -\tfrac{2}{3}\). \[\dfrac{2}{3} - \left(-\dfrac{2}{3}\right) = \dfrac{4}{3}.\]</li>
+<li>For (c), one arch of \(\sin x\) runs from \(x = 0\) to \(x = \pi\), where \(\sin x \ge 0\). \[\int_0^{\pi}\sin x\,dx = \left[-\cos x\right]_0^{\pi} = -\cos\pi + \cos 0 = 1 + 1 = 2.\]</li>
+</ol><p class="final">Answer: (a) \(\dfrac{\sin^5 x}{5} + C\). (b) \(-\cos x + \dfrac{\cos^3 x}{3} + C\), and \(\int_0^\pi \sin^3 x\,dx = \dfrac{4}{3}\). (c) Area 2.</p></div></details></div>
+</section><p style="margin-top:28px"><button id="clearprog" class="tog">Clear all progress</button></p><div class="pager"><a href="finals.html">Back: practice finals</a><a href="memorize.html">Next: memorize in one hour</a></div></main><script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="assets/app.js"></script></body></html>
